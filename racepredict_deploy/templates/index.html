@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RacePredict — Live Predictions</title>
+<style>
+  :root {
+    --bg:#0f1419; --surface:#1a2029; --surface-2:#232b36; --border:#2d3744;
+    --text:#e6edf3; --text-muted:#8b98a8; --primary:#4a9eff; --success:#3fb950;
+    --warning:#d29922; --gold:#e3b341;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:'SF Mono',Consolas,monospace;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:var(--font);
+         line-height:1.5; padding:24px; max-width:1100px; margin:0 auto; }
+  .hero { text-align:center; padding:20px 0 24px; }
+  .hero h1 { font-size:34px; font-weight:700; letter-spacing:-0.5px; }
+  .hero h1 .accent { color:var(--primary); }
+  .hero p { color:var(--text-muted); margin-top:6px; font-size:15px; }
+  .toolbar { display:flex; align-items:center; justify-content:space-between; margin:16px 0; gap:12px; }
+  .refresh-btn { background:var(--primary); color:#04121f; border:none; border-radius:8px;
+                 padding:10px 18px; font-size:14px; font-weight:600; cursor:pointer; }
+  .refresh-btn:hover { filter:brightness(1.1); }
+  .updated { color:var(--text-muted); font-size:12px; font-family:var(--mono); }
+  .disclaimer { background:rgba(210,153,34,0.1); border:1px solid rgba(210,153,34,0.35);
+                border-radius:8px; padding:10px 14px; font-size:13px; color:var(--warning);
+                margin-bottom:20px; text-align:center; }
+  .race-list { display:flex; flex-direction:column; gap:14px; }
+  .race { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .race-head { display:flex; align-items:center; justify-content:space-between; padding:14px 18px;
+               cursor:pointer; user-select:none; background:var(--surface-2); transition:background .15s; }
+  .race-head:hover { background:#2a3340; }
+  .race-title { display:flex; align-items:center; gap:14px; }
+  .race-time { font-family:var(--mono); font-size:18px; font-weight:700; color:var(--primary); }
+  .race-course { font-size:16px; font-weight:600; }
+  .race-meta { color:var(--text-muted); font-size:13px; }
+  .race-toggle { color:var(--text-muted); font-size:13px; }
+  .runners { display:none; padding:6px 18px 18px; }
+  .runners.open { display:block; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:8px; }
+  th { text-align:left; color:var(--text-muted); font-weight:500; font-size:11px; text-transform:uppercase;
+       letter-spacing:.05em; padding:8px 10px; border-bottom:1px solid var(--border); }
+  th.num, td.num { text-align:right; }
+  td { padding:10px; border-bottom:1px solid rgba(45,55,68,.5); }
+  tr:last-child td { border-bottom:none; }
+  .rank { font-family:var(--mono); color:var(--text-muted); width:28px; }
+  .rank.top { color:var(--gold); font-weight:700; }
+  .horse { font-weight:600; }
+  .people { color:var(--text-muted); font-size:12px; }
+  .odds { font-family:var(--mono); }
+  .prob-cell { font-family:var(--mono); font-weight:600; }
+  .bar-wrap { display:flex; align-items:center; gap:8px; justify-content:flex-end; }
+  .bar { height:6px; border-radius:3px; background:var(--primary); min-width:2px; }
+  .edge-up { color:var(--success); font-size:11px; }
+  .edge-down { color:var(--text-muted); font-size:11px; }
+  .loading { text-align:center; color:var(--text-muted); padding:40px; }
+  .footer { text-align:center; color:var(--text-muted); font-size:12px; margin-top:28px;
+            padding-top:16px; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Race<span class="accent">Predict</span></h1>
+    <p>Live AI win-probability predictions vs the betting market</p>
+  </div>
+
+  <div class="disclaimer">
+    &#9888; Demo built on synthetic data for educational purposes. Not betting advice. Real markets are highly efficient and hard to beat.
+  </div>
+
+  <div class="toolbar">
+    <span class="updated" id="updated">Loading&hellip;</span>
+    <button class="refresh-btn" onclick="loadPredictions()">&#8635; Refresh Predictions</button>
+  </div>
+
+  <div class="race-list" id="raceList">
+    <div class="loading">Fetching today's racecards&hellip;</div>
+  </div>
+
+  <div class="footer">
+    Predictions served live from the Flask backend &bull; Model: gradient boosting &bull; ▲ = model rates higher than market
+  </div>
+
+<script>
+async function loadPredictions() {
+  const list = document.getElementById('raceList');
+  list.innerHTML = '<div class="loading">Fetching today\'s racecards&hellip;</div>';
+  try {
+    const res = await fetch('/api/predictions/today');
+    const data = await res.json();
+    document.getElementById('updated').textContent = 'Updated: ' + data.generated_at + ' \u2022 ' + data.n_races + ' races';
+    render(data.races);
+  } catch (e) {
+    list.innerHTML = '<div class="loading">Could not reach the backend. Is the Flask server running?</div>';
+  }
+}
+
+function render(races) {
+  const list = document.getElementById('raceList');
+  list.innerHTML = '';
+  races.forEach((race, idx) => {
+    const maxProb = Math.max(...race.runners.map(r => r.model_prob));
+    const rows = race.runners.map((r, i) => {
+      const edge = (r.model_prob - r.market_prob).toFixed(1);
+      const edgeHtml = edge > 0 ? `<span class="edge-up">&#9650; +${edge}</span>`
+                                : `<span class="edge-down">${edge}</span>`;
+      const barW = Math.round((r.model_prob / maxProb) * 90);
+      return `<tr>
+        <td class="rank ${i===0?'top':''}">${i+1}</td>
+        <td class="horse">${r.name}</td>
+        <td class="people">${r.jockey}<br>${r.trainer}</td>
+        <td class="num odds">${r.odds}</td>
+        <td class="num prob-cell">${r.market_prob}%</td>
+        <td class="num">
+          <div class="bar-wrap"><span class="prob-cell">${r.model_prob}%</span><div class="bar" style="width:${barW}px"></div></div>
+          ${edgeHtml}
+        </td>
+      </tr>`;
+    }).join('');
+
+    const div = document.createElement('div');
+    div.className = 'race';
+    div.innerHTML = `
+      <div class="race-head" onclick="const b=this.nextElementSibling; b.classList.toggle('open'); const t=this.querySelector('.race-toggle'); t.innerHTML = b.classList.contains('open')?'&#9650; Hide':'&#9660; Show';">
+        <div class="race-title">
+          <span class="race-time">${race.time}</span>
+          <span class="race-course">${race.course}</span>
+          <span class="race-meta">${race.distance} &bull; ${race.going} &bull; ${race.field_size} runners</span>
+        </div>
+        <span class="race-toggle">${idx===0?'&#9650; Hide':'&#9660; Show'}</span>
+      </div>
+      <div class="runners ${idx===0?'open':''}">
+        <table>
+          <thead><tr>
+            <th></th><th>Horse</th><th>Jockey / Trainer</th>
+            <th class="num">Odds</th><th class="num">Market</th><th class="num">Model Prediction</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+
+loadPredictions();
+</script>
+</body>
+</html>

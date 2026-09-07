@@ -1,0 +1,16 @@
+# Render deployment config — https://render.com
+# Render auto-detects this file when you connect the repo.
+services:
+  - type: web
+    name: racepredict
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11"
+    # When you add real data later, set these in the Render dashboard
+    # (Environment tab) — NEVER commit secrets to the repo:
+    #   RACING_API_USER
+    #   RACING_API_PASS
