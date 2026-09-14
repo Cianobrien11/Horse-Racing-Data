@@ -1,0 +1,8 @@
+flask>=3.0
+numpy>=1.24
+pandas>=2.0
+gunicorn>=21.2
+
+# For real data + a production model, also add:
+# xgboost>=2.0
+# requests>=2.31
