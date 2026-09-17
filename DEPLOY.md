@@ -61,10 +61,12 @@ Refresh your repo page on GitHub — you should see all the files.
 2. Click **New +** → **Web Service**.
 3. Connect your GitHub account and select the **Horse-Racing-Data** repo.
 4. Render auto-detects `render.yaml`. If it asks, confirm:- **Runtime:** Python
+
 - **Build command:** `pip install -r requirements.txt`
 - **Start command:** `gunicorn app:app --bind 0.0.0.0:$PORT`
 - **Plan:** Free
-5. Click **Create Web Service**.
+
+1. Click **Create Web Service**.
 
 Render will build and deploy (takes ~2–3 minutes). When it's done you'll get a public URL at the top of the page:
 

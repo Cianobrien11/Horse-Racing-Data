@@ -1,0 +1,230 @@
+"""
+data_feed.py — real racing data integration for the RacePredict app.
+
+Provides fetch_todays_races() -> pandas.DataFrame with the model's feature
+columns PLUS display columns (horse, jockey, trainer, course, time, distance,
+going). Reads credentials from environment variables (never hard-coded):
+
+    RACING_API_USER / RACING_API_PASS   (The Racing API — HTTP Basic auth)
+
+With no credentials it returns synthetic data so the app always runs.
+The returned DataFrame carries df.attrs["source"] describing the origin.
+
+Endpoints (The Racing API, confirmed): /v1/racecards/{tier} where tier is
+one of free | basic | standard | pro. standard/pro include odds but need a
+paid plan; free always works but has NO live prices. We try richest→cheapest
+and fall back on 401/403/404.
+
+Field mapping (racecard schema):
+  race:   race_id, course, off_time, distance_f, race_class, going, field_size, runners
+  runner: horse, jockey, trainer, age, draw, lbs, form, odds[]
+"""
+
+import os
+import numpy as np
+import pandas as pd
+
+RACING_API_BASE = "https://api.theracingapi.com/v1"
+
+BASE_FEATURES = ["field_size", "recent_form", "days_since_run", "weight",
+                 "age", "draw", "jockey_sr", "trainer_sr", "odds"]
+RACE_IQ_FEATURES = ["sire_sr_going", "sire_sr_distance", "course_flag",
+                    "trainer_in_form", "warning_horse", "sectional_eyecatcher"]
+FEATURE_COLS = BASE_FEATURES + RACE_IQ_FEATURES
+
+# Records which tier actually served the last successful fetch (for source label)
+_LAST_TIER = {"ep": None}
+
+
+def _has_racing_api():
+    return bool(os.environ.get("RACING_API_USER") and os.environ.get("RACING_API_PASS"))
+
+
+# ==============================================================================
+# THE RACING API
+# ==============================================================================
+def _fetch_racing_api_cards():
+    import requests
+    auth = (os.environ["RACING_API_USER"], os.environ["RACING_API_PASS"])
+
+    # Correct paths are /racecards/<tier>. The old code called /racecards
+    # (no tier) which 404s and fell back to synthetic — that was the bug.
+    endpoints = ["standard", "pro", "basic", "free"]
+    cards, used, last_err = [], None, None
+    for ep in endpoints:
+        try:
+            resp = requests.get(f"{RACING_API_BASE}/racecards/{ep}", auth=auth,
+                                timeout=30, params={"day": "today"})
+            if resp.status_code in (401, 403):
+                last_err = f"{ep}:{resp.status_code}"      # plan disallows this tier
+                continue
+            resp.raise_for_status()
+            payload = resp.json()
+            cards = payload.get("racecards") or payload.get("results") or []
+            used = ep
+            break
+        except Exception as e:                              # noqa: BLE001 — try next tier
+            last_err = f"{ep}:{type(e).__name__}"
+            continue
+
+    if used is None:
+        raise RuntimeError(f"all racecards endpoints failed ({last_err})")
+    _LAST_TIER["ep"] = used
+
+    rows = []
+    for race in cards:
+        runners = race.get("runners", []) or []
+        n = len(runners)
+        for r in runners:
+            rows.append({
+                "race_id": race.get("race_id"),
+                "course": race.get("course"),
+                "time": race.get("off_time"),
+                "distance": race.get("distance_f") or race.get("distance"),
+                "going": race.get("going"),
+                "race_name": race.get("race_name"),
+                "horse": r.get("horse"),
+                "jockey": r.get("jockey"),
+                "trainer": r.get("trainer"),
+                "field_size": _num(race.get("field_size"), n),
+                "recent_form": _mean_form(r.get("form")),
+                "days_since_run": _num(r.get("last_run"), np.nan),
+                "weight": _lbs(r.get("lbs")),
+                "age": _num(r.get("age"), np.nan),
+                "draw": _num(r.get("draw"), 0),
+                "jockey_sr": np.nan,
+                "trainer_sr": np.nan,
+                "odds": _extract_odds(r),
+            })
+    return pd.DataFrame(rows)
+
+
+def _extract_odds(runner):
+    """Best-effort decimal odds from a runner. Returns np.nan if unavailable."""
+    o = runner.get("odds")
+    if isinstance(o, list) and o:
+        for entry in o:
+            if isinstance(entry, dict):
+                d = entry.get("decimal") or entry.get("dec")
+                if d:
+                    return _num(d, np.nan)
+                fr = entry.get("fractional") or entry.get("odds")
+                dec = _frac_to_dec(fr)
+                if not np.isnan(dec):
+                    return dec
+    if isinstance(o, (int, float, str)):
+        d = _num(o, np.nan)
+        if not np.isnan(d):
+            return d
+        return _frac_to_dec(o)
+    for k in ("sp_dec", "decimal", "sp"):
+        if runner.get(k):
+            v = _num(runner[k], np.nan)
+            if not np.isnan(v):
+                return v
+            fv = _frac_to_dec(runner[k])
+            if not np.isnan(fv):
+                return fv
+    return np.nan
+
+
+# ==============================================================================
+# HELPERS
+# ==============================================================================
+def _num(x, default=np.nan):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return default
+
+
+def _mean_form(form_str):
+    if not form_str:
+        return np.nan
+    digits = [int(c) for c in str(form_str) if c.isdigit()]
+    return float(np.mean(digits[-3:])) if digits else np.nan
+
+
+def _lbs(x):
+    """Weight like '9-7' (stone-lb) or plain lbs -> total lbs."""
+    if x in (None, ""):
+        return np.nan
+    s = str(x)
+    if "-" in s:
+        try:
+            st, lb = s.split("-")
+            return float(st) * 14 + float(lb)
+        except ValueError:
+            return np.nan
+    return _num(s, np.nan)
+
+
+def _frac_to_dec(odds):
+    if odds in (None, ""):
+        return np.nan
+    s = str(odds).strip().lower()
+    if s in ("evs", "evens"):
+        return 2.0
+    if "/" in s:
+        try:
+            a, b = s.split("/")
+            return round(float(a) / float(b) + 1, 2)
+        except (ValueError, ZeroDivisionError):
+            return np.nan
+    return _num(s, np.nan)
+
+
+# ==============================================================================
+# PUBLIC ENTRY POINT
+# ==============================================================================
+def fetch_todays_races():
+    """Return today's races as a model-ready DataFrame (+ display columns)."""
+    _LAST_TIER["ep"] = None
+    if _has_racing_api():
+        try:
+            df = _fetch_racing_api_cards()
+            source = f"the_racing_api ({_LAST_TIER['ep']})"
+        except Exception as e:                              # noqa: BLE001
+            from model import generate_data
+            df = generate_data(n_races=6, seed=int(np.random.randint(0, 10_000)))
+            source = f"synthetic (feed error: {type(e).__name__}: {str(e)[:120]})"
+        if df is not None and df.empty:
+            from model import generate_data
+            df = generate_data(n_races=6, seed=int(np.random.randint(0, 10_000)))
+            source = "synthetic (racing api returned no cards)"
+    else:
+        from model import generate_data
+        df = generate_data(n_races=6, seed=int(np.random.randint(0, 10_000)))
+        source = "synthetic (no API key set)"
+
+    # ensure all feature columns exist; fill neutral defaults for gaps
+    for c in FEATURE_COLS:
+        if c not in df.columns:
+            df[c] = 0.0
+    for c in ["jockey_sr", "trainer_sr", "sire_sr_going", "sire_sr_distance"]:
+        med = df[c].median() if df[c].notna().any() else 0.1
+        df[c] = df[c].fillna(med)
+    if "recent_form" in df and df["recent_form"].isna().any():
+        df["recent_form"] = df["recent_form"].fillna(
+            df["recent_form"].median() if df["recent_form"].notna().any() else 5.0)
+    if "days_since_run" in df and df["days_since_run"].isna().any():
+        df["days_since_run"] = df["days_since_run"].fillna(30)
+
+    # market_prob from odds (per race), if odds present
+    if "odds" in df and df["odds"].notna().any():
+        inv = 1.0 / df["odds"]
+        denom = df.groupby("race_id")["odds"].transform(lambda s: (1.0 / s).sum())
+        df["market_prob"] = np.clip(inv / denom, 0.01, 0.99)
+    else:
+        df["market_prob"] = np.nan
+        if source.startswith("the_racing_api"):
+            source += " — cards only, no live odds (upgrade plan for prices)"
+
+    # model needs a numeric odds column; if missing, fill with a neutral mid-price
+    if "odds" in df:
+        df["odds"] = df["odds"].fillna(10.0)
+    else:
+        df["odds"] = 10.0
+
+    df.attrs["source"] = source
+    return df

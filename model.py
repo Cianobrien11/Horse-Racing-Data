@@ -7,6 +7,10 @@ for a real data feed (see racing_api_guide.md) to go live.
 
 For a real project, replace the GradBoost class with XGBoost/LightGBM — the
 rest of this file stays identical.
+
+FEATURES now include Race IQ-style signals (Racing TV racecard tags). In the
+demo they are simulated; in production populate them from Racing TV per-horse
+tags — see race_iq_features.py for the tag->feature mapping.
 """
 
 import numpy as np
@@ -34,6 +38,16 @@ def generate_data(n_races=2000, seed=42):
                 jockey_sr=float(np.clip(0.12 + a*0.03 + rng.normal(0, 0.05), 0.01, 0.35)),
                 trainer_sr=float(np.clip(0.14 + a*0.025 + rng.normal(0, 0.05), 0.01, 0.35)),
                 market_signal=a + rng.normal(0, 0.8),
+                # ---- Race IQ-style features (Racing TV signal tags) ----------
+                # Simulated here as noisy signals of ability so the demo trains.
+                # In production, populate from Racing TV per-horse tags via
+                # race_iq_features.attach_race_iq(). See race_iq_features.py.
+                sire_sr_going=float(np.clip(0.13 + a*0.02 + rng.normal(0, 0.05), 0.01, 0.4)),
+                sire_sr_distance=float(np.clip(0.13 + a*0.02 + rng.normal(0, 0.05), 0.01, 0.4)),
+                course_flag=int(rng.random() < np.clip(0.12 + a*0.05, 0.02, 0.4)),
+                trainer_in_form=int(rng.random() < np.clip(0.25 + a*0.06, 0.05, 0.6)),
+                warning_horse=int(rng.random() < np.clip(0.15 - a*0.05, 0.02, 0.4)),
+                sectional_eyecatcher=int(rng.random() < np.clip(0.12 + a*0.04, 0.02, 0.35)),
             ))
     df = pd.DataFrame(rows)
     df["performance"] = df["ability"] + rng.normal(0, 1.0, len(df))
@@ -125,8 +139,14 @@ class GradBoost:
         return _sigmoid(F)
 
 
-FEATURES = ["field_size", "recent_form", "days_since_run", "weight",
-            "age", "draw", "jockey_sr", "trainer_sr", "odds"]
+# Base racing features + Race IQ-style signals (Racing TV racecard tags).
+BASE_FEATURES = ["field_size", "recent_form", "days_since_run", "weight",
+                 "age", "draw", "jockey_sr", "trainer_sr", "odds"]
+
+RACE_IQ_FEATURES = ["sire_sr_going", "sire_sr_distance", "course_flag",
+                    "trainer_in_form", "warning_horse", "sectional_eyecatcher"]
+
+FEATURES = BASE_FEATURES + RACE_IQ_FEATURES
 
 
 # ==============================================================================
@@ -147,8 +167,16 @@ class PredictionService:
         return self
 
     def predict(self, races_df):
-        """Add model_prob (normalised per race) to a races DataFrame."""
+        """Add model_prob (normalised per race) to a races DataFrame.
+
+        races_df must contain all FEATURES columns. For real cards, first call
+        race_iq_features.attach_race_iq() to populate the Race IQ columns;
+        any missing Race IQ column defaults to 0 (neutral) below.
+        """
         races_df = races_df.copy()
+        for col in RACE_IQ_FEATURES:
+            if col not in races_df.columns:
+                races_df[col] = 0.0        # neutral default when tags unavailable
         races_df["raw"] = self.model.predict_proba(races_df[FEATURES].values)
         races_df["model_prob"] = races_df.groupby("race_id")["raw"].transform(lambda x: x / x.sum())
         return races_df
