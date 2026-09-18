@@ -14,9 +14,16 @@ Run locally:
 REAL DATA: set env vars RACING_API_USER / RACING_API_PASS (in Render's
 Environment tab). data_feed.fetch_todays_races() then returns real cards;
 with no key it falls back to synthetic data so the app always runs.
+
+IMPORTANT (deploy): the model trains LAZILY on the first prediction request,
+NOT at import time. Training the from-scratch model at startup on a small
+free instance took longer than the platform's port-bind timeout, causing
+"no open ports detected" deploy failures. Lazy init lets gunicorn bind the
+port immediately.
 """
 
 import os
+import threading
 import numpy as np
 import pandas as pd
 from flask import Flask, jsonify, render_template
@@ -26,8 +33,19 @@ from data_feed import fetch_todays_races as feed_fetch  # real feed (auto-detect
 
 app = Flask(__name__)
 
-# Train the model ONCE at startup, keep it in memory.
-SERVICE = PredictionService().train()
+# ---- Lazy, thread-safe model init (do NOT train at import time) -------------
+_SERVICE = None
+_SERVICE_LOCK = threading.Lock()
+
+
+def get_service():
+    global _SERVICE
+    if _SERVICE is None:
+        with _SERVICE_LOCK:
+            if _SERVICE is None:
+                _SERVICE = PredictionService().train()
+    return _SERVICE
+
 
 # Synthetic display names — ONLY used when the feed provides no real names.
 _rng = np.random.default_rng(7)
@@ -41,7 +59,6 @@ COURSES = ["Leopardstown","Ascot","The Curragh","Newmarket","Cheltenham","Goodwo
 
 
 def _val(row, *keys, default=None):
-    """First present, non-null value among keys in a DataFrame row."""
     for k in keys:
         if k in row.index and pd.notna(row[k]):
             return row[k]
@@ -49,11 +66,6 @@ def _val(row, *keys, default=None):
 
 
 def _decorate(race_id, group):
-    """Turn a predicted race group into a display dict.
-
-    Uses REAL names/metadata from the feed when present; only falls back to
-    synthetic labels for fields the feed didn't supply.
-    """
     group = group.sort_values("model_prob", ascending=False)
     runners = []
     for _, row in group.iterrows():
@@ -92,14 +104,14 @@ def index():
 
 @app.route("/api/health")
 def health():
+    # Must respond instantly (no training) so the platform sees the port bound.
     has_key = bool(os.environ.get("RACING_API_USER") and os.environ.get("RACING_API_PASS"))
-    return jsonify(status="ok", model_trained=SERVICE.model is not None,
+    return jsonify(status="ok", model_trained=_SERVICE is not None,
                    racing_api_key_set=has_key)
 
 
 @app.route("/api/predictions/today")
 def predictions_today():
-    # Pull today's races from the real feed (falls back to synthetic w/o key)
     try:
         races = feed_fetch()
         source = races.attrs.get("source", "unknown")
@@ -107,7 +119,7 @@ def predictions_today():
         races = generate_data(n_races=6, seed=int(np.random.randint(0, 10_000)))
         source = f"synthetic (feed error: {type(e).__name__})"
 
-    predicted = SERVICE.predict(races)
+    predicted = get_service().predict(races)   # trains on first call only
     out = [_decorate(rid, g) for rid, g in predicted.groupby("race_id")]
     return jsonify(
         generated_at=pd.Timestamp.now().isoformat(timespec="seconds"),

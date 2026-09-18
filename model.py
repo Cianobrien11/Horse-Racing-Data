@@ -159,11 +159,14 @@ class PredictionService:
         self.model = None
 
     def train(self):
-        df = generate_data(n_races=2000, seed=42)
+        # Small + few trees so first-request training is fast on tiny free
+        # instances (avoids long startup and platform port-bind timeouts).
+        df = generate_data(n_races=500, seed=42)
         race_ids = np.sort(df["race_id"].unique())
         cutoff = race_ids[int(len(race_ids) * 0.75)]
         train = df[df["race_id"] <= cutoff]
-        self.model = GradBoost().fit(train[FEATURES].values, train["won"].values)
+        self.model = GradBoost(n_estimators=30, max_depth=3, lr=0.2, min_leaf=20).fit(
+            train[FEATURES].values, train["won"].values)
         return self
 
     def predict(self, races_df):
