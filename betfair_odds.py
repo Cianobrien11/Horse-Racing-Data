@@ -1,0 +1,167 @@
+"""
+betfair_odds.py — fetch live-ish odds from the Betfair Exchange API.
+
+Uses the FREE delayed app key (delayData: true, ~1-3 min delay). All login and
+session-token handling is contained here; the rest of the app just calls
+get_todays_odds() and gets back {normalised_horse_name: decimal_odds}.
+
+Credentials (Render Environment tab, never in code):
+    BETFAIR_APP_KEY
+    BETFAIR_USERNAME
+    BETFAIR_PASSWORD
+
+Flow:
+    1. login()               -> interactive login, returns session token (cached)
+    2. listMarketCatalogue   -> today's GB/IRE WIN markets (+ runner names)
+    3. listMarketBook        -> best back price per runner (selectionId)
+    4. map selectionId->name -> {normalised_name: decimal_odds}
+
+Honest notes:
+  * Delayed key means prices lag ~1-3 min — fine for racecards.
+  * Session tokens expire; we cache and re-login on failure.
+  * If anything fails (no creds, login error, no markets), returns {} so the
+    caller falls back gracefully (odds stay blank, never fake).
+"""
+
+import os
+import re
+import time
+
+# Betfair endpoints
+_LOGIN_URL = "https://identitysso.betfair.com/api/login"
+_BETTING_URL = "https://api.betfair.com/exchange/betting/rest/v1.0"
+
+_SESSION = {"token": None, "ts": 0.0}
+_TOKEN_TTL = 60 * 60 * 3   # re-login after ~3h to be safe
+
+
+def _norm_name(name):
+    """Match Betfair runner names to racecard horse names."""
+    s = str(name or "").lower().strip()
+    s = re.sub(r"\s*\([a-z]{2,3}\)\s*$", "", s)   # drop country suffix "(IRE)"
+    s = re.sub(r"^\d+\.\s*", "", s)                # drop leading "3. " cloth number
+    s = re.sub(r"[^a-z0-9 ]", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _has_creds():
+    return bool(os.environ.get("BETFAIR_APP_KEY")
+                and os.environ.get("BETFAIR_USERNAME")
+                and os.environ.get("BETFAIR_PASSWORD"))
+
+
+def login(force=False):
+    """Interactive login -> session token. Cached with TTL; re-login on demand."""
+    import requests
+    if not _has_creds():
+        return None
+    if (not force and _SESSION["token"]
+            and (time.time() - _SESSION["ts"]) < _TOKEN_TTL):
+        return _SESSION["token"]
+
+    app_key = os.environ["BETFAIR_APP_KEY"]
+    resp = requests.post(
+        _LOGIN_URL,
+        data={"username": os.environ["BETFAIR_USERNAME"],
+              "password": os.environ["BETFAIR_PASSWORD"]},
+        headers={"X-Application": app_key,
+                 "Content-Type": "application/x-www-form-urlencoded",
+                 "Accept": "application/json"},
+        timeout=20,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    if data.get("status") != "SUCCESS":
+        raise RuntimeError(f"Betfair login failed: {data.get('error') or data.get('status')}")
+    _SESSION["token"] = data["token"]
+    _SESSION["ts"] = time.time()
+    return _SESSION["token"]
+
+
+def _headers():
+    return {
+        "X-Application": os.environ["BETFAIR_APP_KEY"],
+        "X-Authentication": _SESSION["token"],
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
+
+
+def _rpc(endpoint, payload):
+    import requests
+    resp = requests.post(f"{_BETTING_URL}/{endpoint}",
+                         headers=_headers(), json=payload, timeout=30)
+    if resp.status_code == 401:                    # token expired -> re-login once
+        login(force=True)
+        resp = requests.post(f"{_BETTING_URL}/{endpoint}",
+                             headers=_headers(), json=payload, timeout=30)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def get_todays_odds():
+    """Return {normalised_horse_name: decimal_odds} for today's GB/IRE win markets.
+
+    Best-effort: returns {} on any failure so the caller falls back cleanly.
+    """
+    try:
+        if not _has_creds():
+            return {}
+        login()
+
+        # 1. Today's GB & IRE WIN markets (horse racing = eventTypeId "7")
+        cat = _rpc("listMarketCatalogue/", {
+            "filter": {
+                "eventTypeIds": ["7"],
+                "marketCountries": ["GB", "IE"],
+                "marketTypeCodes": ["WIN"],
+                "marketStartTime": _today_window(),
+            },
+            "maxResults": 200,
+            "marketProjection": ["RUNNER_DESCRIPTION"],
+        })
+        if not cat:
+            return {}
+
+        # selectionId -> runner name, per market
+        sel_to_name = {}
+        market_ids = []
+        for mkt in cat:
+            market_ids.append(mkt["marketId"])
+            for r in mkt.get("runners", []):
+                sel_to_name[r["selectionId"]] = r.get("runnerName")
+
+        # 2. Best back prices (batch marketIds; Betfair caps ~40/req)
+        odds = {}
+        for chunk in _chunks(market_ids, 40):
+            books = _rpc("listMarketBook/", {
+                "marketIds": chunk,
+                "priceProjection": {"priceData": ["EX_BEST_OFFERS"]},
+            })
+            for book in books:
+                for r in book.get("runners", []):
+                    name = sel_to_name.get(r["selectionId"])
+                    if not name:
+                        continue
+                    backs = (r.get("ex", {}) or {}).get("availableToBack", [])
+                    if backs:
+                        price = backs[0].get("price")   # best available back price
+                        if price:
+                            odds[_norm_name(name)] = float(price)
+        return odds
+    except Exception:
+        return {}   # graceful: caller keeps odds blank rather than crashing
+
+
+def _today_window():
+    import datetime as dt
+    today = dt.date.today()
+    start = dt.datetime(today.year, today.month, today.day)
+    end = start + dt.timedelta(days=1)
+    return {"from": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "to": end.strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+
+def _chunks(seq, n):
+    for i in range(0, len(seq), n):
+        yield seq[i:i + n]

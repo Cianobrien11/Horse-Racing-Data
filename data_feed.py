@@ -289,6 +289,30 @@ def fetch_todays_races():
     if "days_since_run" in df and df["days_since_run"].isna().any():
         df["days_since_run"] = df["days_since_run"].fillna(30)
 
+    # ---- Betfair live-ish odds overlay (free delayed key) --------------------
+    # Fill any missing/placeholder odds with real Betfair exchange back prices.
+    if source.startswith("the_racing_api"):
+        try:
+            import betfair_odds
+            bf = betfair_odds.get_todays_odds()   # {norm_name: decimal_odds}
+            if bf:
+                def _bf_norm(x):
+                    import re as _re
+                    s = str(x or "").lower().strip()
+                    s = _re.sub(r"\s*\([a-z]{2,3}\)\s*$", "", s)
+                    s = _re.sub(r"[^a-z0-9 ]", "", s)
+                    return _re.sub(r"\s+", " ", s).strip()
+                matched = 0
+                for i in df.index:
+                    price = bf.get(_bf_norm(df.at[i, "horse"]))
+                    if price:
+                        df.at[i, "odds"] = price
+                        matched += 1
+                if matched:
+                    source += f" + betfair odds ({matched} matched)"
+        except Exception:
+            pass  # graceful: keep whatever odds we had
+
     # market_prob from odds (per race), if odds present
     if "odds" in df and df["odds"].notna().any():
         if source.startswith("the_racing_api") and _LAST_TIER.get("ep") in ("free", "basic"):
