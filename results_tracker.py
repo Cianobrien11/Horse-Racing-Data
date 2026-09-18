@@ -22,6 +22,7 @@ Honest limits:
 """
 
 import os
+import re
 import json
 import datetime as _dt
 
@@ -171,7 +172,16 @@ def performance_summary():
 # HELPERS
 # ==============================================================================
 def _norm(name):
-    return str(name or "").strip().lower()
+    """Normalise a horse name for robust matching between racecards and results.
+
+    Handles the common mismatch sources: country suffixes like "(IRE)"/"(GB)",
+    punctuation/apostrophes, and inconsistent whitespace/case.
+    """
+    s = str(name or "").lower().strip()
+    s = re.sub(r"\s*\([a-z]{2,3}\)\s*$", "", s)   # drop trailing country code e.g. "(ire)"
+    s = re.sub(r"[^a-z0-9 ]", "", s)               # drop apostrophes/punctuation
+    s = re.sub(r"\s+", " ", s).strip()            # collapse whitespace
+    return s
 
 
 def _load_all():
