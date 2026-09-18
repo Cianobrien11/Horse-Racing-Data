@@ -66,7 +66,7 @@ def _val(row, *keys, default=None):
 
 
 def _decorate(race_id, group):
-    group = group.sort_values("model_prob", ascending=False)
+    group = group.sort_values("amr_prob", ascending=False)
     runners = []
     for _, row in group.iterrows():
         name = _val(row, "horse", "name")
@@ -75,8 +75,10 @@ def _decorate(race_id, group):
             jockey=str(_val(row, "jockey", default=_rng.choice(JOCKEYS))),
             trainer=str(_val(row, "trainer", default=_rng.choice(TRAINERS))),
             odds=round(float(row["odds"]), 2) if pd.notna(row.get("odds")) else None,
+            opening_odds=round(float(row["opening_odds"]), 2) if pd.notna(row.get("opening_odds")) else None,
             model_prob=round(float(row["model_prob"]) * 100, 1),
             market_prob=round(float(row["market_prob"]) * 100, 1) if pd.notna(row.get("market_prob")) else None,
+            amr_prob=round(float(row["amr_prob"]) * 100, 1) if pd.notna(row.get("amr_prob")) else None,
         ))
     # race_id may be a string (real API, e.g. 'rac_32297905458') or int (synthetic).
     try:
@@ -96,6 +98,52 @@ def _decorate(race_id, group):
         field_size=len(runners),
         runners=runners,
     )
+
+
+
+# ==============================================================================
+# AMR RATING (value-weighted) — same weights as the daily schedule / live page
+# ==============================================================================
+AMR_WEIGHTS = dict(market=.15, speed=.25, form=.22, suitability=.22,
+                   connections=.11, handicap=.05)
+
+
+def _add_amr(df):
+    """Add an 'amr_prob' column: value-weighted rating normalised per race.
+
+    Components use the feature columns already on df (from data_feed). Missing
+    signals sit at a neutral 0.5 so they don't distort. Market component comes
+    from market_prob when present, else from the model's odds-implied prob.
+    """
+    import numpy as _np
+    d = df.copy()
+
+    def _norm(s):
+        s = _np.asarray(s, float)
+        rng = _np.nanmax(s) - _np.nanmin(s)
+        if not _np.isfinite(rng) or rng == 0:
+            return _np.full(len(s), 0.5)
+        return (s - _np.nanmin(s)) / rng
+
+    # form: lower recent_form (avg finish pos) is better -> invert
+    form = 1.0 - _norm(d.get("recent_form", 5.0))
+    speed = _np.full(len(d), 0.5)  # neutral unless a speed feed is wired
+    suit = _norm(d.get("sire_sr_distance", 0.5)) if "sire_sr_distance" in d else _np.full(len(d), 0.5)
+    conn = _norm(d.get("trainer_sr", 0.5)) if "trainer_sr" in d else _np.full(len(d), 0.5)
+    hcap = _np.full(len(d), 0.5)
+    mkt = d["market_prob"].fillna(1.0 / d["odds"]) if "market_prob" in d else 1.0 / d["odds"]
+    mkt = _np.asarray(mkt, float)
+
+    raw = (AMR_WEIGHTS["market"] * _np.nan_to_num(mkt, nan=0.1) +
+           AMR_WEIGHTS["speed"] * speed +
+           AMR_WEIGHTS["form"] * _np.nan_to_num(form, nan=0.5) +
+           AMR_WEIGHTS["suitability"] * _np.nan_to_num(suit, nan=0.5) +
+           AMR_WEIGHTS["connections"] * _np.nan_to_num(conn, nan=0.5) +
+           AMR_WEIGHTS["handicap"] * hcap)
+    d["_amr_raw"] = raw
+    # normalise per race to sum to 1
+    d["amr_prob"] = d.groupby("race_id")["_amr_raw"].transform(lambda x: x / x.sum())
+    return d
 
 
 # ==============================================================================
@@ -124,6 +172,7 @@ def predictions_today():
         source = f"synthetic (feed error: {type(e).__name__})"
 
     predicted = get_service().predict(races)   # trains on first call only
+    predicted = _add_amr(predicted)            # add value-weighted AMR rating
     out = [_decorate(rid, g) for rid, g in predicted.groupby("race_id")]
     return jsonify(
         generated_at=pd.Timestamp.now().isoformat(timespec="seconds"),

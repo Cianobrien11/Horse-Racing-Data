@@ -63,7 +63,7 @@
 <body>
   <div class="hero">
     <h1>Race<span class="accent">Predict</span></h1>
-    <p>Live AI win-probability predictions vs the betting market</p>
+    <p>Live AMR value ratings vs the betting market — with opening & current odds</p>
   </div>
 
   <div class="disclaimer">
@@ -101,20 +101,27 @@ function render(races) {
   const list = document.getElementById('raceList');
   list.innerHTML = '';
   races.forEach((race, idx) => {
-    const maxProb = Math.max(...race.runners.map(r => r.model_prob));
+    const maxProb = Math.max(...race.runners.map(r => r.amr_prob || 0)) || 1;
     const rows = race.runners.map((r, i) => {
-      const edge = (r.model_prob - r.market_prob).toFixed(1);
-      const edgeHtml = edge > 0 ? `<span class="edge-up">&#9650; +${edge}</span>`
-                                : `<span class="edge-down">${edge}</span>`;
-      const barW = Math.round((r.model_prob / maxProb) * 90);
+      const amr = (r.amr_prob != null) ? r.amr_prob : 0;
+      const mkt = (r.market_prob != null) ? r.market_prob : null;
+      const edge = (mkt != null) ? (amr - mkt).toFixed(1) : null;
+      const edgeHtml = (edge == null) ? ''
+        : (edge > 0 ? `<span class="edge-up">&#9650; +${edge}</span>`
+                    : `<span class="edge-down">${edge}</span>`);
+      const barW = Math.round((amr / maxProb) * 90);
+      const opening = (r.opening_odds != null) ? r.opening_odds : '&mdash;';
+      const oddsNow = (r.odds != null) ? r.odds : '&mdash;';
+      const mktCell = (mkt != null) ? mkt + '%' : '&mdash;';
       return `<tr>
         <td class="rank ${i===0?'top':''}">${i+1}</td>
         <td class="horse">${r.name}</td>
         <td class="people">${r.jockey}<br>${r.trainer}</td>
-        <td class="num odds">${r.odds}</td>
-        <td class="num prob-cell">${r.market_prob}%</td>
+        <td class="num odds">${opening}</td>
+        <td class="num odds">${oddsNow}</td>
+        <td class="num prob-cell">${mktCell}</td>
         <td class="num">
-          <div class="bar-wrap"><span class="prob-cell">${r.model_prob}%</span><div class="bar" style="width:${barW}px"></div></div>
+          <div class="bar-wrap"><span class="prob-cell">${amr}%</span><div class="bar" style="width:${barW}px"></div></div>
           ${edgeHtml}
         </td>
       </tr>`;
@@ -135,7 +142,7 @@ function render(races) {
         <table>
           <thead><tr>
             <th></th><th>Horse</th><th>Jockey / Trainer</th>
-            <th class="num">Odds</th><th class="num">Market</th><th class="num">Model Prediction</th>
+            <th class="num">Opening</th><th class="num">Odds</th><th class="num">Market</th><th class="num">AMR Rating</th>
           </tr></thead>
           <tbody>${rows}</tbody>
         </table>

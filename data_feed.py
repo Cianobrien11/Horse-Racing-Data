@@ -95,8 +95,47 @@ def _fetch_racing_api_cards():
                 "jockey_sr": np.nan,
                 "trainer_sr": np.nan,
                 "odds": _extract_odds(r),
+                "opening_odds": _extract_opening(r),
             })
     return pd.DataFrame(rows)
+
+
+def _extract_opening(runner):
+    """Best-effort OPENING decimal odds from a runner (Pro tier).
+
+    Looks for an odds-history list or an 'opening'/'sp' style field. The odds
+    list is usually ordered with the earliest price first; we also try explicit
+    keys. Returns np.nan if no opening price is available on this plan/tier.
+    """
+    # explicit opening/forecast keys
+    for k in ("opening", "opening_odds", "op", "forecast", "morning"):
+        v = runner.get(k)
+        if v not in (None, ""):
+            d = _num(v, np.nan)
+            if not np.isnan(d):
+                return d
+            fd = _frac_to_dec(v)
+            if not np.isnan(fd):
+                return fd
+    # odds history: take the EARLIEST entry
+    hist = runner.get("odds")
+    if isinstance(hist, list) and hist:
+        # if entries carry timestamps, earliest = smallest 'updated'; else first
+        try:
+            ordered = sorted(
+                [e for e in hist if isinstance(e, dict)],
+                key=lambda e: str(e.get("updated") or e.get("time") or ""),
+            )
+        except Exception:
+            ordered = [e for e in hist if isinstance(e, dict)]
+        for e in ordered:
+            d = e.get("decimal") or e.get("dec")
+            if d:
+                return _num(d, np.nan)
+            fd = _frac_to_dec(e.get("fractional") or e.get("odds"))
+            if not np.isnan(fd):
+                return fd
+    return np.nan
 
 
 def _extract_odds(runner):
