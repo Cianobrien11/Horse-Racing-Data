@@ -75,7 +75,16 @@ def _fetch_racing_api_cards():
     for race in cards:
         runners = race.get("runners", []) or []
         n = len(runners)
+        # Forecast (morning-line) odds — a free fallback when live odds absent.
+        fc_map = _parse_betting_forecast(race.get("betting_forecast"))
         for r in runners:
+            live = _extract_odds(r)
+            opening = _extract_opening(r)
+            fc = fc_map.get(_norm_name(r.get("horse")), np.nan)
+            # odds: prefer live; else forecast. opening: prefer real; else forecast.
+            odds = live if not np.isnan(live) else fc
+            if np.isnan(opening):
+                opening = fc
             rows.append({
                 "race_id": race.get("race_id"),
                 "course": race.get("course"),
@@ -94,10 +103,40 @@ def _fetch_racing_api_cards():
                 "draw": _num(r.get("draw"), 0),
                 "jockey_sr": np.nan,
                 "trainer_sr": np.nan,
-                "odds": _extract_odds(r),
-                "opening_odds": _extract_opening(r),
+                "odds": odds,
+                "opening_odds": opening,
             })
     return pd.DataFrame(rows)
+
+
+def _parse_betting_forecast(text):
+    """Parse a betting_forecast string into {normalised_horse_name: decimal_odds}.
+
+    Example input: "5/2 Worthawhistle, 7/2 War Chest, 9/2 Al Widyan, 10/1 bar"
+    Returns {} if nothing parseable.
+    """
+    out = {}
+    if not text:
+        return out
+    # split on commas; each chunk like "5/2 Horse Name" or "Evens Horse"
+    for chunk in str(text).split(","):
+        m = re.match(r"\s*(evs|evens|\d+/\d+|\d+(?:\.\d+)?)\s+(.+?)\s*$", chunk.strip(), re.I)
+        if not m:
+            continue
+        price, name = m.group(1), m.group(2)
+        if name.lower() in ("bar", "others"):
+            continue
+        dec = _frac_to_dec(price)
+        if not np.isnan(dec):
+            out[_norm_name(name)] = dec
+    return out
+
+
+def _norm_name(name):
+    s = str(name or "").lower().strip()
+    s = re.sub(r"\s*\([a-z]{2,3}\)\s*$", "", s)
+    s = re.sub(r"[^a-z0-9 ]", "", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def _extract_opening(runner):
@@ -251,13 +290,15 @@ def fetch_todays_races():
 
     # market_prob from odds (per race), if odds present
     if "odds" in df and df["odds"].notna().any():
+        if source.startswith("the_racing_api") and _LAST_TIER.get("ep") in ("free", "basic"):
+            source += " (forecast odds)"  # morning-line prices, not live
         inv = 1.0 / df["odds"]
         denom = df.groupby("race_id")["odds"].transform(lambda s: (1.0 / s).sum())
         df["market_prob"] = np.clip(inv / denom, 0.01, 0.99)
     else:
         df["market_prob"] = np.nan
         if source.startswith("the_racing_api"):
-            source += " — cards only, no live odds (upgrade plan for prices)"
+            source += " — no odds available (no live prices or forecast on this tier)"
 
     # model needs a numeric odds column; if missing, fill with a neutral mid-price
     if "odds" in df:
