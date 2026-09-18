@@ -78,13 +78,17 @@ def _decorate(race_id, group):
             model_prob=round(float(row["model_prob"]) * 100, 1),
             market_prob=round(float(row["market_prob"]) * 100, 1) if pd.notna(row.get("market_prob")) else None,
         ))
-    i = int(race_id)
+    # race_id may be a string (real API, e.g. 'rac_32297905458') or int (synthetic).
+    try:
+        i = int(race_id)
+    except (ValueError, TypeError):
+        i = abs(hash(str(race_id))) % 100000   # stable numeric fallback for display defaults
     course = _val(group.iloc[0], "course")
     time = _val(group.iloc[0], "time", "race_time")
     dist = _val(group.iloc[0], "distance")
     going = _val(group.iloc[0], "going")
     return dict(
-        race_id=i,
+        race_id=str(race_id),
         course=str(course) if course is not None else str(_rng.choice(COURSES)),
         time=str(time) if time is not None else f"{13 + i // 2}:{'00' if i % 2 == 0 else '30'}",
         distance=str(dist) if dist is not None else f"{_rng.choice([5,6,7,8,10,12,14,16])}f",
