@@ -32,6 +32,7 @@ _LOGIN_URL = "https://identitysso.betfair.com/api/login"
 _BETTING_URL = "https://api.betfair.com/exchange/betting/rest/v1.0"
 
 _SESSION = {"token": None, "ts": 0.0}
+_LAST_ERROR = {"msg": None}
 _TOKEN_TTL = 60 * 60 * 3   # re-login after ~3h to be safe
 
 
@@ -104,8 +105,10 @@ def get_todays_odds():
 
     Best-effort: returns {} on any failure so the caller falls back cleanly.
     """
+    _LAST_ERROR["msg"] = None
     try:
         if not _has_creds():
+            _LAST_ERROR["msg"] = "no creds set"
             return {}
         login()
 
@@ -121,6 +124,7 @@ def get_todays_odds():
             "marketProjection": ["RUNNER_DESCRIPTION"],
         })
         if not cat:
+            _LAST_ERROR["msg"] = "no GB/IE win markets returned"
             return {}
 
         # selectionId -> runner name, per market
@@ -148,9 +152,12 @@ def get_todays_odds():
                         price = backs[0].get("price")   # best available back price
                         if price:
                             odds[_norm_name(name)] = float(price)
+        if not odds:
+            _LAST_ERROR["msg"] = "markets found but no back prices matched"
         return odds
-    except Exception:
-        return {}   # graceful: caller keeps odds blank rather than crashing
+    except Exception as e:                       # graceful, but record why
+        _LAST_ERROR["msg"] = f"{type(e).__name__}: {str(e)[:150]}"
+        return {}
 
 
 def _today_window():

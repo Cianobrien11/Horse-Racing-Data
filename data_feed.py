@@ -310,8 +310,11 @@ def fetch_todays_races():
                         matched += 1
                 if matched:
                     source += f" + betfair odds ({matched} matched)"
-        except Exception:
-            pass  # graceful: keep whatever odds we had
+                else:
+                    reason = getattr(betfair_odds, "_LAST_ERROR", {}).get("msg") or "0 matched"
+                    source += f" + betfair: {reason}"
+        except Exception as e:
+            source += f" + betfair import error: {type(e).__name__}"
 
     # market_prob from odds (per race), if odds present
     if "odds" in df and df["odds"].notna().any():
