@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RacePredict — Model Performance</title>
+<style>
+  :root{--bg:#0f1419;--surface:#1a2029;--surface2:#232b36;--border:#2d3744;--text:#e6edf3;
+        --muted:#8b98a8;--primary:#4a9eff;--green:#3fb950;--red:#e06c6c;--gold:#e3b341;
+        --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--mono:'SF Mono',Consolas,monospace;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5;padding:24px;max-width:900px;margin:0 auto;}
+  .hero{text-align:center;padding:16px 0 8px;}
+  .hero h1{font-size:30px;font-weight:700;} .hero h1 .accent{color:var(--primary);}
+  .hero p{color:var(--muted);font-size:14px;margin-top:4px;}
+  .nav{text-align:center;margin:10px 0 20px;}
+  .nav a{color:var(--primary);text-decoration:none;font-size:14px;margin:0 10px;}
+  .disclaimer{background:rgba(210,153,34,.1);border:1px solid rgba(210,153,34,.35);border-radius:8px;
+              padding:10px 14px;font-size:13px;color:#d29922;margin-bottom:22px;text-align:center;}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px;}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center;}
+  .stat .label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;}
+  .stat .value{font-size:30px;font-weight:700;font-family:var(--mono);margin-top:6px;}
+  .stat .value.good{color:var(--green);} .stat .value.bad{color:var(--red);}
+  .stat .sub{font-size:11px;color:var(--muted);margin-top:4px;}
+  .note{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;color:var(--muted);font-size:14px;text-align:center;}
+  .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;padding-top:14px;border-top:1px solid var(--border);}
+  .refresh{background:var(--primary);color:#04121f;border:none;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer;display:block;margin:0 auto 20px;}
+</style>
+</head>
+<body>
+  <div class="hero"><h1>Model <span class="accent">Performance</span></h1>
+  <p>How the AMR top pick has performed vs the market — on resolved races</p></div>
+  <div class="nav"><a href="/">&larr; Back to predictions</a></div>
+  <div class="disclaimer">&#9888; Tracks whether the AMR top-rated runner actually won. Results resolve once the API returns finishing positions (delayed on a free key). Educational only — not betting advice.</div>
+
+  <button class="refresh" onclick="load()">&#8635; Update Results</button>
+  <div id="content"><div class="note">Loading…</div></div>
+
+  <div class="footer">Level-stakes P/L = 1 unit backed on each AMR top pick at its odds (only when odds are available).</div>
+
+<script>
+async function load(){
+  const c = document.getElementById('content');
+  c.innerHTML = '<div class="note">Fetching results & scoring…</div>';
+  try{
+    const res = await fetch('/api/performance');
+    const d = await res.json();
+    if(!d.resolved_races){
+      c.innerHTML = '<div class="note">'+(d.note||'No resolved races yet.')+'</div>';
+      return;
+    }
+    const plClass = (d.amr_level_stakes_pl==null)?'':(d.amr_level_stakes_pl>=0?'good':'bad');
+    const plTxt = (d.amr_level_stakes_pl==null)?'&mdash;':(d.amr_level_stakes_pl>=0?'+':'')+d.amr_level_stakes_pl+'u';
+    c.innerHTML = `
+      <div class="stats">
+        <div class="stat"><div class="label">Resolved Races</div><div class="value">${d.resolved_races}</div><div class="sub">scored so far</div></div>
+        <div class="stat"><div class="label">AMR Hit-Rate</div><div class="value good">${d.amr_hit_rate}%</div><div class="sub">top pick won</div></div>
+        <div class="stat"><div class="label">Market Hit-Rate</div><div class="value">${d.market_hit_rate!=null?d.market_hit_rate+'%':'&mdash;'}</div><div class="sub">favourite won</div></div>
+        <div class="stat"><div class="label">Level-Stakes P/L</div><div class="value ${plClass}">${plTxt}</div><div class="sub">${d.amr_level_stakes_races||0} races w/ odds</div></div>
+      </div>`;
+  }catch(e){
+    c.innerHTML = '<div class="note">Could not reach the backend. Is the server running?</div>';
+  }
+}
+load();
+</script>
+</body>
+</html>

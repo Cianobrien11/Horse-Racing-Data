@@ -30,6 +30,7 @@ from flask import Flask, jsonify, render_template
 
 from model import PredictionService, FEATURES, generate_data
 from data_feed import fetch_todays_races as feed_fetch  # real feed (auto-detects key)
+import results_tracker  # log predictions + score vs real results
 
 app = Flask(__name__)
 
@@ -174,12 +175,32 @@ def predictions_today():
     predicted = get_service().predict(races)   # trains on first call only
     predicted = _add_amr(predicted)            # add value-weighted AMR rating
     out = [_decorate(rid, g) for rid, g in predicted.groupby("race_id")]
+    # record today's picks for later scoring (best-effort; never break the response)
+    try:
+        results_tracker.log_predictions(out)
+    except Exception:
+        pass
     return jsonify(
         generated_at=pd.Timestamp.now().isoformat(timespec="seconds"),
         data_source=source,
         n_races=len(out),
         races=out,
     )
+
+
+@app.route("/api/performance")
+def performance():
+    """Update results (best-effort) and return the model's tracked performance."""
+    try:
+        results_tracker.update_results()
+    except Exception:
+        pass
+    return jsonify(results_tracker.performance_summary())
+
+
+@app.route("/results")
+def results_page():
+    return render_template("results.html")
 
 
 if __name__ == "__main__":
