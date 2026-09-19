@@ -295,26 +295,27 @@ def fetch_todays_races():
         try:
             import betfair_odds
             bf = betfair_odds.get_todays_odds()   # {norm_name: decimal_odds}
+            def _bf_norm(x):
+                import re as _re
+                s = str(x or "").lower().strip()
+                s = _re.sub(r"\s*\([a-z]{2,3}\)\s*$", "", s)
+                s = _re.sub(r"[^a-z0-9 ]", "", s)
+                return _re.sub(r"\s+", " ", s).strip()
+            matched = 0
             if bf:
-                def _bf_norm(x):
-                    import re as _re
-                    s = str(x or "").lower().strip()
-                    s = _re.sub(r"\s*\([a-z]{2,3}\)\s*$", "", s)
-                    s = _re.sub(r"[^a-z0-9 ]", "", s)
-                    return _re.sub(r"\s+", " ", s).strip()
-                matched = 0
                 for i in df.index:
                     price = bf.get(_bf_norm(df.at[i, "horse"]))
                     if price:
                         df.at[i, "odds"] = price
                         matched += 1
-                if matched:
-                    source += f" + betfair odds ({matched} matched)"
-                else:
-                    reason = getattr(betfair_odds, "_LAST_ERROR", {}).get("msg") or "0 matched"
-                    source += f" + betfair: {reason}"
+            if matched:
+                source += f" + betfair odds ({matched} matched)"
+            else:
+                # ALWAYS surface the reason, even when bf is empty
+                reason = getattr(betfair_odds, "_LAST_ERROR", {}).get("msg") or ("0 matched" if bf else "empty (login/markets)")
+                source += f" + betfair: {reason}"
         except Exception as e:
-            source += f" + betfair import error: {type(e).__name__}"
+            source += f" + betfair import error: {type(e).__name__}: {str(e)[:80]}"
 
     # market_prob from odds (per race), if odds present
     if "odds" in df and df["odds"].notna().any():
