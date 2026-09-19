@@ -30,6 +30,7 @@ import time
 # Betfair endpoints
 _LOGIN_URL = "https://identitysso.betfair.com/api/login"
 _BETTING_URL = "https://api.betfair.com/exchange/betting/rest/v1.0"
+_JSONRPC_URL = "https://api.betfair.com/exchange/betting/json-rpc/v1"
 
 _SESSION = {"token": None, "ts": 0.0}
 _LAST_ERROR = {"msg": None}
@@ -110,16 +111,28 @@ def _headers():
     }
 
 
-def _rpc(endpoint, payload):
+def _rpc(method, params):
+    """Call the Betfair Betting JSON-RPC endpoint. `method` e.g.
+    'listMarketCatalogue'. Returns the 'result' array."""
     import requests
-    resp = requests.post(f"{_BETTING_URL}/{endpoint}",
-                         headers=_headers(), json=payload, timeout=30)
+    body = [{
+        "jsonrpc": "2.0",
+        "method": f"SportsAPING/v1.0/{method}",
+        "params": params,
+        "id": 1,
+    }]
+    resp = requests.post(_JSONRPC_URL, headers=_headers(), json=body, timeout=30)
     if resp.status_code == 401:                    # token expired -> re-login once
         login(force=True)
-        resp = requests.post(f"{_BETTING_URL}/{endpoint}",
-                             headers=_headers(), json=payload, timeout=30)
+        resp = requests.post(_JSONRPC_URL, headers=_headers(), json=body, timeout=30)
     resp.raise_for_status()
-    return resp.json()
+    data = resp.json()
+    if isinstance(data, list) and data:
+        item = data[0]
+        if "error" in item:
+            raise RuntimeError(f"betfair rpc error: {str(item['error'])[:150]}")
+        return item.get("result", [])
+    return []
 
 
 def get_todays_odds():
@@ -135,7 +148,7 @@ def get_todays_odds():
         login()
 
         # 1. Today's GB & IRE WIN markets (horse racing = eventTypeId "7")
-        cat = _rpc("listMarketCatalogue/", {
+        cat = _rpc("listMarketCatalogue", {
             "filter": {
                 "eventTypeIds": ["7"],
                 "marketCountries": ["GB", "IE"],
@@ -160,7 +173,7 @@ def get_todays_odds():
         # 2. Best back prices (batch marketIds; Betfair caps ~40/req)
         odds = {}
         for chunk in _chunks(market_ids, 40):
-            books = _rpc("listMarketBook/", {
+            books = _rpc("listMarketBook", {
                 "marketIds": chunk,
                 "priceProjection": {"priceData": ["EX_BEST_OFFERS"]},
             })
