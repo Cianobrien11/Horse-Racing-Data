@@ -91,7 +91,7 @@ async function loadPredictions() {
   try {
     const res = await fetch('/api/predictions/today');
     const data = await res.json();
-    document.getElementById('updated').textContent = 'Updated: ' + data.generated_at + ' \u2022 ' + data.n_races + ' races';
+    document.getElementById('updated').textContent = 'Updated: ' + data.generated_at + ' \u2022 ' + data.n_races + ' races \u2022 source: ' + (data.data_source || 'unknown');
     render(data.races);
   } catch (e) {
     list.innerHTML = '<div class="loading">Could not reach the backend. Is the Flask server running?</div>';
