@@ -52,31 +52,53 @@ def _has_creds():
 
 
 def login(force=False):
-    """Interactive login -> session token. Cached with TTL; re-login on demand."""
-    import requests
+    """Certificate (non-interactive) login -> session token.
+
+    Uses cert login (identitysso-cert.betfair.com/api/certlogin) which works
+    from datacentre IPs like Render's, unlike the plain interactive login.
+    Cert + key come from env vars BETFAIR_CERT / BETFAIR_KEY (PEM contents).
+    """
+    import requests, tempfile, os as _os
     if not _has_creds():
         return None
     if (not force and _SESSION["token"]
             and (time.time() - _SESSION["ts"]) < _TOKEN_TTL):
         return _SESSION["token"]
 
-    app_key = os.environ["BETFAIR_APP_KEY"]
-    resp = requests.post(
-        _LOGIN_URL,
-        data={"username": os.environ["BETFAIR_USERNAME"],
-              "password": os.environ["BETFAIR_PASSWORD"]},
-        headers={"X-Application": app_key,
-                 "Content-Type": "application/x-www-form-urlencoded",
-                 "Accept": "application/json"},
-        timeout=20,
-    )
-    resp.raise_for_status()
-    data = resp.json()
-    if data.get("status") != "SUCCESS":
-        raise RuntimeError(f"Betfair login failed: {data.get('error') or data.get('status')}")
-    _SESSION["token"] = data["token"]
-    _SESSION["ts"] = time.time()
-    return _SESSION["token"]
+    cert_pem = _os.environ.get("BETFAIR_CERT")
+    key_pem = _os.environ.get("BETFAIR_KEY")
+    if not (cert_pem and key_pem):
+        raise RuntimeError("BETFAIR_CERT / BETFAIR_KEY env vars not set")
+
+    # requests needs cert+key as files on disk
+    cert_f = tempfile.NamedTemporaryFile("w", suffix=".crt", delete=False)
+    key_f = tempfile.NamedTemporaryFile("w", suffix=".key", delete=False)
+    cert_f.write(cert_pem); cert_f.close()
+    key_f.write(key_pem); key_f.close()
+
+    try:
+        resp = requests.post(
+            "https://identitysso-cert.betfair.com/api/certlogin",
+            data={"username": _os.environ["BETFAIR_USERNAME"],
+                  "password": _os.environ["BETFAIR_PASSWORD"]},
+            headers={"X-Application": _os.environ["BETFAIR_APP_KEY"],
+                     "Content-Type": "application/x-www-form-urlencoded"},
+            cert=(cert_f.name, key_f.name),
+            timeout=20,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        if data.get("loginStatus") != "SUCCESS":
+            raise RuntimeError(f"Betfair cert login failed: {data.get('loginStatus')}")
+        _SESSION["token"] = data["sessionToken"]
+        _SESSION["ts"] = time.time()
+        return _SESSION["token"]
+    finally:
+        for f in (cert_f.name, key_f.name):
+            try:
+                _os.unlink(f)
+            except OSError:
+                pass
 
 
 def _headers():

@@ -14,6 +14,11 @@ env/
 *.env
 secrets.*
 
+# Betfair certificate + key — NEVER commit (private key must stay secret)
+betfair.crt
+betfair.key
+*.pem
+
 # OS / editor
 .DS_Store
 Thumbs.db
@@ -23,3 +28,6 @@ Thumbs.db
 # Data (optional — keep large training CSVs out of git)
 data/
 *.csv
+
+# Prediction log (server-side runtime data)
+predictions_log.jsonl
