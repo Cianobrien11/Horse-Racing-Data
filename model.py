@@ -48,6 +48,10 @@ def generate_data(n_races=2000, seed=42):
                 trainer_in_form=int(rng.random() < np.clip(0.25 + a*0.06, 0.05, 0.6)),
                 warning_horse=int(rng.random() < np.clip(0.15 - a*0.05, 0.02, 0.4)),
                 sectional_eyecatcher=int(rng.random() < np.clip(0.12 + a*0.04, 0.02, 0.35)),
+                # Race IQ measured speed (0-100, within-race). Simulated as a
+                # noisy ability signal centred ~50 so the model learns a weight;
+                # in production populated from data_feed.attach_raceiq().
+                raceiq_speed=float(np.clip(50 + a*18 + rng.normal(0, 12), 0, 100)),
             ))
     df = pd.DataFrame(rows)
     df["performance"] = df["ability"] + rng.normal(0, 1.0, len(df))
@@ -144,9 +148,15 @@ BASE_FEATURES = ["field_size", "recent_form", "days_since_run", "weight",
                  "age", "draw", "jockey_sr", "trainer_sr", "odds"]
 
 RACE_IQ_FEATURES = ["sire_sr_going", "sire_sr_distance", "course_flag",
-                    "trainer_in_form", "warning_horse", "sectional_eyecatcher"]
+                    "trainer_in_form", "warning_horse", "sectional_eyecatcher",
+                    "raceiq_speed"]
 
 FEATURES = BASE_FEATURES + RACE_IQ_FEATURES
+
+# Neutral default per Race IQ feature when the signal is unavailable for a
+# runner. Most tags are 0 (absent); raceiq_speed is a 0-100 scale so its
+# neutral midpoint is 50.
+RACE_IQ_NEUTRAL = {"raceiq_speed": 50.0}
 
 
 # ==============================================================================
@@ -177,9 +187,16 @@ class PredictionService:
         any missing Race IQ column defaults to 0 (neutral) below.
         """
         races_df = races_df.copy()
+        # data_feed.attach_raceiq() writes 'RaceIQ_Speed'; the model feature is
+        # 'raceiq_speed'. Map it across if the lowercase feature isn't set.
+        if "raceiq_speed" not in races_df.columns and "RaceIQ_Speed" in races_df.columns:
+            races_df["raceiq_speed"] = races_df["RaceIQ_Speed"]
         for col in RACE_IQ_FEATURES:
             if col not in races_df.columns:
-                races_df[col] = 0.0        # neutral default when tags unavailable
+                races_df[col] = RACE_IQ_NEUTRAL.get(col, 0.0)  # neutral when unavailable
+        # fill any per-row gaps with that feature's neutral value too
+        for col in RACE_IQ_FEATURES:
+            races_df[col] = races_df[col].fillna(RACE_IQ_NEUTRAL.get(col, 0.0))
         races_df["raw"] = self.model.predict_proba(races_df[FEATURES].values)
         races_df["model_prob"] = races_df.groupby("race_id")["raw"].transform(lambda x: x / x.sum())
         return races_df
