@@ -33,6 +33,13 @@ RACE_IQ_FEATURES = ["sire_sr_going", "sire_sr_distance", "course_flag",
                     "trainer_in_form", "warning_horse", "sectional_eyecatcher"]
 FEATURE_COLS = BASE_FEATURES + RACE_IQ_FEATURES
 
+# Race IQ measured-speed cache. Built OFFLINE (where a browser is available) by
+# build_raceiq_cache.py and committed into the repo; the live app only READS it
+# (no browser on Render). Schema:
+#   {"generated": ISO8601, "horses": {<norm_name>: {"RaceIQ_Speed": float,
+#        "iq_fsp_avg": float, "iq_topspd_rank_avg": float, "iq_runs": int}}}
+RACEIQ_CACHE_PATH = os.environ.get("RACEIQ_CACHE_PATH", "raceiq_cache.json")
+
 # Records which tier actually served the last successful fetch (for source label)
 _LAST_TIER = {"ep": None}
 
@@ -254,6 +261,61 @@ def _frac_to_dec(odds):
 
 
 # ==============================================================================
+# RACE IQ OVERLAY (reads the offline-built cache; no browser needed)
+# ==============================================================================
+def _raceiq_norm(name):
+    """Match the cache's normalisation (same as raceiq_amr.normalize_horse_name)."""
+    import re as _re
+    s = _re.sub(r'\s*\((?:IRE|GB|USA|FR|GER|JPN|AUS|NZ|CAN|SAF|UAE)\)\s*', '', str(name or ''), flags=_re.I)
+    s = s.replace("'", "")
+    return _re.sub(r'\s+', ' ', _re.sub(r'[^a-z0-9]+', ' ', s.lower())).strip()
+
+
+def _load_raceiq_cache(path=None):
+    """Load the offline Race IQ cache. Returns ({} , reason) on any problem."""
+    import json
+    p = path or RACEIQ_CACHE_PATH
+    if not os.path.exists(p):
+        return {}, "no cache file"
+    try:
+        with open(p, encoding="utf-8") as fh:
+            data = json.load(fh)
+        horses = data.get("horses", {})
+        return horses, f"{len(horses)} horses (built {data.get('generated','?')})"
+    except Exception as e:                                   # noqa: BLE001
+        return {}, f"cache read error: {type(e).__name__}"
+
+
+def attach_raceiq(df, path=None):
+    """Merge RaceIQ_Speed + iq_* columns onto a races DataFrame from the cache.
+
+    Pure file read — safe on Render (no browser). Unmatched horses get neutral
+    defaults (RaceIQ_Speed = 50.0, iq_* = NaN) so the model's Speed input is
+    never a hard gap. Sets df.attrs['raceiq'] to a short status string.
+    """
+    horses, reason = _load_raceiq_cache(path)
+    df = df.copy()
+    cols = ["RaceIQ_Speed", "iq_fsp_avg", "iq_topspd_rank_avg", "iq_runs"]
+    for c in cols:
+        if c not in df.columns:
+            df[c] = np.nan
+    matched = 0
+    if horses and "horse" in df.columns:
+        for i in df.index:
+            rec = horses.get(_raceiq_norm(df.at[i, "horse"]))
+            if rec:
+                for c in cols:
+                    if c in rec:
+                        df.at[i, c] = rec[c]
+                matched += 1
+    # neutral default so downstream Speed bucket always has a value
+    df["RaceIQ_Speed"] = df["RaceIQ_Speed"].fillna(50.0)
+    df.attrs["raceiq"] = (f"{matched} matched / {reason}" if horses
+                          else f"unavailable ({reason})")
+    return df
+
+
+# ==============================================================================
 # PUBLIC ENTRY POINT
 # ==============================================================================
 def fetch_todays_races():
@@ -334,6 +396,10 @@ def fetch_todays_races():
         df["odds"] = df["odds"].fillna(10.0)
     else:
         df["odds"] = 10.0
+
+    # ---- Race IQ measured-speed overlay (reads offline cache; no browser) ----
+    df = attach_raceiq(df)
+    source += f" + raceiq: {df.attrs.get('raceiq', 'n/a')}"
 
     df.attrs["source"] = source
     return df

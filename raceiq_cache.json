@@ -1,0 +1,86 @@
+{
+ "generated": "2026-10-09T22:20:00",
+ "distance_profiles": {
+  "https://www.racingtv.com/racecards/2026-10-10/southwell/2030": "staying"
+ },
+ "horses": {
+  "john t": {
+   "RaceIQ_Speed": 28.2,
+   "iq_fsp_avg": 99.08,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3
+  },
+  "flightofthephoenix": {
+   "RaceIQ_Speed": 86.4,
+   "iq_fsp_avg": 106.55,
+   "iq_topspd_rank_avg": 2.0,
+   "iq_runs": 3
+  },
+  "lilly lux": {
+   "RaceIQ_Speed": 55.6,
+   "iq_fsp_avg": 103.89333333333333,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3
+  },
+  "masterly": {
+   "RaceIQ_Speed": 33.0,
+   "iq_fsp_avg": 102.42333333333333,
+   "iq_topspd_rank_avg": 4.333333333333333,
+   "iq_runs": 3
+  },
+  "dream harder": {
+   "RaceIQ_Speed": 55.5,
+   "iq_fsp_avg": 107.43333333333334,
+   "iq_topspd_rank_avg": 5.666666666666667,
+   "iq_runs": 3
+  },
+  "domination": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 107.14333333333333,
+   "iq_topspd_rank_avg": 1.6666666666666667,
+   "iq_runs": 3
+  },
+  "american state": {
+   "RaceIQ_Speed": 35.2,
+   "iq_fsp_avg": 103.52666666666666,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3
+  },
+  "bondi": {
+   "RaceIQ_Speed": 54.1,
+   "iq_fsp_avg": 104.46,
+   "iq_topspd_rank_avg": 4.666666666666667,
+   "iq_runs": 3
+  },
+  "melody de vega": {
+   "RaceIQ_Speed": 51.6,
+   "iq_fsp_avg": 104.04,
+   "iq_topspd_rank_avg": 4.666666666666667,
+   "iq_runs": 3
+  },
+  "seacole": {
+   "RaceIQ_Speed": 68.2,
+   "iq_fsp_avg": 106.29,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3
+  },
+  "grand pier": {
+   "RaceIQ_Speed": 53.8,
+   "iq_fsp_avg": 103.81666666666666,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3
+  },
+  "honouramongthieves": {
+   "RaceIQ_Speed": 50.2,
+   "iq_fsp_avg": 102.55333333333333,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3
+  },
+  "a daughters love": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 102.20333333333333,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3
+  }
+ }
+}
