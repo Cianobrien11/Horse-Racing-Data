@@ -53,6 +53,7 @@
   .prob-cell { font-family:var(--mono); font-weight:600; }
   .bar-wrap { display:flex; align-items:center; gap:8px; justify-content:flex-end; }
   .bar { height:6px; border-radius:3px; background:var(--primary); min-width:2px; }
+  .riq-bar { background:var(--gold); }
   .edge-up { color:var(--success); font-size:11px; }
   .edge-down { color:var(--text-muted); font-size:11px; }
   .loading { text-align:center; color:var(--text-muted); padding:40px; }
@@ -114,6 +115,11 @@ function render(races) {
       const opening = (r.opening_odds != null) ? r.opening_odds : '&mdash;';
       const oddsNow = (r.odds != null) ? r.odds : '&mdash;';
       const mktCell = (mkt != null) ? mkt + '%' : '&mdash;';
+      const riq = (r.raceiq_speed != null) ? r.raceiq_speed : null;
+      const riqW = (riq != null) ? Math.round((riq / 100) * 70) : 0;
+      const riqCell = (riq != null)
+        ? `<div class="bar-wrap"><span class="prob-cell">${riq}</span><div class="bar riq-bar" style="width:${riqW}px"></div></div>`
+        : '&mdash;';
       return `<tr>
         <td class="rank ${i===0?'top':''}">${i+1}</td>
         <td class="horse">${r.name}</td>
@@ -121,6 +127,7 @@ function render(races) {
         <td class="num odds">${opening}</td>
         <td class="num odds">${oddsNow}</td>
         <td class="num prob-cell">${mktCell}</td>
+        <td class="num">${riqCell}</td>
         <td class="num">
           <div class="bar-wrap"><span class="prob-cell">${amr}%</span><div class="bar" style="width:${barW}px"></div></div>
           ${edgeHtml}
@@ -143,7 +150,7 @@ function render(races) {
         <table>
           <thead><tr>
             <th></th><th>Horse</th><th>Jockey / Trainer</th>
-            <th class="num">Opening</th><th class="num">Odds</th><th class="num">Market</th><th class="num">AMR Rating</th>
+            <th class="num">Opening</th><th class="num">Odds</th><th class="num">Market</th><th class="num">Race IQ</th><th class="num">AMR Rating</th>
           </tr></thead>
           <tbody>${rows}</tbody>
         </table>

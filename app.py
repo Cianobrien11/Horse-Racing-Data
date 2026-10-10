@@ -80,6 +80,9 @@ def _decorate(race_id, group):
             model_prob=round(float(row["model_prob"]) * 100, 1),
             market_prob=round(float(row["market_prob"]) * 100, 1) if pd.notna(row.get("market_prob")) else None,
             amr_prob=round(float(row["amr_prob"]) * 100, 1) if pd.notna(row.get("amr_prob")) else None,
+            raceiq_speed=(round(float(row["RaceIQ_Speed"]), 1)
+                          if pd.notna(row.get("RaceIQ_Speed"))
+                          else (round(float(row["raceiq_speed"]), 1) if pd.notna(row.get("raceiq_speed")) else None)),
         ))
     # race_id may be a string (real API, e.g. 'rac_32297905458') or int (synthetic).
     try:
