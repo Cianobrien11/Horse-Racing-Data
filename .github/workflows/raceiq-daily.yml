@@ -1,0 +1,82 @@
+name: Daily Race IQ cache
+
+# Builds raceiq_cache.json each morning by crawling today's Racing TV UK/IRE
+# cards with headless Playwright, then commits it so Render auto-deploys.
+#
+# TIMEZONE NOTE (GitHub cron is UTC):
+#   During BST (late Mar - late Oct):  07:30 UTC == 08:30 UK.
+#   During GMT (late Oct - late Mar):  08:30 UTC == 08:30 UK.
+# We schedule BOTH 07:30 and 08:30 UTC and let the job's own guard pick the one
+# that is 08:30 UK, so it stays correct across the 25 Oct 2026 clock change with
+# no manual edit. (GitHub may start scheduled runs 5-20 min late when busy.)
+
+on:
+  schedule:
+    - cron: "30 7 * * *"   # 08:30 UK during BST
+    - cron: "30 8 * * *"   # 08:30 UK during GMT
+  workflow_dispatch: {}      # allow manual "Run workflow" from the Actions tab
+
+permissions:
+  contents: write            # needed to commit the refreshed cache
+
+concurrency:
+  group: raceiq-daily
+  cancel-in-progress: false
+
+jobs:
+  build-cache:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Only run at 08:30 UK (skip the non-matching cron)
+        id: tzgate
+        run: |
+          python3 - <<'PY'
+          import os, datetime, zoneinfo
+          now_uk = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
+          # Allow a wide window (GitHub can start late); only gate out the
+          # clearly-wrong duplicate trigger. Run if UK hour is 8 (08:00-08:59).
+          run_it = now_uk.hour == 8
+          # workflow_dispatch (manual) always runs:
+          if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+              run_it = True
+          print(f"UK now: {now_uk:%Y-%m-%d %H:%M %Z}  run_it={run_it}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"run_it={'true' if run_it else 'false'}\n")
+          PY
+
+      - name: Set up Python
+        if: steps.tzgate.outputs.run_it == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        if: steps.tzgate.outputs.run_it == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright pandas numpy
+          python -m playwright install --with-deps chromium
+
+      - name: Crawl Race IQ and write cache
+        if: steps.tzgate.outputs.run_it == 'true'
+        env:
+          PLAYWRIGHT_PROXY: ${{ secrets.PLAYWRIGHT_PROXY }}   # optional residential proxy
+        run: |
+          python crawl_raceiq_ci.py --out raceiq_cache.json
+
+      - name: Commit cache if it changed
+        if: steps.tzgate.outputs.run_it == 'true'
+        run: |
+          git config user.name  "raceiq-bot"
+          git config user.email "raceiq-bot@users.noreply.github.com"
+          if git diff --quiet -- raceiq_cache.json; then
+            echo "No change in raceiq_cache.json — nothing to commit."
+          else
+            git add raceiq_cache.json
+            git commit -m "Daily Race IQ cache $(date -u +%Y-%m-%d)"
+            git push
+            echo "Committed and pushed updated cache."
+          fi
