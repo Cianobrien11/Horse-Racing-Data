@@ -1,86 +1,611 @@
 {
- "generated": "2026-10-09T22:20:00",
+ "generated": "2026-10-10T09:19:47",
  "distance_profiles": {
-  "https://www.racingtv.com/racecards/2026-10-10/southwell/2030": "staying"
+  "southwell 1610": "mile",
+  "southwell 1645": "mile",
+  "southwell 1720": "mile",
+  "southwell 1755": "mile",
+  "southwell 1830": "sprint",
+  "southwell 1900": "sprint",
+  "southwell 1930": "sprint",
+  "southwell 2000": "staying",
+  "southwell 2030": "staying"
  },
  "horses": {
+  "borderline madness": {
+   "RaceIQ_Speed": 34.3,
+   "iq_fsp_avg": 103.67,
+   "iq_topspd_rank_avg": 8.333333333333334,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "potters prince": {
+   "RaceIQ_Speed": 39.8,
+   "iq_fsp_avg": 98.35666666666667,
+   "iq_topspd_rank_avg": 4.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "el fox": {
+   "RaceIQ_Speed": 77.6,
+   "iq_fsp_avg": 102.18666666666667,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "little ted": {
+   "RaceIQ_Speed": 62.4,
+   "iq_fsp_avg": 99.75333333333333,
+   "iq_topspd_rank_avg": 4.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "green icon": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 97.94333333333333,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "cy twombly": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 106.13,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "dumfries": {
+   "RaceIQ_Speed": 35.3,
+   "iq_fsp_avg": 100.36333333333334,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "ocean force": {
+   "RaceIQ_Speed": 62.1,
+   "iq_fsp_avg": 104.03333333333335,
+   "iq_topspd_rank_avg": 7.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "beaming light": {
+   "RaceIQ_Speed": 52.1,
+   "iq_fsp_avg": 99.92,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "mercurius power": {
+   "RaceIQ_Speed": 60.9,
+   "iq_fsp_avg": 103.45333333333333,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "al suil eile": {
+   "RaceIQ_Speed": 42.8,
+   "iq_fsp_avg": 99.58999999999999,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "lightning galaxy": {
+   "RaceIQ_Speed": 52.4,
+   "iq_fsp_avg": 98.38,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "blue collar lad": {
+   "RaceIQ_Speed": 8.8,
+   "iq_fsp_avg": 98.63,
+   "iq_topspd_rank_avg": 7.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "volenti": {
+   "RaceIQ_Speed": 12.0,
+   "iq_fsp_avg": 97.34333333333332,
+   "iq_topspd_rank_avg": 6.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 16:10"
+  },
+  "chilly breeze": {
+   "RaceIQ_Speed": 53.4,
+   "iq_fsp_avg": 97.98333333333333,
+   "iq_topspd_rank_avg": 5.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "bowood": {
+   "RaceIQ_Speed": 41.9,
+   "iq_fsp_avg": 93.49666666666667,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "narmar": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 94.83999999999999,
+   "iq_topspd_rank_avg": 11.0,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "city of god": {
+   "RaceIQ_Speed": 70.0,
+   "iq_fsp_avg": 95.80666666666667,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "calm the jets": {
+   "RaceIQ_Speed": 72.1,
+   "iq_fsp_avg": 106.85333333333334,
+   "iq_topspd_rank_avg": 6.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "no knee never": {
+   "RaceIQ_Speed": 63.7,
+   "iq_fsp_avg": 99.71,
+   "iq_topspd_rank_avg": 5.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "rusheen boy": {
+   "RaceIQ_Speed": 64.3,
+   "iq_fsp_avg": 102.41333333333334,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "prince rasam": {
+   "RaceIQ_Speed": 40.5,
+   "iq_fsp_avg": 93.99333333333334,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "oro palacio": {
+   "RaceIQ_Speed": 68.7,
+   "iq_fsp_avg": 107.11666666666667,
+   "iq_topspd_rank_avg": 7.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "auburn avenue": {
+   "RaceIQ_Speed": 57.0,
+   "iq_fsp_avg": 100.07666666666667,
+   "iq_topspd_rank_avg": 8.0,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "sandy craic": {
+   "RaceIQ_Speed": 65.4,
+   "iq_fsp_avg": 100.80333333333334,
+   "iq_topspd_rank_avg": 4.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "izzari": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 105.32333333333334,
+   "iq_topspd_rank_avg": 2.0,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "r p mcmurphy": {
+   "RaceIQ_Speed": 85.6,
+   "iq_fsp_avg": 104.25333333333333,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "i am me": {
+   "RaceIQ_Speed": 67.0,
+   "iq_fsp_avg": 98.52333333333333,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 16:45"
+  },
+  "cranberry breeze": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 97.62,
+   "iq_topspd_rank_avg": 11.0,
+   "iq_runs": 1,
+   "race": "southwell 17:20"
+  },
+  "diamondsforyou": {
+   "RaceIQ_Speed": 71.4,
+   "iq_fsp_avg": 101.695,
+   "iq_topspd_rank_avg": 3.0,
+   "iq_runs": 2,
+   "race": "southwell 17:20"
+  },
+  "hotterthanjuly": {
+   "RaceIQ_Speed": 13.9,
+   "iq_fsp_avg": 97.58,
+   "iq_topspd_rank_avg": 9.0,
+   "iq_runs": 1,
+   "race": "southwell 17:20"
+  },
+  "lizzie bennet": {
+   "RaceIQ_Speed": 68.7,
+   "iq_fsp_avg": 102.19,
+   "iq_topspd_rank_avg": 2.5,
+   "iq_runs": 2,
+   "race": "southwell 17:20"
+  },
+  "ruby sands": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 104.725,
+   "iq_topspd_rank_avg": 2.0,
+   "iq_runs": 2,
+   "race": "southwell 17:20"
+  },
+  "arabian summer": {
+   "RaceIQ_Speed": 28.2,
+   "iq_fsp_avg": 106.47,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 1,
+   "race": "southwell 17:55"
+  },
+  "cercis": {
+   "RaceIQ_Speed": 76.0,
+   "iq_fsp_avg": 96.96,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3,
+   "race": "southwell 17:55"
+  },
+  "graniteville": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 107.445,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3,
+   "race": "southwell 17:55"
+  },
+  "sergeeva": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 97.73,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 1,
+   "race": "southwell 17:55"
+  },
+  "go lockers go": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 101.23333333333333,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3,
+   "race": "southwell 18:30"
+  },
+  "profit street": {
+   "RaceIQ_Speed": 19.9,
+   "iq_fsp_avg": 99.01333333333334,
+   "iq_topspd_rank_avg": 7.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 18:30"
+  },
+  "pickersgill": {
+   "RaceIQ_Speed": 10.5,
+   "iq_fsp_avg": 90.31333333333333,
+   "iq_topspd_rank_avg": 6.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 18:30"
+  },
+  "wise crack": {
+   "RaceIQ_Speed": 68.5,
+   "iq_fsp_avg": 103.12333333333333,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 3,
+   "race": "southwell 18:30"
+  },
+  "pilgrims progress": {
+   "RaceIQ_Speed": 49.5,
+   "iq_fsp_avg": 94.47000000000001,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "southwell 18:30"
+  },
+  "irish incentive": {
+   "RaceIQ_Speed": 26.1,
+   "iq_fsp_avg": 96.08999999999999,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 18:30"
+  },
+  "jet warrior": {
+   "RaceIQ_Speed": 10.9,
+   "iq_fsp_avg": 93.31,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 18:30"
+  },
+  "bibendum": {
+   "RaceIQ_Speed": 51.7,
+   "iq_fsp_avg": 100.04333333333334,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 18:30"
+  },
+  "she went whoosh": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 95.50666666666666,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_runs": 3,
+   "race": "southwell 18:30"
+  },
+  "willolarupi": {
+   "RaceIQ_Speed": 53.4,
+   "iq_fsp_avg": 97.50666666666666,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "southwell 19:00"
+  },
+  "riley rocks": {
+   "RaceIQ_Speed": 21.5,
+   "iq_fsp_avg": 100.15333333333335,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_runs": 3,
+   "race": "southwell 19:00"
+  },
+  "eightthreeone": {
+   "RaceIQ_Speed": 77.4,
+   "iq_fsp_avg": 98.85666666666667,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "southwell 19:00"
+  },
+  "toptime": {
+   "RaceIQ_Speed": 62.4,
+   "iq_fsp_avg": 95.69,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3,
+   "race": "southwell 19:00"
+  },
+  "jesse luc": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 103.19,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3,
+   "race": "southwell 19:00"
+  },
+  "cool doc boy": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 102.40333333333335,
+   "iq_topspd_rank_avg": 9.666666666666666,
+   "iq_runs": 3,
+   "race": "southwell 19:00"
+  },
+  "top lad": {
+   "RaceIQ_Speed": 54.3,
+   "iq_fsp_avg": 96.25333333333333,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 19:00"
+  },
+  "hares bredth": {
+   "RaceIQ_Speed": 28.7,
+   "iq_fsp_avg": 96.63666666666667,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 3,
+   "race": "southwell 19:00"
+  },
+  "coast": {
+   "RaceIQ_Speed": 33.6,
+   "iq_fsp_avg": 94.74333333333334,
+   "iq_topspd_rank_avg": 4.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 19:00"
+  },
+  "goyard": {
+   "RaceIQ_Speed": 26.1,
+   "iq_fsp_avg": 97.73333333333333,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "southwell 19:30"
+  },
+  "lil brother": {
+   "RaceIQ_Speed": 10.7,
+   "iq_fsp_avg": 97.02999999999999,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 19:30"
+  },
+  "rogue bullet": {
+   "RaceIQ_Speed": 45.6,
+   "iq_fsp_avg": 97.69333333333333,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3,
+   "race": "southwell 19:30"
+  },
+  "tanjen": {
+   "RaceIQ_Speed": 15.8,
+   "iq_fsp_avg": 97.19333333333333,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 3,
+   "race": "southwell 19:30"
+  },
+  "j street": {
+   "RaceIQ_Speed": 58.2,
+   "iq_fsp_avg": 97.81666666666666,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3,
+   "race": "southwell 19:30"
+  },
+  "star noir": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 99.24000000000001,
+   "iq_topspd_rank_avg": 2.0,
+   "iq_runs": 3,
+   "race": "southwell 19:30"
+  },
+  "brazilian belle": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 98.28000000000002,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_runs": 3,
+   "race": "southwell 19:30"
+  },
+  "opal storm": {
+   "RaceIQ_Speed": 11.2,
+   "iq_fsp_avg": 99.61666666666667,
+   "iq_topspd_rank_avg": 6.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 19:30"
+  },
+  "thornaby pearl": {
+   "RaceIQ_Speed": 45.5,
+   "iq_fsp_avg": 96.02,
+   "iq_topspd_rank_avg": 3.0,
+   "iq_runs": 3,
+   "race": "southwell 19:30"
+  },
+  "so alex": {
+   "RaceIQ_Speed": 28.7,
+   "iq_fsp_avg": 102.765,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "southwell 20:00"
+  },
+  "dust cover": {
+   "RaceIQ_Speed": 53.3,
+   "iq_fsp_avg": 106.21,
+   "iq_topspd_rank_avg": 6.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 20:00"
+  },
+  "leagle aid": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 98.78333333333335,
+   "iq_topspd_rank_avg": 4.666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 20:00"
+  },
+  "knightsail": {
+   "RaceIQ_Speed": 42.9,
+   "iq_fsp_avg": 104.87,
+   "iq_topspd_rank_avg": 4.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 20:00"
+  },
+  "roker roar": {
+   "RaceIQ_Speed": 58.9,
+   "iq_fsp_avg": 109.97333333333334,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 3,
+   "race": "southwell 20:00"
+  },
+  "neswick": {
+   "RaceIQ_Speed": 25.8,
+   "iq_fsp_avg": 105.02666666666666,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "southwell 20:00"
+  },
+  "cosmo brown": {
+   "RaceIQ_Speed": 22.9,
+   "iq_fsp_avg": 104.0,
+   "iq_topspd_rank_avg": 6.333333333333333,
+   "iq_runs": 3,
+   "race": "southwell 20:00"
+  },
+  "halimede": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 109.33333333333333,
+   "iq_topspd_rank_avg": 1.6666666666666667,
+   "iq_runs": 3,
+   "race": "southwell 20:00"
+  },
   "john t": {
    "RaceIQ_Speed": 28.2,
    "iq_fsp_avg": 99.08,
    "iq_topspd_rank_avg": 3.3333333333333335,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "flightofthephoenix": {
    "RaceIQ_Speed": 86.4,
    "iq_fsp_avg": 106.55,
    "iq_topspd_rank_avg": 2.0,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "lilly lux": {
    "RaceIQ_Speed": 55.6,
    "iq_fsp_avg": 103.89333333333333,
    "iq_topspd_rank_avg": 3.6666666666666665,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "masterly": {
    "RaceIQ_Speed": 33.0,
    "iq_fsp_avg": 102.42333333333333,
    "iq_topspd_rank_avg": 4.333333333333333,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "dream harder": {
    "RaceIQ_Speed": 55.5,
    "iq_fsp_avg": 107.43333333333334,
    "iq_topspd_rank_avg": 5.666666666666667,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "domination": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 107.14333333333333,
    "iq_topspd_rank_avg": 1.6666666666666667,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "american state": {
    "RaceIQ_Speed": 35.2,
    "iq_fsp_avg": 103.52666666666666,
    "iq_topspd_rank_avg": 5.333333333333333,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "bondi": {
    "RaceIQ_Speed": 54.1,
    "iq_fsp_avg": 104.46,
    "iq_topspd_rank_avg": 4.666666666666667,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "melody de vega": {
    "RaceIQ_Speed": 51.6,
    "iq_fsp_avg": 104.04,
    "iq_topspd_rank_avg": 4.666666666666667,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "seacole": {
    "RaceIQ_Speed": 68.2,
    "iq_fsp_avg": 106.29,
    "iq_topspd_rank_avg": 4.0,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "grand pier": {
    "RaceIQ_Speed": 53.8,
    "iq_fsp_avg": 103.81666666666666,
    "iq_topspd_rank_avg": 3.3333333333333335,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "honouramongthieves": {
    "RaceIQ_Speed": 50.2,
    "iq_fsp_avg": 102.55333333333333,
    "iq_topspd_rank_avg": 3.6666666666666665,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   },
   "a daughters love": {
    "RaceIQ_Speed": 0.0,
    "iq_fsp_avg": 102.20333333333333,
    "iq_topspd_rank_avg": 5.333333333333333,
-   "iq_runs": 3
+   "iq_runs": 3,
+   "race": "southwell 20:30"
   }
  }
 }
