@@ -146,7 +146,17 @@ def main():
                         print(f"  -- {course} {cp.split('/')[-1]}: no records", flush=True)
                         continue
                     dist = meta.get("conditions", "")
-                    feat = A["blend_raceiq_speed"](A["raceiq_features_from_records"](records), distance=dist)
+                    # REAL-SIGNAL-ONLY: skip races with no Race IQ metrics (jumps/turf
+                    # courses with no sensors) rather than padding the cache with
+                    # neutral-50 filler. This also avoids the empty-blend crash.
+                    _f = A["raceiq_features_from_records"](records)
+                    _has = any(_f[c].notna().any() for c in
+                               ("iq_fsp_avg", "iq_topspd_rank_avg", "iq_stride_avg", "iq_accel_avg")
+                               if c in _f.columns)
+                    if not _has:
+                        print(f"  -- {course} {cp.split('/')[-1]}: no Race IQ data — skipped", flush=True)
+                        continue
+                    feat = A["blend_raceiq_speed"](_f, distance=dist)
                     tm = cp.split("/")[-1]; tm = f"{tm[:2]}:{tm[2:]}"
                     for _, r in feat.iterrows():
                         def nn(x):
