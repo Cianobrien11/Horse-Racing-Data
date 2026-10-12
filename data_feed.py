@@ -51,7 +51,7 @@ def _has_racing_api():
 # ==============================================================================
 # THE RACING API
 # ==============================================================================
-def _fetch_racing_api_cards():
+def _fetch_racing_api_cards(day="today"):
     import requests
     auth = (os.environ["RACING_API_USER"], os.environ["RACING_API_PASS"])
 
@@ -62,7 +62,7 @@ def _fetch_racing_api_cards():
     for ep in endpoints:
         try:
             resp = requests.get(f"{RACING_API_BASE}/racecards/{ep}", auth=auth,
-                                timeout=30, params={"day": "today"})
+                                timeout=30, params={"day": day})
             if resp.status_code in (401, 403):
                 last_err = f"{ep}:{resp.status_code}"      # plan disallows this tier
                 continue
@@ -295,10 +295,14 @@ def attach_raceiq(df, path=None):
     """
     horses, reason = _load_raceiq_cache(path)
     df = df.copy()
-    cols = ["RaceIQ_Speed", "iq_fsp_avg", "iq_topspd_rank_avg", "iq_runs", "spark"]
+    cols = ["RaceIQ_Speed", "iq_fsp_avg", "iq_fsp_rank_avg",
+            "iq_topspd_avg", "iq_topspd_rank_avg",
+            "iq_stride_avg", "iq_stride_rank_avg",
+            "iq_accel_avg", "iq_accel_rank_avg",
+            "iq_runs", "finishes", "spark"]
     for c in cols:
         if c not in df.columns:
-            df[c] = None if c == "spark" else np.nan
+            df[c] = None if c in ("spark", "finishes") else np.nan
     matched = 0
     if horses and "horse" in df.columns:
         for i in df.index:
@@ -308,6 +312,8 @@ def attach_raceiq(df, path=None):
                     if c in rec:
                         if c == "spark":
                             df.at[i, "spark"] = rec[c]      # list; assign via .at
+                        elif c == "finishes":
+                            df.at[i, "finishes"] = rec[c]   # str
                         else:
                             df.at[i, c] = rec[c]
                 matched += 1
@@ -321,12 +327,16 @@ def attach_raceiq(df, path=None):
 # ==============================================================================
 # PUBLIC ENTRY POINT
 # ==============================================================================
-def fetch_todays_races():
-    """Return today's races as a model-ready DataFrame (+ display columns)."""
+def fetch_todays_races(day="today"):
+    """Return a day's races as a model-ready DataFrame (+ display columns).
+
+    day: "today" (default) or "tomorrow" — selects both the Racing API day
+    and the matching Race IQ cache file (raceiq_cache.json vs
+    raceiq_cache_tomorrow.json)."""
     _LAST_TIER["ep"] = None
     if _has_racing_api():
         try:
-            df = _fetch_racing_api_cards()
+            df = _fetch_racing_api_cards(day=day)
             source = f"the_racing_api ({_LAST_TIER['ep']})"
         except Exception as e:                              # noqa: BLE001
             from model import generate_data
@@ -401,7 +411,13 @@ def fetch_todays_races():
         df["odds"] = 10.0
 
     # ---- Race IQ measured-speed overlay (reads offline cache; no browser) ----
-    df = attach_raceiq(df)
+    # Pick the Race IQ cache matching the requested day.
+    _cache = RACEIQ_CACHE_PATH
+    if day == "tomorrow":
+        _tom = os.path.join(os.path.dirname(RACEIQ_CACHE_PATH) or ".", "raceiq_cache_tomorrow.json")
+        if os.path.exists(_tom):
+            _cache = _tom
+    df = attach_raceiq(df, path=_cache)
     source += f" + raceiq: {df.attrs.get('raceiq', 'n/a')}"
 
     df.attrs["source"] = source

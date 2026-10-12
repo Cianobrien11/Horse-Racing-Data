@@ -27,7 +27,7 @@ import re
 import threading
 import numpy as np
 import pandas as pd
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
 
 from model import PredictionService, FEATURES, generate_data
 from data_feed import fetch_todays_races as feed_fetch  # real feed (auto-detects key)
@@ -91,6 +91,13 @@ def _decorate(race_id, group):
             iq_fsp_avg=round(float(row["iq_fsp_avg"]), 1) if pd.notna(row.get("iq_fsp_avg")) else None,
             iq_topspd_rank_avg=round(float(row["iq_topspd_rank_avg"]), 1) if pd.notna(row.get("iq_topspd_rank_avg")) else None,
             iq_runs=int(row["iq_runs"]) if pd.notna(row.get("iq_runs")) else None,
+            iq_fsp_rank_avg=round(float(row["iq_fsp_rank_avg"]), 1) if pd.notna(row.get("iq_fsp_rank_avg")) else None,
+            iq_topspd_avg=round(float(row["iq_topspd_avg"]), 1) if pd.notna(row.get("iq_topspd_avg")) else None,
+            iq_stride_avg=round(float(row["iq_stride_avg"]), 2) if pd.notna(row.get("iq_stride_avg")) else None,
+            iq_stride_rank_avg=round(float(row["iq_stride_rank_avg"]), 1) if pd.notna(row.get("iq_stride_rank_avg")) else None,
+            iq_accel_avg=round(float(row["iq_accel_avg"]), 2) if pd.notna(row.get("iq_accel_avg")) else None,
+            iq_accel_rank_avg=round(float(row["iq_accel_rank_avg"]), 1) if pd.notna(row.get("iq_accel_rank_avg")) else None,
+            finishes=(str(row["finishes"]) if isinstance(row.get("finishes"), str) and row.get("finishes") else None),
             spark=(row["spark"] if isinstance(row.get("spark"), list) else None),
         ))
     # race_id may be a string (real API, e.g. 'rac_32297905458') or int (synthetic).
@@ -177,8 +184,11 @@ def health():
 
 @app.route("/api/predictions/today")
 def predictions_today():
+    day = request.args.get("day", "today")
+    if day not in ("today", "tomorrow"):
+        day = "today"
     try:
-        races = feed_fetch()
+        races = feed_fetch(day)
         source = races.attrs.get("source", "unknown")
     except Exception as e:
         races = generate_data(n_races=6, seed=int(np.random.randint(0, 10_000)))
@@ -195,6 +205,7 @@ def predictions_today():
     return jsonify(
         generated_at=pd.Timestamp.now().isoformat(timespec="seconds"),
         data_source=source,
+        day=day,
         n_races=len(out),
         races=out,
     )

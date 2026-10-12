@@ -24,6 +24,11 @@
                  padding:10px 18px; font-size:14px; font-weight:600; cursor:pointer; }
   .refresh-btn:hover { filter:brightness(1.1); }
   .updated { color:var(--text-muted); font-size:12px; font-family:var(--mono); }
+  .dayswitch { display:flex; gap:4px; background:var(--surface-2); border:1px solid var(--border);
+               border-radius:8px; padding:3px; }
+  .day-btn { background:transparent; color:var(--text-muted); border:none; border-radius:6px;
+             padding:6px 14px; font-size:13px; font-weight:600; cursor:pointer; }
+  .day-btn.active { background:var(--primary); color:#04121f; }
   .disclaimer { background:rgba(210,153,34,0.1); border:1px solid rgba(210,153,34,0.35);
                 border-radius:8px; padding:10px 14px; font-size:13px; color:var(--warning);
                 margin-bottom:20px; text-align:center; }
@@ -72,6 +77,7 @@
   .metric { display:flex; flex-direction:column; gap:2px; }
   .metric .mlabel { font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); }
   .metric .mval { font-family:var(--mono); font-size:15px; font-weight:600; }
+  .metric .mrank { color:var(--text-muted); font-size:11px; font-weight:400; }
   .finishes { font-family:var(--mono); font-weight:600; letter-spacing:1px; }
   .spark { background:rgba(74,158,255,.06); border-radius:4px; margin-top:2px; }
   .spark-key { font-size:9px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; }
@@ -102,6 +108,10 @@
 
   <div class="toolbar">
     <span class="updated" id="updated">Loading&hellip;</span>
+    <div class="dayswitch">
+      <button id="btnToday" class="day-btn active" onclick="setDay('today')">Today</button>
+      <button id="btnTomorrow" class="day-btn" onclick="setDay('tomorrow')">Tomorrow</button>
+    </div>
     <a href="/results" style="color:var(--primary);text-decoration:none;font-size:14px;margin-right:16px;">📈 Model Performance</a>
     <button class="refresh-btn" onclick="loadPredictions()">&#8635; Refresh Predictions</button>
   </div>
@@ -117,11 +127,20 @@
   </div>
 
 <script>
+let currentDay = 'today';
+function setDay(d) {
+  if (d === currentDay) return;
+  currentDay = d;
+  document.getElementById('btnToday').classList.toggle('active', d === 'today');
+  document.getElementById('btnTomorrow').classList.toggle('active', d === 'tomorrow');
+  loadPredictions();
+}
+
 async function loadPredictions() {
   const list = document.getElementById('raceList');
   list.innerHTML = '<div class="loading">Fetching today\'s racecards&hellip;</div>';
   try {
-    const res = await fetch('/api/predictions/today');
+    const res = await fetch('/api/predictions/today?day=' + currentDay);
     const data = await res.json();
     document.getElementById('updated').textContent = 'Updated: ' + data.generated_at + ' \u2022 ' + data.n_races + ' races \u2022 source: ' + (data.data_source || 'unknown');
     render(data.races);
@@ -194,15 +213,22 @@ function render(races) {
       const riqCell = (riq != null)
         ? `<div class="bar-wrap"><span class="riq-score ${g}">${riq}</span><div class="bar riq-${g}" style="width:${riqW}px"></div></div>`
         : '<span class="edge-down">no data</span>';
-      const fsp = (r.iq_fsp_avg != null) ? r.iq_fsp_avg + '%' : '&mdash;';
-      const tsr = (r.iq_topspd_rank_avg != null) ? r.iq_topspd_rank_avg : '&mdash;';
-      const runs = (r.iq_runs != null) ? r.iq_runs : '&mdash;';
       const did = rid + '_' + i;
       const sparkHtml = sparkline(r.spark);
+      // avg value + within-race rank, shown as "value (rk N)"
+      const vr = (v, rk, unit, dp) => {
+        if (v == null) return '&mdash;';
+        const val = (dp != null) ? v.toFixed(dp) : v;
+        return `${val}${unit||''}` + (rk != null ? ` <span class="mrank">(rk ${rk})</span>` : '');
+      };
+      const fin = r.finishes ? r.finishes : '&mdash;';
       const detail = `<div class="detail-inner" id="${did}">
-          <div class="metric"><span class="mlabel">Finishing Speed % (avg)</span><span class="mval">${fsp}</span></div>
-          <div class="metric"><span class="mlabel">Top Speed rank (avg)</span><span class="mval">${tsr}</span></div>
-          <div class="metric"><span class="mlabel">Runs analysed</span><span class="mval">${runs}</span></div>
+          <div class="metric"><span class="mlabel">Finishing Speed % (avg)</span><span class="mval">${vr(r.iq_fsp_avg, r.iq_fsp_rank_avg, '%')}</span></div>
+          <div class="metric"><span class="mlabel">Top Speed (avg)</span><span class="mval">${vr(r.iq_topspd_avg, r.iq_topspd_rank_avg, ' mph')}</span></div>
+          <div class="metric"><span class="mlabel">Stride Length (avg)</span><span class="mval">${vr(r.iq_stride_avg, r.iq_stride_rank_avg, ' m')}</span></div>
+          <div class="metric"><span class="mlabel">0-20mph Accel (avg)</span><span class="mval">${vr(r.iq_accel_avg, r.iq_accel_rank_avg, ' s')}</span></div>
+          <div class="metric"><span class="mlabel">Last-3 finishes</span><span class="mval finishes">${fin}</span></div>
+          <div class="metric"><span class="mlabel">Runs analysed</span><span class="mval">${r.iq_runs != null ? r.iq_runs : '&mdash;'}</span></div>
           ${sparkHtml}
         </div>`;
       return `<tr class="horse-row" onclick="document.getElementById('${did}').classList.toggle('open'); this.querySelector('.expand-caret').innerHTML=document.getElementById('${did}').classList.contains('open')?'&#9650;':'&#9660;';">
