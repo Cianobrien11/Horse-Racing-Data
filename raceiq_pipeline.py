@@ -123,7 +123,9 @@ def parse_raceiq_by_horse_block(text: str, horse_names: list[str] | None = None)
         seg = block[start:end]
         d = {}
         for metric, unit, rk, vk in _METRICS:
-            mm = re.search(re.escape(metric) + r'\n(\d+)\n' + _ORD + r'\n([\d.]+)' + re.escape(unit), seg)
+            # Racing TV renders the value and its unit either joined ("3.00S") or
+            # split across lines ("3.00\nS"); \s* tolerates both layouts.
+            mm = re.search(re.escape(metric) + r'\n(\d+)\n' + _ORD + r'\n([\d.]+)\s*' + re.escape(unit), seg)
             if mm:
                 d[rk] = int(mm.group(1)); d[vk] = float(mm.group(2))
         if d:

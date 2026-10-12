@@ -64,11 +64,11 @@
 <body>
   <div class="hero">
     <h1>Race<span class="accent">Predict</span></h1>
-    <p>Live AMR value ratings vs the betting market — with opening & current odds</p>
+    <p>Racing TV Race IQ speed ratings — measured sectional performance, ranked per race</p>
   </div>
 
   <div class="disclaimer">
-    &#9888; Real UK &amp; Irish racecards with a value-weighted AMR model rating. Live odds require a Betfair Exchange subscription and are shown when available. Educational only &mdash; not betting advice; real markets are highly efficient and hard to beat.
+    &#9888; Race IQ speed ratings (0&ndash;100, normalised within each race) from Racing TV sectional data &mdash; available for all-weather and sensor-equipped tracks. Higher = stronger measured speed/finishing profile over the horse&apos;s recent runs. Educational only &mdash; not betting advice.
   </div>
 
   <div class="toolbar">
@@ -103,35 +103,22 @@ function render(races) {
   const list = document.getElementById('raceList');
   list.innerHTML = '';
   races.forEach((race, idx) => {
-    const maxProb = Math.max(...race.runners.map(r => r.amr_prob || 0)) || 1;
-    const rows = race.runners.map((r, i) => {
-      const amr = (r.amr_prob != null) ? r.amr_prob : 0;
-      const mkt = (r.market_prob != null) ? r.market_prob : null;
-      const edge = (mkt != null) ? (amr - mkt).toFixed(1) : null;
-      const edgeHtml = (edge == null) ? ''
-        : (edge > 0 ? `<span class="edge-up">&#9650; +${edge}</span>`
-                    : `<span class="edge-down">${edge}</span>`);
-      const barW = Math.round((amr / maxProb) * 90);
-      const opening = (r.opening_odds != null) ? r.opening_odds : '&mdash;';
-      const oddsNow = (r.odds != null) ? r.odds : '&mdash;';
-      const mktCell = (mkt != null) ? mkt + '%' : '&mdash;';
+    // Race IQ-only view: rank by measured Race IQ speed (0-100, within race).
+    // Runners with no Race IQ data sort last and show a dash.
+    const ranked = race.runners.slice().sort(
+      (a, b) => ((b.raceiq_speed ?? -1) - (a.raceiq_speed ?? -1)));
+    const hasAny = ranked.some(r => r.raceiq_speed != null && Math.abs(r.raceiq_speed - 50) > 1e-9);
+    const rows = ranked.map((r, i) => {
       const riq = (r.raceiq_speed != null) ? r.raceiq_speed : null;
-      const riqW = (riq != null) ? Math.round((riq / 100) * 70) : 0;
+      const riqW = (riq != null) ? Math.round((riq / 100) * 160) : 0;
       const riqCell = (riq != null)
         ? `<div class="bar-wrap"><span class="prob-cell">${riq}</span><div class="bar riq-bar" style="width:${riqW}px"></div></div>`
-        : '&mdash;';
+        : '<span class="edge-down">no data</span>';
       return `<tr>
-        <td class="rank ${i===0?'top':''}">${i+1}</td>
+        <td class="rank ${i===0 && riq!=null ? 'top':''}">${i+1}</td>
         <td class="horse">${r.name}</td>
         <td class="people">${r.jockey}<br>${r.trainer}</td>
-        <td class="num odds">${opening}</td>
-        <td class="num odds">${oddsNow}</td>
-        <td class="num prob-cell">${mktCell}</td>
         <td class="num">${riqCell}</td>
-        <td class="num">
-          <div class="bar-wrap"><span class="prob-cell">${amr}%</span><div class="bar" style="width:${barW}px"></div></div>
-          ${edgeHtml}
-        </td>
       </tr>`;
     }).join('');
 
@@ -150,7 +137,7 @@ function render(races) {
         <table>
           <thead><tr>
             <th></th><th>Horse</th><th>Jockey / Trainer</th>
-            <th class="num">Opening</th><th class="num">Odds</th><th class="num">Market</th><th class="num">Race IQ</th><th class="num">AMR Rating</th>
+            <th class="num">Race IQ</th>
           </tr></thead>
           <tbody>${rows}</tbody>
         </table>
