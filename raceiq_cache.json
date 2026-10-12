@@ -1,3643 +1,599 @@
 {
- "generated": "2026-10-10T15:37:27",
- "date": "2026-10-10",
+ "generated": "2026-10-12T12:52:42",
+ "date": "2026-10-12",
  "distance_profiles": {
-  "chepstow 13:35": "staying",
-  "chepstow 14:10": "staying",
-  "chepstow 14:45": "staying",
-  "chepstow 15:22": "staying",
-  "chepstow 16:02": "staying",
-  "chepstow 16:35": "staying",
-  "chepstow 17:10": "staying",
-  "fairyhouse 13:58": "staying",
-  "fairyhouse 14:33": "staying",
-  "fairyhouse 15:10": "staying",
-  "fairyhouse 15:50": "mile",
-  "fairyhouse 16:25": "mile",
-  "fairyhouse 17:00": "mile",
-  "fairyhouse 17:35": "mile",
-  "hexham 13:43": "staying",
-  "hexham 14:20": "staying",
-  "hexham 15:05": "staying",
-  "hexham 15:45": "staying",
-  "hexham 16:20": "staying",
-  "hexham 16:55": "staying",
-  "hexham 17:30": "staying",
-  "naas 13:40": "mile",
-  "naas 14:15": "mile",
-  "naas 14:50": "sprint",
-  "naas 15:28": "sprint",
-  "naas 16:08": "sprint",
-  "naas 16:40": "mile",
-  "naas 17:15": "mile",
-  "newmarket 13:15": "mile",
-  "newmarket 13:50": "staying",
-  "newmarket 14:25": "mile",
-  "newmarket 15:00": "mile",
-  "newmarket 15:40": "staying",
-  "newmarket 16:15": "mile",
-  "newmarket 16:50": "mile",
-  "southwell 16:10": "mile",
-  "southwell 16:45": "mile",
-  "southwell 17:20": "mile",
-  "southwell 17:55": "mile",
-  "southwell 18:30": "sprint",
-  "southwell 19:00": "sprint",
-  "southwell 19:30": "sprint",
-  "southwell 20:00": "staying",
-  "southwell 20:30": "staying",
-  "york 13:30": "sprint",
-  "york 14:05": "staying",
-  "york 14:40": "mile",
-  "york 15:17": "sprint",
-  "york 15:57": "mile",
-  "york 16:32": "staying",
-  "york 17:07": "staying"
+  "kempton-park 16:12": "mile",
+  "kempton-park 16:45": "mile",
+  "kempton-park 17:15": "sprint",
+  "kempton-park 17:45": "mile",
+  "kempton-park 18:15": "mile",
+  "kempton-park 18:45": "mile",
+  "kempton-park 19:15": "staying",
+  "kempton-park 19:45": "staying",
+  "kempton-park 20:15": "sprint",
+  "newcastle 16:28": "staying"
  },
  "horses": {
-  "confused": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 13:35"
-  },
-  "houndswood willow": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 13:35"
-  },
-  "pass the buck": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 13:35"
-  },
-  "solar jet": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
+  "showcasing glory": {
+   "RaceIQ_Speed": 78.3,
+   "iq_fsp_avg": 103.28,
+   "iq_topspd_rank_avg": 5.5,
    "iq_runs": 2,
-   "race": "chepstow 13:35"
+   "race": "kempton-park 16:12"
   },
-  "tokyo tower": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
+  "comeonfeelthenoise": {
+   "RaceIQ_Speed": 87.6,
+   "iq_fsp_avg": 103.65,
+   "iq_topspd_rank_avg": 9.0,
    "iq_runs": 2,
-   "race": "chepstow 13:35"
-  },
-  "valpovo": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 13:35"
-  },
-  "two steppin": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "chepstow 13:35"
-  },
-  "edelak": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "glen to glen": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "mojito des mottes": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "lord": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "tenter le tout182cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "made u blush": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "treasure planet": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "the bellhop": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "way of stars": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "flash man": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "provision": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "gallivanted149bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "arctic voyage": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:10"
-  },
-  "baile an or": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:45"
-  },
-  "company charge": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:45"
-  },
-  "coolnav": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:45"
-  },
-  "herbygoesbananas": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:45"
-  },
-  "hitintheheadlines": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:45"
-  },
-  "minella blizzard": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "chepstow 14:45"
-  },
-  "nimba": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "chepstow 14:45"
-  },
-  "saint invictus": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:45"
-  },
-  "stick to the board": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "chepstow 14:45"
-  },
-  "thats it paddy": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "chepstow 14:45"
-  },
-  "fromjagostomilan": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "chepstow 14:45"
-  },
-  "great dance159bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 14:45"
-  },
-  "onefournine": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 15:22"
-  },
-  "miss cynthia": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 15:22"
-  },
-  "love sonnet": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 15:22"
-  },
-  "kosasiempre": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 15:22"
-  },
-  "miss carbo": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 15:22"
-  },
-  "flash bardot": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 15:22"
-  },
-  "only one blue": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 15:22"
-  },
-  "wheres cato": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 15:22"
-  },
-  "jammy jay 36bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 15:22"
-  },
-  "take no chances": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "wellington arch": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "glynn brae": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "boombawn": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "rambo t148cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "ike sport": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "moon chime": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "masked man182cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "the mighty celt": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "melon183bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "daylatedollarshort": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "rightsotom": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "kocktail bleu": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "our guide": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "washington": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "letterston lily 17bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "perseus way": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "handlethekettle": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:02"
-  },
-  "reallyntruthfully": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "jupiter allen": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "magical king": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "freshers week": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "got a dream": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "gold for alec": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "into the park": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "golden maverick": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "punxsutawney phil": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "balboa": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "tzarmix171cdbf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "jager time": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "jaytee": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "amatchmadeinheaven": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "torrent 25bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "muskerry rock": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "faded fantasy": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "queens venture": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "chepstow 16:35"
-  },
-  "milly ocean": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "chepstow 17:10"
-  },
-  "molly des bruyeres": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "chepstow 17:10"
-  },
-  "saint canary rock": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "chepstow 17:10"
-  },
-  "glen kiln": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 13:58"
-  },
-  "minella post": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 13:58"
-  },
-  "takenasred": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 13:58"
-  },
-  "tatateo": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 13:58"
-  },
-  "mo ghille mar": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 13:58"
-  },
-  "manoir de mirande": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 13:58"
-  },
-  "antrim coast": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 14:33"
-  },
-  "big tom": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 14:33"
-  },
-  "kainsbourg": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 14:33"
-  },
-  "our soldier": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 14:33"
-  },
-  "straight john": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 14:33"
-  },
-  "walks the talk": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 14:33"
-  },
-  "fort dino": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 14:33"
-  },
-  "anodandawink": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 15:10"
-  },
-  "charlie luciano": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 15:10"
-  },
-  "sphagnum": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 15:10"
-  },
-  "clonbury bridge138cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 15:10"
-  },
-  "jukebox johnny": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 15:10"
-  },
-  "tullybeg": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 15:10"
-  },
-  "gatsby grey": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 15:10"
-  },
-  "pourquoi poi10bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 15:10"
-  },
-  "smallcraftwarning": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 15:10"
-  },
-  "missus beeton": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 16:25"
-  },
-  "no looking back": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 16:25"
-  },
-  "firebrand": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 16:25"
-  },
-  "not in a hurry": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "fairyhouse 16:25"
-  },
-  "dairy force": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 16:25"
-  },
-  "cleopatras needle59cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 16:25"
-  },
-  "kilt": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 16:25"
-  },
-  "annies angel25cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 16:25"
-  },
-  "crystabel": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 16:25"
-  },
-  "might be the one": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 16:25"
-  },
-  "certamen": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "jurality": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "liceo": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "champagne dawn": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "fairy meadow": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "undertheinfluence": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "wee fallon": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "hesasmoothoperator": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "scary askari 21bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "ancient myth": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "granlahan": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "zaryagle": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "crypto crash": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "chesterbaylad": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "vairue": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "pahlavi": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:00"
-  },
-  "hi handsome": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "fairyhouse 17:35"
-  },
-  "s t hamo": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:35"
-  },
-  "some see stars": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:35"
-  },
-  "thrill a minute": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "fairyhouse 17:35"
-  },
-  "eleen alana": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:35"
-  },
-  "streamhill": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:35"
-  },
-  "gaelic seer": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "fairyhouse 17:35"
-  },
-  "gratitudeforgrace": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "fairyhouse 17:35"
-  },
-  "finisk pride": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 13:43"
-  },
-  "northern milan": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "hexham 13:43"
-  },
-  "presentandcorrect": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 13:43"
-  },
-  "bogha baiste": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 14:20"
-  },
-  "circle of steel": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "hexham 14:20"
-  },
-  "get on son": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "hexham 14:20"
-  },
-  "happy harrison": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 14:20"
-  },
-  "hourman": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 14:20"
-  },
-  "mhordart": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 14:20"
-  },
-  "rock armour": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 14:20"
-  },
-  "dark tide rising": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 14:20"
-  },
-  "argentum": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 14:20"
-  },
-  "lihyan": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 15:05"
-  },
-  "shallow river": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 15:05"
-  },
-  "imperial merlin": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 15:05"
-  },
-  "heather honey": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 15:05"
-  },
-  "medieval gold": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 15:05"
-  },
-  "rebel tribesman22bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 15:05"
-  },
-  "tiddesley wood": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 15:45"
-  },
-  "ballykinlar": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 15:45"
-  },
-  "passing diamond42cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 15:45"
-  },
-  "passengerontheship11cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 15:45"
-  },
-  "achille des rocs": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:20"
-  },
-  "jet renegade": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:20"
-  },
-  "prospect house": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:20"
-  },
-  "langton wold": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:20"
-  },
-  "mr lincoln": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:20"
-  },
-  "athair mor243bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:20"
-  },
-  "treaty boy": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:20"
-  },
-  "wal bucks": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:55"
-  },
-  "getaway vic": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:55"
-  },
-  "jet legs154cdbf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:55"
-  },
-  "no regrets33cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:55"
-  },
-  "loulou madrik": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:55"
-  },
-  "dinons8cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:55"
-  },
-  "jeteye": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:55"
-  },
-  "ribeye 14cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:55"
-  },
-  "sledgehammer": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 16:55"
-  },
-  "ive got a friend": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "hexham 17:30"
-  },
-  "the gloves are off": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "hexham 17:30"
-  },
-  "adversity": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "naas 13:40"
-  },
-  "all talk": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "naas 13:40"
-  },
-  "dont go mad": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 13:40"
-  },
-  "island bloom": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "naas 13:40"
-  },
-  "iveagh house": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 13:40"
-  },
-  "raygani": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "naas 13:40"
-  },
-  "selosse": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "naas 13:40"
-  },
-  "teds turn": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 13:40"
-  },
-  "admired beauty": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 13:40"
-  },
-  "big jake": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 14:15"
-  },
-  "nothingbutadream": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:15"
-  },
-  "legato": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 14:15"
-  },
-  "mac an luais": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 14:15"
-  },
-  "notahairoutofplace": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:15"
-  },
-  "twin nation": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "naas 14:15"
-  },
-  "zelani": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 14:15"
-  },
-  "ballysax boo": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 14:15"
-  },
-  "freddiesadienray": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 14:15"
-  },
-  "griselinia": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 14:15"
-  },
-  "ridersinthesky": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:15"
-  },
-  "tax me later": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:15"
-  },
-  "what do you say": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 14:15"
-  },
-  "la tache": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:50"
-  },
-  "equus victor": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:50"
-  },
-  "lars soldier": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:50"
-  },
-  "pink venom": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:50"
-  },
-  "i ready": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:50"
-  },
-  "new yorker": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:50"
-  },
-  "oristown boy": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:50"
-  },
-  "roeillaun": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 14:50"
-  },
-  "big gossey": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 15:28"
-  },
-  "tango flare": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 15:28"
-  },
-  "thunderbear27cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 15:28"
-  },
-  "two stars391cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 15:28"
-  },
-  "bamako beach27bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 15:28"
-  },
-  "la brodeuse": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 15:28"
-  },
-  "staysound susie": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 15:28"
-  },
-  "luna mia 6cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 15:28"
-  },
-  "saint agatha": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 15:28"
-  },
-  "keke 14cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:08"
-  },
-  "stag night14cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:08"
-  },
-  "bounty": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:08"
-  },
-  "gazelle dor": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:08"
-  },
-  "unauthorized": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:08"
-  },
-  "allsortz": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:08"
-  },
-  "cuban grey": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:08"
-  },
-  "bay of supremacy10cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:08"
-  },
-  "gerrits gem": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:08"
-  },
-  "harrys hill 14cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:08"
-  },
-  "apache outlaw": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:08"
-  },
-  "ebaka": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "naas 16:40"
-  },
-  "saoirses choice": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:40"
-  },
-  "therewillbeglory": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:40"
-  },
-  "caislean ni cuan": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:40"
-  },
-  "elmakaya": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:40"
-  },
-  "justiciar": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:40"
-  },
-  "molls gap": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 16:40"
-  },
-  "red dahlia": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 16:40"
-  },
-  "sing hallelujah": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "naas 16:40"
-  },
-  "the hidden garden": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "naas 16:40"
-  },
-  "wildlife": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "naas 16:40"
-  },
-  "anaverna": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:40"
-  },
-  "palace fever": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "naas 16:40"
-  },
-  "wedding": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 16:40"
-  },
-  "key witness": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 17:15"
-  },
-  "fort vega28cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 17:15"
-  },
-  "city house": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 17:15"
-  },
-  "oro blanco14cdbf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 17:15"
-  },
-  "storm ready": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "naas 17:15"
-  },
-  "goal exceeded 18cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 17:15"
-  },
-  "zenford93dbf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 17:15"
-  },
-  "back down under": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 17:15"
-  },
-  "flash of fire": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 17:15"
-  },
-  "spodo komodo": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 17:15"
-  },
-  "san aer": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "naas 17:15"
-  },
-  "haatem": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 13:15"
-  },
-  "boiling point17cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 13:15"
-  },
-  "high stock": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 13:15"
-  },
-  "the lost king": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 13:15"
-  },
-  "humidity": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 13:15"
-  },
-  "apulia bay": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 13:50"
-  },
-  "bowdens": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "newmarket 13:50"
-  },
-  "drumbeat": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 13:50"
-  },
-  "netherstream": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 13:50"
-  },
-  "sword salute": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 13:50"
-  },
-  "wykehurst park": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "newmarket 13:50"
-  },
-  "al jabbar": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "newmarket 14:25"
-  },
-  "clash of hearts": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 14:25"
-  },
-  "mia fantasia42bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 14:25"
-  },
-  "notable dream": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 14:25"
-  },
-  "rock montreal": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "newmarket 14:25"
-  },
-  "sergei diaghilev": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 14:25"
-  },
-  "sole ambition": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 14:25"
-  },
-  "darkness falls": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:00"
-  },
-  "desert castle": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "newmarket 15:00"
-  },
-  "gentle hurricane": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:00"
-  },
-  "great barrier reef42bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:00"
-  },
-  "jassas": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:00"
-  },
-  "tactician": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "beylerbeyi 29cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "align the stars": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "berkshire sundance": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "valedictory": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "kirchner": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "dawn rising": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "manxman": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "tashkhan": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "reverend hubert106cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "cock and bull": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "mountain road": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "shrimp shady": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "bahadur": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "sea lantern": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "sax appeal": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "dream on baby": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "alphonse le grande13cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "pole star": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "highwind24bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "naval tribute": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "high fibre34cbf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "percy shelley": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "letsbefrank": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "gooloogong183dbf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "premiere ligne21cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "wahraan": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "appier": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "vaguely royal": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 15:40"
-  },
-  "cullenagh rainbow": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "newmarket 16:15"
-  },
-  "intangible truth": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "newmarket 16:15"
-  },
-  "friendly force": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 2,
-   "race": "newmarket 16:15"
-  },
-  "majestic jude": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 16:50"
-  },
-  "asgar": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 16:50"
-  },
-  "midgham man": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 16:50"
-  },
-  "united authority": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 16:50"
-  },
-  "mobadir": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 16:50"
-  },
-  "motown filly": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 16:50"
-  },
-  "dandyman dan": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 16:50"
-  },
-  "national honour": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 16:50"
-  },
-  "silver sovereign": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "newmarket 16:50"
-  },
-  "borderline madness": {
-   "RaceIQ_Speed": 34.3,
-   "iq_fsp_avg": 103.67,
-   "iq_topspd_rank_avg": 8.333333333333334,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "potters prince": {
-   "RaceIQ_Speed": 39.8,
-   "iq_fsp_avg": 98.35666666666667,
-   "iq_topspd_rank_avg": 4.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "el fox": {
-   "RaceIQ_Speed": 77.6,
-   "iq_fsp_avg": 102.18666666666667,
-   "iq_topspd_rank_avg": 3.3333333333333335,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "little ted": {
-   "RaceIQ_Speed": 62.4,
-   "iq_fsp_avg": 99.75333333333333,
-   "iq_topspd_rank_avg": 4.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "green icon": {
-   "RaceIQ_Speed": 0.0,
-   "iq_fsp_avg": 97.94333333333333,
-   "iq_topspd_rank_avg": 6.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "cy twombly": {
-   "RaceIQ_Speed": 100.0,
-   "iq_fsp_avg": 106.13,
-   "iq_topspd_rank_avg": 4.0,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "dumfries": {
-   "RaceIQ_Speed": 35.3,
-   "iq_fsp_avg": 100.36333333333334,
-   "iq_topspd_rank_avg": 6.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "ocean force": {
-   "RaceIQ_Speed": 62.1,
-   "iq_fsp_avg": 104.03333333333335,
-   "iq_topspd_rank_avg": 7.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "beaming light": {
-   "RaceIQ_Speed": 52.1,
-   "iq_fsp_avg": 99.92,
-   "iq_topspd_rank_avg": 4.0,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "mercurius power": {
-   "RaceIQ_Speed": 60.9,
-   "iq_fsp_avg": 103.45333333333333,
-   "iq_topspd_rank_avg": 4.0,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "al suil eile": {
-   "RaceIQ_Speed": 42.8,
-   "iq_fsp_avg": 99.58999999999999,
-   "iq_topspd_rank_avg": 5.0,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "lightning galaxy": {
-   "RaceIQ_Speed": 52.4,
-   "iq_fsp_avg": 98.38,
-   "iq_topspd_rank_avg": 5.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "blue collar lad": {
-   "RaceIQ_Speed": 8.8,
-   "iq_fsp_avg": 98.63,
-   "iq_topspd_rank_avg": 7.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "volenti": {
-   "RaceIQ_Speed": 12.0,
-   "iq_fsp_avg": 97.34333333333332,
-   "iq_topspd_rank_avg": 6.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 16:10"
-  },
-  "chilly breeze": {
-   "RaceIQ_Speed": 53.4,
-   "iq_fsp_avg": 97.98333333333333,
-   "iq_topspd_rank_avg": 5.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "bowood": {
-   "RaceIQ_Speed": 41.9,
-   "iq_fsp_avg": 93.49666666666667,
-   "iq_topspd_rank_avg": 3.3333333333333335,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "narmar": {
-   "RaceIQ_Speed": 0.0,
-   "iq_fsp_avg": 94.83999999999999,
-   "iq_topspd_rank_avg": 11.0,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "city of god": {
-   "RaceIQ_Speed": 70.0,
-   "iq_fsp_avg": 95.80666666666667,
-   "iq_topspd_rank_avg": 3.6666666666666665,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "calm the jets": {
-   "RaceIQ_Speed": 72.1,
-   "iq_fsp_avg": 106.85333333333334,
-   "iq_topspd_rank_avg": 6.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "no knee never": {
-   "RaceIQ_Speed": 63.7,
-   "iq_fsp_avg": 99.71,
-   "iq_topspd_rank_avg": 5.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "rusheen boy": {
-   "RaceIQ_Speed": 64.3,
-   "iq_fsp_avg": 102.41333333333334,
-   "iq_topspd_rank_avg": 6.0,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "prince rasam": {
-   "RaceIQ_Speed": 40.5,
-   "iq_fsp_avg": 93.99333333333334,
-   "iq_topspd_rank_avg": 6.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "oro palacio": {
-   "RaceIQ_Speed": 68.7,
-   "iq_fsp_avg": 107.11666666666667,
-   "iq_topspd_rank_avg": 7.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "auburn avenue": {
-   "RaceIQ_Speed": 57.0,
-   "iq_fsp_avg": 100.07666666666667,
-   "iq_topspd_rank_avg": 8.0,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "sandy craic": {
-   "RaceIQ_Speed": 65.4,
-   "iq_fsp_avg": 100.80333333333334,
-   "iq_topspd_rank_avg": 4.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "izzari": {
-   "RaceIQ_Speed": 100.0,
-   "iq_fsp_avg": 105.32333333333334,
-   "iq_topspd_rank_avg": 2.0,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "r p mcmurphy": {
-   "RaceIQ_Speed": 85.6,
-   "iq_fsp_avg": 104.25333333333333,
-   "iq_topspd_rank_avg": 3.6666666666666665,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "i am me": {
-   "RaceIQ_Speed": 67.0,
-   "iq_fsp_avg": 98.52333333333333,
-   "iq_topspd_rank_avg": 6.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 16:45"
-  },
-  "cranberry breeze": {
-   "RaceIQ_Speed": 0.0,
-   "iq_fsp_avg": 97.62,
-   "iq_topspd_rank_avg": 11.0,
-   "iq_runs": 1,
-   "race": "southwell 17:20"
-  },
-  "diamondsforyou": {
-   "RaceIQ_Speed": 71.4,
-   "iq_fsp_avg": 101.695,
-   "iq_topspd_rank_avg": 3.0,
-   "iq_runs": 2,
-   "race": "southwell 17:20"
-  },
-  "hotterthanjuly": {
-   "RaceIQ_Speed": 13.9,
-   "iq_fsp_avg": 97.58,
+   "race": "kempton-park 16:12"
+  },
+  "penselwood": {
+   "RaceIQ_Speed": 53.6,
+   "iq_fsp_avg": 99.78,
    "iq_topspd_rank_avg": 9.0,
    "iq_runs": 1,
-   "race": "southwell 17:20"
+   "race": "kempton-park 16:12"
   },
-  "lizzie bennet": {
-   "RaceIQ_Speed": 68.7,
-   "iq_fsp_avg": 102.19,
-   "iq_topspd_rank_avg": 2.5,
-   "iq_runs": 2,
-   "race": "southwell 17:20"
+  "radical bay": {
+   "RaceIQ_Speed": 63.3,
+   "iq_fsp_avg": null,
+   "iq_topspd_rank_avg": null,
+   "iq_runs": 3,
+   "race": "kempton-park 16:12"
   },
-  "ruby sands": {
+  "red tail": {
+   "RaceIQ_Speed": 60.2,
+   "iq_fsp_avg": 95.7,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 3,
+   "race": "kempton-park 16:12"
+  },
+  "the sergeon": {
    "RaceIQ_Speed": 100.0,
-   "iq_fsp_avg": 104.725,
-   "iq_topspd_rank_avg": 2.0,
-   "iq_runs": 2,
-   "race": "southwell 17:20"
-  },
-  "arabian summer": {
-   "RaceIQ_Speed": 28.2,
-   "iq_fsp_avg": 106.47,
+   "iq_fsp_avg": 101.37,
    "iq_topspd_rank_avg": 6.0,
    "iq_runs": 1,
-   "race": "southwell 17:55"
+   "race": "kempton-park 16:12"
   },
-  "cercis": {
-   "RaceIQ_Speed": 76.0,
-   "iq_fsp_avg": 96.96,
-   "iq_topspd_rank_avg": 3.3333333333333335,
-   "iq_runs": 3,
-   "race": "southwell 17:55"
-  },
-  "graniteville": {
-   "RaceIQ_Speed": 100.0,
-   "iq_fsp_avg": 107.445,
-   "iq_topspd_rank_avg": 4.0,
-   "iq_runs": 3,
-   "race": "southwell 17:55"
-  },
-  "sergeeva": {
+  "little copper": {
    "RaceIQ_Speed": 0.0,
-   "iq_fsp_avg": 97.73,
-   "iq_topspd_rank_avg": 4.0,
+   "iq_fsp_avg": 98.84,
+   "iq_topspd_rank_avg": 11.5,
+   "iq_runs": 2,
+   "race": "kempton-park 16:12"
+  },
+  "huwa baree": {
+   "RaceIQ_Speed": 83.2,
+   "iq_fsp_avg": 104.58,
+   "iq_topspd_rank_avg": 1.5,
+   "iq_runs": 2,
+   "race": "kempton-park 16:45"
+  },
+  "tredegar square": {
+   "RaceIQ_Speed": 99.2,
+   "iq_fsp_avg": 105.18,
+   "iq_topspd_rank_avg": 1.0,
    "iq_runs": 1,
-   "race": "southwell 17:55"
+   "race": "kempton-park 16:45"
   },
-  "go lockers go": {
+  "alberich": {
    "RaceIQ_Speed": 100.0,
-   "iq_fsp_avg": 101.23333333333333,
-   "iq_topspd_rank_avg": 3.3333333333333335,
-   "iq_runs": 3,
-   "race": "southwell 18:30"
+   "iq_fsp_avg": 107.05,
+   "iq_topspd_rank_avg": 1.0,
+   "iq_runs": 1,
+   "race": "kempton-park 16:45"
   },
-  "profit street": {
-   "RaceIQ_Speed": 19.9,
-   "iq_fsp_avg": 99.01333333333334,
-   "iq_topspd_rank_avg": 7.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 18:30"
-  },
-  "pickersgill": {
-   "RaceIQ_Speed": 10.5,
-   "iq_fsp_avg": 90.31333333333333,
-   "iq_topspd_rank_avg": 6.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 18:30"
-  },
-  "wise crack": {
-   "RaceIQ_Speed": 68.5,
-   "iq_fsp_avg": 103.12333333333333,
+  "desert legend": {
+   "RaceIQ_Speed": 39.7,
+   "iq_fsp_avg": 99.61,
    "iq_topspd_rank_avg": 6.0,
    "iq_runs": 3,
-   "race": "southwell 18:30"
+   "race": "kempton-park 16:45"
   },
-  "pilgrims progress": {
-   "RaceIQ_Speed": 49.5,
-   "iq_fsp_avg": 94.47000000000001,
-   "iq_topspd_rank_avg": 5.0,
-   "iq_runs": 3,
-   "race": "southwell 18:30"
+  "twilight fox": {
+   "RaceIQ_Speed": 15.2,
+   "iq_fsp_avg": 97.05,
+   "iq_topspd_rank_avg": 9.0,
+   "iq_runs": 1,
+   "race": "kempton-park 16:45"
   },
-  "irish incentive": {
-   "RaceIQ_Speed": 26.1,
-   "iq_fsp_avg": 96.08999999999999,
-   "iq_topspd_rank_avg": 6.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 18:30"
+  "nil satis supreme": {
+   "RaceIQ_Speed": 56.2,
+   "iq_fsp_avg": null,
+   "iq_topspd_rank_avg": null,
+   "iq_runs": 1,
+   "race": "kempton-park 16:45"
   },
-  "jet warrior": {
-   "RaceIQ_Speed": 10.9,
-   "iq_fsp_avg": 93.31,
-   "iq_topspd_rank_avg": 6.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 18:30"
-  },
-  "bibendum": {
-   "RaceIQ_Speed": 51.7,
-   "iq_fsp_avg": 100.04333333333334,
-   "iq_topspd_rank_avg": 6.666666666666667,
-   "iq_runs": 3,
-   "race": "southwell 18:30"
-  },
-  "she went whoosh": {
+  "frankie power": {
    "RaceIQ_Speed": 0.0,
-   "iq_fsp_avg": 95.50666666666666,
+   "iq_fsp_avg": 95.36,
    "iq_topspd_rank_avg": 7.0,
-   "iq_runs": 3,
-   "race": "southwell 18:30"
+   "iq_runs": 1,
+   "race": "kempton-park 16:45"
   },
-  "willolarupi": {
-   "RaceIQ_Speed": 53.4,
-   "iq_fsp_avg": 97.50666666666666,
-   "iq_topspd_rank_avg": 5.0,
-   "iq_runs": 3,
-   "race": "southwell 19:00"
-  },
-  "riley rocks": {
-   "RaceIQ_Speed": 21.5,
-   "iq_fsp_avg": 100.15333333333335,
-   "iq_topspd_rank_avg": 7.0,
-   "iq_runs": 3,
-   "race": "southwell 19:00"
-  },
-  "eightthreeone": {
-   "RaceIQ_Speed": 77.4,
-   "iq_fsp_avg": 98.85666666666667,
-   "iq_topspd_rank_avg": 5.0,
-   "iq_runs": 3,
-   "race": "southwell 19:00"
-  },
-  "toptime": {
-   "RaceIQ_Speed": 62.4,
-   "iq_fsp_avg": 95.69,
-   "iq_topspd_rank_avg": 3.6666666666666665,
-   "iq_runs": 3,
-   "race": "southwell 19:00"
-  },
-  "jesse luc": {
-   "RaceIQ_Speed": 100.0,
-   "iq_fsp_avg": 103.19,
-   "iq_topspd_rank_avg": 3.3333333333333335,
-   "iq_runs": 3,
-   "race": "southwell 19:00"
-  },
-  "cool doc boy": {
+  "oceti": {
    "RaceIQ_Speed": 0.0,
-   "iq_fsp_avg": 102.40333333333335,
-   "iq_topspd_rank_avg": 9.666666666666666,
+   "iq_fsp_avg": 98.36,
+   "iq_topspd_rank_avg": 10.666666666666666,
    "iq_runs": 3,
-   "race": "southwell 19:00"
+   "race": "kempton-park 17:15"
   },
-  "top lad": {
-   "RaceIQ_Speed": 54.3,
-   "iq_fsp_avg": 96.25333333333333,
-   "iq_topspd_rank_avg": 5.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 19:00"
-  },
-  "hares bredth": {
-   "RaceIQ_Speed": 28.7,
-   "iq_fsp_avg": 96.63666666666667,
-   "iq_topspd_rank_avg": 6.0,
-   "iq_runs": 3,
-   "race": "southwell 19:00"
-  },
-  "coast": {
-   "RaceIQ_Speed": 33.6,
-   "iq_fsp_avg": 94.74333333333334,
-   "iq_topspd_rank_avg": 4.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 19:00"
-  },
-  "goyard": {
-   "RaceIQ_Speed": 26.1,
-   "iq_fsp_avg": 97.73333333333333,
-   "iq_topspd_rank_avg": 5.0,
-   "iq_runs": 3,
-   "race": "southwell 19:30"
-  },
-  "lil brother": {
-   "RaceIQ_Speed": 10.7,
-   "iq_fsp_avg": 97.02999999999999,
-   "iq_topspd_rank_avg": 5.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 19:30"
-  },
-  "rogue bullet": {
-   "RaceIQ_Speed": 45.6,
-   "iq_fsp_avg": 97.69333333333333,
-   "iq_topspd_rank_avg": 4.0,
-   "iq_runs": 3,
-   "race": "southwell 19:30"
-  },
-  "tanjen": {
-   "RaceIQ_Speed": 15.8,
-   "iq_fsp_avg": 97.19333333333333,
-   "iq_topspd_rank_avg": 6.0,
-   "iq_runs": 3,
-   "race": "southwell 19:30"
-  },
-  "j street": {
-   "RaceIQ_Speed": 58.2,
-   "iq_fsp_avg": 97.81666666666666,
-   "iq_topspd_rank_avg": 3.6666666666666665,
-   "iq_runs": 3,
-   "race": "southwell 19:30"
-  },
-  "star noir": {
-   "RaceIQ_Speed": 100.0,
-   "iq_fsp_avg": 99.24000000000001,
-   "iq_topspd_rank_avg": 2.0,
-   "iq_runs": 3,
-   "race": "southwell 19:30"
-  },
-  "brazilian belle": {
-   "RaceIQ_Speed": 0.0,
-   "iq_fsp_avg": 98.28000000000002,
-   "iq_topspd_rank_avg": 7.0,
-   "iq_runs": 3,
-   "race": "southwell 19:30"
-  },
-  "opal storm": {
-   "RaceIQ_Speed": 11.2,
-   "iq_fsp_avg": 99.61666666666667,
-   "iq_topspd_rank_avg": 6.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 19:30"
-  },
-  "thornaby pearl": {
-   "RaceIQ_Speed": 45.5,
-   "iq_fsp_avg": 96.02,
+  "one of the boys": {
+   "RaceIQ_Speed": 81.2,
+   "iq_fsp_avg": 99.20333333333333,
    "iq_topspd_rank_avg": 3.0,
    "iq_runs": 3,
-   "race": "southwell 19:30"
+   "race": "kempton-park 17:15"
   },
-  "so alex": {
-   "RaceIQ_Speed": 28.7,
-   "iq_fsp_avg": 102.765,
-   "iq_topspd_rank_avg": 5.0,
+  "perola": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 104.66666666666667,
+   "iq_topspd_rank_avg": 2.6666666666666665,
    "iq_runs": 3,
-   "race": "southwell 20:00"
+   "race": "kempton-park 17:15"
   },
-  "dust cover": {
-   "RaceIQ_Speed": 53.3,
-   "iq_fsp_avg": 106.21,
-   "iq_topspd_rank_avg": 6.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 20:00"
-  },
-  "leagle aid": {
-   "RaceIQ_Speed": 0.0,
-   "iq_fsp_avg": 98.78333333333335,
+  "savvi row": {
+   "RaceIQ_Speed": 41.0,
+   "iq_fsp_avg": 95.15666666666668,
    "iq_topspd_rank_avg": 4.666666666666667,
    "iq_runs": 3,
-   "race": "southwell 20:00"
+   "race": "kempton-park 17:15"
   },
-  "knightsail": {
-   "RaceIQ_Speed": 42.9,
-   "iq_fsp_avg": 104.87,
-   "iq_topspd_rank_avg": 4.333333333333333,
-   "iq_runs": 3,
-   "race": "southwell 20:00"
-  },
-  "roker roar": {
-   "RaceIQ_Speed": 58.9,
-   "iq_fsp_avg": 109.97333333333334,
-   "iq_topspd_rank_avg": 6.0,
-   "iq_runs": 3,
-   "race": "southwell 20:00"
-  },
-  "neswick": {
-   "RaceIQ_Speed": 25.8,
-   "iq_fsp_avg": 105.02666666666666,
+  "amorist": {
+   "RaceIQ_Speed": 77.2,
+   "iq_fsp_avg": 105.41,
    "iq_topspd_rank_avg": 5.0,
-   "iq_runs": 3,
-   "race": "southwell 20:00"
+   "iq_runs": 1,
+   "race": "kempton-park 17:15"
   },
-  "cosmo brown": {
-   "RaceIQ_Speed": 22.9,
-   "iq_fsp_avg": 104.0,
+  "ravishing": {
+   "RaceIQ_Speed": 75.9,
+   "iq_fsp_avg": 104.41,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 1,
+   "race": "kempton-park 17:15"
+  },
+  "vannessa": {
+   "RaceIQ_Speed": 52.4,
+   "iq_fsp_avg": 95.64,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 2,
+   "race": "kempton-park 17:15"
+  },
+  "bel air flyer": {
+   "RaceIQ_Speed": 19.1,
+   "iq_fsp_avg": 88.88,
+   "iq_topspd_rank_avg": 7.333333333333333,
+   "iq_runs": 3,
+   "race": "kempton-park 17:45"
+  },
+  "all shall be well": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 103.245,
+   "iq_topspd_rank_avg": 2.5,
+   "iq_runs": 2,
+   "race": "kempton-park 17:45"
+  },
+  "fan me": {
+   "RaceIQ_Speed": 48.8,
+   "iq_fsp_avg": 98.935,
    "iq_topspd_rank_avg": 6.333333333333333,
    "iq_runs": 3,
-   "race": "southwell 20:00"
+   "race": "kempton-park 17:45"
   },
-  "halimede": {
-   "RaceIQ_Speed": 100.0,
-   "iq_fsp_avg": 109.33333333333333,
-   "iq_topspd_rank_avg": 1.6666666666666667,
+  "foxy night": {
+   "RaceIQ_Speed": 56.4,
+   "iq_fsp_avg": 99.50333333333333,
+   "iq_topspd_rank_avg": 5.333333333333333,
    "iq_runs": 3,
-   "race": "southwell 20:00"
+   "race": "kempton-park 17:45"
   },
-  "john t": {
-   "RaceIQ_Speed": 28.2,
-   "iq_fsp_avg": 99.08,
-   "iq_topspd_rank_avg": 3.3333333333333335,
-   "iq_runs": 3,
-   "race": "southwell 20:30"
+  "kernow rose": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 92.87,
+   "iq_topspd_rank_avg": 9.0,
+   "iq_runs": 1,
+   "race": "kempton-park 17:45"
   },
-  "flightofthephoenix": {
-   "RaceIQ_Speed": 86.4,
-   "iq_fsp_avg": 106.55,
+  "wadooda": {
+   "RaceIQ_Speed": 99.9,
+   "iq_fsp_avg": 107.69,
    "iq_topspd_rank_avg": 2.0,
-   "iq_runs": 3,
-   "race": "southwell 20:30"
+   "iq_runs": 1,
+   "race": "kempton-park 17:45"
   },
-  "lilly lux": {
-   "RaceIQ_Speed": 55.6,
-   "iq_fsp_avg": 103.89333333333333,
-   "iq_topspd_rank_avg": 3.6666666666666665,
-   "iq_runs": 3,
-   "race": "southwell 20:30"
+  "blue vixen": {
+   "RaceIQ_Speed": 45.7,
+   "iq_fsp_avg": 95.36,
+   "iq_topspd_rank_avg": 5.5,
+   "iq_runs": 2,
+   "race": "kempton-park 18:15"
   },
-  "masterly": {
-   "RaceIQ_Speed": 33.0,
-   "iq_fsp_avg": 102.42333333333333,
+  "ortenzian twilight": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 92.31,
+   "iq_topspd_rank_avg": 8.0,
+   "iq_runs": 1,
+   "race": "kempton-park 18:15"
+  },
+  "renascent": {
+   "RaceIQ_Speed": 72.6,
+   "iq_fsp_avg": 104.91,
+   "iq_topspd_rank_avg": 8.0,
+   "iq_runs": 1,
+   "race": "kempton-park 18:15"
+  },
+  "sueboys": {
+   "RaceIQ_Speed": 35.4,
+   "iq_fsp_avg": 102.28,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_runs": 2,
+   "race": "kempton-park 18:15"
+  },
+  "thespian queen": {
+   "RaceIQ_Speed": 69.0,
+   "iq_fsp_avg": 102.63666666666666,
    "iq_topspd_rank_avg": 4.333333333333333,
    "iq_runs": 3,
-   "race": "southwell 20:30"
+   "race": "kempton-park 18:15"
   },
-  "dream harder": {
-   "RaceIQ_Speed": 55.5,
-   "iq_fsp_avg": 107.43333333333334,
+  "heavenly parole": {
+   "RaceIQ_Speed": 66.1,
+   "iq_fsp_avg": 102.005,
+   "iq_topspd_rank_avg": 4.5,
+   "iq_runs": 2,
+   "race": "kempton-park 18:15"
+  },
+  "mystic ballistic": {
+   "RaceIQ_Speed": 53.5,
+   "iq_fsp_avg": 100.17,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "kempton-park 18:15"
+  },
+  "rhythm of my heart": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 104.55000000000001,
+   "iq_topspd_rank_avg": 1.5,
+   "iq_runs": 2,
+   "race": "kempton-park 18:15"
+  },
+  "first principle": {
+   "RaceIQ_Speed": 34.1,
+   "iq_fsp_avg": 99.43333333333334,
+   "iq_topspd_rank_avg": 11.0,
+   "iq_runs": 3,
+   "race": "kempton-park 18:45"
+  },
+  "witch hunter": {
+   "RaceIQ_Speed": 40.3,
+   "iq_fsp_avg": 99.48333333333333,
+   "iq_topspd_rank_avg": 7.333333333333333,
+   "iq_runs": 3,
+   "race": "kempton-park 18:45"
+  },
+  "yorkshire": {
+   "RaceIQ_Speed": 41.6,
+   "iq_fsp_avg": 98.39666666666666,
+   "iq_topspd_rank_avg": 8.333333333333334,
+   "iq_runs": 3,
+   "race": "kempton-park 18:45"
+  },
+  "caromb": {
+   "RaceIQ_Speed": 53.4,
+   "iq_fsp_avg": null,
+   "iq_topspd_rank_avg": null,
+   "iq_runs": 3,
+   "race": "kempton-park 18:45"
+  },
+  "spell master": {
+   "RaceIQ_Speed": 40.3,
+   "iq_fsp_avg": 100.77333333333333,
+   "iq_topspd_rank_avg": 12.666666666666666,
+   "iq_runs": 3,
+   "race": "kempton-park 18:45"
+  },
+  "aqpan": {
+   "RaceIQ_Speed": 37.0,
+   "iq_fsp_avg": 95.71999999999998,
+   "iq_topspd_rank_avg": 9.666666666666666,
+   "iq_runs": 3,
+   "race": "kempton-park 18:45"
+  },
+  "racingbreaks ryder": {
+   "RaceIQ_Speed": 59.3,
+   "iq_fsp_avg": 99.95333333333333,
    "iq_topspd_rank_avg": 5.666666666666667,
    "iq_runs": 3,
-   "race": "southwell 20:30"
+   "race": "kempton-park 18:45"
   },
-  "domination": {
+  "im workin on it": {
+   "RaceIQ_Speed": 47.0,
+   "iq_fsp_avg": 98.53000000000002,
+   "iq_topspd_rank_avg": 9.666666666666666,
+   "iq_runs": 3,
+   "race": "kempton-park 18:45"
+  },
+  "one more": {
    "RaceIQ_Speed": 100.0,
-   "iq_fsp_avg": 107.14333333333333,
-   "iq_topspd_rank_avg": 1.6666666666666667,
+   "iq_fsp_avg": 102.93,
+   "iq_topspd_rank_avg": 3.5,
    "iq_runs": 3,
-   "race": "southwell 20:30"
+   "race": "kempton-park 18:45"
   },
-  "american state": {
-   "RaceIQ_Speed": 35.2,
-   "iq_fsp_avg": 103.52666666666666,
-   "iq_topspd_rank_avg": 5.333333333333333,
+  "star anthem": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 94.33333333333333,
+   "iq_topspd_rank_avg": 11.666666666666666,
    "iq_runs": 3,
-   "race": "southwell 20:30"
+   "race": "kempton-park 18:45"
   },
-  "bondi": {
-   "RaceIQ_Speed": 54.1,
-   "iq_fsp_avg": 104.46,
+  "fantastic fox": {
+   "RaceIQ_Speed": 82.4,
+   "iq_fsp_avg": 100.62666666666667,
+   "iq_topspd_rank_avg": 2.0,
+   "iq_runs": 3,
+   "race": "kempton-park 18:45"
+  },
+  "organ": {
+   "RaceIQ_Speed": 89.8,
+   "iq_fsp_avg": 103.40333333333332,
    "iq_topspd_rank_avg": 4.666666666666667,
    "iq_runs": 3,
-   "race": "southwell 20:30"
+   "race": "kempton-park 18:45"
   },
-  "melody de vega": {
-   "RaceIQ_Speed": 51.6,
-   "iq_fsp_avg": 104.04,
-   "iq_topspd_rank_avg": 4.666666666666667,
+  "crack on boys": {
+   "RaceIQ_Speed": 82.1,
+   "iq_fsp_avg": 105.22333333333334,
+   "iq_topspd_rank_avg": 7.333333333333333,
    "iq_runs": 3,
-   "race": "southwell 20:30"
+   "race": "kempton-park 18:45"
   },
-  "seacole": {
-   "RaceIQ_Speed": 68.2,
-   "iq_fsp_avg": 106.29,
-   "iq_topspd_rank_avg": 4.0,
+  "archer royal": {
+   "RaceIQ_Speed": 40.4,
+   "iq_fsp_avg": 96.21999999999998,
+   "iq_topspd_rank_avg": 5.0,
    "iq_runs": 3,
-   "race": "southwell 20:30"
+   "race": "kempton-park 18:45"
   },
-  "grand pier": {
-   "RaceIQ_Speed": 53.8,
-   "iq_fsp_avg": 103.81666666666666,
+  "floating market": {
+   "RaceIQ_Speed": 39.7,
+   "iq_fsp_avg": 104.05,
    "iq_topspd_rank_avg": 3.3333333333333335,
    "iq_runs": 3,
-   "race": "southwell 20:30"
+   "race": "kempton-park 19:15"
   },
-  "honouramongthieves": {
-   "RaceIQ_Speed": 50.2,
-   "iq_fsp_avg": 102.55333333333333,
-   "iq_topspd_rank_avg": 3.6666666666666665,
+  "time to sparkle": {
+   "RaceIQ_Speed": 85.1,
+   "iq_fsp_avg": 110.10333333333334,
+   "iq_topspd_rank_avg": 2.0,
    "iq_runs": 3,
-   "race": "southwell 20:30"
+   "race": "kempton-park 19:15"
   },
-  "a daughters love": {
+  "pierpoint": {
    "RaceIQ_Speed": 0.0,
-   "iq_fsp_avg": 102.20333333333333,
+   "iq_fsp_avg": 104.43666666666667,
+   "iq_topspd_rank_avg": 8.666666666666666,
+   "iq_runs": 3,
+   "race": "kempton-park 19:15"
+  },
+  "mr bollinger": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 110.145,
+   "iq_topspd_rank_avg": 3.0,
+   "iq_runs": 3,
+   "race": "kempton-park 19:15"
+  },
+  "that darn cantor": {
+   "RaceIQ_Speed": 75.1,
+   "iq_fsp_avg": 108.82333333333332,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3,
+   "race": "kempton-park 19:15"
+  },
+  "takeitorleaveit": {
+   "RaceIQ_Speed": 1.3,
+   "iq_fsp_avg": 104.39999999999999,
+   "iq_topspd_rank_avg": 8.0,
+   "iq_runs": 3,
+   "race": "kempton-park 19:15"
+  },
+  "naasma38cd": {
+   "RaceIQ_Speed": 60.7,
+   "iq_fsp_avg": 107.29,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_runs": 3,
+   "race": "kempton-park 19:45"
+  },
+  "thankyou baroness": {
+   "RaceIQ_Speed": 49.8,
+   "iq_fsp_avg": 104.00666666666666,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3,
+   "race": "kempton-park 19:45"
+  },
+  "tazaman 114cbf": {
+   "RaceIQ_Speed": 76.1,
+   "iq_fsp_avg": 107.53666666666668,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3,
+   "race": "kempton-park 19:45"
+  },
+  "two plus two": {
+   "RaceIQ_Speed": 11.0,
+   "iq_fsp_avg": 104.56333333333333,
+   "iq_topspd_rank_avg": 9.333333333333334,
+   "iq_runs": 3,
+   "race": "kempton-park 19:45"
+  },
+  "girls night out": {
+   "RaceIQ_Speed": 69.3,
+   "iq_fsp_avg": 108.35666666666667,
+   "iq_topspd_rank_avg": 4.333333333333333,
+   "iq_runs": 3,
+   "race": "kempton-park 19:45"
+  },
+  "fram castle30cd": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 109.40333333333335,
+   "iq_topspd_rank_avg": 2.6666666666666665,
+   "iq_runs": 3,
+   "race": "kempton-park 19:45"
+  },
+  "niffler24dbf": {
+   "RaceIQ_Speed": 87.4,
+   "iq_fsp_avg": 106.81333333333333,
+   "iq_topspd_rank_avg": 4.333333333333333,
+   "iq_runs": 3,
+   "race": "kempton-park 19:45"
+  },
+  "sneaky blinder": {
+   "RaceIQ_Speed": 33.5,
+   "iq_fsp_avg": 102.35000000000001,
+   "iq_topspd_rank_avg": 2.6666666666666665,
+   "iq_runs": 3,
+   "race": "kempton-park 19:45"
+  },
+  "port of entry": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 102.07333333333334,
+   "iq_topspd_rank_avg": 7.666666666666667,
+   "iq_runs": 3,
+   "race": "kempton-park 19:45"
+  },
+  "jimmy knocker": {
+   "RaceIQ_Speed": 72.5,
+   "iq_fsp_avg": 99.69,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3,
+   "race": "kempton-park 20:15"
+  },
+  "silky robin": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 99.31666666666666,
+   "iq_topspd_rank_avg": 2.6666666666666665,
+   "iq_runs": 3,
+   "race": "kempton-park 20:15"
+  },
+  "marianne mozart": {
+   "RaceIQ_Speed": 18.3,
+   "iq_fsp_avg": 97.62666666666667,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 3,
+   "race": "kempton-park 20:15"
+  },
+  "rorys royale": {
+   "RaceIQ_Speed": 37.2,
+   "iq_fsp_avg": 101.81,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_runs": 3,
+   "race": "kempton-park 20:15"
+  },
+  "moostar": {
+   "RaceIQ_Speed": 66.2,
+   "iq_fsp_avg": 94.76333333333334,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3,
+   "race": "kempton-park 20:15"
+  },
+  "arnaz": {
+   "RaceIQ_Speed": 54.1,
+   "iq_fsp_avg": 95.76666666666667,
+   "iq_topspd_rank_avg": 4.333333333333333,
+   "iq_runs": 3,
+   "race": "kempton-park 20:15"
+  },
+  "hint of the jungle": {
+   "RaceIQ_Speed": 56.3,
+   "iq_fsp_avg": 98.52,
+   "iq_topspd_rank_avg": 5.666666666666667,
+   "iq_runs": 3,
+   "race": "kempton-park 20:15"
+  },
+  "macanudo": {
+   "RaceIQ_Speed": 38.4,
+   "iq_fsp_avg": 99.08,
    "iq_topspd_rank_avg": 5.333333333333333,
    "iq_runs": 3,
-   "race": "southwell 20:30"
+   "race": "kempton-park 20:15"
   },
-  "agamemnon": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
+  "walking on clouds30dbf": {
+   "RaceIQ_Speed": 53.5,
+   "iq_fsp_avg": 98.73,
+   "iq_topspd_rank_avg": 4.333333333333333,
    "iq_runs": 3,
-   "race": "york 13:30"
+   "race": "kempton-park 20:15"
   },
-  "battle fever38bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
+  "pop dancer": {
+   "RaceIQ_Speed": 0.2,
+   "iq_fsp_avg": 90.47666666666667,
+   "iq_topspd_rank_avg": 6.666666666666667,
    "iq_runs": 3,
-   "race": "york 13:30"
+   "race": "kempton-park 20:15"
   },
-  "big cigar52cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
+  "hopjes": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 102.82,
+   "iq_topspd_rank_avg": 8.0,
    "iq_runs": 3,
-   "race": "york 13:30"
+   "race": "kempton-park 20:15"
   },
-  "cut a dash": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
+  "henry tudor": {
+   "RaceIQ_Speed": 91.1,
+   "iq_fsp_avg": 102.77666666666666,
+   "iq_topspd_rank_avg": 3.3333333333333335,
    "iq_runs": 3,
-   "race": "york 13:30"
+   "race": "kempton-park 20:15"
   },
-  "dubai champion": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
+  "macs max": {
+   "RaceIQ_Speed": 37.4,
+   "iq_fsp_avg": 98.17333333333333,
+   "iq_topspd_rank_avg": 4.0,
    "iq_runs": 3,
-   "race": "york 13:30"
+   "race": "newcastle 16:28"
   },
-  "hickory lad22dbf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 13:30"
-  },
-  "matteo": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 13:30"
-  },
-  "divine whisper": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 13:30"
-  },
-  "spirit of lyra": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 13:30"
-  },
-  "angels passing": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 13:30"
-  },
-  "grey cuban 21cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "thunder run14cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "paddy the squire": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "yabher": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "french duke21bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "water to wine": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "insanity": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "lord melbourne42cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "say what you see27cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "st anton": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "my love is king": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "shadow road": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "have secret": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "castle stuart34bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "nobody knows": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "wyld bill": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "ancestor": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "wahdan": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "stoneacre donny 30cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "old harrovian": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:05"
-  },
-  "callianassa": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "dwindling funds": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "freddie steady go": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "capital guarantee": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "sailthisshipalone": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "canvas": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "miss lady grace": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "jez bomb": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "tele red": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "weffaag": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "hale end": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "frankies dream": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "metallo": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "financer": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "nyman": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "sunriseontheboyne": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "mr king": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "ganodin": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "aqua bear": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "grey soul": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 14:40"
-  },
-  "pellitory": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "al shabab storm": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "coul angel": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "binhareer21cdbf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "rock on thunder": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "dark thirty14cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "fine interview": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "ardisia": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "wiltshire": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "red spells danger": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "annaf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "old is gold": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "toyotomi": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "grasmere boy": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "alfa kellenic 316cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "u sure do": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "strike red27cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "advertised": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "apollo one": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "jordan electrics": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "trilby 14dbf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "hammer the hammer": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 15:17"
-  },
-  "coloniser": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
+  "ella beach": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 105.68,
+   "iq_topspd_rank_avg": 1.0,
    "iq_runs": 1,
-   "race": "york 15:57"
+   "race": "newcastle 16:28"
   },
-  "glen in rome": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
+  "indhaar": {
+   "RaceIQ_Speed": 84.4,
+   "iq_fsp_avg": 111.63,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 1,
+   "race": "newcastle 16:28"
+  },
+  "medran": {
+   "RaceIQ_Speed": 3.2,
+   "iq_fsp_avg": 93.77,
+   "iq_topspd_rank_avg": 8.0,
+   "iq_runs": 1,
+   "race": "newcastle 16:28"
+  },
+  "petworth": {
+   "RaceIQ_Speed": 22.7,
+   "iq_fsp_avg": 102.20500000000001,
+   "iq_topspd_rank_avg": 9.0,
    "iq_runs": 2,
-   "race": "york 15:57"
+   "race": "newcastle 16:28"
   },
-  "iron stone lad": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
+  "tropbien 105bf": {
+   "RaceIQ_Speed": 73.6,
+   "iq_fsp_avg": 106.25999999999999,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 3,
+   "race": "newcastle 16:28"
+  },
+  "brittunculi": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 93.59,
+   "iq_topspd_rank_avg": 4.0,
    "iq_runs": 1,
-   "race": "york 15:57"
-  },
-  "royal authority": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "york 15:57"
-  },
-  "youcanbetheone": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 1,
-   "race": "york 15:57"
-  },
-  "master builder 50cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "spartan army": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "all in you": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "bulletin": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "divine knight": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "alfred wincham": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "minstrel knight 23cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "spirit of acklam": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "northwest passage": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "high point": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "haveyoumissedme": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "cascade hall22bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "real dream": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "hermetic": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "wonder": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 16:32"
-  },
-  "empire of light": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "ashnak23bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "almekarem": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "rainbow nebula": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "pol roger": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "per contra": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "mohaaraj": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "applesandpears": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "loz vegas22bf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "pearl eye": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "mehmas champion": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "double parked7cdbf": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "lean daislingean": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "be the standard": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "kissmehoneyhoney": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "mano chicago": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "advance twentyfive": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "optician": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "project geofin": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
-  },
-  "dark moon rising23cd": {
-   "RaceIQ_Speed": 50.0,
-   "iq_fsp_avg": null,
-   "iq_topspd_rank_avg": null,
-   "iq_runs": 3,
-   "race": "york 17:07"
+   "race": "newcastle 16:28"
   }
  }
 }
