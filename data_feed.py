@@ -295,10 +295,10 @@ def attach_raceiq(df, path=None):
     """
     horses, reason = _load_raceiq_cache(path)
     df = df.copy()
-    cols = ["RaceIQ_Speed", "iq_fsp_avg", "iq_topspd_rank_avg", "iq_runs"]
+    cols = ["RaceIQ_Speed", "iq_fsp_avg", "iq_topspd_rank_avg", "iq_runs", "spark"]
     for c in cols:
         if c not in df.columns:
-            df[c] = np.nan
+            df[c] = None if c == "spark" else np.nan
     matched = 0
     if horses and "horse" in df.columns:
         for i in df.index:
@@ -306,7 +306,10 @@ def attach_raceiq(df, path=None):
             if rec:
                 for c in cols:
                     if c in rec:
-                        df.at[i, c] = rec[c]
+                        if c == "spark":
+                            df.at[i, "spark"] = rec[c]      # list; assign via .at
+                        else:
+                            df.at[i, c] = rec[c]
                 matched += 1
     # neutral default so downstream Speed bucket always has a value
     df["RaceIQ_Speed"] = df["RaceIQ_Speed"].fillna(50.0)

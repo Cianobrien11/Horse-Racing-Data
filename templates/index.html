@@ -73,6 +73,8 @@
   .metric .mlabel { font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); }
   .metric .mval { font-family:var(--mono); font-size:15px; font-weight:600; }
   .finishes { font-family:var(--mono); font-weight:600; letter-spacing:1px; }
+  .spark { background:rgba(74,158,255,.06); border-radius:4px; margin-top:2px; }
+  .spark-key { font-size:9px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; }
   /* Best of the day banner */
   .bestbar { display:flex; flex-wrap:wrap; gap:14px; background:linear-gradient(90deg,rgba(63,185,80,.14),rgba(227,179,65,.10));
              border:1px solid rgba(63,185,80,.35); border-radius:12px; padding:14px 18px; margin-bottom:18px; }
@@ -136,6 +138,30 @@ function riqGrade(v) {
   return 'weak';
 }
 
+// Running-position-by-furlong sparkline (most recent run). Lower pos = leading,
+// drawn higher on the chart. Shows the horse's in-running shape at a glance.
+function sparkline(spark) {
+  if (!Array.isArray(spark) || spark.length < 2) return '';
+  const w = 108, h = 30, pad = 3, n = spark.length;
+  const maxP = Math.max(...spark), minP = Math.min(...spark);
+  const span = Math.max(1, maxP - minP);
+  const pts = spark.map((p, i) => {
+    const x = pad + (i * (w - 2*pad)) / (n - 1);
+    const y = pad + ((p - minP) / span) * (h - 2*pad);   // pos 1 (lowest num) -> top
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const last = spark[spark.length-1], first = spark[0];
+  const trend = last < first ? 'improved' : (last > first ? 'faded' : 'held');
+  const lx = pad + (w - 2*pad), ly = pad + ((last - minP)/span)*(h - 2*pad);
+  return `<div class="metric"><span class="mlabel">In-running shape (last run &bull; ${trend})</span>
+    <svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+      <polyline fill="none" stroke="var(--primary)" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" points="${pts.join(' ')}"/>
+      <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="2.4" fill="var(--gold)"/>
+    </svg>
+    <span class="spark-key">finish &rarr;</span></div>`;
+}
+
 function render(races) {
   const list = document.getElementById('raceList');
   const bestEl = document.getElementById('bestbar');
@@ -172,10 +198,12 @@ function render(races) {
       const tsr = (r.iq_topspd_rank_avg != null) ? r.iq_topspd_rank_avg : '&mdash;';
       const runs = (r.iq_runs != null) ? r.iq_runs : '&mdash;';
       const did = rid + '_' + i;
+      const sparkHtml = sparkline(r.spark);
       const detail = `<div class="detail-inner" id="${did}">
           <div class="metric"><span class="mlabel">Finishing Speed % (avg)</span><span class="mval">${fsp}</span></div>
           <div class="metric"><span class="mlabel">Top Speed rank (avg)</span><span class="mval">${tsr}</span></div>
           <div class="metric"><span class="mlabel">Runs analysed</span><span class="mval">${runs}</span></div>
+          ${sparkHtml}
         </div>`;
       return `<tr class="horse-row" onclick="document.getElementById('${did}').classList.toggle('open'); this.querySelector('.expand-caret').innerHTML=document.getElementById('${did}').classList.contains('open')?'&#9650;':'&#9660;';">
         <td class="rank ${i===0 ? 'top':''}">${i+1}</td>

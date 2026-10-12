@@ -91,6 +91,7 @@ def _decorate(race_id, group):
             iq_fsp_avg=round(float(row["iq_fsp_avg"]), 1) if pd.notna(row.get("iq_fsp_avg")) else None,
             iq_topspd_rank_avg=round(float(row["iq_topspd_rank_avg"]), 1) if pd.notna(row.get("iq_topspd_rank_avg")) else None,
             iq_runs=int(row["iq_runs"]) if pd.notna(row.get("iq_runs")) else None,
+            spark=(row["spark"] if isinstance(row.get("spark"), list) else None),
         ))
     # race_id may be a string (real API, e.g. 'rac_32297905458') or int (synthetic).
     try:

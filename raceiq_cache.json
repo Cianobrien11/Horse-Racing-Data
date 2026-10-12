@@ -27,21 +27,48 @@
    "iq_fsp_avg": 103.28,
    "iq_topspd_rank_avg": 5.5,
    "iq_runs": 2,
-   "race": "kempton-park 16:12"
+   "race": "kempton-park 16:12",
+   "spark": [
+    9,
+    5,
+    5,
+    5,
+    4,
+    1,
+    1
+   ]
   },
   "comeonfeelthenoise": {
    "RaceIQ_Speed": 87.6,
    "iq_fsp_avg": 103.65,
    "iq_topspd_rank_avg": 9.0,
    "iq_runs": 2,
-   "race": "kempton-park 16:12"
+   "race": "kempton-park 16:12",
+   "spark": [
+    3,
+    7,
+    6,
+    6,
+    7,
+    10,
+    7
+   ]
   },
   "penselwood": {
    "RaceIQ_Speed": 53.6,
    "iq_fsp_avg": 99.78,
    "iq_topspd_rank_avg": 9.0,
    "iq_runs": 1,
-   "race": "kempton-park 16:12"
+   "race": "kempton-park 16:12",
+   "spark": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    8,
+    7
+   ]
   },
   "radical bay": {
    "RaceIQ_Speed": 63.3,
@@ -55,28 +82,65 @@
    "iq_fsp_avg": 95.7,
    "iq_topspd_rank_avg": 6.0,
    "iq_runs": 3,
-   "race": "kempton-park 16:12"
+   "race": "kempton-park 16:12",
+   "spark": [
+    3,
+    3,
+    3,
+    2,
+    2,
+    4,
+    5
+   ]
   },
   "the sergeon": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 101.37,
    "iq_topspd_rank_avg": 6.0,
    "iq_runs": 1,
-   "race": "kempton-park 16:12"
+   "race": "kempton-park 16:12",
+   "spark": [
+    8,
+    8,
+    8,
+    7,
+    7,
+    6,
+    5,
+    5
+   ]
   },
   "little copper": {
    "RaceIQ_Speed": 0.0,
    "iq_fsp_avg": 98.84,
    "iq_topspd_rank_avg": 11.5,
    "iq_runs": 2,
-   "race": "kempton-park 16:12"
+   "race": "kempton-park 16:12",
+   "spark": [
+    7,
+    9,
+    10,
+    10,
+    10,
+    10,
+    9
+   ]
   },
   "huwa baree": {
    "RaceIQ_Speed": 83.2,
    "iq_fsp_avg": 104.58,
    "iq_topspd_rank_avg": 1.5,
    "iq_runs": 2,
-   "race": "kempton-park 16:45"
+   "race": "kempton-park 16:45",
+   "spark": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
   },
   "tredegar square": {
    "RaceIQ_Speed": 99.2,
@@ -90,14 +154,60 @@
    "iq_fsp_avg": 107.05,
    "iq_topspd_rank_avg": 1.0,
    "iq_runs": 1,
-   "race": "kempton-park 16:45"
+   "race": "kempton-park 16:45",
+   "spark": [
+    9,
+    11,
+    11,
+    12,
+    10,
+    2,
+    2
+   ]
   },
   "desert legend": {
    "RaceIQ_Speed": 39.7,
    "iq_fsp_avg": 99.61,
    "iq_topspd_rank_avg": 6.0,
    "iq_runs": 3,
-   "race": "kempton-park 16:45"
+   "race": "kempton-park 16:45",
+   "spark": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    4,
+    4,
+    4,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    4,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7
+   ]
   },
   "twilight fox": {
    "RaceIQ_Speed": 15.2,
@@ -125,28 +235,62 @@
    "iq_fsp_avg": 98.36,
    "iq_topspd_rank_avg": 10.666666666666666,
    "iq_runs": 3,
-   "race": "kempton-park 17:15"
+   "race": "kempton-park 17:15",
+   "spark": [
+    9,
+    14,
+    13,
+    15,
+    16,
+    17,
+    16
+   ]
   },
   "one of the boys": {
    "RaceIQ_Speed": 81.2,
    "iq_fsp_avg": 99.20333333333333,
    "iq_topspd_rank_avg": 3.0,
    "iq_runs": 3,
-   "race": "kempton-park 17:15"
+   "race": "kempton-park 17:15",
+   "spark": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    2
+   ]
   },
   "perola": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 104.66666666666667,
    "iq_topspd_rank_avg": 2.6666666666666665,
    "iq_runs": 3,
-   "race": "kempton-park 17:15"
+   "race": "kempton-park 17:15",
+   "spark": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    5
+   ]
   },
   "savvi row": {
    "RaceIQ_Speed": 41.0,
    "iq_fsp_avg": 95.15666666666668,
    "iq_topspd_rank_avg": 4.666666666666667,
    "iq_runs": 3,
-   "race": "kempton-park 17:15"
+   "race": "kempton-park 17:15",
+   "spark": [
+    4,
+    4,
+    8,
+    11,
+    10,
+    10
+   ]
   },
   "amorist": {
    "RaceIQ_Speed": 77.2,
@@ -160,28 +304,65 @@
    "iq_fsp_avg": 104.41,
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 1,
-   "race": "kempton-park 17:15"
+   "race": "kempton-park 17:15",
+   "spark": [
+    6,
+    6,
+    6,
+    7,
+    4,
+    3
+   ]
   },
   "vannessa": {
    "RaceIQ_Speed": 52.4,
    "iq_fsp_avg": 95.64,
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 2,
-   "race": "kempton-park 17:15"
+   "race": "kempton-park 17:15",
+   "spark": [
+    1,
+    1,
+    1,
+    2,
+    3,
+    6
+   ]
   },
   "bel air flyer": {
    "RaceIQ_Speed": 19.1,
    "iq_fsp_avg": 88.88,
    "iq_topspd_rank_avg": 7.333333333333333,
    "iq_runs": 3,
-   "race": "kempton-park 17:45"
+   "race": "kempton-park 17:45",
+   "spark": [
+    5,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    8,
+    9
+   ]
   },
   "all shall be well": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 103.245,
    "iq_topspd_rank_avg": 2.5,
    "iq_runs": 2,
-   "race": "kempton-park 17:45"
+   "race": "kempton-park 17:45",
+   "spark": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2
+   ]
   },
   "fan me": {
    "RaceIQ_Speed": 48.8,
@@ -195,14 +376,32 @@
    "iq_fsp_avg": 99.50333333333333,
    "iq_topspd_rank_avg": 5.333333333333333,
    "iq_runs": 3,
-   "race": "kempton-park 17:45"
+   "race": "kempton-park 17:45",
+   "spark": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    4,
+    7
+   ]
   },
   "kernow rose": {
    "RaceIQ_Speed": 0.0,
    "iq_fsp_avg": 92.87,
    "iq_topspd_rank_avg": 9.0,
    "iq_runs": 1,
-   "race": "kempton-park 17:45"
+   "race": "kempton-park 17:45",
+   "spark": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ]
   },
   "wadooda": {
    "RaceIQ_Speed": 99.9,
@@ -244,21 +443,52 @@
    "iq_fsp_avg": 102.63666666666666,
    "iq_topspd_rank_avg": 4.333333333333333,
    "iq_runs": 3,
-   "race": "kempton-park 18:15"
+   "race": "kempton-park 18:15",
+   "spark": [
+    9,
+    10,
+    9,
+    9,
+    7,
+    6,
+    6
+   ]
   },
   "heavenly parole": {
    "RaceIQ_Speed": 66.1,
    "iq_fsp_avg": 102.005,
    "iq_topspd_rank_avg": 4.5,
    "iq_runs": 2,
-   "race": "kempton-park 18:15"
+   "race": "kempton-park 18:15",
+   "spark": [
+    8,
+    6,
+    5,
+    5,
+    5,
+    5,
+    6,
+    5,
+    2
+   ]
   },
   "mystic ballistic": {
    "RaceIQ_Speed": 53.5,
    "iq_fsp_avg": 100.17,
    "iq_topspd_rank_avg": 6.666666666666667,
    "iq_runs": 3,
-   "race": "kempton-park 18:15"
+   "race": "kempton-park 18:15",
+   "spark": [
+    6,
+    7,
+    8,
+    8,
+    9,
+    8,
+    8,
+    9,
+    9
+   ]
   },
   "rhythm of my heart": {
    "RaceIQ_Speed": 100.0,
@@ -272,14 +502,35 @@
    "iq_fsp_avg": 99.43333333333334,
    "iq_topspd_rank_avg": 11.0,
    "iq_runs": 3,
-   "race": "kempton-park 18:45"
+   "race": "kempton-park 18:45",
+   "spark": [
+    5,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    4,
+    6
+   ]
   },
   "witch hunter": {
    "RaceIQ_Speed": 40.3,
    "iq_fsp_avg": 99.48333333333333,
    "iq_topspd_rank_avg": 7.333333333333333,
    "iq_runs": 3,
-   "race": "kempton-park 18:45"
+   "race": "kempton-park 18:45",
+   "spark": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    14
+   ]
   },
   "yorkshire": {
    "RaceIQ_Speed": 41.6,
@@ -307,56 +558,135 @@
    "iq_fsp_avg": 95.71999999999998,
    "iq_topspd_rank_avg": 9.666666666666666,
    "iq_runs": 3,
-   "race": "kempton-park 18:45"
+   "race": "kempton-park 18:45",
+   "spark": [
+    3,
+    4,
+    3,
+    3,
+    3,
+    3,
+    6,
+    12
+   ]
   },
   "racingbreaks ryder": {
    "RaceIQ_Speed": 59.3,
    "iq_fsp_avg": 99.95333333333333,
    "iq_topspd_rank_avg": 5.666666666666667,
    "iq_runs": 3,
-   "race": "kempton-park 18:45"
+   "race": "kempton-park 18:45",
+   "spark": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    3
+   ]
   },
   "im workin on it": {
    "RaceIQ_Speed": 47.0,
    "iq_fsp_avg": 98.53000000000002,
    "iq_topspd_rank_avg": 9.666666666666666,
    "iq_runs": 3,
-   "race": "kempton-park 18:45"
+   "race": "kempton-park 18:45",
+   "spark": [
+    10,
+    9,
+    6,
+    9,
+    13,
+    12,
+    12
+   ]
   },
   "one more": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 102.93,
    "iq_topspd_rank_avg": 3.5,
    "iq_runs": 3,
-   "race": "kempton-park 18:45"
+   "race": "kempton-park 18:45",
+   "spark": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    5
+   ]
   },
   "star anthem": {
    "RaceIQ_Speed": 0.0,
    "iq_fsp_avg": 94.33333333333333,
    "iq_topspd_rank_avg": 11.666666666666666,
    "iq_runs": 3,
-   "race": "kempton-park 18:45"
+   "race": "kempton-park 18:45",
+   "spark": [
+    21,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27
+   ]
   },
   "fantastic fox": {
    "RaceIQ_Speed": 82.4,
    "iq_fsp_avg": 100.62666666666667,
    "iq_topspd_rank_avg": 2.0,
    "iq_runs": 3,
-   "race": "kempton-park 18:45"
+   "race": "kempton-park 18:45",
+   "spark": [
+    7,
+    7,
+    8,
+    9,
+    9,
+    7,
+    1,
+    1
+   ]
   },
   "organ": {
    "RaceIQ_Speed": 89.8,
    "iq_fsp_avg": 103.40333333333332,
    "iq_topspd_rank_avg": 4.666666666666667,
    "iq_runs": 3,
-   "race": "kempton-park 18:45"
+   "race": "kempton-park 18:45",
+   "spark": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    1,
+    1
+   ]
   },
   "crack on boys": {
    "RaceIQ_Speed": 82.1,
    "iq_fsp_avg": 105.22333333333334,
    "iq_topspd_rank_avg": 7.333333333333333,
    "iq_runs": 3,
-   "race": "kempton-park 18:45"
+   "race": "kempton-park 18:45",
+   "spark": [
+    7,
+    8,
+    8,
+    8,
+    7,
+    10,
+    11,
+    9
+   ]
   },
   "archer royal": {
    "RaceIQ_Speed": 40.4,
@@ -370,196 +700,532 @@
    "iq_fsp_avg": 104.05,
    "iq_topspd_rank_avg": 3.3333333333333335,
    "iq_runs": 3,
-   "race": "kempton-park 19:15"
+   "race": "kempton-park 19:15",
+   "spark": [
+    10,
+    9,
+    8,
+    8,
+    8,
+    7,
+    7,
+    9,
+    9,
+    7,
+    6
+   ]
   },
   "time to sparkle": {
    "RaceIQ_Speed": 85.1,
    "iq_fsp_avg": 110.10333333333334,
    "iq_topspd_rank_avg": 2.0,
    "iq_runs": 3,
-   "race": "kempton-park 19:15"
+   "race": "kempton-park 19:15",
+   "spark": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
   },
   "pierpoint": {
    "RaceIQ_Speed": 0.0,
    "iq_fsp_avg": 104.43666666666667,
    "iq_topspd_rank_avg": 8.666666666666666,
    "iq_runs": 3,
-   "race": "kempton-park 19:15"
+   "race": "kempton-park 19:15",
+   "spark": [
+    6,
+    8,
+    9,
+    9,
+    10,
+    10,
+    9,
+    9
+   ]
   },
   "mr bollinger": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 110.145,
    "iq_topspd_rank_avg": 3.0,
    "iq_runs": 3,
-   "race": "kempton-park 19:15"
+   "race": "kempton-park 19:15",
+   "spark": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ]
   },
   "that darn cantor": {
    "RaceIQ_Speed": 75.1,
    "iq_fsp_avg": 108.82333333333332,
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 3,
-   "race": "kempton-park 19:15"
+   "race": "kempton-park 19:15",
+   "spark": [
+    6,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2
+   ]
   },
   "takeitorleaveit": {
    "RaceIQ_Speed": 1.3,
    "iq_fsp_avg": 104.39999999999999,
    "iq_topspd_rank_avg": 8.0,
    "iq_runs": 3,
-   "race": "kempton-park 19:15"
+   "race": "kempton-park 19:15",
+   "spark": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3
+   ]
   },
   "naasma38cd": {
    "RaceIQ_Speed": 60.7,
    "iq_fsp_avg": 107.29,
    "iq_topspd_rank_avg": 7.0,
    "iq_runs": 3,
-   "race": "kempton-park 19:45"
+   "race": "kempton-park 19:45",
+   "spark": [
+    4,
+    5,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    5,
+    6,
+    6,
+    6
+   ]
   },
   "thankyou baroness": {
    "RaceIQ_Speed": 49.8,
    "iq_fsp_avg": 104.00666666666666,
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 3,
-   "race": "kempton-park 19:45"
+   "race": "kempton-park 19:45",
+   "spark": [
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3
+   ]
   },
   "tazaman 114cbf": {
    "RaceIQ_Speed": 76.1,
    "iq_fsp_avg": 107.53666666666668,
    "iq_topspd_rank_avg": 3.3333333333333335,
    "iq_runs": 3,
-   "race": "kempton-park 19:45"
+   "race": "kempton-park 19:45",
+   "spark": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
   },
   "two plus two": {
    "RaceIQ_Speed": 11.0,
    "iq_fsp_avg": 104.56333333333333,
    "iq_topspd_rank_avg": 9.333333333333334,
    "iq_runs": 3,
-   "race": "kempton-park 19:45"
+   "race": "kempton-park 19:45",
+   "spark": [
+    11,
+    11,
+    11,
+    10,
+    10,
+    9,
+    8,
+    8,
+    8,
+    7,
+    9,
+    8,
+    7
+   ]
   },
   "girls night out": {
    "RaceIQ_Speed": 69.3,
    "iq_fsp_avg": 108.35666666666667,
    "iq_topspd_rank_avg": 4.333333333333333,
    "iq_runs": 3,
-   "race": "kempton-park 19:45"
+   "race": "kempton-park 19:45",
+   "spark": [
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
   },
   "fram castle30cd": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 109.40333333333335,
    "iq_topspd_rank_avg": 2.6666666666666665,
    "iq_runs": 3,
-   "race": "kempton-park 19:45"
+   "race": "kempton-park 19:45",
+   "spark": [
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    3,
+    3,
+    2,
+    3,
+    1,
+    1,
+    1
+   ]
   },
   "niffler24dbf": {
    "RaceIQ_Speed": 87.4,
    "iq_fsp_avg": 106.81333333333333,
    "iq_topspd_rank_avg": 4.333333333333333,
    "iq_runs": 3,
-   "race": "kempton-park 19:45"
+   "race": "kempton-park 19:45",
+   "spark": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ]
   },
   "sneaky blinder": {
    "RaceIQ_Speed": 33.5,
    "iq_fsp_avg": 102.35000000000001,
    "iq_topspd_rank_avg": 2.6666666666666665,
    "iq_runs": 3,
-   "race": "kempton-park 19:45"
+   "race": "kempton-park 19:45",
+   "spark": [
+    6,
+    5,
+    5,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    7
+   ]
   },
   "port of entry": {
    "RaceIQ_Speed": 0.0,
    "iq_fsp_avg": 102.07333333333334,
    "iq_topspd_rank_avg": 7.666666666666667,
    "iq_runs": 3,
-   "race": "kempton-park 19:45"
+   "race": "kempton-park 19:45",
+   "spark": [
+    2,
+    3,
+    5,
+    7,
+    8,
+    6,
+    7,
+    7,
+    7,
+    9,
+    9,
+    9
+   ]
   },
   "jimmy knocker": {
    "RaceIQ_Speed": 72.5,
    "iq_fsp_avg": 99.69,
    "iq_topspd_rank_avg": 3.3333333333333335,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    9,
+    10,
+    11,
+    11,
+    8,
+    8
+   ]
   },
   "silky robin": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 99.31666666666666,
    "iq_topspd_rank_avg": 2.6666666666666665,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    4,
+    4,
+    4,
+    5,
+    8,
+    9
+   ]
   },
   "marianne mozart": {
    "RaceIQ_Speed": 18.3,
    "iq_fsp_avg": 97.62666666666667,
    "iq_topspd_rank_avg": 6.0,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    1,
+    1,
+    1,
+    3,
+    7,
+    9
+   ]
   },
   "rorys royale": {
    "RaceIQ_Speed": 37.2,
    "iq_fsp_avg": 101.81,
    "iq_topspd_rank_avg": 7.0,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    3,
+    3,
+    3,
+    1,
+    1,
+    2
+   ]
   },
   "moostar": {
    "RaceIQ_Speed": 66.2,
    "iq_fsp_avg": 94.76333333333334,
    "iq_topspd_rank_avg": 3.3333333333333335,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    1,
+    1,
+    1,
+    1,
+    7,
+    9
+   ]
   },
   "arnaz": {
    "RaceIQ_Speed": 54.1,
    "iq_fsp_avg": 95.76666666666667,
    "iq_topspd_rank_avg": 4.333333333333333,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    6
+   ]
   },
   "hint of the jungle": {
    "RaceIQ_Speed": 56.3,
    "iq_fsp_avg": 98.52,
    "iq_topspd_rank_avg": 5.666666666666667,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    4,
+    4,
+    6,
+    7,
+    8,
+    10,
+    10
+   ]
   },
   "macanudo": {
    "RaceIQ_Speed": 38.4,
    "iq_fsp_avg": 99.08,
    "iq_topspd_rank_avg": 5.333333333333333,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    4,
+    5,
+    4,
+    3,
+    3,
+    3
+   ]
   },
   "walking on clouds30dbf": {
    "RaceIQ_Speed": 53.5,
    "iq_fsp_avg": 98.73,
    "iq_topspd_rank_avg": 4.333333333333333,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    10,
+    10,
+    9,
+    9,
+    9,
+    6
+   ]
   },
   "pop dancer": {
    "RaceIQ_Speed": 0.2,
    "iq_fsp_avg": 90.47666666666667,
    "iq_topspd_rank_avg": 6.666666666666667,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    3,
+    3,
+    4,
+    4,
+    5
+   ]
   },
   "hopjes": {
    "RaceIQ_Speed": 0.0,
    "iq_fsp_avg": 102.82,
    "iq_topspd_rank_avg": 8.0,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    11,
+    11,
+    11,
+    11,
+    11,
+    8
+   ]
   },
   "henry tudor": {
    "RaceIQ_Speed": 91.1,
    "iq_fsp_avg": 102.77666666666666,
    "iq_topspd_rank_avg": 3.3333333333333335,
    "iq_runs": 3,
-   "race": "kempton-park 20:15"
+   "race": "kempton-park 20:15",
+   "spark": [
+    4,
+    4,
+    4,
+    4,
+    3,
+    3
+   ]
   },
   "macs max": {
    "RaceIQ_Speed": 37.4,
    "iq_fsp_avg": 98.17333333333333,
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 3,
-   "race": "newcastle 16:28"
+   "race": "newcastle 16:28",
+   "spark": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    7,
+    7,
+    7,
+    7,
+    6,
+    5,
+    4,
+    1,
+    2,
+    2
+   ]
   },
   "ella beach": {
    "RaceIQ_Speed": 100.0,
@@ -573,49 +1239,130 @@
    "iq_fsp_avg": 111.63,
    "iq_topspd_rank_avg": 5.0,
    "iq_runs": 1,
-   "race": "newcastle 16:28"
+   "race": "newcastle 16:28",
+   "spark": [
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3
+   ]
   },
   "medran": {
    "RaceIQ_Speed": 3.2,
    "iq_fsp_avg": 93.77,
    "iq_topspd_rank_avg": 8.0,
    "iq_runs": 1,
-   "race": "newcastle 16:28"
+   "race": "newcastle 16:28",
+   "spark": [
+    6,
+    7,
+    8,
+    8,
+    7,
+    9,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
   },
   "petworth": {
    "RaceIQ_Speed": 22.7,
    "iq_fsp_avg": 102.20500000000001,
    "iq_topspd_rank_avg": 9.0,
    "iq_runs": 2,
-   "race": "newcastle 16:28"
+   "race": "newcastle 16:28",
+   "spark": [
+    5,
+    7,
+    7,
+    7,
+    6,
+    6,
+    5,
+    5,
+    5
+   ]
   },
   "tropbien 105bf": {
    "RaceIQ_Speed": 73.6,
    "iq_fsp_avg": 106.25999999999999,
    "iq_topspd_rank_avg": 6.0,
    "iq_runs": 3,
-   "race": "newcastle 16:28"
+   "race": "newcastle 16:28",
+   "spark": [
+    2,
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2
+   ]
   },
   "brittunculi": {
    "RaceIQ_Speed": 0.0,
    "iq_fsp_avg": 93.59,
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 1,
-   "race": "newcastle 16:28"
+   "race": "newcastle 16:28",
+   "spark": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
   },
   "maria da silva28cd": {
    "RaceIQ_Speed": 37.1,
    "iq_fsp_avg": 100.72666666666667,
    "iq_topspd_rank_avg": 5.0,
    "iq_runs": 3,
-   "race": "newcastle 17:00"
+   "race": "newcastle 17:00",
+   "spark": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    2,
+    4
+   ]
   },
   "espanita11dbf": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 106.04,
    "iq_topspd_rank_avg": 2.3333333333333335,
    "iq_runs": 3,
-   "race": "newcastle 17:00"
+   "race": "newcastle 17:00",
+   "spark": [
+    4,
+    3,
+    2,
+    2,
+    2,
+    3,
+    2
+   ]
   },
   "goomah": {
    "RaceIQ_Speed": 9.6,
@@ -629,28 +1376,68 @@
    "iq_fsp_avg": 97.00999999999999,
    "iq_topspd_rank_avg": 3.6666666666666665,
    "iq_runs": 3,
-   "race": "newcastle 17:00"
+   "race": "newcastle 17:00",
+   "spark": [
+    8,
+    6,
+    7,
+    7,
+    9,
+    5,
+    3,
+    2
+   ]
   },
   "sailors return": {
    "RaceIQ_Speed": 88.3,
    "iq_fsp_avg": 106.41666666666667,
    "iq_topspd_rank_avg": 2.0,
    "iq_runs": 3,
-   "race": "newcastle 17:00"
+   "race": "newcastle 17:00",
+   "spark": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    8,
+    2
+   ]
   },
   "silky lass 42cd": {
    "RaceIQ_Speed": 30.6,
    "iq_fsp_avg": 102.24333333333334,
    "iq_topspd_rank_avg": 6.0,
    "iq_runs": 3,
-   "race": "newcastle 17:00"
+   "race": "newcastle 17:00",
+   "spark": [
+    8,
+    8,
+    8,
+    9,
+    8,
+    9,
+    9,
+    8
+   ]
   },
   "amber hamur": {
    "RaceIQ_Speed": 50.7,
    "iq_fsp_avg": 99.56333333333333,
    "iq_topspd_rank_avg": 2.3333333333333335,
    "iq_runs": 3,
-   "race": "newcastle 17:00"
+   "race": "newcastle 17:00",
+   "spark": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1
+   ]
   },
   "leelawadee": {
    "RaceIQ_Speed": 35.3,
@@ -678,7 +1465,17 @@
    "iq_fsp_avg": 99.70666666666666,
    "iq_topspd_rank_avg": 5.0,
    "iq_runs": 3,
-   "race": "newcastle 17:00"
+   "race": "newcastle 17:00",
+   "spark": [
+    1,
+    1,
+    1,
+    2,
+    3,
+    4,
+    8,
+    9
+   ]
   },
   "great balls ofire": {
    "RaceIQ_Speed": 87.1,
@@ -699,7 +1496,15 @@
    "iq_fsp_avg": 101.86500000000001,
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 2,
-   "race": "newcastle 17:30"
+   "race": "newcastle 17:30",
+   "spark": [
+    9,
+    9,
+    8,
+    7,
+    7,
+    8
+   ]
   },
   "lord bishop": {
    "RaceIQ_Speed": 0.0,
@@ -713,7 +1518,16 @@
    "iq_fsp_avg": 101.35,
    "iq_topspd_rank_avg": 8.0,
    "iq_runs": 1,
-   "race": "newcastle 17:30"
+   "race": "newcastle 17:30",
+   "spark": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    6,
+    6
+   ]
   },
   "powerful force": {
    "RaceIQ_Speed": 59.8,
@@ -727,14 +1541,31 @@
    "iq_fsp_avg": 103.66,
    "iq_topspd_rank_avg": 5.0,
    "iq_runs": 1,
-   "race": "newcastle 17:30"
+   "race": "newcastle 17:30",
+   "spark": [
+    10,
+    10,
+    9,
+    7,
+    6,
+    6
+   ]
   },
   "veloxian": {
    "RaceIQ_Speed": 1.8,
    "iq_fsp_avg": 99.045,
    "iq_topspd_rank_avg": 10.5,
    "iq_runs": 2,
-   "race": "newcastle 17:30"
+   "race": "newcastle 17:30",
+   "spark": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    5,
+    11
+   ]
   },
   "perfect gal": {
    "RaceIQ_Speed": 62.3,
@@ -748,7 +1579,15 @@
    "iq_fsp_avg": 95.8,
    "iq_topspd_rank_avg": 5.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 18:00"
+   "race": "newcastle 18:00",
+   "spark": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ]
   },
   "innichen ity": {
    "RaceIQ_Speed": 40.0,
@@ -762,7 +1601,15 @@
    "iq_fsp_avg": 103.99,
    "iq_topspd_rank_avg": 3.0,
    "iq_runs": 2,
-   "race": "newcastle 18:00"
+   "race": "newcastle 18:00",
+   "spark": [
+    5,
+    3,
+    4,
+    3,
+    1,
+    1
+   ]
   },
   "minzelle4bf": {
    "RaceIQ_Speed": 81.4,
@@ -776,28 +1623,61 @@
    "iq_fsp_avg": 100.66,
    "iq_topspd_rank_avg": 10.5,
    "iq_runs": 2,
-   "race": "newcastle 18:00"
+   "race": "newcastle 18:00",
+   "spark": [
+    11,
+    12,
+    11,
+    12,
+    16,
+    17
+   ]
   },
   "gladys pugh": {
    "RaceIQ_Speed": 53.4,
    "iq_fsp_avg": 94.57000000000001,
    "iq_topspd_rank_avg": 5.333333333333333,
    "iq_runs": 3,
-   "race": "newcastle 18:00"
+   "race": "newcastle 18:00",
+   "spark": [
+    3,
+    3,
+    3,
+    4,
+    6,
+    6
+   ]
   },
   "treasurer": {
    "RaceIQ_Speed": 62.9,
    "iq_fsp_avg": 98.32666666666667,
    "iq_topspd_rank_avg": 4.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 18:00"
+   "race": "newcastle 18:00",
+   "spark": [
+    5,
+    5,
+    5,
+    5,
+    4,
+    7,
+    7
+   ]
   },
   "mae amor": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 95.75333333333333,
    "iq_topspd_rank_avg": 2.6666666666666665,
    "iq_runs": 3,
-   "race": "newcastle 18:30"
+   "race": "newcastle 18:30",
+   "spark": [
+    6,
+    5,
+    5,
+    4,
+    3,
+    2
+   ]
   },
   "juan les pins 16cd": {
    "RaceIQ_Speed": 26.1,
@@ -818,7 +1698,16 @@
    "iq_fsp_avg": 104.77666666666666,
    "iq_topspd_rank_avg": 5.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 18:30"
+   "race": "newcastle 18:30",
+   "spark": [
+    9,
+    9,
+    10,
+    10,
+    10,
+    10,
+    9
+   ]
   },
   "wreck it ryley": {
    "RaceIQ_Speed": 27.4,
@@ -846,7 +1735,15 @@
    "iq_fsp_avg": 98.73333333333333,
    "iq_topspd_rank_avg": 6.333333333333333,
    "iq_runs": 3,
-   "race": "newcastle 18:30"
+   "race": "newcastle 18:30",
+   "spark": [
+    9,
+    9,
+    9,
+    9,
+    7,
+    8
+   ]
   },
   "harb 21cd": {
    "RaceIQ_Speed": 54.3,
@@ -860,56 +1757,121 @@
    "iq_fsp_avg": 96.29333333333334,
    "iq_topspd_rank_avg": 6.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 18:30"
+   "race": "newcastle 18:30",
+   "spark": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    9,
+    12
+   ]
   },
   "brazen idol": {
    "RaceIQ_Speed": 35.6,
    "iq_fsp_avg": 97.56,
    "iq_topspd_rank_avg": 7.0,
    "iq_runs": 3,
-   "race": "newcastle 18:30"
+   "race": "newcastle 18:30",
+   "spark": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
   },
   "taygar": {
    "RaceIQ_Speed": 16.1,
    "iq_fsp_avg": 98.85666666666667,
    "iq_topspd_rank_avg": 9.0,
    "iq_runs": 3,
-   "race": "newcastle 18:30"
+   "race": "newcastle 18:30",
+   "spark": [
+    4,
+    5,
+    5,
+    4,
+    2,
+    2
+   ]
   },
   "pit boss 12cd": {
    "RaceIQ_Speed": 25.5,
    "iq_fsp_avg": 95.94333333333333,
    "iq_topspd_rank_avg": 6.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 18:30"
+   "race": "newcastle 18:30",
+   "spark": [
+    8,
+    8,
+    7,
+    7,
+    6,
+    3
+   ]
   },
   "kats bob 9cd": {
    "RaceIQ_Speed": 20.5,
    "iq_fsp_avg": 100.07333333333334,
    "iq_topspd_rank_avg": 8.666666666666666,
    "iq_runs": 3,
-   "race": "newcastle 19:00"
+   "race": "newcastle 19:00",
+   "spark": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ]
   },
   "logi bear": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 101.35333333333334,
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 3,
-   "race": "newcastle 19:00"
+   "race": "newcastle 19:00",
+   "spark": [
+    3,
+    2,
+    2,
+    2,
+    2,
+    1
+   ]
   },
   "acclaimed freedom": {
    "RaceIQ_Speed": 76.6,
    "iq_fsp_avg": 101.88666666666667,
    "iq_topspd_rank_avg": 4.333333333333333,
    "iq_runs": 3,
-   "race": "newcastle 19:00"
+   "race": "newcastle 19:00",
+   "spark": [
+    4,
+    8,
+    6,
+    5,
+    5,
+    4
+   ]
   },
   "yorkshire glory27cd": {
    "RaceIQ_Speed": 76.3,
    "iq_fsp_avg": 96.25,
    "iq_topspd_rank_avg": 4.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 19:00"
+   "race": "newcastle 19:00",
+   "spark": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
   },
   "emperor caradoc": {
    "RaceIQ_Speed": 25.5,
@@ -923,168 +1885,403 @@
    "iq_fsp_avg": 99.69,
    "iq_topspd_rank_avg": 4.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 19:00"
+   "race": "newcastle 19:00",
+   "spark": [
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ]
   },
   "the green man100cd": {
    "RaceIQ_Speed": 34.2,
    "iq_fsp_avg": 100.21333333333332,
    "iq_topspd_rank_avg": 6.0,
    "iq_runs": 3,
-   "race": "newcastle 19:00"
+   "race": "newcastle 19:00",
+   "spark": [
+    11,
+    10,
+    10,
+    10,
+    9,
+    7,
+    4
+   ]
   },
   "roaring ralph": {
    "RaceIQ_Speed": 0.0,
    "iq_fsp_avg": 96.37333333333333,
    "iq_topspd_rank_avg": 7.0,
    "iq_runs": 3,
-   "race": "newcastle 19:00"
+   "race": "newcastle 19:00",
+   "spark": [
+    10,
+    10,
+    10,
+    11,
+    12,
+    11
+   ]
   },
   "great": {
    "RaceIQ_Speed": 47.3,
    "iq_fsp_avg": 96.17999999999999,
    "iq_topspd_rank_avg": 5.333333333333333,
    "iq_runs": 3,
-   "race": "newcastle 19:00"
+   "race": "newcastle 19:00",
+   "spark": [
+    9,
+    8,
+    10,
+    9,
+    3
+   ]
   },
   "supreme lillia": {
    "RaceIQ_Speed": 93.3,
    "iq_fsp_avg": 107.16000000000001,
    "iq_topspd_rank_avg": 3.6666666666666665,
    "iq_runs": 3,
-   "race": "newcastle 19:00"
+   "race": "newcastle 19:00",
+   "spark": [
+    6,
+    6,
+    6,
+    7,
+    7,
+    6,
+    6
+   ]
   },
   "bellagio man10cd": {
    "RaceIQ_Speed": 87.7,
    "iq_fsp_avg": 101.795,
    "iq_topspd_rank_avg": 5.0,
    "iq_runs": 3,
-   "race": "newcastle 19:00"
+   "race": "newcastle 19:00",
+   "spark": [
+    4,
+    5,
+    5,
+    5,
+    6,
+    7
+   ]
   },
   "goyard2dbf": {
    "RaceIQ_Speed": 77.6,
    "iq_fsp_avg": 98.75,
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 3,
-   "race": "newcastle 19:00"
+   "race": "newcastle 19:00",
+   "spark": [
+    10,
+    10,
+    9,
+    7,
+    6
+   ]
   },
   "rua mor": {
    "RaceIQ_Speed": 68.4,
    "iq_fsp_avg": 103.99333333333334,
    "iq_topspd_rank_avg": 5.333333333333333,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    7,
+    8,
+    7,
+    7,
+    7,
+    8,
+    8,
+    6,
+    3
+   ]
   },
   "ey up hes a star 37cd": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 102.67,
    "iq_topspd_rank_avg": 1.6666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    7,
+    7,
+    6,
+    6,
+    6,
+    4,
+    4,
+    4
+   ]
   },
   "turtle reef": {
    "RaceIQ_Speed": 49.1,
    "iq_fsp_avg": 97.06666666666668,
    "iq_topspd_rank_avg": 7.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7
+   ]
   },
   "imola": {
    "RaceIQ_Speed": 36.0,
    "iq_fsp_avg": 104.39,
    "iq_topspd_rank_avg": 11.0,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    13,
+    12
+   ]
   },
   "amarachi": {
    "RaceIQ_Speed": 65.1,
    "iq_fsp_avg": 102.94333333333334,
    "iq_topspd_rank_avg": 6.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    4,
+    8,
+    8,
+    7,
+    7,
+    5,
+    4,
+    3
+   ]
   },
   "showtown": {
    "RaceIQ_Speed": 71.8,
    "iq_fsp_avg": 99.14333333333333,
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    13,
+    9,
+    9,
+    11,
+    9,
+    8
+   ]
   },
   "boubyan13cd": {
    "RaceIQ_Speed": 56.3,
    "iq_fsp_avg": 98.38,
    "iq_topspd_rank_avg": 6.0,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    5,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
   },
   "eves boy": {
    "RaceIQ_Speed": 55.4,
    "iq_fsp_avg": 99.80333333333333,
    "iq_topspd_rank_avg": 5.0,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    5,
+    7
+   ]
   },
   "cusack 17cd": {
    "RaceIQ_Speed": 0.0,
    "iq_fsp_avg": 96.27333333333333,
    "iq_topspd_rank_avg": 9.333333333333334,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    9,
+    8,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    12,
+    12,
+    12
+   ]
   },
   "alkumatic jo jo11bf": {
    "RaceIQ_Speed": 89.9,
    "iq_fsp_avg": 106.42666666666668,
    "iq_topspd_rank_avg": 3.6666666666666665,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    5,
+    7,
+    8,
+    8,
+    7,
+    4,
+    4,
+    5
+   ]
   },
   "sogniamo": {
    "RaceIQ_Speed": 37.6,
    "iq_fsp_avg": 97.08666666666666,
    "iq_topspd_rank_avg": 6.333333333333333,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    8,
+    7,
+    8,
+    7,
+    6
+   ]
   },
   "whiskey pete11cd": {
    "RaceIQ_Speed": 29.8,
    "iq_fsp_avg": 98.78666666666668,
    "iq_topspd_rank_avg": 7.0,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ]
   },
   "ice show": {
    "RaceIQ_Speed": 44.4,
    "iq_fsp_avg": 101.73,
    "iq_topspd_rank_avg": 10.0,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    6,
+    6,
+    5,
+    6,
+    3,
+    1,
+    1
+   ]
   },
   "rugby union17cbf": {
    "RaceIQ_Speed": 71.2,
    "iq_fsp_avg": 104.33999999999999,
    "iq_topspd_rank_avg": 5.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 19:30"
+   "race": "newcastle 19:30",
+   "spark": [
+    6,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    4,
+    4,
+    7
+   ]
   },
   "havana rum": {
    "RaceIQ_Speed": 46.3,
    "iq_fsp_avg": 96.98,
    "iq_topspd_rank_avg": 6.5,
    "iq_runs": 3,
-   "race": "newcastle 20:00"
+   "race": "newcastle 20:00",
+   "spark": [
+    6,
+    6,
+    6,
+    7,
+    6,
+    4
+   ]
   },
   "flowstate17cd": {
    "RaceIQ_Speed": 47.7,
    "iq_fsp_avg": 100.73666666666668,
    "iq_topspd_rank_avg": 8.666666666666666,
    "iq_runs": 3,
-   "race": "newcastle 20:00"
+   "race": "newcastle 20:00",
+   "spark": [
+    5,
+    5,
+    6,
+    6,
+    4,
+    6,
+    6
+   ]
   },
   "belgrave": {
    "RaceIQ_Speed": 72.9,
    "iq_fsp_avg": 97.08333333333333,
    "iq_topspd_rank_avg": 3.6666666666666665,
    "iq_runs": 3,
-   "race": "newcastle 20:00"
+   "race": "newcastle 20:00",
+   "spark": [
+    2,
+    2,
+    3,
+    4,
+    5,
+    5
+   ]
   },
   "abduction13cd": {
    "RaceIQ_Speed": 88.0,
@@ -1105,7 +2302,17 @@
    "iq_fsp_avg": 93.46666666666665,
    "iq_topspd_rank_avg": 5.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 20:00"
+   "race": "newcastle 20:00",
+   "spark": [
+    6,
+    4,
+    4,
+    4,
+    3,
+    2,
+    3,
+    3
+   ]
   },
   "black storm": {
    "RaceIQ_Speed": 38.8,
@@ -1119,21 +2326,47 @@
    "iq_fsp_avg": 100.80666666666666,
    "iq_topspd_rank_avg": 5.0,
    "iq_runs": 3,
-   "race": "newcastle 20:00"
+   "race": "newcastle 20:00",
+   "spark": [
+    8,
+    9,
+    7,
+    8,
+    8,
+    9,
+    7
+   ]
   },
   "intrusively": {
    "RaceIQ_Speed": 100.0,
    "iq_fsp_avg": 100.65333333333332,
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 3,
-   "race": "newcastle 20:00"
+   "race": "newcastle 20:00",
+   "spark": [
+    11,
+    11,
+    10,
+    9,
+    9,
+    6,
+    5
+   ]
   },
   "not me": {
    "RaceIQ_Speed": 75.3,
    "iq_fsp_avg": 98.75,
    "iq_topspd_rank_avg": 6.333333333333333,
    "iq_runs": 3,
-   "race": "newcastle 20:00"
+   "race": "newcastle 20:00",
+   "spark": [
+    4,
+    4,
+    4,
+    6,
+    7,
+    8
+   ]
   },
   "runninsonofagun": {
    "RaceIQ_Speed": 0.0,
@@ -1147,14 +2380,32 @@
    "iq_fsp_avg": 97.12,
    "iq_topspd_rank_avg": 8.333333333333334,
    "iq_runs": 3,
-   "race": "newcastle 20:00"
+   "race": "newcastle 20:00",
+   "spark": [
+    2,
+    4,
+    4,
+    4,
+    2,
+    2,
+    2
+   ]
   },
   "honved": {
    "RaceIQ_Speed": 56.9,
    "iq_fsp_avg": 96.96333333333332,
    "iq_topspd_rank_avg": 5.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 20:00"
+   "race": "newcastle 20:00",
+   "spark": [
+    12,
+    12,
+    12,
+    11,
+    12,
+    11,
+    11
+   ]
   },
   "macedonian": {
    "RaceIQ_Speed": 19.5,
@@ -1168,28 +2419,61 @@
    "iq_fsp_avg": 99.69,
    "iq_topspd_rank_avg": 3.6666666666666665,
    "iq_runs": 3,
-   "race": "newcastle 20:30"
+   "race": "newcastle 20:30",
+   "spark": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ]
   },
   "woolridge": {
    "RaceIQ_Speed": 52.5,
    "iq_fsp_avg": 100.36333333333333,
    "iq_topspd_rank_avg": 5.0,
    "iq_runs": 3,
-   "race": "newcastle 20:30"
+   "race": "newcastle 20:30",
+   "spark": [
+    10,
+    9,
+    10,
+    12,
+    11,
+    8
+   ]
   },
   "why because": {
    "RaceIQ_Speed": 14.6,
    "iq_fsp_avg": 96.48666666666668,
    "iq_topspd_rank_avg": 7.0,
    "iq_runs": 3,
-   "race": "newcastle 20:30"
+   "race": "newcastle 20:30",
+   "spark": [
+    8,
+    8,
+    10,
+    9,
+    9,
+    8,
+    8
+   ]
   },
   "mount ruapehu40cd": {
    "RaceIQ_Speed": 7.6,
    "iq_fsp_avg": 96.69333333333333,
    "iq_topspd_rank_avg": 8.666666666666666,
    "iq_runs": 3,
-   "race": "newcastle 20:30"
+   "race": "newcastle 20:30",
+   "spark": [
+    9,
+    10,
+    11,
+    11,
+    11,
+    8
+   ]
   },
   "edmond halley21bf": {
    "RaceIQ_Speed": 40.2,
@@ -1203,7 +2487,15 @@
    "iq_fsp_avg": 96.96,
    "iq_topspd_rank_avg": 5.666666666666667,
    "iq_runs": 3,
-   "race": "newcastle 20:30"
+   "race": "newcastle 20:30",
+   "spark": [
+    6,
+    5,
+    5,
+    7,
+    5,
+    1
+   ]
   },
   "stormy pearl": {
    "RaceIQ_Speed": 26.3,
@@ -1217,7 +2509,15 @@
    "iq_fsp_avg": 100.90666666666665,
    "iq_topspd_rank_avg": 5.0,
    "iq_runs": 3,
-   "race": "newcastle 20:30"
+   "race": "newcastle 20:30",
+   "spark": [
+    12,
+    11,
+    11,
+    9,
+    6,
+    3
+   ]
   },
   "zivas star": {
    "RaceIQ_Speed": 64.2,
@@ -1231,7 +2531,14 @@
    "iq_fsp_avg": 99.13666666666666,
    "iq_topspd_rank_avg": 3.6666666666666665,
    "iq_runs": 3,
-   "race": "newcastle 20:30"
+   "race": "newcastle 20:30",
+   "spark": [
+    9,
+    8,
+    9,
+    8,
+    7
+   ]
   },
   "spear fir": {
    "RaceIQ_Speed": 0.0,
@@ -1245,7 +2552,14 @@
    "iq_fsp_avg": 98.61,
    "iq_topspd_rank_avg": 3.3333333333333335,
    "iq_runs": 3,
-   "race": "newcastle 20:30"
+   "race": "newcastle 20:30",
+   "spark": [
+    6,
+    6,
+    8,
+    2,
+    3
+   ]
   }
  }
 }
