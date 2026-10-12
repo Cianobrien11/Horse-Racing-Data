@@ -104,13 +104,25 @@ def main():
     launch_args = {"headless": not args.headful}
     proxy = os.environ.get("PLAYWRIGHT_PROXY")
     if proxy:
+        proxy = proxy.strip().strip('"').strip("'").strip()
+    if proxy:
+        _masked = re.sub(r"://([^:@/]+):[^@/]+@", r"://\1:***@", proxy)
+        print(f"[proxy] raw received: len={len(proxy)} value={_masked}", flush=True)
+    else:
+        print("[proxy] PLAYWRIGHT_PROXY is empty or unset", flush=True)
+    if proxy:
         # Playwright wants the server WITHOUT inline credentials, and
         # username/password as separate keys. Accept either
         #   scheme://user:pass@host:port   or   scheme://host:port
         # (+ optional PLAYWRIGHT_PROXY_USER / _PASS env overrides).
         from urllib.parse import urlparse
         pu = urlparse(proxy if "://" in proxy else "http://" + proxy)
-        server = f"{pu.scheme or 'http'}://{pu.hostname}" + (f":{pu.port}" if pu.port else "")
+        host = pu.hostname
+        if not host:
+            print(f"[proxy] WARNING: no hostname parsed "
+                  f"(scheme={pu.scheme!r}, netloc={pu.netloc!r}) - check secret format, "
+                  f"expected scheme://host:port", flush=True)
+        server = f"{pu.scheme or 'http'}://{host}" + (f":{pu.port}" if pu.port else "")
         pcfg = {"server": server}
         user = os.environ.get("PLAYWRIGHT_PROXY_USER") or pu.username
         pwd = os.environ.get("PLAYWRIGHT_PROXY_PASS") or pu.password
