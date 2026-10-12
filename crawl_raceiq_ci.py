@@ -104,7 +104,22 @@ def main():
     launch_args = {"headless": not args.headful}
     proxy = os.environ.get("PLAYWRIGHT_PROXY")
     if proxy:
-        launch_args["proxy"] = {"server": proxy}
+        # Playwright wants the server WITHOUT inline credentials, and
+        # username/password as separate keys. Accept either
+        #   scheme://user:pass@host:port   or   scheme://host:port
+        # (+ optional PLAYWRIGHT_PROXY_USER / _PASS env overrides).
+        from urllib.parse import urlparse
+        pu = urlparse(proxy if "://" in proxy else "http://" + proxy)
+        server = f"{pu.scheme or 'http'}://{pu.hostname}" + (f":{pu.port}" if pu.port else "")
+        pcfg = {"server": server}
+        user = os.environ.get("PLAYWRIGHT_PROXY_USER") or pu.username
+        pwd = os.environ.get("PLAYWRIGHT_PROXY_PASS") or pu.password
+        if user:
+            pcfg["username"] = user
+        if pwd:
+            pcfg["password"] = pwd
+        launch_args["proxy"] = pcfg
+        print(f"[proxy] routing via {server} (auth: {'yes' if user else 'no'})", flush=True)
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(**launch_args)
