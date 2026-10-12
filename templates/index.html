@@ -54,6 +54,33 @@
   .bar-wrap { display:flex; align-items:center; gap:8px; justify-content:flex-end; }
   .bar { height:6px; border-radius:3px; background:var(--primary); min-width:2px; }
   .riq-bar { background:var(--gold); }
+  /* Race IQ colour grades */
+  .riq-strong { background:var(--success); }
+  .riq-mid    { background:var(--gold); }
+  .riq-weak   { background:#c9603f; }
+  .riq-score { font-family:var(--mono); font-weight:700; min-width:34px; display:inline-block; text-align:right; }
+  .riq-score.strong { color:var(--success); }
+  .riq-score.mid    { color:var(--gold); }
+  .riq-score.weak   { color:#e08763; }
+  /* Expandable detail row */
+  .horse-row { cursor:pointer; }
+  .horse-row:hover { background:rgba(74,158,255,.06); }
+  .expand-caret { color:var(--text-muted); font-size:10px; margin-right:6px; }
+  .detail-row td { background:rgba(0,0,0,.18); padding:0; border-bottom:1px solid rgba(45,55,68,.5); }
+  .detail-inner { display:none; padding:12px 14px 14px 46px; gap:22px; flex-wrap:wrap; }
+  .detail-inner.open { display:flex; }
+  .metric { display:flex; flex-direction:column; gap:2px; }
+  .metric .mlabel { font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); }
+  .metric .mval { font-family:var(--mono); font-size:15px; font-weight:600; }
+  .finishes { font-family:var(--mono); font-weight:600; letter-spacing:1px; }
+  /* Best of the day banner */
+  .bestbar { display:flex; flex-wrap:wrap; gap:14px; background:linear-gradient(90deg,rgba(63,185,80,.14),rgba(227,179,65,.10));
+             border:1px solid rgba(63,185,80,.35); border-radius:12px; padding:14px 18px; margin-bottom:18px; }
+  .bestbar .blabel { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); width:100%; }
+  .bestpick { display:flex; align-items:baseline; gap:8px; }
+  .bestpick .bn { font-weight:700; font-size:15px; }
+  .bestpick .bmeta { color:var(--text-muted); font-size:12px; }
+  .bestpick .bscore { font-family:var(--mono); font-weight:700; color:var(--success); }
   .edge-up { color:var(--success); font-size:11px; }
   .edge-down { color:var(--text-muted); font-size:11px; }
   .loading { text-align:center; color:var(--text-muted); padding:40px; }
@@ -77,6 +104,8 @@
     <button class="refresh-btn" onclick="loadPredictions()">&#8635; Refresh Predictions</button>
   </div>
 
+  <div id="bestbar"></div>
+
   <div class="race-list" id="raceList">
     <div class="loading">Fetching today's racecards&hellip;</div>
   </div>
@@ -99,31 +128,68 @@ async function loadPredictions() {
   }
 }
 
+// Grade a Race IQ score (0-100, within-race) into strong/mid/weak for colour.
+function riqGrade(v) {
+  if (v == null) return '';
+  if (v >= 66) return 'strong';
+  if (v >= 33) return 'mid';
+  return 'weak';
+}
+
 function render(races) {
   const list = document.getElementById('raceList');
+  const bestEl = document.getElementById('bestbar');
   list.innerHTML = '';
-  races.forEach((race, idx) => {
-    // Race IQ-only view: rank by measured Race IQ speed (0-100, within race).
-    // Runners with no Race IQ data sort last and show a dash.
+  bestEl.innerHTML = '';
+  let shown = 0;
+  const bestByMeeting = {};   // course -> {name, score, time, fsp}
+
+  races.forEach((race) => {
     const ranked = race.runners.slice().sort(
       (a, b) => ((b.raceiq_speed ?? -1) - (a.raceiq_speed ?? -1)));
     const hasAny = ranked.some(r => r.raceiq_speed != null && Math.abs(r.raceiq_speed - 50) > 1e-9);
+    if (!hasAny) return;        // hide races with no up-to-date Race IQ
+
+    // track best pick per meeting (course) for the summary banner
+    const top = ranked[0];
+    if (top && top.raceiq_speed != null) {
+      const c = race.course;
+      if (!bestByMeeting[c] || top.raceiq_speed > bestByMeeting[c].score ||
+          (top.raceiq_speed === bestByMeeting[c].score && (top.iq_fsp_avg||0) > (bestByMeeting[c].fsp||0))) {
+        bestByMeeting[c] = {name: top.name, score: top.raceiq_speed, time: race.time, fsp: top.iq_fsp_avg};
+      }
+    }
+
+    const rid = 'r' + Math.random().toString(36).slice(2, 8);
     const rows = ranked.map((r, i) => {
       const riq = (r.raceiq_speed != null) ? r.raceiq_speed : null;
-      const riqW = (riq != null) ? Math.round((riq / 100) * 160) : 0;
+      const g = riqGrade(riq);
+      const riqW = (riq != null) ? Math.round((riq / 100) * 150) : 0;
       const riqCell = (riq != null)
-        ? `<div class="bar-wrap"><span class="prob-cell">${riq}</span><div class="bar riq-bar" style="width:${riqW}px"></div></div>`
+        ? `<div class="bar-wrap"><span class="riq-score ${g}">${riq}</span><div class="bar riq-${g}" style="width:${riqW}px"></div></div>`
         : '<span class="edge-down">no data</span>';
-      return `<tr>
-        <td class="rank ${i===0 && riq!=null ? 'top':''}">${i+1}</td>
-        <td class="horse">${r.name}</td>
+      const fsp = (r.iq_fsp_avg != null) ? r.iq_fsp_avg + '%' : '&mdash;';
+      const tsr = (r.iq_topspd_rank_avg != null) ? r.iq_topspd_rank_avg : '&mdash;';
+      const runs = (r.iq_runs != null) ? r.iq_runs : '&mdash;';
+      const did = rid + '_' + i;
+      const detail = `<div class="detail-inner" id="${did}">
+          <div class="metric"><span class="mlabel">Finishing Speed % (avg)</span><span class="mval">${fsp}</span></div>
+          <div class="metric"><span class="mlabel">Top Speed rank (avg)</span><span class="mval">${tsr}</span></div>
+          <div class="metric"><span class="mlabel">Runs analysed</span><span class="mval">${runs}</span></div>
+        </div>`;
+      return `<tr class="horse-row" onclick="document.getElementById('${did}').classList.toggle('open'); this.querySelector('.expand-caret').innerHTML=document.getElementById('${did}').classList.contains('open')?'&#9650;':'&#9660;';">
+        <td class="rank ${i===0 ? 'top':''}">${i+1}</td>
+        <td class="horse"><span class="expand-caret">&#9660;</span>${r.name}</td>
         <td class="people">${r.jockey}<br>${r.trainer}</td>
         <td class="num">${riqCell}</td>
-      </tr>`;
+      </tr>
+      <tr class="detail-row"><td colspan="4">${detail}</td></tr>`;
     }).join('');
 
     const div = document.createElement('div');
     div.className = 'race';
+    const openClass = shown === 0 ? 'open' : '';
+    const toggle = shown === 0 ? '&#9650; Hide' : '&#9660; Show';
     div.innerHTML = `
       <div class="race-head" onclick="const b=this.nextElementSibling; b.classList.toggle('open'); const t=this.querySelector('.race-toggle'); t.innerHTML = b.classList.contains('open')?'&#9650; Hide':'&#9660; Show';">
         <div class="race-title">
@@ -131,9 +197,9 @@ function render(races) {
           <span class="race-course">${race.course}</span>
           <span class="race-meta">${race.distance} &bull; ${race.going} &bull; ${race.field_size} runners</span>
         </div>
-        <span class="race-toggle">${idx===0?'&#9650; Hide':'&#9660; Show'}</span>
+        <span class="race-toggle">${toggle}</span>
       </div>
-      <div class="runners ${idx===0?'open':''}">
+      <div class="runners ${openClass}">
         <table>
           <thead><tr>
             <th></th><th>Horse</th><th>Jockey / Trainer</th>
@@ -143,7 +209,27 @@ function render(races) {
         </table>
       </div>`;
     list.appendChild(div);
+    shown++;
   });
+
+  if (shown === 0) {
+    list.innerHTML = '<div class="loading">No races with up-to-date Race IQ data right now. '
+      + 'Race IQ covers all-weather &amp; sensor-equipped tracks; today\'s cache may still be building.</div>';
+    return;
+  }
+
+  // Best-of-the-day banner (strongest Race IQ pick per meeting)
+  const picks = Object.entries(bestByMeeting)
+    .sort((a, b) => b[1].score - a[1].score)
+    .map(([course, p]) => `<div class="bestpick">
+        <span class="bn">${p.name}</span>
+        <span class="bmeta">${course} ${p.time}</span>
+        <span class="bscore">${p.score}</span>
+      </div>`).join('');
+  if (picks) {
+    bestEl.className = 'bestbar';
+    bestEl.innerHTML = '<span class="blabel">&#11088; Top Race IQ pick per meeting</span>' + picks;
+  }
 }
 
 loadPredictions();

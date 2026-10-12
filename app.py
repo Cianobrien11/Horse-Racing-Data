@@ -23,6 +23,7 @@ port immediately.
 """
 
 import os
+import re
 import threading
 import numpy as np
 import pandas as pd
@@ -71,8 +72,12 @@ def _decorate(race_id, group):
     runners = []
     for _, row in group.iterrows():
         name = _val(row, "horse", "name")
+        # Clean a trailing days/flags token that can leak from the racecard
+        # anchor text, e.g. "Fram Castle (IRE)30CD" -> "Fram Castle (IRE)".
+        disp_name = str(name) if name is not None else f"{_rng.choice(PREFIX)} {_rng.choice(SUFFIX)}"
+        disp_name = re.sub(r"(?<=[a-z\)])\d+[A-Z]{0,3}$", "", disp_name).strip()
         runners.append(dict(
-            name=str(name) if name is not None else f"{_rng.choice(PREFIX)} {_rng.choice(SUFFIX)}",
+            name=disp_name,
             jockey=str(_val(row, "jockey", default=_rng.choice(JOCKEYS))),
             trainer=str(_val(row, "trainer", default=_rng.choice(TRAINERS))),
             odds=round(float(row["odds"]), 2) if pd.notna(row.get("odds")) else None,
@@ -83,6 +88,9 @@ def _decorate(race_id, group):
             raceiq_speed=(round(float(row["RaceIQ_Speed"]), 1)
                           if pd.notna(row.get("RaceIQ_Speed"))
                           else (round(float(row["raceiq_speed"]), 1) if pd.notna(row.get("raceiq_speed")) else None)),
+            iq_fsp_avg=round(float(row["iq_fsp_avg"]), 1) if pd.notna(row.get("iq_fsp_avg")) else None,
+            iq_topspd_rank_avg=round(float(row["iq_topspd_rank_avg"]), 1) if pd.notna(row.get("iq_topspd_rank_avg")) else None,
+            iq_runs=int(row["iq_runs"]) if pd.notna(row.get("iq_runs")) else None,
         ))
     # race_id may be a string (real API, e.g. 'rac_32297905458') or int (synthetic).
     try:

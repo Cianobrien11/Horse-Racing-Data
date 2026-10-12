@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-12T12:52:42",
+ "generated": "2026-10-12T13:50:53",
  "date": "2026-10-12",
  "distance_profiles": {
   "kempton-park 16:12": "mile",
@@ -11,7 +11,15 @@
   "kempton-park 19:15": "staying",
   "kempton-park 19:45": "staying",
   "kempton-park 20:15": "sprint",
-  "newcastle 16:28": "staying"
+  "newcastle 16:28": "staying",
+  "newcastle 17:00": "mile",
+  "newcastle 17:30": "sprint",
+  "newcastle 18:00": "sprint",
+  "newcastle 18:30": "sprint",
+  "newcastle 19:00": "sprint",
+  "newcastle 19:30": "mile",
+  "newcastle 20:00": "mile",
+  "newcastle 20:30": "sprint"
  },
  "horses": {
   "showcasing glory": {
@@ -594,6 +602,650 @@
    "iq_topspd_rank_avg": 4.0,
    "iq_runs": 1,
    "race": "newcastle 16:28"
+  },
+  "maria da silva28cd": {
+   "RaceIQ_Speed": 37.1,
+   "iq_fsp_avg": 100.72666666666667,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "newcastle 17:00"
+  },
+  "espanita11dbf": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 106.04,
+   "iq_topspd_rank_avg": 2.3333333333333335,
+   "iq_runs": 3,
+   "race": "newcastle 17:00"
+  },
+  "goomah": {
+   "RaceIQ_Speed": 9.6,
+   "iq_fsp_avg": 97.36000000000001,
+   "iq_topspd_rank_avg": 10.0,
+   "iq_runs": 3,
+   "race": "newcastle 17:00"
+  },
+  "second fiddle25cd": {
+   "RaceIQ_Speed": 28.7,
+   "iq_fsp_avg": 97.00999999999999,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3,
+   "race": "newcastle 17:00"
+  },
+  "sailors return": {
+   "RaceIQ_Speed": 88.3,
+   "iq_fsp_avg": 106.41666666666667,
+   "iq_topspd_rank_avg": 2.0,
+   "iq_runs": 3,
+   "race": "newcastle 17:00"
+  },
+  "silky lass 42cd": {
+   "RaceIQ_Speed": 30.6,
+   "iq_fsp_avg": 102.24333333333334,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 3,
+   "race": "newcastle 17:00"
+  },
+  "amber hamur": {
+   "RaceIQ_Speed": 50.7,
+   "iq_fsp_avg": 99.56333333333333,
+   "iq_topspd_rank_avg": 2.3333333333333335,
+   "iq_runs": 3,
+   "race": "newcastle 17:00"
+  },
+  "leelawadee": {
+   "RaceIQ_Speed": 35.3,
+   "iq_fsp_avg": 95.25666666666666,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3,
+   "race": "newcastle 17:00"
+  },
+  "bay dream believer": {
+   "RaceIQ_Speed": 50.6,
+   "iq_fsp_avg": 105.33333333333333,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 17:00"
+  },
+  "carmel valley": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 93.99666666666667,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 17:00"
+  },
+  "sassy glory9cd": {
+   "RaceIQ_Speed": 62.2,
+   "iq_fsp_avg": 99.70666666666666,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "newcastle 17:00"
+  },
+  "great balls ofire": {
+   "RaceIQ_Speed": 87.1,
+   "iq_fsp_avg": 99.115,
+   "iq_topspd_rank_avg": 3.0,
+   "iq_runs": 2,
+   "race": "newcastle 17:30"
+  },
+  "benbecula33bf": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 100.33,
+   "iq_topspd_rank_avg": 2.0,
+   "iq_runs": 2,
+   "race": "newcastle 17:30"
+  },
+  "jaydees dream": {
+   "RaceIQ_Speed": 70.0,
+   "iq_fsp_avg": 101.86500000000001,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 2,
+   "race": "newcastle 17:30"
+  },
+  "lord bishop": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 93.16999999999999,
+   "iq_topspd_rank_avg": 12.5,
+   "iq_runs": 2,
+   "race": "newcastle 17:30"
+  },
+  "moofeed": {
+   "RaceIQ_Speed": 58.8,
+   "iq_fsp_avg": 101.35,
+   "iq_topspd_rank_avg": 8.0,
+   "iq_runs": 1,
+   "race": "newcastle 17:30"
+  },
+  "powerful force": {
+   "RaceIQ_Speed": 59.8,
+   "iq_fsp_avg": 97.73,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 1,
+   "race": "newcastle 17:30"
+  },
+  "val de grey": {
+   "RaceIQ_Speed": 75.8,
+   "iq_fsp_avg": 103.66,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 1,
+   "race": "newcastle 17:30"
+  },
+  "veloxian": {
+   "RaceIQ_Speed": 1.8,
+   "iq_fsp_avg": 99.045,
+   "iq_topspd_rank_avg": 10.5,
+   "iq_runs": 2,
+   "race": "newcastle 17:30"
+  },
+  "perfect gal": {
+   "RaceIQ_Speed": 62.3,
+   "iq_fsp_avg": 97.13,
+   "iq_topspd_rank_avg": 3.5,
+   "iq_runs": 2,
+   "race": "newcastle 17:30"
+  },
+  "siouxperb": {
+   "RaceIQ_Speed": 66.6,
+   "iq_fsp_avg": 95.8,
+   "iq_topspd_rank_avg": 5.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 18:00"
+  },
+  "innichen ity": {
+   "RaceIQ_Speed": 40.0,
+   "iq_fsp_avg": 95.92,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 18:00"
+  },
+  "starburster": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 103.99,
+   "iq_topspd_rank_avg": 3.0,
+   "iq_runs": 2,
+   "race": "newcastle 18:00"
+  },
+  "minzelle4bf": {
+   "RaceIQ_Speed": 81.4,
+   "iq_fsp_avg": 99.03,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "newcastle 18:00"
+  },
+  "blazing inferno": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 100.66,
+   "iq_topspd_rank_avg": 10.5,
+   "iq_runs": 2,
+   "race": "newcastle 18:00"
+  },
+  "gladys pugh": {
+   "RaceIQ_Speed": 53.4,
+   "iq_fsp_avg": 94.57000000000001,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 18:00"
+  },
+  "treasurer": {
+   "RaceIQ_Speed": 62.9,
+   "iq_fsp_avg": 98.32666666666667,
+   "iq_topspd_rank_avg": 4.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 18:00"
+  },
+  "mae amor": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 95.75333333333333,
+   "iq_topspd_rank_avg": 2.6666666666666665,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "juan les pins 16cd": {
+   "RaceIQ_Speed": 26.1,
+   "iq_fsp_avg": 98.73666666666666,
+   "iq_topspd_rank_avg": 9.0,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "kinnalargy": {
+   "RaceIQ_Speed": 5.9,
+   "iq_fsp_avg": 94.53333333333335,
+   "iq_topspd_rank_avg": 9.666666666666666,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "ormolulu": {
+   "RaceIQ_Speed": 50.8,
+   "iq_fsp_avg": 104.77666666666666,
+   "iq_topspd_rank_avg": 5.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "wreck it ryley": {
+   "RaceIQ_Speed": 27.4,
+   "iq_fsp_avg": 93.18333333333334,
+   "iq_topspd_rank_avg": 6.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "utmost respect": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 96.58,
+   "iq_topspd_rank_avg": 9.666666666666666,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "mondammej 57cd": {
+   "RaceIQ_Speed": 93.0,
+   "iq_fsp_avg": 102.19,
+   "iq_topspd_rank_avg": 5.5,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "secret guest 41cd": {
+   "RaceIQ_Speed": 38.5,
+   "iq_fsp_avg": 98.73333333333333,
+   "iq_topspd_rank_avg": 6.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "harb 21cd": {
+   "RaceIQ_Speed": 54.3,
+   "iq_fsp_avg": 98.00999999999999,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "havanagreattime": {
+   "RaceIQ_Speed": 16.5,
+   "iq_fsp_avg": 96.29333333333334,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "brazen idol": {
+   "RaceIQ_Speed": 35.6,
+   "iq_fsp_avg": 97.56,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "taygar": {
+   "RaceIQ_Speed": 16.1,
+   "iq_fsp_avg": 98.85666666666667,
+   "iq_topspd_rank_avg": 9.0,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "pit boss 12cd": {
+   "RaceIQ_Speed": 25.5,
+   "iq_fsp_avg": 95.94333333333333,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 18:30"
+  },
+  "kats bob 9cd": {
+   "RaceIQ_Speed": 20.5,
+   "iq_fsp_avg": 100.07333333333334,
+   "iq_topspd_rank_avg": 8.666666666666666,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "logi bear": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 101.35333333333334,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "acclaimed freedom": {
+   "RaceIQ_Speed": 76.6,
+   "iq_fsp_avg": 101.88666666666667,
+   "iq_topspd_rank_avg": 4.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "yorkshire glory27cd": {
+   "RaceIQ_Speed": 76.3,
+   "iq_fsp_avg": 96.25,
+   "iq_topspd_rank_avg": 4.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "emperor caradoc": {
+   "RaceIQ_Speed": 25.5,
+   "iq_fsp_avg": 99.56,
+   "iq_topspd_rank_avg": 9.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "fizzy cristal 55cd": {
+   "RaceIQ_Speed": 63.8,
+   "iq_fsp_avg": 99.69,
+   "iq_topspd_rank_avg": 4.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "the green man100cd": {
+   "RaceIQ_Speed": 34.2,
+   "iq_fsp_avg": 100.21333333333332,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "roaring ralph": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 96.37333333333333,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "great": {
+   "RaceIQ_Speed": 47.3,
+   "iq_fsp_avg": 96.17999999999999,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "supreme lillia": {
+   "RaceIQ_Speed": 93.3,
+   "iq_fsp_avg": 107.16000000000001,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "bellagio man10cd": {
+   "RaceIQ_Speed": 87.7,
+   "iq_fsp_avg": 101.795,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "goyard2dbf": {
+   "RaceIQ_Speed": 77.6,
+   "iq_fsp_avg": 98.75,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:00"
+  },
+  "rua mor": {
+   "RaceIQ_Speed": 68.4,
+   "iq_fsp_avg": 103.99333333333334,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "ey up hes a star 37cd": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 102.67,
+   "iq_topspd_rank_avg": 1.6666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "turtle reef": {
+   "RaceIQ_Speed": 49.1,
+   "iq_fsp_avg": 97.06666666666668,
+   "iq_topspd_rank_avg": 7.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "imola": {
+   "RaceIQ_Speed": 36.0,
+   "iq_fsp_avg": 104.39,
+   "iq_topspd_rank_avg": 11.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "amarachi": {
+   "RaceIQ_Speed": 65.1,
+   "iq_fsp_avg": 102.94333333333334,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "showtown": {
+   "RaceIQ_Speed": 71.8,
+   "iq_fsp_avg": 99.14333333333333,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "boubyan13cd": {
+   "RaceIQ_Speed": 56.3,
+   "iq_fsp_avg": 98.38,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "eves boy": {
+   "RaceIQ_Speed": 55.4,
+   "iq_fsp_avg": 99.80333333333333,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "cusack 17cd": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 96.27333333333333,
+   "iq_topspd_rank_avg": 9.333333333333334,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "alkumatic jo jo11bf": {
+   "RaceIQ_Speed": 89.9,
+   "iq_fsp_avg": 106.42666666666668,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "sogniamo": {
+   "RaceIQ_Speed": 37.6,
+   "iq_fsp_avg": 97.08666666666666,
+   "iq_topspd_rank_avg": 6.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "whiskey pete11cd": {
+   "RaceIQ_Speed": 29.8,
+   "iq_fsp_avg": 98.78666666666668,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "ice show": {
+   "RaceIQ_Speed": 44.4,
+   "iq_fsp_avg": 101.73,
+   "iq_topspd_rank_avg": 10.0,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "rugby union17cbf": {
+   "RaceIQ_Speed": 71.2,
+   "iq_fsp_avg": 104.33999999999999,
+   "iq_topspd_rank_avg": 5.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 19:30"
+  },
+  "havana rum": {
+   "RaceIQ_Speed": 46.3,
+   "iq_fsp_avg": 96.98,
+   "iq_topspd_rank_avg": 6.5,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "flowstate17cd": {
+   "RaceIQ_Speed": 47.7,
+   "iq_fsp_avg": 100.73666666666668,
+   "iq_topspd_rank_avg": 8.666666666666666,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "belgrave": {
+   "RaceIQ_Speed": 72.9,
+   "iq_fsp_avg": 97.08333333333333,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "abduction13cd": {
+   "RaceIQ_Speed": 88.0,
+   "iq_fsp_avg": 97.37333333333333,
+   "iq_topspd_rank_avg": 2.3333333333333335,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "regalian 44cd": {
+   "RaceIQ_Speed": 66.0,
+   "iq_fsp_avg": 98.87666666666667,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "atmosphere": {
+   "RaceIQ_Speed": 17.8,
+   "iq_fsp_avg": 93.46666666666665,
+   "iq_topspd_rank_avg": 5.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "black storm": {
+   "RaceIQ_Speed": 38.8,
+   "iq_fsp_avg": 95.49666666666667,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "criminal shore": {
+   "RaceIQ_Speed": 67.1,
+   "iq_fsp_avg": 100.80666666666666,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "intrusively": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 100.65333333333332,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "not me": {
+   "RaceIQ_Speed": 75.3,
+   "iq_fsp_avg": 98.75,
+   "iq_topspd_rank_avg": 6.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "runninsonofagun": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 95.03000000000002,
+   "iq_topspd_rank_avg": 8.333333333333334,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "spartan fighter 10cd": {
+   "RaceIQ_Speed": 2.5,
+   "iq_fsp_avg": 97.12,
+   "iq_topspd_rank_avg": 8.333333333333334,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "honved": {
+   "RaceIQ_Speed": 56.9,
+   "iq_fsp_avg": 96.96333333333332,
+   "iq_topspd_rank_avg": 5.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 20:00"
+  },
+  "macedonian": {
+   "RaceIQ_Speed": 19.5,
+   "iq_fsp_avg": 97.54333333333334,
+   "iq_topspd_rank_avg": 8.0,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "piperstown": {
+   "RaceIQ_Speed": 88.4,
+   "iq_fsp_avg": 99.69,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "woolridge": {
+   "RaceIQ_Speed": 52.5,
+   "iq_fsp_avg": 100.36333333333333,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "why because": {
+   "RaceIQ_Speed": 14.6,
+   "iq_fsp_avg": 96.48666666666668,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "mount ruapehu40cd": {
+   "RaceIQ_Speed": 7.6,
+   "iq_fsp_avg": 96.69333333333333,
+   "iq_topspd_rank_avg": 8.666666666666666,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "edmond halley21bf": {
+   "RaceIQ_Speed": 40.2,
+   "iq_fsp_avg": 96.96999999999998,
+   "iq_topspd_rank_avg": 5.333333333333333,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "reenies dream 17cd": {
+   "RaceIQ_Speed": 37.3,
+   "iq_fsp_avg": 96.96,
+   "iq_topspd_rank_avg": 5.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "stormy pearl": {
+   "RaceIQ_Speed": 26.3,
+   "iq_fsp_avg": 96.05333333333333,
+   "iq_topspd_rank_avg": 6.666666666666667,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "yaahobby17cd": {
+   "RaceIQ_Speed": 71.7,
+   "iq_fsp_avg": 100.90666666666665,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "zivas star": {
+   "RaceIQ_Speed": 64.2,
+   "iq_fsp_avg": 97.52333333333333,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "korroor23cd": {
+   "RaceIQ_Speed": 61.8,
+   "iq_fsp_avg": 99.13666666666666,
+   "iq_topspd_rank_avg": 3.6666666666666665,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "spear fir": {
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 96.76666666666667,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
+  },
+  "phoenix beach10cdbf": {
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 98.61,
+   "iq_topspd_rank_avg": 3.3333333333333335,
+   "iq_runs": 3,
+   "race": "newcastle 20:30"
   }
  }
 }
