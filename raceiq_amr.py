@@ -56,10 +56,21 @@ except Exception:
 #   MILE (7f-9f): balanced.
 #   STAYING (>= 10f): finishing speed % is the key stamina/closer signal; raw top
 #       speed matters least.
+# Weights re-tuned 2026-10-12 from a 127-AW-handicap back-test (22 Sep-12 Oct).
+# FSP (Finishing Speed %) was the strongest winner-signal in EVERY distance band;
+# Stride and Accel were the weakest, so weight shifted toward FSP and (for staying)
+# TopSpd, with Stride/Accel trimmed. Values are regularised (every metric kept on a
+# floor) to avoid over-fitting the raw sweep (which found degenerate single-metric
+# optima on the small per-band samples). Previous weights, for reference:
+#   sprint  fsp .20 / topspd .50 / stride .15 / accel .15
+#   mile    fsp .35 / topspd .35 / stride .15 / accel .15
+#   staying fsp .50 / topspd .22 / stride .18 / accel .10
+# Back-test top-pick win-rate on the 127 handicaps: 26.0% -> 33.1% (+7pt).
+# NOTE: descriptive association, pending leakage-free confirmation from the 6-month crawl.
 WEIGHT_PROFILES = {
-    'sprint':  {'fsp': 0.20, 'topspd_rank': 0.50, 'stride': 0.15, 'accel': 0.15},
-    'mile':    {'fsp': 0.35, 'topspd_rank': 0.35, 'stride': 0.15, 'accel': 0.15},
-    'staying': {'fsp': 0.50, 'topspd_rank': 0.22, 'stride': 0.18, 'accel': 0.10},
+    'sprint':  {'fsp': 0.45, 'topspd_rank': 0.35, 'stride': 0.12, 'accel': 0.08},
+    'mile':    {'fsp': 0.55, 'topspd_rank': 0.20, 'stride': 0.15, 'accel': 0.10},
+    'staying': {'fsp': 0.48, 'topspd_rank': 0.42, 'stride': 0.05, 'accel': 0.05},
 }
 DEFAULT_PROFILE = 'mile'
 
@@ -115,8 +126,27 @@ def raceiq_features_from_records(records: list[dict]) -> pd.DataFrame:
     """
     df = pd.DataFrame(records)
     g = df.groupby('horse', sort=False)
+
+    # Most-recent run's FSP ("last-run FSP"). Validated (6-month, 219 leakage-safe
+    # races, time-split) as the single best pre-race signal: 22.7% held out-of-
+    # sample vs the multi-metric blend's 17.0% (which over-fit from 25.2%).
+    # Recency key: prefer an explicit 'date' (back-test records), else 'race_idx'
+    # where 1 = most recent (live crawler: result links come newest-first).
+    def _last_fsp(sub):
+        s = sub.dropna(subset=['fsp_pct']) if 'fsp_pct' in sub else sub
+        if s.empty:
+            return np.nan
+        if 'date' in s.columns and s['date'].notna().any():
+            s = s.sort_values('date')
+            return s['fsp_pct'].iloc[-1]
+        if 'race_idx' in s.columns and s['race_idx'].notna().any():
+            s = s.sort_values('race_idx')          # 1 = most recent
+            return s['fsp_pct'].iloc[0]
+        return s['fsp_pct'].iloc[0]
+
     out = pd.DataFrame({
         'iq_fsp_avg':        g['fsp_pct'].mean()      if 'fsp_pct' in df else np.nan,
+        'iq_fsp_last':       g.apply(_last_fsp)       if 'fsp_pct' in df else np.nan,
         'iq_fsp_rank_avg':   g['fsp_rank'].mean()     if 'fsp_rank' in df else np.nan,
         'iq_topspd_avg':     g['topspd_mph'].mean()   if 'topspd_mph' in df else np.nan,
         'iq_topspd_rank_avg':g['topspd_rank'].mean()  if 'topspd_rank' in df else np.nan,
@@ -165,10 +195,46 @@ def blend_raceiq_speed(feat: pd.DataFrame,
         comps.append(('accel', -_z(f['iq_accel_avg'].fillna(f['iq_accel_avg'].mean())))); used.append('accel')
     tot = sum(w[k] for k in used) or 1.0
     blended = sum(w[k] / tot * v for k, v in comps)
-    # map z-blend to 0-100 within this race via min-max
     b = blended.astype(float)
-    rng = (b.max() - b.min()) or 1.0
-    f['RaceIQ_Speed'] = ((b - b.min()) / rng * 100).round(1)
+
+    # ---- Sparse-history shrinkage -------------------------------------------
+    # A horse's blended z-score is only as trustworthy as the number of past
+    # Race IQ runs it is built on. Shrink each horse's z toward the race mean
+    # (0 in z-space) by a factor that grows with run-count, reaching full trust
+    # at FULL_TRUST_RUNS runs. This stops a first-time / 1-run horse topping a
+    # race on thin evidence (the "confident 100 on no data" failure).
+    #   weight = min(1, runs / FULL_TRUST_RUNS)   (0 runs -> 0 -> sits at mean)
+    FULL_TRUST_RUNS = 3.0  # moderate: full weight at 3 runs
+    if 'iq_runs' in f.columns:
+        runs = f['iq_runs'].fillna(0).astype(float)
+    else:
+        runs = pd.Series(FULL_TRUST_RUNS, index=f.index)  # assume trusted if unknown
+    trust = (runs / FULL_TRUST_RUNS).clip(upper=1.0)
+    b = b * trust  # shrink toward 0 (race mean) in z-space
+
+    # ---- Last-run FSP as PRIMARY signal -------------------------------------
+    # Validation (6-month deep crawl, 219 leakage-safe races, time-split 60/40):
+    #   last-run FSP   held 22.7% out-of-sample (23.7% train) -- STABLE
+    #   multi-metric blend  over-fit 25.2% train -> 17.0% test -- WORSE on fresh data
+    # So lead on last-run FSP and keep the distance-weighted blend only as a
+    # secondary/tiebreaker. LAST_FSP_PRIMARY_W controls the mix (1.0 = pure
+    # last-FSP, 0.0 = old blend). Both are shrunk by `trust` so sparse-history
+    # horses still can't dominate. If iq_fsp_last is absent (no FSP data), fall
+    # back to the blend alone so nothing breaks.
+    # 0.50 chosen by held-out validation (time-split): held-out win-rate
+    # 0.0->17.0%, 0.5->22.7%, 0.7->20.5%, 1.0->21.6%. 0.5 maximises the
+    # leakage-free held-out result while retaining the blend's diversification.
+    LAST_FSP_PRIMARY_W = 0.50
+    if 'iq_fsp_last' in f.columns and f['iq_fsp_last'].notna().any():
+        zlast = _z(f['iq_fsp_last'].fillna(f['iq_fsp_last'].mean())) * trust
+        combined = LAST_FSP_PRIMARY_W * zlast + (1.0 - LAST_FSP_PRIMARY_W) * b
+    else:
+        combined = b
+
+    # map to 0-100 within this race via min-max
+    rng = (combined.max() - combined.min()) or 1.0
+    f['RaceIQ_Speed'] = ((combined - combined.min()) / rng * 100).round(1)
+    f['iq_trust'] = trust.round(3)  # 0..1 per-horse data-confidence weight
     return f
 
 

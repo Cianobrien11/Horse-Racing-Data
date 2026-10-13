@@ -281,7 +281,11 @@ def _load_raceiq_cache(path=None):
         with open(p, encoding="utf-8") as fh:
             data = json.load(fh)
         horses = data.get("horses", {})
-        return horses, f"{len(horses)} horses (built {data.get('generated','?')})"
+        # stash race_confidence on the returned dict via a sentinel key the
+        # caller pops (keeps the simple (horses, reason) contract intact).
+        horses = dict(horses)
+        horses["__race_confidence__"] = data.get("race_confidence", {})
+        return horses, f"{len(horses)-1} horses (built {data.get('generated','?')})"
     except Exception as e:                                   # noqa: BLE001
         return {}, f"cache read error: {type(e).__name__}"
 
@@ -294,12 +298,15 @@ def attach_raceiq(df, path=None):
     never a hard gap. Sets df.attrs['raceiq'] to a short status string.
     """
     horses, reason = _load_raceiq_cache(path)
+    race_conf = {}
+    if horses:
+        race_conf = horses.pop("__race_confidence__", {}) or {}
     df = df.copy()
     cols = ["RaceIQ_Speed", "iq_fsp_avg", "iq_fsp_rank_avg",
             "iq_topspd_avg", "iq_topspd_rank_avg",
             "iq_stride_avg", "iq_stride_rank_avg",
             "iq_accel_avg", "iq_accel_rank_avg",
-            "iq_runs", "finishes", "spark"]
+            "iq_runs", "iq_trust", "finishes", "spark"]
     for c in cols:
         if c not in df.columns:
             df[c] = None if c in ("spark", "finishes") else np.nan
@@ -317,6 +324,73 @@ def attach_raceiq(df, path=None):
                         else:
                             df.at[i, c] = rec[c]
                 matched += 1
+    # ---- Per-race coverage / confidence overlay -----------------------------
+    # race_conf keys look like "kempton-park 16:12" (slug + off-time). Match a
+    # row by its off-time (HH:MM) first, then confirm the course loosely by
+    # comparing alpha chars, so "Kempton (AW)" matches "kempton-park".
+    for c in ("iq_coverage", "iq_confidence"):
+        if c not in df.columns:
+            df[c] = None
+    if race_conf and {"course", "time"}.issubset(df.columns):
+        def _alpha(s):
+            return re.sub(r"[^a-z]", "", str(s or "").lower())
+        # index race_conf by HH:MM -> list of (slug, info)
+        by_time = {}
+        for key, info in race_conf.items():
+            parts = key.rsplit(" ", 1)
+            if len(parts) == 2:
+                by_time.setdefault(parts[1], []).append((parts[0], info))
+        for i in df.index:
+            t = str(df.at[i, "time"] or "").strip()[:5]
+            cands = by_time.get(t, [])
+            info = None
+            if len(cands) == 1:
+                info = cands[0][1]
+            elif cands:
+                rc = _alpha(df.at[i, "course"])
+                for slug, cinfo in cands:
+                    sa = _alpha(slug)
+                    if rc and (rc in sa or sa in rc or rc[:5] == sa[:5]):
+                        info = cinfo; break
+            if info:
+                df.at[i, "iq_coverage"] = info.get("coverage")
+                df.at[i, "iq_confidence"] = info.get("confidence")
+
+    # ---- Track-bias confidence downgrade (data-driven) ----------------------
+    # Back-test (127 AW handicaps, 22 Sep-12 Oct 2026): the model's top pick won
+    # 0% of Newcastle SPRINTS (0/8) and 9% of Newcastle MILES (1/11), vs 23-41%
+    # at the other AW tracks and 20% for Newcastle STAYERS. Newcastle's straight
+    # course (sprints/miles) carries a draw/pace bias the speed-only Race IQ
+    # figures don't capture, so DOWNGRADE confidence to 'low' there. This only
+    # ever lowers confidence; it never raises it. Removed once a draw-aware
+    # adjustment is added (needs per-horse draw data from raceiq_fields.py).
+    if "iq_confidence" not in df.columns:
+        df["iq_confidence"] = None
+    if "iq_confidence_reason" not in df.columns:
+        df["iq_confidence_reason"] = None
+    if {"course", "distance"}.issubset(df.columns):
+        def _furlongs(dist):
+            if not dist:
+                return None
+            f = 0.0
+            for pat, mult in ((r"(\d+)\s*m\b", 8.0), (r"(\d+)\s*f\b", 1.0),
+                              (r"(\d+)\s*y\b", 1 / 220.0)):
+                mm = re.search(pat, str(dist))
+                if mm:
+                    f += float(mm.group(1)) * mult
+            return f or None
+        for i in df.index:
+            course = str(df.at[i, "course"] or "").lower()
+            if "newcastle" not in course:
+                continue
+            fl = _furlongs(df.at[i, "distance"])
+            if fl is not None and fl < 10:   # sprint (<=6.5f) or mile (<10f)
+                df.at[i, "iq_confidence"] = "low"
+                df.at[i, "iq_confidence_reason"] = (
+                    "Newcastle straight-course sprint/mile — Race IQ figures "
+                    "under-predict here (back-test: top pick won 0-9%); likely "
+                    "draw/pace bias not captured by speed metrics.")
+
     # neutral default so downstream Speed bucket always has a value
     df["RaceIQ_Speed"] = df["RaceIQ_Speed"].fillna(50.0)
     df.attrs["raceiq"] = (f"{matched} matched / {reason}" if horses

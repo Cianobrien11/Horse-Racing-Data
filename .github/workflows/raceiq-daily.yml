@@ -67,16 +67,29 @@ jobs:
         run: |
           python crawl_raceiq_ci.py --out raceiq_cache.json
 
-      - name: Commit cache if it changed
+      - name: Freeze prospective predictions (pre-race, immutable)
+        if: steps.tzgate.outputs.run_it == 'true'
+        run: |
+          python prospective_backtest.py --freeze --cache raceiq_cache.json
+
+      - name: Log Race IQ picks and resolve past results
+        if: steps.tzgate.outputs.run_it == 'true'
+        env:
+          PLAYWRIGHT_PROXY: ${{ secrets.PLAYWRIGHT_PROXY }}
+        run: |
+          python log_and_resolve_results.py
+          python prospective_settle.py
+
+      - name: Commit cache + results log if changed
         if: steps.tzgate.outputs.run_it == 'true'
         run: |
           git config user.name  "raceiq-bot"
           git config user.email "raceiq-bot@users.noreply.github.com"
-          if git diff --quiet -- raceiq_cache.json; then
-            echo "No change in raceiq_cache.json — nothing to commit."
+          git add -A raceiq_cache.json raceiq_results_log.jsonl predictions prospective_race_log.jsonl 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
           else
-            git add raceiq_cache.json
-            git commit -m "Daily Race IQ cache $(date -u +%Y-%m-%d)"
+            git commit -m "Daily Race IQ cache + results + prospective freeze $(date -u +%Y-%m-%d)"
             git push
-            echo "Committed and pushed updated cache."
+            echo "Committed and pushed cache + results + prospective predictions."
           fi

@@ -41,6 +41,12 @@
   .race-time { font-family:var(--mono); font-size:18px; font-weight:700; color:var(--primary); }
   .race-course { font-size:16px; font-weight:600; }
   .race-meta { color:var(--text-muted); font-size:13px; }
+.conf-badge { display:inline-block; margin-left:8px; padding:2px 8px; border-radius:10px;
+  font-size:11px; font-weight:600; vertical-align:middle; }
+.conf-low { background:rgba(248,81,73,.14); color:#f85149; border:1px solid rgba(248,81,73,.35); }
+.conf-med { background:rgba(227,179,65,.14); color:#e3b341; border:1px solid rgba(227,179,65,.30); }
+.thin-pill { display:inline-block; margin-left:6px; padding:1px 6px; border-radius:8px;
+  font-size:10px; font-weight:600; background:rgba(248,81,73,.12); color:#f85149; }
   .race-toggle { color:var(--text-muted); font-size:13px; }
   .runners { display:none; padding:6px 18px 18px; }
   .runners.open { display:block; }
@@ -210,8 +216,11 @@ function render(races) {
       const riq = (r.raceiq_speed != null) ? r.raceiq_speed : null;
       const g = riqGrade(riq);
       const riqW = (riq != null) ? Math.round((riq / 100) * 150) : 0;
+      // Flag a pick built on thin history (iq_trust < 0.67 => <2 of 3 runs).
+      const thin = (r.iq_trust != null && r.iq_trust < 0.67)
+        ? `<span class="thin-pill" title="Based on ${r.iq_runs != null ? r.iq_runs : 'few'} past Race IQ run(s) \u2014 lower confidence">thin data</span>` : '';
       const riqCell = (riq != null)
-        ? `<div class="bar-wrap"><span class="riq-score ${g}">${riq}</span><div class="bar riq-${g}" style="width:${riqW}px"></div></div>`
+        ? `<div class="bar-wrap"><span class="riq-score ${g}">${riq}</span><div class="bar riq-${g}" style="width:${riqW}px"></div>${thin}</div>`
         : '<span class="edge-down">no data</span>';
       const did = rid + '_' + i;
       const sparkHtml = sparkline(r.spark);
@@ -240,6 +249,20 @@ function render(races) {
       <tr class="detail-row"><td colspan="4">${detail}</td></tr>`;
     }).join('');
 
+    // confidence badge from per-race field coverage
+    let confBadge = '';
+    if (race.iq_confidence) {
+      const cov = (race.iq_coverage != null) ? Math.round(race.iq_coverage * 100) + '% field' : '';
+      if (race.iq_confidence === 'low') {
+        const lowTitle = race.iq_confidence_reason
+          ? race.iq_confidence_reason
+          : (cov ? `Only ${cov} of the field has Race IQ history \u2014 ratings rest on thin data, treat with caution` : 'Low-confidence race \u2014 treat with caution');
+        confBadge = `<span class="conf-badge conf-low" title="${lowTitle.replace(/"/g,'&quot;')}">\u26A0 Low confidence${cov ? ' \u00B7 ' + cov : ''}</span>`;
+      } else if (race.iq_confidence === 'medium') {
+        confBadge = `<span class="conf-badge conf-med" title="${cov} of the field has Race IQ history">Medium conf${cov ? ' \u00B7 ' + cov : ''}</span>`;
+      }
+    }
+
     const div = document.createElement('div');
     div.className = 'race';
     const openClass = shown === 0 ? 'open' : '';
@@ -250,6 +273,7 @@ function render(races) {
           <span class="race-time">${race.time}</span>
           <span class="race-course">${race.course}</span>
           <span class="race-meta">${race.distance} &bull; ${race.going} &bull; ${race.field_size} runners</span>
+          ${confBadge}
         </div>
         <span class="race-toggle">${toggle}</span>
       </div>

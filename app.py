@@ -91,6 +91,7 @@ def _decorate(race_id, group):
             iq_fsp_avg=round(float(row["iq_fsp_avg"]), 1) if pd.notna(row.get("iq_fsp_avg")) else None,
             iq_topspd_rank_avg=round(float(row["iq_topspd_rank_avg"]), 1) if pd.notna(row.get("iq_topspd_rank_avg")) else None,
             iq_runs=int(row["iq_runs"]) if pd.notna(row.get("iq_runs")) else None,
+            iq_trust=round(float(row["iq_trust"]), 2) if pd.notna(row.get("iq_trust")) else None,
             iq_fsp_rank_avg=round(float(row["iq_fsp_rank_avg"]), 1) if pd.notna(row.get("iq_fsp_rank_avg")) else None,
             iq_topspd_avg=round(float(row["iq_topspd_avg"]), 1) if pd.notna(row.get("iq_topspd_avg")) else None,
             iq_stride_avg=round(float(row["iq_stride_avg"]), 2) if pd.notna(row.get("iq_stride_avg")) else None,
@@ -109,8 +110,17 @@ def _decorate(race_id, group):
     time = _val(group.iloc[0], "time", "race_time")
     dist = _val(group.iloc[0], "distance")
     going = _val(group.iloc[0], "going")
+    _r0 = group.iloc[0]
+    iq_cov = _r0.get("iq_coverage") if hasattr(_r0, "get") else None
+    iq_conf = _r0.get("iq_confidence") if hasattr(_r0, "get") else None
+    iq_conf_reason = _r0.get("iq_confidence_reason") if hasattr(_r0, "get") else None
     return dict(
         race_id=str(race_id),
+        iq_coverage=round(float(iq_cov), 3) if pd.notna(iq_cov) else None,
+        iq_confidence=str(iq_conf) if (iq_conf is not None and pd.notna(iq_conf)) else None,
+        iq_confidence_reason=(str(iq_conf_reason)
+                              if (iq_conf_reason is not None and pd.notna(iq_conf_reason))
+                              else None),
         course=str(course) if course is not None else str(_rng.choice(COURSES)),
         time=str(time) if time is not None else f"{13 + i // 2}:{'00' if i % 2 == 0 else '30'}",
         distance=str(dist) if dist is not None else f"{_rng.choice([5,6,7,8,10,12,14,16])}f",
