@@ -356,40 +356,19 @@ def attach_raceiq(df, path=None):
                 df.at[i, "iq_coverage"] = info.get("coverage")
                 df.at[i, "iq_confidence"] = info.get("confidence")
 
-    # ---- Track-bias confidence downgrade (data-driven) ----------------------
-    # Back-test (127 AW handicaps, 22 Sep-12 Oct 2026): the model's top pick won
-    # 0% of Newcastle SPRINTS (0/8) and 9% of Newcastle MILES (1/11), vs 23-41%
-    # at the other AW tracks and 20% for Newcastle STAYERS. Newcastle's straight
-    # course (sprints/miles) carries a draw/pace bias the speed-only Race IQ
-    # figures don't capture, so DOWNGRADE confidence to 'low' there. This only
-    # ever lowers confidence; it never raises it. Removed once a draw-aware
-    # adjustment is added (needs per-horse draw data from raceiq_fields.py).
-    if "iq_confidence" not in df.columns:
-        df["iq_confidence"] = None
+    # ---- (removed) Track-bias confidence downgrade ----------------------
+    # A Newcastle sprint/mile 'low confidence' flag was shipped on 2026-10-13
+    # from a small-sample losing-picks cut. Re-examined 2026-10-14 against the
+    # same CI standard used to reject the surface modifier: Newcastle<10f
+    # n=39 win 12.8% (CI 6-27%) vs rest n=183 win 25.7% (CI 20-32%) — the CIs
+    # OVERLAP, so it is NOT statistically distinguishable. Removed to keep the
+    # live model to validated rules only (ship last-run FSP; no 39-race flags).
+    # Tracked as a hypothesis to re-test on the live prospective back-test's
+    # forward sample, where a clean non-overlapping comparison is possible.
+    # The iq_confidence_reason column is still initialised (harmless/null) so
+    # the API serializer and template keep working unchanged.
     if "iq_confidence_reason" not in df.columns:
         df["iq_confidence_reason"] = None
-    if {"course", "distance"}.issubset(df.columns):
-        def _furlongs(dist):
-            if not dist:
-                return None
-            f = 0.0
-            for pat, mult in ((r"(\d+)\s*m\b", 8.0), (r"(\d+)\s*f\b", 1.0),
-                              (r"(\d+)\s*y\b", 1 / 220.0)):
-                mm = re.search(pat, str(dist))
-                if mm:
-                    f += float(mm.group(1)) * mult
-            return f or None
-        for i in df.index:
-            course = str(df.at[i, "course"] or "").lower()
-            if "newcastle" not in course:
-                continue
-            fl = _furlongs(df.at[i, "distance"])
-            if fl is not None and fl < 10:   # sprint (<=6.5f) or mile (<10f)
-                df.at[i, "iq_confidence"] = "low"
-                df.at[i, "iq_confidence_reason"] = (
-                    "Newcastle straight-course sprint/mile — Race IQ figures "
-                    "under-predict here (back-test: top pick won 0-9%); likely "
-                    "draw/pace bias not captured by speed metrics.")
 
     # neutral default so downstream Speed bucket always has a value
     df["RaceIQ_Speed"] = df["RaceIQ_Speed"].fillna(50.0)
