@@ -34,7 +34,7 @@ import json
 import glob
 import datetime as _dt
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
 PRED_DIR = os.path.join(HERE, "predictions")
 RACE_LOG = os.path.join(HERE, "prospective_race_log.jsonl")
 BASE = "https://www.racingtv.com"

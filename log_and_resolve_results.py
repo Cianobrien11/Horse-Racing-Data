@@ -13,7 +13,7 @@ import re
 import sys
 import datetime as _dt
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
 
 
 def _build_proxy_launch_args():

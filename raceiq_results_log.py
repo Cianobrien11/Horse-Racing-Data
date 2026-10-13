@@ -31,7 +31,7 @@ import re
 import json
 import datetime as _dt
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
 LOG_PATH = os.path.join(HERE, "raceiq_results_log.jsonl")
 BASE = "https://www.racingtv.com"
 
