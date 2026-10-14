@@ -53,6 +53,13 @@ def make_playwright_fetcher(page, wait_text="RACEiQ COMPARISON", wait_ms=9000, s
                 page.wait_for_timeout(settle_ms)
                 if "/results/" in url:
                     page.get_by_text("RACEiQ COMPARISON", exact=False).first.wait_for(timeout=wait_ms)
+                elif "/racecards" in url:
+                    # The racecards index is a client-rendered SPA: the per-race
+                    # links (/racecards/<date>/<course>/<time>) only appear AFTER
+                    # JS runs. Without this wait the discovery fetch reads the
+                    # empty shell and finds 0 races (every morning CI run). Wait
+                    # for at least one real racecard link to render.
+                    page.wait_for_selector("a[href*='/racecards/20']", timeout=wait_ms)
             except Exception:
                 pass
             txt = page.evaluate("() => document.body.innerText")
@@ -100,7 +107,7 @@ def main():
 
     from playwright.sync_api import sync_playwright
 
-    cache_horses, profiles, n_races = {}, {}, 0
+    cache_horses, profiles, race_confidence, n_races = {}, {}, {}, 0
     launch_args = {"headless": not args.headful}
     proxy = os.environ.get("PLAYWRIGHT_PROXY")
     if proxy:
@@ -185,16 +192,33 @@ def main():
                         continue
                     feat = A["blend_raceiq_speed"](_f, distance=dist)
                     tm = cp.split("/")[-1]; tm = f"{tm[:2]}:{tm[2:]}"
+                    race_key = f"{course} {tm}"
+                    # ---- Field-coverage / confidence ------------------------
+                    # Fraction of the field with >=1 real Race IQ run. Races
+                    # where most runners are unexposed give an unreliable
+                    # within-race normalisation, so flag them low-confidence
+                    # instead of showing a bold 100 built on 2-3 horses.
+                    _runs = feat["iq_runs"].fillna(0).astype(float) if "iq_runs" in feat else None
+                    field_n = int(len(feat))
+                    covered = int((_runs >= 1).sum()) if _runs is not None else field_n
+                    coverage = round(covered / field_n, 3) if field_n else 0.0
+                    LOW, HIGH = 0.60, 0.85   # <60% = low, >=85% = high, else medium
+                    conf = "low" if coverage < LOW else ("high" if coverage >= HIGH else "medium")
                     for _, r in feat.iterrows():
                         def nn(x):
                             return None if (x != x) else float(x)
                         cache_horses[norm(r["horse"])] = {
+                            "name": str(r["horse"]),
                             "RaceIQ_Speed": float(r["RaceIQ_Speed"]),
                             "iq_fsp_avg": nn(r.get("iq_fsp_avg")),
                             "iq_topspd_rank_avg": nn(r.get("iq_topspd_rank_avg")),
                             "iq_runs": int(r.get("iq_runs", 0)),
-                            "race": f"{course} {tm}"}
-                    profiles[f"{course} {tm}"] = A["pick_profile"](dist)
+                            "iq_trust": nn(r.get("iq_trust")),
+                            "race": race_key}
+                    profiles[race_key] = A["pick_profile"](dist)
+                    race_confidence[race_key] = {
+                        "coverage": coverage, "covered": covered,
+                        "field": field_n, "confidence": conf}
                     n_races += 1
                     print(f"  ok {course} {tm}: {len(records)} recs", flush=True)
                     time.sleep(0.4)  # be polite
@@ -204,7 +228,8 @@ def main():
         browser.close()
 
     cache = {"generated": _dt.datetime.now().isoformat(timespec="seconds"),
-             "date": args.date, "distance_profiles": profiles, "horses": cache_horses}
+             "date": args.date, "distance_profiles": profiles,
+             "race_confidence": race_confidence, "horses": cache_horses}
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(cache, fh, indent=1)
     print(f"[done] {n_races} races, {len(cache_horses)} horses -> {args.out}", flush=True)
