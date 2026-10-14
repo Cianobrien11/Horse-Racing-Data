@@ -1,6 +1,1766 @@
 {
- "generated": "2026-10-12T19:44:48",
- "date": "2026-10-12",
- "distance_profiles": {},
- "horses": {}
+ "date": "2026-10-14",
+ "built": "2026-10-14T14:22:38.600944+00:00",
+ "horses": {
+  "port road": {
+   "name": "Port Road",
+   "RaceIQ_Speed": 74.2,
+   "iq_fsp_avg": 105.1333,
+   "iq_fsp_rank_avg": 3.6667,
+   "iq_topspd_avg": 40.1667,
+   "iq_topspd_rank_avg": 3.3333,
+   "iq_stride_avg": 7.2567,
+   "iq_stride_rank_avg": 5.0,
+   "iq_accel_avg": 2.8233,
+   "iq_accel_rank_avg": 6.0,
+   "iq_fsp_last": 102.15,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-04/kempton-park/1924",
+    "/results/2026-08-19/kempton-park/2030",
+    "/results/2026-08-08/lingfield-park/1940"
+   ],
+   "spark": [
+    102.15,
+    105.02,
+    108.23
+   ],
+   "race": "kempton-park 17:30"
+  },
+  "hitched": {
+   "name": "Hitched",
+   "RaceIQ_Speed": 69.3,
+   "iq_fsp_avg": 106.5,
+   "iq_fsp_rank_avg": 4.3333,
+   "iq_topspd_avg": 40.5033,
+   "iq_topspd_rank_avg": 4.6667,
+   "iq_stride_avg": 7.4833,
+   "iq_stride_rank_avg": 2.3333,
+   "iq_accel_avg": 3.0533,
+   "iq_accel_rank_avg": 5.3333,
+   "iq_fsp_last": 100.16,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-06-18/yarmouth/1625",
+    "/results/2026-05-30/lingfield-park/1842",
+    "/results/2026-04-03/lingfield-park/1515"
+   ],
+   "spark": [
+    100.16,
+    105.8,
+    113.54
+   ],
+   "race": "kempton-park 17:30"
+  },
+  "crystal pier": {
+   "name": "Crystal Pier",
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 104.6333,
+   "iq_fsp_rank_avg": 7.0,
+   "iq_topspd_avg": 40.6567,
+   "iq_topspd_rank_avg": 4.3333,
+   "iq_stride_avg": 6.8667,
+   "iq_stride_rank_avg": 5.0,
+   "iq_accel_avg": 3.155,
+   "iq_accel_rank_avg": 5.5,
+   "iq_fsp_last": 113.57,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-08-31/epsom-downs/1605",
+    "/results/2026-07-20/windsor/1950",
+    "/results/2026-06-25/newmarket/1315"
+   ],
+   "spark": [
+    113.57,
+    96.95,
+    103.38
+   ],
+   "race": "kempton-park 17:30"
+  },
+  "gunfighter": {
+   "name": "Gunfighter",
+   "RaceIQ_Speed": 92.0,
+   "iq_fsp_avg": 104.2367,
+   "iq_fsp_rank_avg": 3.6667,
+   "iq_topspd_avg": 40.2833,
+   "iq_topspd_rank_avg": 2.6667,
+   "iq_stride_avg": 7.58,
+   "iq_stride_rank_avg": 1.6667,
+   "iq_accel_avg": 2.8,
+   "iq_accel_rank_avg": 7.0,
+   "iq_fsp_last": 106.55,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-10-09/kempton-park/1915",
+    "/results/2026-09-09/kempton-park/1800",
+    "/results/2026-08-20/lingfield-park/1555"
+   ],
+   "spark": [
+    106.55,
+    104.26,
+    101.9
+   ],
+   "race": "kempton-park 17:30"
+  },
+  "warning symbol": {
+   "name": "Warning Symbol",
+   "RaceIQ_Speed": 63.8,
+   "iq_fsp_avg": 100.31,
+   "iq_fsp_rank_avg": 7.5,
+   "iq_topspd_avg": 38.7167,
+   "iq_topspd_rank_avg": 7.3333,
+   "iq_stride_avg": 7.5633,
+   "iq_stride_rank_avg": 1.6667,
+   "iq_accel_avg": 2.8433,
+   "iq_accel_rank_avg": 5.6667,
+   "iq_fsp_last": 103.75,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-10-05/yarmouth/1605",
+    "/results/2026-09-24/newmarket/1645",
+    "/results/2026-03-12/chelmsford-city/2030"
+   ],
+   "spark": [
+    103.75,
+    96.87,
+    null
+   ],
+   "race": "kempton-park 17:30"
+  },
+  "magnatura": {
+   "name": "Magnatura",
+   "RaceIQ_Speed": 32.6,
+   "iq_fsp_avg": 101.0933,
+   "iq_fsp_rank_avg": 5.6667,
+   "iq_topspd_avg": 38.2067,
+   "iq_topspd_rank_avg": 9.0,
+   "iq_stride_avg": 7.3633,
+   "iq_stride_rank_avg": 2.3333,
+   "iq_accel_avg": 3.055,
+   "iq_accel_rank_avg": 6.5,
+   "iq_fsp_last": 96.01,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-21/leicester/1647",
+    "/results/2026-08-28/sandown-park/1720",
+    "/results/2026-07-31/goodwood/1720"
+   ],
+   "spark": [
+    96.01,
+    100.74,
+    106.53
+   ],
+   "race": "kempton-park 17:30"
+  },
+  "knowledge": {
+   "name": "Knowledge",
+   "RaceIQ_Speed": 9.2,
+   "iq_fsp_avg": 98.49,
+   "iq_fsp_rank_avg": 7.6667,
+   "iq_topspd_avg": 39.16,
+   "iq_topspd_rank_avg": 2.0,
+   "iq_stride_avg": 6.94,
+   "iq_stride_rank_avg": 7.6667,
+   "iq_accel_avg": 3.3533,
+   "iq_accel_rank_avg": 1.0,
+   "iq_fsp_last": 89.66,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-14/windsor/1342",
+    "/results/2026-09-01/wolverhampton/1820",
+    "/results/2026-07-13/windsor/1950"
+   ],
+   "spark": [
+    89.66,
+    105.27,
+    100.54
+   ],
+   "race": "kempton-park 17:30"
+  },
+  "be frank": {
+   "name": "Be Frank",
+   "RaceIQ_Speed": 43.6,
+   "iq_fsp_avg": 98.7033,
+   "iq_fsp_rank_avg": 4.6667,
+   "iq_topspd_avg": 38.9367,
+   "iq_topspd_rank_avg": 7.3333,
+   "iq_stride_avg": 7.1167,
+   "iq_stride_rank_avg": 8.0,
+   "iq_accel_avg": 2.8467,
+   "iq_accel_rank_avg": 7.3333,
+   "iq_fsp_last": 100.61,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-26/southwell/2000",
+    "/results/2026-09-12/chester/1630",
+    "/results/2026-09-06/york/1700"
+   ],
+   "spark": [
+    100.61,
+    97.32,
+    98.18
+   ],
+   "race": "kempton-park 17:30"
+  },
+  "nezeeh": {
+   "name": "Nezeeh",
+   "RaceIQ_Speed": 36.8,
+   "iq_fsp_avg": 99.4967,
+   "iq_fsp_rank_avg": 6.3333,
+   "iq_topspd_avg": 39.7533,
+   "iq_topspd_rank_avg": 8.3333,
+   "iq_stride_avg": 7.3167,
+   "iq_stride_rank_avg": 5.0,
+   "iq_accel_avg": 2.6767,
+   "iq_accel_rank_avg": 7.0,
+   "iq_fsp_last": 97.14,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-23/kempton-park/1830",
+    "/results/2026-08-25/lingfield-park/1430",
+    "/results/2026-08-12/kempton-park/1830"
+   ],
+   "spark": [
+    97.14,
+    104.1,
+    97.25
+   ],
+   "race": "kempton-park 17:30"
+  },
+  "afta party": {
+   "name": "Afta Party",
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 89.71,
+   "iq_fsp_rank_avg": 10.6667,
+   "iq_topspd_avg": 36.48,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_stride_avg": 7.01,
+   "iq_stride_rank_avg": 6.5,
+   "iq_accel_avg": 2.75,
+   "iq_accel_rank_avg": 4.0,
+   "iq_fsp_last": 93.6,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-29/bath/1502",
+    "/results/2025-08-29/salisbury/1713",
+    "/results/2024-12-26/wincanton/1545"
+   ],
+   "spark": [
+    93.6,
+    87.67,
+    87.86
+   ],
+   "race": "kempton-park 17:30"
+  },
+  "kitaro kich": {
+   "name": "Kitaro Kich",
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 104.54,
+   "iq_fsp_rank_avg": 5.6667,
+   "iq_topspd_avg": 39.85,
+   "iq_topspd_rank_avg": 5.3333,
+   "iq_stride_avg": 7.2967,
+   "iq_stride_rank_avg": 5.6667,
+   "iq_accel_avg": 2.82,
+   "iq_accel_rank_avg": 7.3333,
+   "iq_fsp_last": 109.71,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-30/kempton-park/1900",
+    "/results/2026-08-12/kempton-park/1900",
+    "/results/2026-07-16/epsom-downs/1820"
+   ],
+   "spark": [
+    109.71,
+    100.72,
+    103.19
+   ],
+   "race": "kempton-park 18:00"
+  },
+  "bold suitor": {
+   "name": "Bold Suitor",
+   "RaceIQ_Speed": 14.5,
+   "iq_fsp_avg": 97.5567,
+   "iq_fsp_rank_avg": 7.0,
+   "iq_topspd_avg": 38.98,
+   "iq_topspd_rank_avg": 6.6667,
+   "iq_stride_avg": 7.2733,
+   "iq_stride_rank_avg": 3.3333,
+   "iq_accel_avg": 2.5133,
+   "iq_accel_rank_avg": 3.0,
+   "iq_fsp_last": 100.56,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-10-02/wolverhampton/1655",
+    "/results/2026-09-09/kempton-park/1930",
+    "/results/2026-09-04/ascot/1355"
+   ],
+   "spark": [
+    100.56,
+    101.9,
+    90.21
+   ],
+   "race": "kempton-park 18:00"
+  },
+  "dumuji": {
+   "name": "Dumuji",
+   "RaceIQ_Speed": 62.0,
+   "iq_fsp_avg": 103.8833,
+   "iq_fsp_rank_avg": 9.6667,
+   "iq_topspd_avg": 39.7467,
+   "iq_topspd_rank_avg": 10.0,
+   "iq_stride_avg": 7.1967,
+   "iq_stride_rank_avg": 7.0,
+   "iq_accel_avg": 2.67,
+   "iq_accel_rank_avg": 6.6667,
+   "iq_fsp_last": 105.59,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-08-12/kempton-park/2000",
+    "/results/2026-07-30/goodwood/1755",
+    "/results/2026-05-11/windsor/1947"
+   ],
+   "spark": [
+    105.59,
+    102.34,
+    103.72
+   ],
+   "race": "kempton-park 18:00"
+  },
+  "mertoun": {
+   "name": "Mertoun",
+   "RaceIQ_Speed": 30.4,
+   "iq_fsp_avg": 98.5833,
+   "iq_fsp_rank_avg": 4.6667,
+   "iq_topspd_avg": 39.3233,
+   "iq_topspd_rank_avg": 5.6667,
+   "iq_stride_avg": 7.5367,
+   "iq_stride_rank_avg": 2.6667,
+   "iq_accel_avg": 2.67,
+   "iq_accel_rank_avg": 3.0,
+   "iq_fsp_last": 101.41,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-14/windsor/1342",
+    "/results/2026-08-20/newmarket/1510",
+    "/results/2026-07-31/newmarket/2032"
+   ],
+   "spark": [
+    101.41,
+    95.88,
+    98.46
+   ],
+   "race": "kempton-park 18:00"
+  },
+  "assiri heights": {
+   "name": "Assiri Heights",
+   "RaceIQ_Speed": 28.6,
+   "iq_fsp_avg": 105.0767,
+   "iq_fsp_rank_avg": 4.3333,
+   "iq_topspd_avg": 39.5267,
+   "iq_topspd_rank_avg": 3.0,
+   "iq_stride_avg": 6.9633,
+   "iq_stride_rank_avg": 8.3333,
+   "iq_accel_avg": 2.8867,
+   "iq_accel_rank_avg": 5.6667,
+   "iq_fsp_last": 98.19,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-22/southwell/1730",
+    "/results/2026-09-09/kempton-park/1730",
+    "/results/2026-08-16/southwell/1435"
+   ],
+   "spark": [
+    98.19,
+    107.98,
+    109.06
+   ],
+   "race": "kempton-park 18:00"
+  },
+  "chale chalo": {
+   "name": "Chale Chalo",
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 100.2433,
+   "iq_fsp_rank_avg": 4.3333,
+   "iq_topspd_avg": 39.4,
+   "iq_topspd_rank_avg": 6.3333,
+   "iq_stride_avg": 7.0567,
+   "iq_stride_rank_avg": 6.6667,
+   "iq_accel_avg": 2.84,
+   "iq_accel_rank_avg": 4.0,
+   "iq_fsp_last": 97.7,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-15/wolverhampton/1830",
+    "/results/2026-09-03/southwell/1940",
+    "/results/2026-07-27/southwell/1730"
+   ],
+   "spark": [
+    97.7,
+    101.73,
+    101.3
+   ],
+   "race": "kempton-park 18:00"
+  },
+  "protectrix": {
+   "name": "Protectrix",
+   "RaceIQ_Speed": 41.7,
+   "iq_fsp_avg": 104.68,
+   "iq_fsp_rank_avg": 3.6667,
+   "iq_topspd_avg": 39.6767,
+   "iq_topspd_rank_avg": 1.3333,
+   "iq_stride_avg": 7.2433,
+   "iq_stride_rank_avg": 4.3333,
+   "iq_accel_avg": 2.95,
+   "iq_accel_rank_avg": 6.0,
+   "iq_fsp_last": 99.11,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-23/kempton-park/1730",
+    "/results/2026-09-09/kempton-park/1730",
+    "/results/2026-08-13/lingfield-park/1928"
+   ],
+   "spark": [
+    99.11,
+    108.31,
+    106.62
+   ],
+   "race": "kempton-park 18:00"
+  },
+  "hexagonal": {
+   "name": "Hexagonal",
+   "RaceIQ_Speed": 1.5,
+   "iq_fsp_avg": 102.4267,
+   "iq_fsp_rank_avg": 7.6667,
+   "iq_topspd_avg": 38.62,
+   "iq_topspd_rank_avg": 7.3333,
+   "iq_stride_avg": 7.16,
+   "iq_stride_rank_avg": 7.0,
+   "iq_accel_avg": 2.3667,
+   "iq_accel_rank_avg": 2.3333,
+   "iq_fsp_last": 95.17,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-04/down-royal/1830",
+    "/results/2026-08-18/roscommon/1710",
+    "/results/2026-08-07/gowran-park/1705"
+   ],
+   "spark": [
+    95.17,
+    107.66,
+    104.45
+   ],
+   "race": "kempton-park 18:00"
+  },
+  "double time": {
+   "name": "Double Time",
+   "RaceIQ_Speed": 6.2,
+   "iq_fsp_avg": 96.7533,
+   "iq_fsp_rank_avg": 10.6667,
+   "iq_topspd_avg": 38.7667,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_stride_avg": 7.36,
+   "iq_stride_rank_avg": 3.3333,
+   "iq_accel_avg": 2.6933,
+   "iq_accel_rank_avg": 3.6667,
+   "iq_fsp_last": 99.97,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-08-20/lingfield-park/1555",
+    "/results/2026-07-23/sandown-park/1717",
+    "/results/2026-01-17/southwell/1700"
+   ],
+   "spark": [
+    99.97,
+    94.0,
+    96.29
+   ],
+   "race": "kempton-park 18:00"
+  },
+  "blue prince": {
+   "name": "Blue Prince",
+   "RaceIQ_Speed": 59.1,
+   "iq_fsp_avg": 100.4167,
+   "iq_fsp_rank_avg": 3.0,
+   "iq_topspd_avg": 38.39,
+   "iq_topspd_rank_avg": 8.3333,
+   "iq_stride_avg": 7.07,
+   "iq_stride_rank_avg": 8.0,
+   "iq_accel_avg": 3.0133,
+   "iq_accel_rank_avg": 7.6667,
+   "iq_fsp_last": 102.5,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-19/chester/1652",
+    "/results/2026-09-11/chester/1553",
+    "/results/2026-09-05/kempton-park/1420"
+   ],
+   "spark": [
+    102.5,
+    97.52,
+    101.23
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "philanthropist": {
+   "name": "Philanthropist",
+   "RaceIQ_Speed": 70.9,
+   "iq_fsp_avg": 102.85,
+   "iq_fsp_rank_avg": 6.0,
+   "iq_topspd_avg": 38.9033,
+   "iq_topspd_rank_avg": 3.6667,
+   "iq_stride_avg": 6.9067,
+   "iq_stride_rank_avg": 8.3333,
+   "iq_accel_avg": 2.9967,
+   "iq_accel_rank_avg": 10.6667,
+   "iq_fsp_last": 101.69,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-11/sandown-park/1622",
+    "/results/2026-08-12/kempton-park/1900",
+    "/results/2026-07-25/ascot/1455"
+   ],
+   "spark": [
+    101.69,
+    104.12,
+    102.74
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "do bronxs": {
+   "name": "Do Bronxs",
+   "RaceIQ_Speed": 50.7,
+   "iq_fsp_avg": 98.71,
+   "iq_fsp_rank_avg": 5.3333,
+   "iq_topspd_avg": 40.3233,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_stride_avg": 7.4433,
+   "iq_stride_rank_avg": 4.3333,
+   "iq_accel_avg": 2.6733,
+   "iq_accel_rank_avg": 2.0,
+   "iq_fsp_last": 98.53,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-08-31/epsom-downs/1500",
+    "/results/2026-08-11/lingfield-park/1630",
+    "/results/2026-07-17/wolverhampton/1735"
+   ],
+   "spark": [
+    98.53,
+    102.91,
+    94.69
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "marengo storm": {
+   "name": "Marengo Storm",
+   "RaceIQ_Speed": 10.2,
+   "iq_fsp_avg": 96.6267,
+   "iq_fsp_rank_avg": 4.6667,
+   "iq_topspd_avg": 41.2033,
+   "iq_topspd_rank_avg": 1.3333,
+   "iq_stride_avg": 7.6233,
+   "iq_stride_rank_avg": 2.3333,
+   "iq_accel_avg": 2.56,
+   "iq_accel_rank_avg": 3.3333,
+   "iq_fsp_last": 88.85,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-08/goodwood/1700",
+    "/results/2026-08-01/goodwood/1610",
+    "/results/2026-06-26/newmarket/1935"
+   ],
+   "spark": [
+    88.85,
+    99.25,
+    101.78
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "waistcoat": {
+   "name": "Waistcoat",
+   "RaceIQ_Speed": 63.3,
+   "iq_fsp_avg": 101.6533,
+   "iq_fsp_rank_avg": 2.0,
+   "iq_topspd_avg": 42.0067,
+   "iq_topspd_rank_avg": 2.0,
+   "iq_stride_avg": 7.5233,
+   "iq_stride_rank_avg": 4.0,
+   "iq_accel_avg": 2.88,
+   "iq_accel_rank_avg": 7.0,
+   "iq_fsp_last": 98.21,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-19/newmarket/1545",
+    "/results/2026-08-17/windsor/1855",
+    "/results/2026-07-23/newbury/1905"
+   ],
+   "spark": [
+    98.21,
+    103.76,
+    102.99
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "spy kingdom": {
+   "name": "Spy Kingdom",
+   "RaceIQ_Speed": 56.0,
+   "iq_fsp_avg": null,
+   "iq_fsp_rank_avg": null,
+   "iq_topspd_avg": 39.05,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_stride_avg": 7.16,
+   "iq_stride_rank_avg": 10.0,
+   "iq_accel_avg": null,
+   "iq_accel_rank_avg": null,
+   "iq_fsp_last": null,
+   "iq_runs": 1,
+   "iq_trust": 0.333,
+   "finishes": [
+    "/results/2026-09-21/leicester/1647"
+   ],
+   "spark": [
+    null
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "chalk mountain": {
+   "name": "Chalk Mountain",
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 103.69,
+   "iq_fsp_rank_avg": 4.3333,
+   "iq_topspd_avg": 39.2833,
+   "iq_topspd_rank_avg": 8.6667,
+   "iq_stride_avg": 7.3833,
+   "iq_stride_rank_avg": 2.6667,
+   "iq_accel_avg": 2.5767,
+   "iq_accel_rank_avg": 4.3333,
+   "iq_fsp_last": 107.56,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-30/kempton-park/1900",
+    "/results/2026-09-23/kempton-park/1930",
+    "/results/2026-09-07/wolverhampton/2000"
+   ],
+   "spark": [
+    107.56,
+    100.4,
+    103.11
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "musical angel": {
+   "name": "Musical Angel",
+   "RaceIQ_Speed": 34.2,
+   "iq_fsp_avg": 97.77,
+   "iq_fsp_rank_avg": 5.6667,
+   "iq_topspd_avg": 41.64,
+   "iq_topspd_rank_avg": 4.6667,
+   "iq_stride_avg": 7.76,
+   "iq_stride_rank_avg": 3.6667,
+   "iq_accel_avg": 2.4833,
+   "iq_accel_rank_avg": 2.3333,
+   "iq_fsp_last": 94.32,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-27/epsom-downs/1707",
+    "/results/2026-09-10/epsom-downs/1435",
+    "/results/2026-07-16/epsom-downs/2005"
+   ],
+   "spark": [
+    94.32,
+    100.52,
+    98.47
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "rage of thunder": {
+   "name": "Rage Of Thunder",
+   "RaceIQ_Speed": 64.7,
+   "iq_fsp_avg": 99.0667,
+   "iq_fsp_rank_avg": 3.6667,
+   "iq_topspd_avg": 40.8667,
+   "iq_topspd_rank_avg": 5.3333,
+   "iq_stride_avg": 7.5667,
+   "iq_stride_rank_avg": 2.6667,
+   "iq_accel_avg": 2.57,
+   "iq_accel_rank_avg": 6.0,
+   "iq_fsp_last": 101.51,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-23/goodwood/1700",
+    "/results/2026-09-04/kempton-park/1954",
+    "/results/2026-07-29/sandown-park/1815"
+   ],
+   "spark": [
+    101.51,
+    100.7,
+    94.99
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "siwa oasis": {
+   "name": "Siwa Oasis",
+   "RaceIQ_Speed": 76.2,
+   "iq_fsp_avg": 102.2333,
+   "iq_fsp_rank_avg": 3.3333,
+   "iq_topspd_avg": 39.55,
+   "iq_topspd_rank_avg": 2.6667,
+   "iq_stride_avg": 7.63,
+   "iq_stride_rank_avg": 1.3333,
+   "iq_accel_avg": 2.7467,
+   "iq_accel_rank_avg": 4.3333,
+   "iq_fsp_last": 100.45,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-10-03/southwell/1755",
+    "/results/2026-07-29/leicester/1902",
+    "/results/2026-07-14/leicester/1424"
+   ],
+   "spark": [
+    100.45,
+    103.15,
+    103.1
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "enricher": {
+   "name": "Enricher",
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 93.6867,
+   "iq_fsp_rank_avg": 8.6667,
+   "iq_topspd_avg": 41.4233,
+   "iq_topspd_rank_avg": 9.3333,
+   "iq_stride_avg": 7.6067,
+   "iq_stride_rank_avg": 6.6667,
+   "iq_accel_avg": 2.65,
+   "iq_accel_rank_avg": 5.6667,
+   "iq_fsp_last": 92.54,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-19/newmarket/1545",
+    "/results/2026-06-18/southwell/2100",
+    "/results/2026-05-25/leicester/1650"
+   ],
+   "spark": [
+    92.54,
+    92.24,
+    96.28
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "pints in peace": {
+   "name": "Pints In Peace",
+   "RaceIQ_Speed": 65.5,
+   "iq_fsp_avg": 102.9667,
+   "iq_fsp_rank_avg": 5.6667,
+   "iq_topspd_avg": 41.2467,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_stride_avg": 7.23,
+   "iq_stride_rank_avg": 6.3333,
+   "iq_accel_avg": 3.14,
+   "iq_accel_rank_avg": 7.0,
+   "iq_fsp_last": 99.75,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-28/brighton/1515",
+    "/results/2026-09-09/kempton-park/2030",
+    "/results/2026-08-11/lingfield-park/1630"
+   ],
+   "spark": [
+    99.75,
+    107.29,
+    101.86
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "dr strangelove": {
+   "name": "Dr Strangelove",
+   "RaceIQ_Speed": 88.2,
+   "iq_fsp_avg": 103.03,
+   "iq_fsp_rank_avg": 6.3333,
+   "iq_topspd_avg": 39.5233,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_stride_avg": 7.2233,
+   "iq_stride_rank_avg": 5.0,
+   "iq_accel_avg": 3.1833,
+   "iq_accel_rank_avg": 8.3333,
+   "iq_fsp_last": 106.47,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-27/epsom-downs/1632",
+    "/results/2026-09-04/kempton-park/1924",
+    "/results/2026-08-12/salisbury/1500"
+   ],
+   "spark": [
+    106.47,
+    101.02,
+    101.6
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "rogue messiah": {
+   "name": "Rogue Messiah",
+   "RaceIQ_Speed": 67.0,
+   "iq_fsp_avg": 102.41,
+   "iq_fsp_rank_avg": 6.3333,
+   "iq_topspd_avg": 40.56,
+   "iq_topspd_rank_avg": 7.3333,
+   "iq_stride_avg": 7.5167,
+   "iq_stride_rank_avg": 3.6667,
+   "iq_accel_avg": 2.57,
+   "iq_accel_rank_avg": 2.0,
+   "iq_fsp_last": 99.85,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-23/kempton-park/1930",
+    "/results/2026-07-11/newmarket/1710",
+    "/results/2026-06-05/doncaster/1855"
+   ],
+   "spark": [
+    99.85,
+    103.52,
+    103.86
+   ],
+   "race": "kempton-park 19:00"
+  },
+  "berkshire whisper": {
+   "name": "Berkshire Whisper",
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 96.4567,
+   "iq_fsp_rank_avg": 15.0,
+   "iq_topspd_avg": 42.15,
+   "iq_topspd_rank_avg": 6.6667,
+   "iq_stride_avg": 7.5867,
+   "iq_stride_rank_avg": 11.3333,
+   "iq_accel_avg": 3.2,
+   "iq_accel_rank_avg": 12.3333,
+   "iq_fsp_last": 95.07,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-13/doncaster/1355",
+    "/results/2026-08-01/goodwood/1535",
+    "/results/2026-05-16/newbury/1620"
+   ],
+   "spark": [
+    95.07,
+    95.11,
+    99.19
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "fast track harry": {
+   "name": "Fast Track Harry",
+   "RaceIQ_Speed": 45.5,
+   "iq_fsp_avg": 100.1467,
+   "iq_fsp_rank_avg": 7.0,
+   "iq_topspd_avg": 41.68,
+   "iq_topspd_rank_avg": 3.3333,
+   "iq_stride_avg": 7.3233,
+   "iq_stride_rank_avg": 6.3333,
+   "iq_accel_avg": 2.75,
+   "iq_accel_rank_avg": 10.0,
+   "iq_fsp_last": 99.14,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-05/ascot/1635",
+    "/results/2026-08-15/ripon/1525",
+    "/results/2026-07-10/ascot/1655"
+   ],
+   "spark": [
+    99.14,
+    96.52,
+    104.78
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "knebworth": {
+   "name": "Knebworth",
+   "RaceIQ_Speed": 4.9,
+   "iq_fsp_avg": 97.4333,
+   "iq_fsp_rank_avg": 7.6667,
+   "iq_topspd_avg": 41.3733,
+   "iq_topspd_rank_avg": 7.0,
+   "iq_stride_avg": 7.44,
+   "iq_stride_rank_avg": 5.5,
+   "iq_accel_avg": 2.6,
+   "iq_accel_rank_avg": 2.0,
+   "iq_fsp_last": 94.67,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-13/doncaster/1355",
+    "/results/2026-06-27/newcastle/1545",
+    "/results/2026-03-28/kempton-park/1703"
+   ],
+   "spark": [
+    94.67,
+    96.78,
+    100.85
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "bolo neighs": {
+   "name": "Bolo Neighs",
+   "RaceIQ_Speed": 19.8,
+   "iq_fsp_avg": 100.4333,
+   "iq_fsp_rank_avg": 6.0,
+   "iq_topspd_avg": 41.6633,
+   "iq_topspd_rank_avg": 6.3333,
+   "iq_stride_avg": 7.65,
+   "iq_stride_rank_avg": 1.3333,
+   "iq_accel_avg": 3.295,
+   "iq_accel_rank_avg": 11.5,
+   "iq_fsp_last": 94.7,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-10-02/ascot/1610",
+    "/results/2026-08-08/ascot/1335",
+    "/results/2026-07-25/ascot/1720"
+   ],
+   "spark": [
+    94.7,
+    103.15,
+    103.45
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "dapper valley": {
+   "name": "Dapper Valley",
+   "RaceIQ_Speed": 26.8,
+   "iq_fsp_avg": 97.68,
+   "iq_fsp_rank_avg": 8.0,
+   "iq_topspd_avg": 41.5467,
+   "iq_topspd_rank_avg": 6.6667,
+   "iq_stride_avg": 7.77,
+   "iq_stride_rank_avg": 5.0,
+   "iq_accel_avg": 2.6967,
+   "iq_accel_rank_avg": 9.0,
+   "iq_fsp_last": 98.2,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-17/yarmouth/1545",
+    "/results/2026-08-19/york/1350",
+    "/results/2026-05-03/salisbury/1435"
+   ],
+   "spark": [
+    98.2,
+    93.77,
+    101.07
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "aigeas": {
+   "name": "Aigeas",
+   "RaceIQ_Speed": 94.9,
+   "iq_fsp_avg": 103.4,
+   "iq_fsp_rank_avg": 7.0,
+   "iq_topspd_avg": 40.12,
+   "iq_topspd_rank_avg": 6.6667,
+   "iq_stride_avg": 7.4333,
+   "iq_stride_rank_avg": 2.3333,
+   "iq_accel_avg": 2.39,
+   "iq_accel_rank_avg": 3.6667,
+   "iq_fsp_last": 107.86,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-02/kempton-park/2000",
+    "/results/2026-08-26/kempton-park/2021",
+    "/results/2026-07-02/kempton-park/2017"
+   ],
+   "spark": [
+    107.86,
+    100.23,
+    102.11
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "space bear": {
+   "name": "Space Bear",
+   "RaceIQ_Speed": 11.8,
+   "iq_fsp_avg": 98.9567,
+   "iq_fsp_rank_avg": 4.6667,
+   "iq_topspd_avg": 40.36,
+   "iq_topspd_rank_avg": 7.3333,
+   "iq_stride_avg": 7.15,
+   "iq_stride_rank_avg": 8.3333,
+   "iq_accel_avg": 3.1367,
+   "iq_accel_rank_avg": 2.3333,
+   "iq_fsp_last": 96.76,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-10-04/curragh/1540",
+    "/results/2026-09-15/yarmouth/1647",
+    "/results/2026-08-29/windsor/1700"
+   ],
+   "spark": [
+    96.76,
+    99.99,
+    100.12
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "art lover": {
+   "name": "Art Lover",
+   "RaceIQ_Speed": 43.5,
+   "iq_fsp_avg": 101.81,
+   "iq_fsp_rank_avg": 3.0,
+   "iq_topspd_avg": 40.6967,
+   "iq_topspd_rank_avg": 3.0,
+   "iq_stride_avg": 7.5167,
+   "iq_stride_rank_avg": 2.6667,
+   "iq_accel_avg": 2.8133,
+   "iq_accel_rank_avg": 7.0,
+   "iq_fsp_last": 95.9,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-26/haydock-park/1515",
+    "/results/2026-09-17/yarmouth/1545",
+    "/results/2026-09-09/kempton-park/2030"
+   ],
+   "spark": [
+    95.9,
+    101.32,
+    108.21
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "mesaafi": {
+   "name": "Mesaafi",
+   "RaceIQ_Speed": 99.6,
+   "iq_fsp_avg": 103.8567,
+   "iq_fsp_rank_avg": 2.3333,
+   "iq_topspd_avg": 41.7067,
+   "iq_topspd_rank_avg": 3.6667,
+   "iq_stride_avg": 7.5767,
+   "iq_stride_rank_avg": 2.6667,
+   "iq_accel_avg": 2.4733,
+   "iq_accel_rank_avg": 6.6667,
+   "iq_fsp_last": 106.05,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-10-05/kempton-park/1845",
+    "/results/2026-09-05/ascot/1710",
+    "/results/2026-08-11/nottingham/1945"
+   ],
+   "spark": [
+    106.05,
+    102.76,
+    102.76
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "bintaryana": {
+   "name": "Bintaryana",
+   "RaceIQ_Speed": 99.4,
+   "iq_fsp_avg": 102.7667,
+   "iq_fsp_rank_avg": 7.0,
+   "iq_topspd_avg": 41.91,
+   "iq_topspd_rank_avg": 4.3333,
+   "iq_stride_avg": 7.4867,
+   "iq_stride_rank_avg": 6.6667,
+   "iq_accel_avg": 2.56,
+   "iq_accel_rank_avg": 8.3333,
+   "iq_fsp_last": 108.22,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-09/kempton-park/2030",
+    "/results/2026-08-26/kempton-park/2021",
+    "/results/2026-07-28/goodwood/1755"
+   ],
+   "spark": [
+    108.22,
+    104.32,
+    95.76
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "augustus gloop": {
+   "name": "Augustus Gloop",
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 103.8933,
+   "iq_fsp_rank_avg": 3.6667,
+   "iq_topspd_avg": 41.0767,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_stride_avg": 7.11,
+   "iq_stride_rank_avg": 7.5,
+   "iq_accel_avg": 3.0633,
+   "iq_accel_rank_avg": 5.6667,
+   "iq_fsp_last": 109.14,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-09/kempton-park/2030",
+    "/results/2026-08-26/kempton-park/2021",
+    "/results/2026-08-07/musselburgh/1520"
+   ],
+   "spark": [
+    109.14,
+    105.91,
+    96.63
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "veil of clouds": {
+   "name": "Veil Of Clouds",
+   "RaceIQ_Speed": 77.3,
+   "iq_fsp_avg": 103.17,
+   "iq_fsp_rank_avg": 3.3333,
+   "iq_topspd_avg": 41.0967,
+   "iq_topspd_rank_avg": 3.0,
+   "iq_stride_avg": 6.97,
+   "iq_stride_rank_avg": 7.6667,
+   "iq_accel_avg": 2.58,
+   "iq_accel_rank_avg": 3.0,
+   "iq_fsp_last": 103.68,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-05/kempton-park/1555",
+    "/results/2026-08-17/lingfield-park/1600",
+    "/results/2026-07-17/wolverhampton/1443"
+   ],
+   "spark": [
+    103.68,
+    106.86,
+    98.97
+   ],
+   "race": "kempton-park 19:30"
+  },
+  "londoner": {
+   "name": "Londoner",
+   "RaceIQ_Speed": 44.7,
+   "iq_fsp_avg": 104.0433,
+   "iq_fsp_rank_avg": 3.6667,
+   "iq_topspd_avg": 38.8433,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_stride_avg": 7.09,
+   "iq_stride_rank_avg": 6.0,
+   "iq_accel_avg": 2.64,
+   "iq_accel_rank_avg": 2.6667,
+   "iq_fsp_last": 101.24,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-22/southwell/1655",
+    "/results/2026-09-07/wolverhampton/2000",
+    "/results/2026-08-12/salisbury/1700"
+   ],
+   "spark": [
+    101.24,
+    105.36,
+    105.53
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "charmaine": {
+   "name": "Charmaine",
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 110.62,
+   "iq_fsp_rank_avg": 4.0,
+   "iq_topspd_avg": 39.7867,
+   "iq_topspd_rank_avg": 5.3333,
+   "iq_stride_avg": 6.6833,
+   "iq_stride_rank_avg": 7.6667,
+   "iq_accel_avg": 2.8933,
+   "iq_accel_rank_avg": 4.0,
+   "iq_fsp_last": 122.42,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-10/epsom-downs/1542",
+    "/results/2026-08-02/chester/1410",
+    "/results/2026-06-29/kempton-park/2015"
+   ],
+   "spark": [
+    122.42,
+    105.73,
+    103.71
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "war hawk": {
+   "name": "War Hawk",
+   "RaceIQ_Speed": 29.7,
+   "iq_fsp_avg": 101.645,
+   "iq_fsp_rank_avg": 5.5,
+   "iq_topspd_avg": 38.685,
+   "iq_topspd_rank_avg": 6.5,
+   "iq_stride_avg": 7.085,
+   "iq_stride_rank_avg": 3.5,
+   "iq_accel_avg": 3.105,
+   "iq_accel_rank_avg": 8.0,
+   "iq_fsp_last": 97.78,
+   "iq_runs": 2,
+   "iq_trust": 0.667,
+   "finishes": [
+    "/results/2026-08-30/goodwood/1655",
+    "/results/2026-07-17/newmarket/1858"
+   ],
+   "spark": [
+    97.78,
+    105.51
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "tryfan": {
+   "name": "Tryfan",
+   "RaceIQ_Speed": 68.2,
+   "iq_fsp_avg": 107.8467,
+   "iq_fsp_rank_avg": 3.0,
+   "iq_topspd_avg": 39.9433,
+   "iq_topspd_rank_avg": 2.6667,
+   "iq_stride_avg": 7.4333,
+   "iq_stride_rank_avg": 1.6667,
+   "iq_accel_avg": 2.89,
+   "iq_accel_rank_avg": 3.0,
+   "iq_fsp_last": 104.98,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-22/southwell/2030",
+    "/results/2026-08-15/newbury/1620",
+    "/results/2026-07-11/ascot/1612"
+   ],
+   "spark": [
+    104.98,
+    107.86,
+    110.7
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "lyric": {
+   "name": "Lyric",
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 99.86,
+   "iq_fsp_rank_avg": 8.0,
+   "iq_topspd_avg": 35.71,
+   "iq_topspd_rank_avg": 8.0,
+   "iq_stride_avg": 7.08,
+   "iq_stride_rank_avg": 9.0,
+   "iq_accel_avg": 2.79,
+   "iq_accel_rank_avg": 5.0,
+   "iq_fsp_last": 91.09,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-06-03/warwick/1820",
+    "/results/2026-03-20/musselburgh/1420",
+    "/results/2025-05-03/goodwood/1555"
+   ],
+   "spark": [
+    91.09,
+    104.54,
+    103.95
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "wonder": {
+   "name": "Wonder",
+   "RaceIQ_Speed": 48.5,
+   "iq_fsp_avg": 104.5467,
+   "iq_fsp_rank_avg": 5.6667,
+   "iq_topspd_avg": 38.96,
+   "iq_topspd_rank_avg": 6.0,
+   "iq_stride_avg": 7.4067,
+   "iq_stride_rank_avg": 4.6667,
+   "iq_accel_avg": 2.8667,
+   "iq_accel_rank_avg": 2.0,
+   "iq_fsp_last": 103.25,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-08-16/southwell/1330",
+    "/results/2026-04-27/lingfield-park/1720",
+    "/results/2026-04-03/lingfield-park/1700"
+   ],
+   "spark": [
+    103.25,
+    104.38,
+    106.01
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "assail": {
+   "name": "Assail",
+   "RaceIQ_Speed": 44.8,
+   "iq_fsp_avg": 103.38,
+   "iq_fsp_rank_avg": 4.0,
+   "iq_topspd_avg": 38.2467,
+   "iq_topspd_rank_avg": 3.3333,
+   "iq_stride_avg": 7.29,
+   "iq_stride_rank_avg": 1.3333,
+   "iq_accel_avg": 2.9233,
+   "iq_accel_rank_avg": 7.6667,
+   "iq_fsp_last": 101.25,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-22/southwell/2030",
+    "/results/2026-07-23/sandown-park/1530",
+    "/results/2026-06-29/kempton-park/2015"
+   ],
+   "spark": [
+    101.25,
+    103.81,
+    105.08
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "marhaba the champ": {
+   "name": "Marhaba The Champ",
+   "RaceIQ_Speed": 33.4,
+   "iq_fsp_avg": 98.94,
+   "iq_fsp_rank_avg": 2.0,
+   "iq_topspd_avg": 33.85,
+   "iq_topspd_rank_avg": 3.5,
+   "iq_stride_avg": null,
+   "iq_stride_rank_avg": null,
+   "iq_accel_avg": null,
+   "iq_accel_rank_avg": null,
+   "iq_fsp_last": 98.94,
+   "iq_runs": 2,
+   "iq_trust": 0.667,
+   "finishes": [
+    "/results/2026-06-23/newton-abbot/1915",
+    "/results/2026-06-03/newton-abbot/1700"
+   ],
+   "spark": [
+    null,
+    98.94
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "metal merchant": {
+   "name": "Metal Merchant",
+   "RaceIQ_Speed": 11.6,
+   "iq_fsp_avg": 96.0867,
+   "iq_fsp_rank_avg": 8.3333,
+   "iq_topspd_avg": 38.97,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_stride_avg": 6.9867,
+   "iq_stride_rank_avg": 9.0,
+   "iq_accel_avg": 2.7433,
+   "iq_accel_rank_avg": 8.6667,
+   "iq_fsp_last": 96.38,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-23/kempton-park/1930",
+    "/results/2026-09-05/haydock-park/1725",
+    "/results/2026-08-12/kempton-park/1900"
+   ],
+   "spark": [
+    96.38,
+    89.91,
+    101.97
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "carnival day": {
+   "name": "Carnival Day",
+   "RaceIQ_Speed": 73.9,
+   "iq_fsp_avg": 106.1167,
+   "iq_fsp_rank_avg": 2.3333,
+   "iq_topspd_avg": 38.7067,
+   "iq_topspd_rank_avg": 2.0,
+   "iq_stride_avg": 7.05,
+   "iq_stride_rank_avg": 3.6667,
+   "iq_accel_avg": 2.7867,
+   "iq_accel_rank_avg": 3.0,
+   "iq_fsp_last": 110.33,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-27/epsom-downs/1557",
+    "/results/2026-09-10/epsom-downs/1507",
+    "/results/2026-08-28/sandown-park/1720"
+   ],
+   "spark": [
+    110.33,
+    106.28,
+    101.74
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "youthful king": {
+   "name": "Youthful King",
+   "RaceIQ_Speed": 53.3,
+   "iq_fsp_avg": 105.55,
+   "iq_fsp_rank_avg": 4.6667,
+   "iq_topspd_avg": 39.3633,
+   "iq_topspd_rank_avg": 4.6667,
+   "iq_stride_avg": 7.2733,
+   "iq_stride_rank_avg": 1.0,
+   "iq_accel_avg": 3.0,
+   "iq_accel_rank_avg": 3.3333,
+   "iq_fsp_last": 104.26,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-06-20/newmarket/1547",
+    "/results/2026-05-26/lingfield-park/1754",
+    "/results/2026-05-09/lingfield-park/1255"
+   ],
+   "spark": [
+    104.26,
+    113.23,
+    99.16
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "nicator": {
+   "name": "Nicator",
+   "RaceIQ_Speed": 65.9,
+   "iq_fsp_avg": 107.17,
+   "iq_fsp_rank_avg": 3.6667,
+   "iq_topspd_avg": 39.5267,
+   "iq_topspd_rank_avg": 4.0,
+   "iq_stride_avg": 7.2833,
+   "iq_stride_rank_avg": 2.6667,
+   "iq_accel_avg": 3.2733,
+   "iq_accel_rank_avg": 7.0,
+   "iq_fsp_last": 108.27,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-30/kempton-park/2000",
+    "/results/2026-07-10/york/1740",
+    "/results/2026-06-18/yarmouth/1515"
+   ],
+   "spark": [
+    108.27,
+    107.68,
+    105.56
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "charlies choice": {
+   "name": "Charlie's Choice",
+   "RaceIQ_Speed": 62.3,
+   "iq_fsp_avg": 108.6233,
+   "iq_fsp_rank_avg": 4.3333,
+   "iq_topspd_avg": 39.6233,
+   "iq_topspd_rank_avg": 4.3333,
+   "iq_stride_avg": 7.18,
+   "iq_stride_rank_avg": 6.0,
+   "iq_accel_avg": 3.33,
+   "iq_accel_rank_avg": 5.5,
+   "iq_fsp_last": 106.43,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-06-18/yarmouth/1515",
+    "/results/2026-05-18/windsor/1940",
+    "/results/2026-04-03/lingfield-park/1405"
+   ],
+   "spark": [
+    106.43,
+    108.49,
+    110.95
+   ],
+   "race": "kempton-park 20:00"
+  },
+  "royale goodnight": {
+   "name": "Royale Goodnight",
+   "RaceIQ_Speed": 39.9,
+   "iq_fsp_avg": 102.2667,
+   "iq_fsp_rank_avg": 7.6667,
+   "iq_topspd_avg": 38.9233,
+   "iq_topspd_rank_avg": 7.3333,
+   "iq_stride_avg": 7.2,
+   "iq_stride_rank_avg": 6.6667,
+   "iq_accel_avg": 2.7833,
+   "iq_accel_rank_avg": 6.6667,
+   "iq_fsp_last": 98.61,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-10-01/salisbury/1655",
+    "/results/2026-09-09/kempton-park/1800",
+    "/results/2026-04-18/newbury/1655"
+   ],
+   "spark": [
+    98.61,
+    101.47,
+    106.72
+   ],
+   "race": "kempton-park 20:30"
+  },
+  "ablon": {
+   "name": "Ablon",
+   "RaceIQ_Speed": 66.2,
+   "iq_fsp_avg": 103.115,
+   "iq_fsp_rank_avg": 5.0,
+   "iq_topspd_avg": 38.7933,
+   "iq_topspd_rank_avg": 5.3333,
+   "iq_stride_avg": 7.0233,
+   "iq_stride_rank_avg": 7.0,
+   "iq_accel_avg": 2.56,
+   "iq_accel_rank_avg": 3.0,
+   "iq_fsp_last": 103.76,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-10-08/bath/1655",
+    "/results/2026-07-18/nottingham/2043",
+    "/results/2026-07-02/newbury/1815"
+   ],
+   "spark": [
+    103.76,
+    102.47,
+    null
+   ],
+   "race": "kempton-park 20:30"
+  },
+  "kashel spring": {
+   "name": "Kashel Spring",
+   "RaceIQ_Speed": 0.0,
+   "iq_fsp_avg": 99.47,
+   "iq_fsp_rank_avg": 9.0,
+   "iq_topspd_avg": 38.09,
+   "iq_topspd_rank_avg": 6.3333,
+   "iq_stride_avg": 6.8333,
+   "iq_stride_rank_avg": 5.6667,
+   "iq_accel_avg": 3.4467,
+   "iq_accel_rank_avg": 7.6667,
+   "iq_fsp_last": 92.65,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-08/galway/1900",
+    "/results/2026-08-18/roscommon/1710",
+    "/results/2026-07-20/ballinrobe/1710"
+   ],
+   "spark": [
+    92.65,
+    105.72,
+    100.04
+   ],
+   "race": "kempton-park 20:30"
+  },
+  "glenna": {
+   "name": "Glenna",
+   "RaceIQ_Speed": 100.0,
+   "iq_fsp_avg": 110.1,
+   "iq_fsp_rank_avg": 4.6667,
+   "iq_topspd_avg": 38.99,
+   "iq_topspd_rank_avg": 3.3333,
+   "iq_stride_avg": 7.16,
+   "iq_stride_rank_avg": 1.6667,
+   "iq_accel_avg": 3.12,
+   "iq_accel_rank_avg": 4.3333,
+   "iq_fsp_last": 106.2,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-18/newbury/1640",
+    "/results/2026-08-28/goodwood/1745",
+    "/results/2026-07-27/southwell/1430"
+   ],
+   "spark": [
+    106.2,
+    112.43,
+    111.67
+   ],
+   "race": "kempton-park 20:30"
+  },
+  "thunder goddess": {
+   "name": "Thunder Goddess",
+   "RaceIQ_Speed": 35.7,
+   "iq_fsp_avg": 99.93,
+   "iq_fsp_rank_avg": 3.0,
+   "iq_topspd_avg": 37.19,
+   "iq_topspd_rank_avg": 5.6667,
+   "iq_stride_avg": 7.3333,
+   "iq_stride_rank_avg": 2.0,
+   "iq_accel_avg": 2.81,
+   "iq_accel_rank_avg": 5.6667,
+   "iq_fsp_last": 97.43,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-24/pontefract/1627",
+    "/results/2026-09-17/pontefract/1708",
+    "/results/2026-09-10/lingfield-park/1905"
+   ],
+   "spark": [
+    97.43,
+    98.64,
+    103.72
+   ],
+   "race": "kempton-park 20:30"
+  },
+  "spinney": {
+   "name": "Spinney",
+   "RaceIQ_Speed": 97.8,
+   "iq_fsp_avg": 109.2533,
+   "iq_fsp_rank_avg": 4.0,
+   "iq_topspd_avg": 38.64,
+   "iq_topspd_rank_avg": 5.0,
+   "iq_stride_avg": 7.02,
+   "iq_stride_rank_avg": 4.0,
+   "iq_accel_avg": 3.28,
+   "iq_accel_rank_avg": 7.0,
+   "iq_fsp_last": 108.63,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-08-29/windsor/1930",
+    "/results/2026-07-31/newmarket/2002",
+    "/results/2026-06-15/windsor/1830"
+   ],
+   "spark": [
+    108.63,
+    112.55,
+    106.58
+   ],
+   "race": "kempton-park 20:30"
+  },
+  "tenison": {
+   "name": "Tenison",
+   "RaceIQ_Speed": 99.1,
+   "iq_fsp_avg": 107.3867,
+   "iq_fsp_rank_avg": 3.6667,
+   "iq_topspd_avg": 37.5633,
+   "iq_topspd_rank_avg": 5.6667,
+   "iq_stride_avg": 6.8333,
+   "iq_stride_rank_avg": 4.6667,
+   "iq_accel_avg": 3.03,
+   "iq_accel_rank_avg": 4.6667,
+   "iq_fsp_last": 111.38,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-10/epsom-downs/1617",
+    "/results/2026-07-27/southwell/1430",
+    "/results/2026-06-11/yarmouth/1735"
+   ],
+   "spark": [
+    111.38,
+    108.7,
+    102.08
+   ],
+   "race": "kempton-park 20:30"
+  },
+  "dinah myte": {
+   "name": "Dinah Myte",
+   "RaceIQ_Speed": 55.0,
+   "iq_fsp_avg": 100.0467,
+   "iq_fsp_rank_avg": 5.3333,
+   "iq_topspd_avg": 38.15,
+   "iq_topspd_rank_avg": 3.6667,
+   "iq_stride_avg": 6.89,
+   "iq_stride_rank_avg": 6.0,
+   "iq_accel_avg": 2.9,
+   "iq_accel_rank_avg": 5.0,
+   "iq_fsp_last": 103.31,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-10-02/newcastle/1605",
+    "/results/2026-09-15/wolverhampton/2030",
+    "/results/2026-09-08/leicester/1707"
+   ],
+   "spark": [
+    103.31,
+    100.91,
+    95.92
+   ],
+   "race": "kempton-park 20:30"
+  },
+  "maywedance": {
+   "name": "Maywedance",
+   "RaceIQ_Speed": 42.2,
+   "iq_fsp_avg": 104.02,
+   "iq_fsp_rank_avg": 6.3333,
+   "iq_topspd_avg": 38.68,
+   "iq_topspd_rank_avg": 6.6667,
+   "iq_stride_avg": 6.9,
+   "iq_stride_rank_avg": 10.6667,
+   "iq_accel_avg": 3.0667,
+   "iq_accel_rank_avg": 9.0,
+   "iq_fsp_last": 99.41,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-09-23/kempton-park/2030",
+    "/results/2026-09-09/kempton-park/2000",
+    "/results/2026-08-15/lingfield-park/1713"
+   ],
+   "spark": [
+    99.41,
+    115.12,
+    97.53
+   ],
+   "race": "kempton-park 20:30"
+  },
+  "clarissa eclipse": {
+   "name": "Clarissa Eclipse",
+   "RaceIQ_Speed": 42.9,
+   "iq_fsp_avg": 102.4867,
+   "iq_fsp_rank_avg": 7.6667,
+   "iq_topspd_avg": 38.2233,
+   "iq_topspd_rank_avg": 7.6667,
+   "iq_stride_avg": 7.1267,
+   "iq_stride_rank_avg": 6.0,
+   "iq_accel_avg": 3.11,
+   "iq_accel_rank_avg": 5.3333,
+   "iq_fsp_last": 100.58,
+   "iq_runs": 3,
+   "iq_trust": 1.0,
+   "finishes": [
+    "/results/2026-06-15/windsor/1830",
+    "/results/2026-05-22/bath/1443",
+    "/results/2026-04-21/yarmouth/1435"
+   ],
+   "spark": [
+    100.58,
+    112.4,
+    94.48
+   ],
+   "race": "kempton-park 20:30"
+  }
+ }
 }
