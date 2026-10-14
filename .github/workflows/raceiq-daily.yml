@@ -4,16 +4,23 @@ name: Daily Race IQ cache
 # cards with headless Playwright, then commits it so Render auto-deploys.
 #
 # TIMEZONE NOTE (GitHub cron is UTC):
-#   During BST (late Mar - late Oct):  07:30 UTC == 08:30 UK.
-#   During GMT (late Oct - late Mar):  08:30 UTC == 08:30 UK.
-# We schedule BOTH 07:30 and 08:30 UTC and let the job's own guard pick the one
-# that is 08:30 UK, so it stays correct across the 25 Oct 2026 clock change with
-# no manual edit. (GitHub may start scheduled runs 5-20 min late when busy.)
+#   During BST (late Mar - late Oct):  07:xx UTC == 08:xx UK.
+#   During GMT (late Oct - late Mar):  08:xx UTC == 08:xx UK.
+# GitHub's free-tier scheduler is BEST-EFFORT: cron runs at :00/:30 on the hour
+# are the most-contended and are frequently delayed by 10-60+ min or dropped
+# entirely. So we (a) use ODD-MINUTE crons which fire far more reliably, (b)
+# schedule SEVERAL across the UK-morning window spanning both BST and GMT
+# offsets for redundancy, and (c) make the job idempotent: the gate runs the
+# crawl if it's UK-morning AND today's cache hasn't been built yet, so whichever
+# cron fires first that morning does the work and the rest no-op. This stays
+# correct across the 25 Oct 2026 BST->GMT change with no manual edit.
 
 on:
   schedule:
-    - cron: "30 7 * * *"   # 08:30 UK during BST
-    - cron: "30 8 * * *"   # 08:30 UK during GMT
+    - cron: "12 6 * * *"   # 07:12 UK (BST) / 06:12 UK (GMT) - redundant early
+    - cron: "27 7 * * *"   # 08:27 UK (BST) / 07:27 UK (GMT)
+    - cron: "41 7 * * *"   # 08:41 UK (BST) / 07:41 UK (GMT)
+    - cron: "33 8 * * *"   # 09:33 UK (BST) / 08:33 UK (GMT) - covers GMT morning
   workflow_dispatch: {}      # allow manual "Run workflow" from the Actions tab
 
 permissions:
@@ -30,19 +37,36 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@v4
 
-      - name: Only run at 08:30 UK (skip the non-matching cron)
+      - name: Gate - run once on a UK morning (idempotent)
         id: tzgate
         run: |
           python3 - <<'PY'
-          import os, datetime, zoneinfo
+          import os, json, datetime, zoneinfo
           now_uk = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
-          # Allow a wide window (GitHub can start late); only gate out the
-          # clearly-wrong duplicate trigger. Run if UK hour is 8 (08:00-08:59).
-          run_it = now_uk.hour == 8
-          # workflow_dispatch (manual) always runs:
+          today = now_uk.date().isoformat()
+          # (a) Only proceed in the UK-morning window (06:00-10:59). This tolerates
+          #     GitHub firing any of our crons early or late, in BST or GMT, while
+          #     still excluding a clearly-wrong afternoon/night run.
+          in_morning = 6 <= now_uk.hour <= 10
+          # (b) Idempotent: if today's cache is already built, don't redo it, so
+          #     multiple morning crons that all fire just no-op after the first.
+          already_done = False
+          try:
+              with open("raceiq_cache.json", encoding="utf-8") as fh:
+                  c = json.load(fh)
+              horses = {k: v for k, v in (c.get("horses") or {}).items()
+                        if k != "__race_confidence__"}
+              # "done for today" = cache dated today AND has real horses in it.
+              if c.get("date") == today and len(horses) > 0:
+                  already_done = True
+          except Exception:
+              pass
+          run_it = in_morning and not already_done
+          # workflow_dispatch (manual) ALWAYS runs, ignoring both gates:
           if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
               run_it = True
-          print(f"UK now: {now_uk:%Y-%m-%d %H:%M %Z}  run_it={run_it}")
+          print(f"UK now: {now_uk:%Y-%m-%d %H:%M %Z}  in_morning={in_morning}  "
+                f"already_done={already_done}  run_it={run_it}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"run_it={'true' if run_it else 'false'}\n")
           PY
