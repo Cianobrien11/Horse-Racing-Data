@@ -46,8 +46,40 @@ MODEL_CONFIG = {
     "primary": "last_fsp",      # primary signal
     "fsp_primary_w": 0.50,      # blend weight (raceiq_amr LAST_FSP_PRIMARY_W)
     "full_trust_runs": 3,       # sparse-history shrinkage
-    "ncl_flag": True,           # Newcastle sprint/mile low-confidence flag
+    "ncl_flag": False,          # Newcastle flag REMOVED 2026-10-14 (CI overlapped, 39 races)
 }
+
+# ---- FROZEN selection hypothesis (declared 2026-10-14, before forward data) -----
+# The ONLY signal that survived the winners+losers test on the 549-race historical
+# set: FSP's top pick is a conditional edge in SMALL-FIELD STAYING races, NOT a
+# universal one (full-pop held-out: ALL races -0.7 vs baseline; staying&field<=10
+# +15.7 held-out / +7.4 full-sample, proper per-race baseline). n is small (24
+# held-out) so this is a HYPOTHESIS under forward test, not a validated edge.
+# bet_eligible(race) marks the races this rule says to act on, so report() can
+# track its FORWARD strike rate separately from the all-races population. Frozen:
+# do not re-tune on data already seen; evaluate only on new races.
+BET_RULE = {"name": "staying_smallfield_v1", "band": "staying", "max_field": 10}
+
+def _furlongs(dist):
+    import re as _re
+    if not dist:
+        return None
+    f = 0.0
+    for pat, mult in ((r"(\d+)\s*m\b", 8.0), (r"(\d+)\s*f\b", 1.0), (r"(\d+)\s*y\b", 1/220.0)):
+        mm = _re.search(pat, str(dist))
+        if mm:
+            f += float(mm.group(1)) * mult
+    return f or None
+
+def bet_eligible(distance, field_size):
+    """True if the race matches the frozen staying & small-field selection rule."""
+    fl = _furlongs(distance)
+    band = "staying" if (fl is not None and fl >= 10) else ("sprint" if (fl is not None and fl <= 6.5) else "mile")
+    try:
+        fs = int(field_size)
+    except (TypeError, ValueError):
+        return False
+    return band == BET_RULE["band"] and fs <= BET_RULE["max_field"]
 def model_version() -> str:
     c = MODEL_CONFIG
     return (f"fsp-primary-{c['fsp_primary_w']:.2f}+shrink{c['full_trust_runs']}"
@@ -131,6 +163,8 @@ def freeze_predictions(cache_path: str) -> int:
                     "rank_topspd": rk_C.get(id(r)),
                     "iq_runs": r.get("iq_runs"),
                     "confidence": conf.get("confidence"),
+                    "bet_rule": BET_RULE["name"],
+                    "bet_eligible": bet_eligible(conf.get("distance"), field),
                     # odds unknown pre-race from a reliable source -> MISSING, never backfilled
                     "pre_race_odds": None, "odds_ts": None, "market_favourite": None,
                 }
@@ -202,6 +236,8 @@ def settle_results(fetch, max_days_back: int = 10) -> int:
                         "winner_model_rank": winner_rank,
                         "winner_in_top3": 1 if (winner_rank and winner_rank <= 3) else 0,
                         "field_adj_random": round(1.0 / field, 4) if field else None,
+                        "bet_eligible": bool(runners[0].get("bet_eligible")),
+                        "bet_rule": runners[0].get("bet_rule"),
                         "locked_before_off": True,
                         "roi_note": "no pre-race odds captured",
                     }
@@ -260,6 +296,28 @@ def report() -> dict:
             "edge_vs_baseline": round(p - base, 4),
             "roi": None, "roi_note": "no pre-race odds captured",
         }
+
+    # FROZEN BET-RULE tracking (fsp_led model, bet-eligible races only) — the
+    # staying/small-field hypothesis under forward test. Reported separately so a
+    # high strike on a small subset never hides overall coverage/performance.
+    elig = [r for r in rows if r["model"] == "fsp_led" and r.get("bet_eligible")]
+    if elig:
+        n = len(elig); wins = sum(r["top_pick_won"] for r in elig)
+        base = sum(r["field_adj_random"] or 0 for r in elig) / n
+        p, lo, hi = _wilson(wins, n)
+        out["bet_rule"] = {
+            "rule": elig[0].get("bet_rule"),
+            "eligible_races": n,
+            "all_races": len([r for r in rows if r["model"] == "fsp_led"]),
+            "win_rate": p, "win_ci95": [lo, hi],
+            "field_adj_baseline": round(base, 4),
+            "edge_vs_baseline": round(p - base, 4),
+            "note": "Hypothesis under forward test (historical: +15.7 held-out, n=24). "
+                    "Needs ~50-100 eligible forward races for a verdict.",
+        }
+    else:
+        out["bet_rule"] = {"eligible_races": 0,
+                           "note": "No bet-eligible (staying & field<=10) races settled yet."}
     return out
 
 
