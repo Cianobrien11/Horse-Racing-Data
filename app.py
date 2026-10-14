@@ -67,6 +67,31 @@ def _val(row, *keys, default=None):
     return default
 
 
+_COURSE_SLUG_RE = re.compile(r"/results/(\d{4}-\d{2}-\d{2})/([a-z0-9-]+)/(\d{3,4})")
+
+
+def _prior_runs(finishes):
+    """Turn the cache's `finishes` (a list of Racing TV result URLs, newest
+    first) into structured prior-run objects for the 'where' evidence view:
+    {date, course, time, url}. Returns [] when absent/unparseable. This is the
+    provenance of each horse's Race IQ score — the actual past races measured."""
+    if not isinstance(finishes, list):
+        return []
+    out = []
+    for u in finishes:
+        m = _COURSE_SLUG_RE.search(str(u))
+        if not m:
+            continue
+        date, course, hhmm = m.group(1), m.group(2), m.group(3)
+        out.append({
+            "date": date,
+            "course": course.replace("-", " ").title(),
+            "time": f"{hhmm[:2]}:{hhmm[2:]}",
+            "url": "https://www.racingtv.com" + str(u) if str(u).startswith("/") else str(u),
+        })
+    return out
+
+
 def _decorate(race_id, group):
     group = group.sort_values("amr_prob", ascending=False)
     runners = []
@@ -98,7 +123,9 @@ def _decorate(race_id, group):
             iq_stride_rank_avg=round(float(row["iq_stride_rank_avg"]), 1) if pd.notna(row.get("iq_stride_rank_avg")) else None,
             iq_accel_avg=round(float(row["iq_accel_avg"]), 2) if pd.notna(row.get("iq_accel_avg")) else None,
             iq_accel_rank_avg=round(float(row["iq_accel_rank_avg"]), 1) if pd.notna(row.get("iq_accel_rank_avg")) else None,
+            iq_fsp_last=round(float(row["iq_fsp_last"]), 2) if pd.notna(row.get("iq_fsp_last")) else None,
             finishes=(str(row["finishes"]) if isinstance(row.get("finishes"), str) and row.get("finishes") else None),
+            prior_runs=_prior_runs(row.get("finishes")),
             spark=(row["spark"] if isinstance(row.get("spark"), list) else None),
         ))
     # race_id may be a string (real API, e.g. 'rac_32297905458') or int (synthetic).

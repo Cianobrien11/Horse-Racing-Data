@@ -100,6 +100,29 @@
   .loading { text-align:center; color:var(--text-muted); padding:40px; }
   .footer { text-align:center; color:var(--text-muted); font-size:12px; margin-top:28px;
             padding-top:16px; border-top:1px solid var(--border); }
+  /* --- Level 3: methodology panel + why-line + prior-run provenance --- */
+  .methodology { max-width:1100px; margin:10px auto 0; background:var(--card,#12161c);
+    border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:0 14px; }
+  .methodology summary { cursor:pointer; padding:12px 2px; font-weight:600; font-size:13px;
+    color:var(--accent,#58a6ff); list-style:none; }
+  .methodology summary::-webkit-details-marker { display:none; }
+  .methodology summary:before { content:'\25B8  '; }
+  .methodology[open] summary:before { content:'\25BE  '; }
+  .method-body { padding:4px 4px 14px; font-size:13px; line-height:1.5; color:var(--text,#c9d1d9); }
+  .method-body h4 { margin:12px 0 4px; font-size:12px; text-transform:uppercase;
+    letter-spacing:.05em; color:var(--text-muted,#8b949e); }
+  .method-body ul { margin:4px 0; padding-left:18px; }
+  .method-body li { margin:3px 0; }
+  .why-line { flex-basis:100%; font-size:12.5px; color:var(--text,#c9d1d9);
+    background:rgba(88,166,255,.07); border-left:3px solid var(--accent,#58a6ff);
+    padding:7px 10px; border-radius:4px; margin-bottom:4px; }
+  .muted { color:var(--text-muted,#8b949e); font-weight:400; }
+  .prior-runs-metric { flex-basis:100%; }
+  .prior-runs { display:flex; flex-wrap:wrap; gap:6px; font-family:var(--mono); font-size:12px; }
+  .prior-run { display:inline-block; padding:2px 8px; border-radius:6px;
+    background:rgba(255,255,255,.06); color:var(--accent,#58a6ff); text-decoration:none;
+    border:1px solid rgba(255,255,255,.08); }
+  .prior-run:hover { background:rgba(88,166,255,.15); }
 </style>
 </head>
 <body>
@@ -111,6 +134,28 @@
   <div class="disclaimer">
     &#9888; Race IQ speed ratings (0&ndash;100, normalised within each race) from Racing TV sectional data &mdash; available for all-weather and sensor-equipped tracks. Higher = stronger measured speed/finishing profile over the horse&apos;s recent runs. Educational only &mdash; not betting advice.
   </div>
+
+  <details class="methodology">
+    <summary>How these ratings are calculated &mdash; and their limits</summary>
+    <div class="method-body">
+      <h4>Where the data comes from</h4>
+      <p>Every rating is built only from <b>measured Race IQ sectional data</b> Racing TV publishes <i>after</i> a race is run &mdash; actual timing-sensor figures, not opinion or market odds. Expand any horse to see the exact prior races each score was measured on.</p>
+      <h4>The four measured figures</h4>
+      <ul>
+        <li><b>Finishing Speed % (FSP)</b> &mdash; closing speed vs the horse&apos;s own race average (par &asymp; 101.6%). Already race-normalised, so it compares across races. <b>This is the lead signal.</b></li>
+        <li><b>Top Speed</b> &mdash; peak mph. Only meaningful as a <i>within-race rank</i> (a slow-run race depresses everyone&apos;s mph), so we use the rank, never the raw figure.</li>
+        <li><b>Stride Length</b> &amp; <b>0&ndash;20mph Acceleration</b> &mdash; secondary physical measures, used lightly.</li>
+      </ul>
+      <h4>How the 0&ndash;100 score is built</h4>
+      <p>We lead on each horse&apos;s <b>most-recent-run FSP</b> (weight 0.50), blended with a distance-aware mix of the four figures, then <b>normalised within each race</b> so the strongest profile in that race = 100. A horse with only 1&ndash;2 measured runs is <b>shrunk toward neutral</b> (lower confidence), and flagged &ldquo;thin data&rdquo;.</p>
+      <h4>Honest limits</h4>
+      <ul>
+        <li>Race IQ exists <b>only for all-weather &amp; sensor-equipped tracks</b> &mdash; turf/jumps races mostly have none, so they&apos;re hidden rather than shown as a guess.</li>
+        <li>The edge is <b>modest and conditional</b>: on honest full-field testing, last-run FSP is strongest in <b>small-field staying races</b> and weak in big-field sprints. It is a selectivity guide, not a certainty.</li>
+        <li><b>No betting odds</b> are used or available here, so profitability is not claimed or tested. Educational only.</li>
+      </ul>
+    </div>
+  </details>
 
   <div class="toolbar">
     <span class="updated" id="updated">Loading&hellip;</span>
@@ -230,13 +275,28 @@ function render(races) {
         const val = (dp != null) ? v.toFixed(dp) : v;
         return `${val}${unit||''}` + (rk != null ? ` <span class="mrank">(rk ${rk})</span>` : '');
       };
-      const fin = r.finishes ? r.finishes : '&mdash;';
+      // "Where": the actual prior races that fed this score (provenance).
+      const pr = Array.isArray(r.prior_runs) ? r.prior_runs : [];
+      const priorHtml = pr.length
+        ? pr.map(p => `<a class="prior-run" href="${p.url}" target="_blank" rel="noopener">${p.course} ${p.time} \u00b7 ${p.date}</a>`).join('')
+        : '<span class="muted">no prior Race IQ runs found</span>';
+      // "Why": one-line rationale — the model leads on last-run FSP.
+      const lastFsp = (r.iq_fsp_last != null) ? r.iq_fsp_last.toFixed(2) + '%' : null;
+      const whyBits = [];
+      if (lastFsp) whyBits.push(`last-run FSP <b>${lastFsp}</b>`);
+      if (r.iq_topspd_rank_avg != null) whyBits.push(`avg Top-Speed rank ${r.iq_topspd_rank_avg}`);
+      if (r.iq_runs != null) whyBits.push(`${r.iq_runs} measured run${r.iq_runs===1?'':'s'}`);
+      const whyLine = (i===0 ? 'Top pick \u2014 ' : '') +
+        (whyBits.length ? ('ranked on ' + whyBits.join(', ')) : 'ranked on measured Race IQ')
+        + (r.iq_trust != null && r.iq_trust < 0.67 ? ' <span class="muted">(thin history \u2014 lower confidence)</span>' : '');
       const detail = `<div class="detail-inner" id="${did}">
+          <div class="why-line">${whyLine}</div>
+          <div class="metric"><span class="mlabel">Last-run FSP (lead signal)</span><span class="mval">${lastFsp || '&mdash;'}</span></div>
           <div class="metric"><span class="mlabel">Finishing Speed % (avg)</span><span class="mval">${vr(r.iq_fsp_avg, r.iq_fsp_rank_avg, '%')}</span></div>
           <div class="metric"><span class="mlabel">Top Speed (avg)</span><span class="mval">${vr(r.iq_topspd_avg, r.iq_topspd_rank_avg, ' mph')}</span></div>
           <div class="metric"><span class="mlabel">Stride Length (avg)</span><span class="mval">${vr(r.iq_stride_avg, r.iq_stride_rank_avg, ' m')}</span></div>
           <div class="metric"><span class="mlabel">0-20mph Accel (avg)</span><span class="mval">${vr(r.iq_accel_avg, r.iq_accel_rank_avg, ' s')}</span></div>
-          <div class="metric"><span class="mlabel">Last-3 finishes</span><span class="mval finishes">${fin}</span></div>
+          <div class="metric prior-runs-metric"><span class="mlabel">Measured on (prior runs)</span><span class="mval prior-runs">${priorHtml}</span></div>
           <div class="metric"><span class="mlabel">Runs analysed</span><span class="mval">${r.iq_runs != null ? r.iq_runs : '&mdash;'}</span></div>
           ${sparkHtml}
         </div>`;

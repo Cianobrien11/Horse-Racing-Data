@@ -145,6 +145,7 @@ def freeze_predictions(cache_path: str) -> int:
             rk_A = rank_by("RaceIQ_Speed", True)
             rk_B = rank_by("iq_fsp_last", True)
             rk_C = rank_by("iq_topspd_rank_avg", False)   # lower rank = better
+            rk_D = rank_by("iq_stride_avg", True)          # D: stride (raw figure, higher=better)
             parts = race.split(" ")
             course = " ".join(parts[:-1]) if len(parts) > 1 else race
             off = parts[-1] if len(parts) > 1 else ""
@@ -161,6 +162,8 @@ def freeze_predictions(cache_path: str) -> int:
                     "rank_last_fsp": rk_B.get(id(r)),
                     "score_topspd": r.get("iq_topspd_rank_avg"),
                     "rank_topspd": rk_C.get(id(r)),
+                    "score_stride": r.get("iq_stride_avg"),
+                    "rank_stride": rk_D.get(id(r)),
                     "iq_runs": r.get("iq_runs"),
                     "confidence": conf.get("confidence"),
                     "bet_rule": BET_RULE["name"],
@@ -197,12 +200,12 @@ def settle_results(fetch, max_days_back: int = 10) -> int:
         for r in rows:
             by_race.setdefault(r["race_id"], []).append(r)
         for race_id, runners in by_race.items():
-            for model in ("fsp_led", "last_fsp", "topspd"):
+            for model in ("fsp_led", "last_fsp", "topspd", "stride"):
                 if f"{race_id}|{model}" in done:
                     continue
             # fetch result once per race
             any_unsettled = any(f"{race_id}|{m}" not in done
-                                for m in ("fsp_led", "last_fsp", "topspd"))
+                                for m in ("fsp_led", "last_fsp", "topspd", "stride"))
             if not any_unsettled:
                 continue
             course = runners[0]["course"]; off = runners[0]["off_time"]
@@ -215,7 +218,8 @@ def settle_results(fetch, max_days_back: int = 10) -> int:
             with open(RACE_LOG, "a", encoding="utf-8") as f:
                 for model, rk_key in (("fsp_led", "rank_fsp_led"),
                                       ("last_fsp", "rank_last_fsp"),
-                                      ("topspd", "rank_topspd")):
+                                      ("topspd", "rank_topspd"),
+                                      ("stride", "rank_stride")):
                     if f"{race_id}|{model}" in done:
                         continue
                     ranked = [r for r in runners if r.get(rk_key)]
@@ -280,7 +284,7 @@ def report() -> dict:
     if not rows:
         out["note"] = "No settled prospective races yet. Build the sample first."
         return out
-    for model in ("fsp_led", "last_fsp", "topspd"):
+    for model in ("fsp_led", "last_fsp", "topspd", "stride"):
         mr = [r for r in rows if r["model"] == model]
         if not mr:
             continue

@@ -306,7 +306,7 @@ def attach_raceiq(df, path=None):
             "iq_topspd_avg", "iq_topspd_rank_avg",
             "iq_stride_avg", "iq_stride_rank_avg",
             "iq_accel_avg", "iq_accel_rank_avg",
-            "iq_runs", "iq_trust", "finishes", "spark"]
+            "iq_runs", "iq_trust", "iq_fsp_last", "finishes", "spark"]
     for c in cols:
         if c not in df.columns:
             df[c] = None if c in ("spark", "finishes") else np.nan
