@@ -54,22 +54,40 @@ def make_playwright_fetcher(page, wait_text="RACEiQ COMPARISON", wait_ms=9000, s
                 if "/results/" in url:
                     page.get_by_text("RACEiQ COMPARISON", exact=False).first.wait_for(timeout=wait_ms)
                 elif "/racecards" in url:
-                    # The racecards index is a client-rendered SPA: the per-race
-                    # links (/racecards/<date>/<course>/<time>) only appear AFTER
-                    # JS runs. Without this wait the discovery fetch reads the
-                    # empty shell and finds 0 races (every morning CI run). Wait
-                    # for at least one real racecard link to render.
-                    page.wait_for_selector("a[href*='/racecards/20']", timeout=wait_ms)
+                    # The racecards SPA renders in two stages: the day-tab
+                    # /racecards/<date>/... nav links paint early, but the actual
+                    # RUNNER list (/profiles/horse/... links on an individual
+                    # racecard, and the per-race links on the index) paint later.
+                    # Waiting only for a racecard link fired too early, before the
+                    # field rendered -> extract_profile_links got nothing -> "no
+                    # records". Wait for the content that actually matters:
+                    #  - an individual racecard page: a runner profile link;
+                    #  - the index page: a per-race racecard link.
+                    if re.search(r"/racecards/\d{4}-\d{2}-\d{2}/", url):
+                        sel = "a[href*='/profiles/horse/']"      # runner list rendered
+                    else:
+                        sel = "a[href*='/racecards/20']"          # index: race links
+                    try:
+                        page.wait_for_selector(sel, timeout=wait_ms)
+                    except Exception:
+                        # fall back to the looser selector so we still return hrefs
+                        page.wait_for_selector("a[href*='/racecards/20']", timeout=2000)
             except Exception:
                 pass
             txt = page.evaluate("() => document.body.innerText")
-            if any(k in txt for k in ("By Horse", "RACEiQ COMPARISON", "/results/", "/profiles/horse/")) \
-               or "/racecards/" in txt:
-                return txt
-            # also pull hrefs so link-regex works even if innerText lacks them
+            # ALWAYS append the anchor hrefs. The runner/profile and racecard
+            # links live in <a href> attributes, NOT in innerText — so a bare
+            # innerText return (which happened whenever "/racecards/" appeared
+            # in the nav text) gave the link-regex nothing and every race came
+            # back with "no records" in CI. Appending hrefs makes
+            # extract_profile_links / extract_result_links work regardless of
+            # whether the SPA painted its visible runner list.
             hrefs = page.evaluate(
-                "() => Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href')).join('\\n')")
-            return txt + "\n" + hrefs
+                "() => Array.from(document.querySelectorAll('a[href]'))"
+                ".map(a => a.getAttribute('href')).filter(Boolean).join('\\n')")
+            # Race IQ result content present (result pages) OR any links found.
+            if txt or hrefs:
+                return txt + "\n" + hrefs
         return ""
     return fetch
 
