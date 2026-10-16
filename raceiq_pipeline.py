@@ -145,6 +145,23 @@ def parse_field_size(text: str) -> int | None:
     m = re.search(r'(\d+)\s*ran', text)
     return int(m.group(1)) if m else None
 
+def parse_vspar(text: str) -> dict:
+    """Extract the Sectionals pace header: Time Index, Meeting Avg, Vs.Par (s).
+    Vs.Par negative = faster than par (truly-run race); positive = slow race.
+    Ported verbatim from the v2 research crawler (crawl_full_v2.parse_vspar),
+    unit-tested there against captured Racing TV result-page sample strings."""
+    out = {}
+    m = re.search(r"Time Index:\s*\n?\s*([\d.]+)\s*/\s*10", text)
+    if m:
+        out["time_index"] = float(m.group(1))
+    m = re.search(r"Meeting Avg:\s*\n?\s*([\d.]+)", text)
+    if m:
+        out["meeting_avg"] = float(m.group(1))
+    m = re.search(r"Vs\.?Par:\s*\n?\s*([+-]?[\d.]+)s", text)
+    if m:
+        out["vs_par_s"] = float(m.group(1))
+    return out
+
 def parse_finish_pos(text: str, horse: str) -> int | None:
     ordmap = {f"{n}{s}": n for n, s in
               [(1,'st'),(2,'nd'),(3,'rd')] + [(k,'th') for k in range(4,21)]}
@@ -275,6 +292,10 @@ def run_pipeline(racecard_url: str, fetch, out_xlsx: str, last_n: int = 3,
                    'field_size': parse_field_size(txt),
                    'finish_pos': parse_finish_pos(txt, name)}
             rec.update(metrics)
+            # Race-level pace context (same for every runner on this result page).
+            # vs_par_s negative = truly-run race; positive = slowly-run. Used by
+            # the pace-adjusted FSP feature (iq_fsp_pace_adj) in raceiq_amr.
+            rec.update(parse_vspar(txt))
             records.append(rec)
             if want_sectionals:
                 s = parse_sectionals(txt, name, fsp_hint=metrics.get('fsp_pct'))

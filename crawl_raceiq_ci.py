@@ -193,6 +193,9 @@ def main():
                             m = next(iter(iq.values()), {})
                             rec = {"horse": name, "race_idx": ridx}
                             rec.update(m)
+                            # race-level pace context for the pace-adjusted FSP
+                            # feature (vs_par_s negative = truly-run race)
+                            rec.update(P["parse_vspar"](pages.get(p, "")))
                             records.append(rec)
                     if not records:
                         print(f"  -- {course} {cp.split('/')[-1]}: no records", flush=True)
@@ -230,6 +233,7 @@ def main():
                             "RaceIQ_Speed": float(r["RaceIQ_Speed"]),
                             "iq_fsp_avg": nn(r.get("iq_fsp_avg")),
                             "iq_topspd_rank_avg": nn(r.get("iq_topspd_rank_avg")),
+                            "iq_fsp_pace_adj": nn(r.get("iq_fsp_pace_adj")),
                             "iq_runs": int(r.get("iq_runs", 0)),
                             "iq_trust": nn(r.get("iq_trust")),
                             "race": race_key}

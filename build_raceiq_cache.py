@@ -80,6 +80,7 @@ def build_from_cards(card_urls, fetch, out_path=None, last_n=3):
                 m = next(iter(iq.values()), {})
                 rec = {"horse": name, "race_idx": ridx}
                 rec.update(m)
+                rec.update(pipe.parse_vspar(txt))   # race-level pace (vs_par_s)
                 records.append(rec)
         # distance-aware blend for THIS race's runners
         feat = amr.blend_raceiq_speed(amr.raceiq_features_from_records(records), distance=dist)
@@ -90,6 +91,7 @@ def build_from_cards(card_urls, fetch, out_path=None, last_n=3):
                 "RaceIQ_Speed": float(row["RaceIQ_Speed"]),
                 "iq_fsp_avg": None if row.get("iq_fsp_avg") != row.get("iq_fsp_avg") else float(row["iq_fsp_avg"]),
                 "iq_topspd_rank_avg": None if row.get("iq_topspd_rank_avg") != row.get("iq_topspd_rank_avg") else float(row["iq_topspd_rank_avg"]),
+                "iq_fsp_pace_adj": None if row.get("iq_fsp_pace_adj") != row.get("iq_fsp_pace_adj") else float(row["iq_fsp_pace_adj"]),
                 "iq_runs": int(row.get("iq_runs", 0)),
             }
 

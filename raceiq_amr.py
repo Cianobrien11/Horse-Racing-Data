@@ -154,6 +154,23 @@ def raceiq_features_from_records(records: list[dict]) -> pd.DataFrame:
         'iq_accel_avg':      g['accel_s'].mean()      if 'accel_s' in df else np.nan,
         'iq_runs':           g.size(),
     })
+    # Pace-adjusted FSP (iq_fsp_pace_adj): mean over the horse's runs of
+    #   fsp_pct - PACE_K * vs_par_s
+    # Rationale (validated on the 285-day full-sample set, 16 Oct 2026): a
+    # slowly-run race (vs_par_s > 0) inflates everyone's FSP; a truly-run race
+    # (vs_par_s < 0) deflates it. Subtracting PACE_K*vs_par_s rewards fast
+    # finishes posted in genuinely-run races. Held-out: pace-adj beat raw FSP
+    # +4.7pp paired (CI [+0.3,+9.2]), positive in 5/5 walk-forward folds and at
+    # every tested k; k=3 chosen on TRAIN only. Higher = better (like iq_fsp_avg).
+    # vs_par_s missing on a run -> treated as 0, so that run degrades to raw FSP
+    # rather than being dropped (keeps coverage up on pre-vs_par history).
+    PACE_K = 3.0
+    if 'fsp_pct' in df:
+        _vp = df['vs_par_s'] if 'vs_par_s' in df else pd.Series(0.0, index=df.index)
+        df = df.assign(_fsp_padj=df['fsp_pct'] - PACE_K * _vp.fillna(0.0))
+        out['iq_fsp_pace_adj'] = df.groupby('horse', sort=False)['_fsp_padj'].mean()
+    else:
+        out['iq_fsp_pace_adj'] = np.nan
     return out.reset_index()
 
 

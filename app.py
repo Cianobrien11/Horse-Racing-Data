@@ -124,6 +124,7 @@ def _decorate(race_id, group):
             iq_accel_avg=round(float(row["iq_accel_avg"]), 2) if pd.notna(row.get("iq_accel_avg")) else None,
             iq_accel_rank_avg=round(float(row["iq_accel_rank_avg"]), 1) if pd.notna(row.get("iq_accel_rank_avg")) else None,
             iq_fsp_last=round(float(row["iq_fsp_last"]), 2) if pd.notna(row.get("iq_fsp_last")) else None,
+            iq_fsp_pace_adj=round(float(row["iq_fsp_pace_adj"]), 1) if pd.notna(row.get("iq_fsp_pace_adj")) else None,
             finishes=(str(row["finishes"]) if isinstance(row.get("finishes"), str) and row.get("finishes") else None),
             prior_runs=_prior_runs(row.get("finishes")),
             spark=(row["spark"] if isinstance(row.get("spark"), list) else None),

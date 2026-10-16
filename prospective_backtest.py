@@ -18,9 +18,18 @@ is development data now. This module gathers an UNTOUCHED prospective test on
 future races only.
 
 Models logged in parallel every day (same races, head-to-head):
-  A: fsp_led   — RaceIQ_Speed from raceiq_amr (last-run FSP primary, w=0.50)
-  B: last_fsp  — pure last-run FSP
-  C: topspd    — pure Top Speed rank (lower = better)
+  A: fsp_led       — RaceIQ_Speed from raceiq_amr (last-run FSP primary, w=0.50)
+  B: last_fsp      — pure last-run FSP
+  C: topspd        — pure Top Speed rank (lower = better)
+  D: stride        — mean stride length (raw figure, higher=better)
+  E: fsprank       — mean within-race FSP rank (lower=better); stress-tested challenger
+  F: fsprank_padj  — PACE-ADJUSTED FSP: mean(prior fsp_pct - 3*vs_par_s), higher=better.
+                     Added 2026-10-16. Best signal in the 285-day study (beat raw FSP
+                     +4.7pp paired, 5/5 walk-forward folds). Reviewer-audited: under the
+                     pre-race-eligible definition the paired CI is [+0.0,+9.1] — a PROMISING
+                     challenger to confirm prospectively, NOT a confirmed edge. Depends on
+                     iq_fsp_pace_adj, now captured by the live pipeline (vs_par via
+                     raceiq_pipeline.parse_vspar -> raceiq_amr aggregate -> cache -> data_feed).
 
 Storage (committed by the Action so history accrues):
   predictions/predictions_YYYY-MM-DD.jsonl   immutable per-runner freeze
@@ -146,6 +155,8 @@ def freeze_predictions(cache_path: str) -> int:
             rk_B = rank_by("iq_fsp_last", True)
             rk_C = rank_by("iq_topspd_rank_avg", False)   # lower rank = better
             rk_D = rank_by("iq_stride_avg", True)          # D: stride (raw figure, higher=better)
+            rk_E = rank_by("iq_fsp_rank_avg", False)       # E: avg FSP-rank (lower=better) — stress-tested challenger
+            rk_F = rank_by("iq_fsp_pace_adj", True)        # F: pace-adjusted FSP (higher=better) — mean(prior fsp_pct - 3*vs_par_s)
             parts = race.split(" ")
             course = " ".join(parts[:-1]) if len(parts) > 1 else race
             off = parts[-1] if len(parts) > 1 else ""
@@ -164,6 +175,10 @@ def freeze_predictions(cache_path: str) -> int:
                     "rank_topspd": rk_C.get(id(r)),
                     "score_stride": r.get("iq_stride_avg"),
                     "rank_stride": rk_D.get(id(r)),
+                    "score_fsprank": r.get("iq_fsp_rank_avg"),
+                    "rank_fsprank": rk_E.get(id(r)),
+                    "score_fsp_padj": r.get("iq_fsp_pace_adj"),
+                    "rank_fsp_padj": rk_F.get(id(r)),
                     "iq_runs": r.get("iq_runs"),
                     "confidence": conf.get("confidence"),
                     "bet_rule": BET_RULE["name"],
@@ -200,12 +215,12 @@ def settle_results(fetch, max_days_back: int = 10) -> int:
         for r in rows:
             by_race.setdefault(r["race_id"], []).append(r)
         for race_id, runners in by_race.items():
-            for model in ("fsp_led", "last_fsp", "topspd", "stride"):
+            for model in ("fsp_led", "last_fsp", "topspd", "stride", "fsprank", "fsprank_padj"):
                 if f"{race_id}|{model}" in done:
                     continue
             # fetch result once per race
             any_unsettled = any(f"{race_id}|{m}" not in done
-                                for m in ("fsp_led", "last_fsp", "topspd", "stride"))
+                                for m in ("fsp_led", "last_fsp", "topspd", "stride", "fsprank", "fsprank_padj"))
             if not any_unsettled:
                 continue
             course = runners[0]["course"]; off = runners[0]["off_time"]
@@ -219,7 +234,9 @@ def settle_results(fetch, max_days_back: int = 10) -> int:
                 for model, rk_key in (("fsp_led", "rank_fsp_led"),
                                       ("last_fsp", "rank_last_fsp"),
                                       ("topspd", "rank_topspd"),
-                                      ("stride", "rank_stride")):
+                                      ("stride", "rank_stride"),
+                                      ("fsprank", "rank_fsprank"),
+                                      ("fsprank_padj", "rank_fsp_padj")):
                     if f"{race_id}|{model}" in done:
                         continue
                     ranked = [r for r in runners if r.get(rk_key)]
@@ -284,7 +301,7 @@ def report() -> dict:
     if not rows:
         out["note"] = "No settled prospective races yet. Build the sample first."
         return out
-    for model in ("fsp_led", "last_fsp", "topspd", "stride"):
+    for model in ("fsp_led", "last_fsp", "topspd", "stride", "fsprank", "fsprank_padj"):
         mr = [r for r in rows if r["model"] == model]
         if not mr:
             continue
