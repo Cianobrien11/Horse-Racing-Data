@@ -44,10 +44,15 @@ jobs:
           import os, json, datetime, zoneinfo
           now_uk = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
           today = now_uk.date().isoformat()
-          # (a) Only proceed in the UK-morning window (06:00-10:59). This tolerates
-          #     GitHub firing any of our crons early or late, in BST or GMT, while
-          #     still excluding a clearly-wrong afternoon/night run.
-          in_morning = 6 <= now_uk.hour <= 10
+          # (a) Only proceed in the UK morning-to-early-afternoon window
+          #     (06:00-14:59). GitHub's free-tier scheduler frequently delays our
+          #     morning crons by an hour or more (observed: all fires landing
+          #     12:00-16:00 UK), and a strict morning-only gate then skips every
+          #     late fire, so the daily cache never builds. Widening to 14:59
+          #     lets a delayed cron still do the day's build once, while the
+          #     idempotency guard below keeps it to a single build per day and
+          #     still excludes clearly-wrong evening/night runs.
+          in_morning = 6 <= now_uk.hour <= 14
           # (b) Idempotent: if today's cache is already built, don't redo it, so
           #     multiple morning crons that all fire just no-op after the first.
           already_done = False
