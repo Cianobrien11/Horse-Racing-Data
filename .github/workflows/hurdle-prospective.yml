@@ -1,0 +1,109 @@
+name: Daily Hurdle Prospective Forward-Test
+
+# Leakage-proof FORWARD test of the pre-declared hurdle models (clean_hcap,
+# f05_hcap, f52_graded) + random & market-fav baselines. Each UK morning it
+# FREEZES today's picks (immutable, pre-race) via hurdle_prospective.py --freeze,
+# then SETTLES the last few days whose results are now in, and commits the logs.
+#
+# Mirrors raceiq-daily.yml's hard-won scheduling fixes:
+#   * GitHub cron is UTC and free-tier is BEST-EFFORT (delays 10-60+ min, drops
+#     contended :00/:30 slots). So: ODD-MINUTE crons, SEVERAL across the UK-morning
+#     window spanning BST & GMT, plus an idempotent 06:00-14:59 UK gate so a
+#     delayed cron still does the day's freeze once. Correct across the 25 Oct 2026
+#     BST->GMT change with no manual edit.
+#   * workflow_dispatch always bypasses the gate for manual force-runs.
+#   * freeze must run BEFORE racing -> morning window; settle is safe any time.
+
+on:
+  schedule:
+    - cron: "14 6 * * *"   # 07:14 UK (BST) / 06:14 UK (GMT) - redundant early
+    - cron: "29 7 * * *"   # 08:29 UK (BST) / 07:29 UK (GMT)
+    - cron: "43 7 * * *"   # 08:43 UK (BST) / 07:43 UK (GMT)
+    - cron: "37 8 * * *"   # 09:37 UK (BST) / 08:37 UK (GMT) - covers GMT morning
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hurdle-prospective
+  cancel-in-progress: false
+
+jobs:
+  forward-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Gate - run once on a UK morning (idempotent)
+        id: tzgate
+        run: |
+          python3 - <<'PY'
+          import os, datetime, zoneinfo, glob
+          now_uk = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
+          today = now_uk.date().isoformat()
+          # Only proceed in the UK morning-early-afternoon window (06:00-14:59):
+          # freeze must be PRE-RACE, and free-tier crons are often delayed by
+          # an hour+, so the wide window + idempotency gives one freeze/day.
+          in_morning = 6 <= now_uk.hour <= 14
+          # Idempotent: already frozen today if the freeze file exists.
+          already = os.path.exists(os.path.join("predictions", f"hurdle_prosp_{today}.jsonl"))
+          run_it = in_morning and not already
+          if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+              run_it = True
+          print(f"UK now: {now_uk:%Y-%m-%d %H:%M %Z}  in_morning={in_morning}  "
+                f"already_frozen={already}  run_it={run_it}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"run_it={'true' if run_it else 'false'}\n")
+              f.write(f"today={today}\n")
+          PY
+
+      - name: Set up Python
+        if: steps.tzgate.outputs.run_it == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        if: steps.tzgate.outputs.run_it == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright pandas numpy
+          python -m playwright install --with-deps chromium
+
+      - name: Freeze today's hurdle picks (pre-race, immutable)
+        if: steps.tzgate.outputs.run_it == 'true'
+        env:
+          PLAYWRIGHT_PROXY: ${{ secrets.PLAYWRIGHT_PROXY }}
+        run: |
+          python hurdle_prospective.py --freeze "${{ steps.tzgate.outputs.today }}"
+
+      - name: Settle the last 5 days (results now in)
+        if: steps.tzgate.outputs.run_it == 'true'
+        env:
+          PLAYWRIGHT_PROXY: ${{ secrets.PLAYWRIGHT_PROXY }}
+        run: |
+          python3 - <<'PY'
+          import datetime, zoneinfo, subprocess
+          now_uk = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
+          for back in range(1, 6):   # settle yesterday .. 5 days ago
+              d = (now_uk.date() - datetime.timedelta(days=back)).isoformat()
+              print(f"[settle] {d}")
+              subprocess.run(["python", "hurdle_prospective.py", "--settle", d], check=False)
+          PY
+
+      - name: Commit freeze + settle logs if changed
+        if: steps.tzgate.outputs.run_it == 'true'
+        run: |
+          git config user.name  "hurdle-bot"
+          git config user.email "hurdle-bot@users.noreply.github.com"
+          git add -A predictions hurdle_prospective_log.jsonl hurdle_data 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "Daily hurdle prospective freeze + settle $(date -u +%Y-%m-%d)"
+            git pull origin main --no-rebase --no-edit 2>/dev/null || true
+            git push
+            echo "Committed and pushed hurdle prospective logs."
+          fi
