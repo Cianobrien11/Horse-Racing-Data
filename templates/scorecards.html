@@ -36,6 +36,7 @@ tr.top td.n{font-weight:700}
 .fl{color:var(--mut);font-size:12px}
 .bar{display:inline-block;height:6px;background:var(--top);border-radius:3px;vertical-align:middle;margin-right:6px}
 .tabs{margin-top:10px}.tabs a{display:inline-block;padding:6px 14px;margin-right:6px;border-radius:8px;background:#16212d;color:var(--mut);text-decoration:none;border:1px solid var(--line)}.tabs a.on{background:var(--top);color:#fff;border-color:var(--top)}
+.best{background:linear-gradient(90deg,#123d24,#16212d);border:1px solid var(--acc);border-radius:10px;padding:12px 14px;margin:12px 0}.best .bh{font-size:17px;font-weight:700}.best.none{background:var(--card);border-color:var(--line)}
 .note{color:var(--mut);font-size:12px;margin:20px 0;line-height:1.5}
 </style>
 </head>
@@ -53,6 +54,24 @@ tr.top td.n{font-weight:700}
 </header>
 <main>
 {% if dates and tab == 'today' %}<div class="dates">{% for d in dates %}<a href="/?date={{ d }}" class="{{ 'on' if d == card_date else '' }}">{{ d }}</a>{% endfor %}</div>{% endif %}
+
+
+{% if card_date %}
+{% if best %}
+<div class="best">
+  <div class="fl">BEST BET OF THE DAY{% if is_preview %} (preview - may change when picks lock){% endif %}</div>
+  <div class="bh">{{ best.horse }} &middot; {{ best.time }} {{ best.course }} &middot; {{ best.price }}</div>
+  <div class="fl">{{ best.tier_label }}. Score {{ best.score }} ({{ best.gap }} clear of {{ best.second }}), win {{ best.win_pct }}% (fair {{ '%.1f'|format(best.fair_odds) }}), {{ best.runners }} runners.
+  {% if best.also_qualified %}{{ best.also_qualified }} other race{{ 's' if best.also_qualified != 1 else '' }} also qualified.{% endif %}
+  {% if best.result %}<b>Result: finished {{ best.result.get('finish') }}{% if best.result.get('won') %} - WON{% endif %}.</b>{% endif %}</div>
+  {% if best_record %}<div class="fl">Best-bet record: {{ best_record.bets }} bets, won {{ best_record.win }}%, ROI {{ best_record.roi }}% (EUR{{ best_record.pl }} at EUR10 SP)</div>{% endif %}
+</div>
+{% else %}
+<div class="best none"><div class="fl">BEST BET OF THE DAY</div><div class="bh">No best bet {{ 'tomorrow' if tab == 'tomorrow' else 'today' }}</div>
+<div class="fl">No top-scored horse is also the favourite at 6/4 or shorter (outside UK handicaps, 7+ runners, under 3 miles){% if is_preview %} on the preview prices{% endif %}.
+{% if best_record %} Best-bet record: {{ best_record.bets }} bets, won {{ best_record.win }}%, ROI {{ best_record.roi }}%.{% endif %}</div></div>
+{% endif %}
+{% endif %}
 
 {% if record %}
 <div class="rec"><b>Forward test so far</b> <span class="fl">{{ record.races }} races over {{ record.days }} days, EUR10 level stakes at SP</span>
@@ -105,7 +124,7 @@ tr.top td.n{font-weight:700}
   Top Speed, record on today's going and experience (+10 for a lone front-runner, -10 for a big switch to softer ground).
   <b>Win %</b> and <b>Fair</b> odds come from the score; <b>Price</b> and <b>Mkt %</b> are the morning price when the picks were locked.
   UK <b>Adj</b> takes 20 points off horses priced 10/1 or bigger.
-  <b>Rule bet</b> = top-scored horse is also the favourite at 6/4 or shorter, not a UK handicap, 7+ runners, under 3 miles.
+  <b>Best bet</b> = the day's single rule bet with the biggest score gap (backtest: 183 days, ROI +4.1% at SP - not proven). <b>Rule bet</b> = top-scored horse is also the favourite at 6/4 or shorter, not a UK handicap, 7+ runners, under 3 miles.
   <b>Fav not top-scored</b> = short favourites the score rejects lost 11-19% in the backtest.<br>
   Backtest (2,858 races): the top-scored horse finished in the top half 69% of the time (47% at random) but lost 13% at SP.
   This is a ranking tool under forward test, not betting advice.

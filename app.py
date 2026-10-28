@@ -210,6 +210,7 @@ def _add_amr(df):
 # ---- Hurdle scorecards: the site's main (and only visible) page -------------
 # Old model pages are HIDDEN, not deleted: they now live under /legacy and /legacy/results.
 import json as _json, glob as _glob, datetime as _dt
+from best_bet import pick_best_bet
 _PRED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "predictions")
 _FWD_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scorecard_forward_log.jsonl")
 
@@ -264,6 +265,26 @@ def _record(rows):
                 pl=round(sum(pnl)), roi=round(100 * sum(pnl) / (10 * len(pnl)), 1) if pnl else None,
                 fav_win=round(100 * sum(1 for r in rows if r.get("fav_won")) / n, 1),
                 fav_roi=round(100 * sum(fp) / (10 * len(fp)), 1) if fp else None, rules=rules)
+
+
+def _best_bet_record(fwd):
+    """Forward record of the best bet: for each locked day, the best bet is that day's
+    rule-qualifying top pick, so its result is the top-pick row in the forward log."""
+    by = {r["race_id"]: r for r in fwd}
+    out = []
+    for d in _scorecard_dates():
+        try:
+            rows = _json.load(open(os.path.join(_PRED_DIR, f"scorecard_{d}.json"), encoding="utf-8"))
+        except Exception:
+            continue
+        b = pick_best_bet(rows)
+        if b and b["race_id"] in by:
+            out.append(by[b["race_id"]])
+    if not out:
+        return None
+    p = [r["pnl"] for r in out if r.get("pnl") is not None]
+    return dict(bets=len(out), win=round(100 * sum(1 for r in out if r.get("won")) / len(out), 1),
+                pl=round(sum(p)), roi=round(100 * sum(p) / (10 * len(p)), 1) if p else None)
 
 
 def _frac(dec):
@@ -340,7 +361,12 @@ def index():
             results[r["race_id"]] = dict(finish=r.get("finish"), won=r.get("won"), sp=r.get("sp"))
     cards = _build_cards(rows, results)
     frozen = min((r.get("frozen_ts") for r in rows if r.get("frozen_ts")), default=None)
-    return render_template("scorecards.html", tab=tab, is_preview=is_preview,
+    best = pick_best_bet(rows) if rows else None
+    if best:
+        best["price"] = _frac(best["morning_price"])
+        best["result"] = results.get(best["race_id"])
+    return render_template("scorecards.html", tab=tab, is_preview=is_preview, best=best,
+                           best_record=_best_bet_record(fwd),
                            card_date=(want if rows or tab == "today" else None),
                            is_today=(want == today), dates=dates[:14], frozen_ts=frozen,
                            record=_record(fwd) if tab == "today" else None,
