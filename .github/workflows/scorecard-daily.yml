@@ -1,0 +1,128 @@
+name: Daily Hurdle Scorecards
+
+# Each UK morning: build + LOCK today's UK/IRE hurdle scorecards (scorecard_today.py),
+# before racing. Evenings: settle recent days (scorecard_settle.py) and grow the
+# Race IQ history. Commits predictions/ + log + history so Render redeploys the site.
+#
+# Scheduling (lessons from raceiq-daily.yml): GitHub cron is UTC and best-effort, so
+# several odd-minute crons + an idempotent gate. Freeze only 06:00-14:59 UK and never
+# for races already off (scorecard_today.py skips those). Manual "Run workflow" always
+# works; optional date input to freeze a specific day.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"    # 07:17 BST / 06:17 GMT
+    - cron: "43 7 * * *"    # 08:43 BST / 07:43 GMT
+    - cron: "29 8 * * *"    # 09:29 BST / 08:29 GMT
+    - cron: "51 9 * * *"    # 10:51 BST / 09:51 GMT
+    - cron: "37 10 * * *"   # 11:37 BST / 10:37 GMT
+    - cron: "23 19 * * *"   # evening settle
+    - cron: "47 21 * * *"   # late settle
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Freeze this date (YYYY-MM-DD). Leave blank for today (UK)."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scorecard-daily
+  cancel-in-progress: false
+
+jobs:
+  scorecards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Gate - what to do this run
+        id: gate
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
+        run: |
+          python3 - <<'PY'
+          import os, json, datetime as dt, zoneinfo
+          now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
+          today = now.date().isoformat()
+          manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+          date = (os.environ.get("INPUT_DATE") or "").strip() or today
+          frozen = os.path.exists(f"predictions/scorecard_{date}.json")
+          freeze = (not frozen) and (manual or 6 <= now.hour <= 14)
+          done = set()
+          if os.path.exists("scorecard_forward_log.jsonl"):
+              for line in open("scorecard_forward_log.jsonl", encoding="utf-8"):
+                  try:
+                      done.add(json.loads(line)["race_id"])
+                  except Exception:
+                      pass
+          settle_dates = []
+          for k in range(0, 4):
+              d = (now.date() - dt.timedelta(days=k)).isoformat()
+              p = f"predictions/scorecard_{d}.json"
+              if not os.path.exists(p) or (k == 0 and now.hour < 17):
+                  continue
+              try:
+                  ids = {r["race_id"] for r in json.load(open(p, encoding="utf-8"))}
+              except Exception:
+                  continue
+              if ids - done:
+                  settle_dates.append(d)
+          settle = bool(settle_dates)
+          print(f"UK now {now:%Y-%m-%d %H:%M %Z} | date={date} frozen={frozen} freeze={freeze} | settle={settle_dates}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"freeze={'true' if freeze else 'false'}\n")
+              f.write(f"settle={'true' if settle else 'false'}\n")
+              f.write(f"date={date}\n")
+              f.write(f"settle_dates={' '.join(settle_dates)}\n")
+          PY
+
+      - name: Set up Python
+        if: steps.gate.outputs.freeze == 'true' || steps.gate.outputs.settle == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        if: steps.gate.outputs.freeze == 'true' || steps.gate.outputs.settle == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright openpyxl
+          python -m playwright install --with-deps chromium
+
+      - name: Settle recent days
+        if: steps.gate.outputs.settle == 'true'
+        continue-on-error: true
+        env:
+          PLAYWRIGHT_PROXY: ${{ secrets.PLAYWRIGHT_PROXY }}
+        run: |
+          for d in ${{ steps.gate.outputs.settle_dates }}; do
+            python scorecard_settle.py "$d" || true
+          done
+
+      - name: Build and lock today's scorecards
+        if: steps.gate.outputs.freeze == 'true'
+        env:
+          PLAYWRIGHT_PROXY: ${{ secrets.PLAYWRIGHT_PROXY }}
+        run: |
+          python scorecard_today.py "${{ steps.gate.outputs.date }}"
+
+      - name: Commit scorecards and results
+        if: steps.gate.outputs.freeze == 'true' || steps.gate.outputs.settle == 'true'
+        run: |
+          git config user.name "scorecard-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add predictions/scorecard_*.json || true
+          git add predictions/prices_*.json || true
+          git add scorecard_forward_log.jsonl || true
+          git add hurdle_data/raceiq_history.json || true
+          if git diff --cached --quiet; then echo "Nothing new to commit"; exit 0; fi
+          git commit -m "Scorecards ${{ steps.gate.outputs.date }} (auto)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && break
+            sleep 7
+          done

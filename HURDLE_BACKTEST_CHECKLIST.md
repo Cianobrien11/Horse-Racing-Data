@@ -235,3 +235,26 @@
 6. **Test 6** — Combine strongest variables → handicap hurdle model
 7. **Test 7** — Separate Listed/Graded model
 8. **Test 8** — Compare both vs SP and realistically-available odds
+
+
+## Log 27 Oct 2026 — full-year results (3,125 races)
+- Race IQ prior enrichment complete: 360/361 days; winners 94% / runners-up 84% covered. 8 days (42 races) no enrichment; 2026-06-24 uncrawled.
+- FIX: hurdle_eval.score_race tie leak in winner-rank ordering (stable sort on finishing-order list). Now shuffled before sort; top pick first. F29 win 51% -> 15%.
+- Test 7 full year (clean, OR excluded): no profitable handicap formula out of sample (best ENG F28 +0.2% full / -5.7% recent 40%). Graded F26 +11.7% / +63.7% recent (128 races) = lead only. 26/30 formulas beat random in ENG handicaps (Holm) but not the market.
+- Race IQ best-figure picks: all handicap groups lose at SP; graded IRE positive on 44 races (CI spans zero).
+- Winner profiles: jumping gain = most consistent trait; Hereford/Haydock Entry Speed, Wetherby jumping gain survive multiple-comparison check; graded G1/G2 jumping gain 66.
+- Verdict: NO betting edge at SP. Forward-test candidates: F26, graded jumping gain, Hereford/Haydock/Wetherby rules, F05 (live OR).
+- Value-betting test: run_value_test.py (calibrate on first 60%, bet p*SP>threshold on last 40%) — results pending.
+- Summary: HURDLE_FINAL_SUMMARY.md
+
+- Value-betting test DONE (27 Oct, 720 combos, 30 clean formulas): 0/30 formulas beat SP log-likelihood out of sample in any group; handicap formula-only 0/240 profitable; blend gives formula ~0/negative weight; graded profits (51 test races) longshot noise, all CIs span zero. Verdict unchanged: NO edge.
+
+- Extra tests T1-T5 done 27 Oct - see HURDLE_FINAL_SUMMARY.md section 8. No edge; lay-fav profit = SP overround artefact; needs Betfair prices.
+
+- Scorecard backtest (27 Oct, hurdle_scorecard.py, 2,873 races): top pick finishes top half 68.8% (CI 67-70) vs random 47.1%, held-out 68.3%; favourite 78.6%. Top pick wins 24.0% (fav 38.6/34.0). Win-chance calibration good on test (5-10% band predicted 7.3 actual 7.3). Ground component adds nothing on top (24.0 vs 24.2 without). Softer-ground switch horses win 7.6-8.3%. ROI -13.3% test. Lowest-scored horse top half only 28%. Pace proxy: lone Entry-Speed front-runner wins 22.2% vs 11.9% random, ROI -4.2%.
+
+- 27 Oct: UK/IRE scorecard split + lone-speed +10 bonus done (summary s.9). Forward record scripts: scorecard_today.py (freeze, immutable json) + scorecard_settle.py (settle/report). Racecard parsing untested live.
+
+- 27 Oct: price-limit tests 20/1..2/1 done (summary s.10); best skip-over-4/1 -2.9%; Ireland skip-over-3/1 +6.7% (lead). scorecard_today.py: going now read from racecard text (fallback regex + debug dump).
+
+- 27 Oct: summary sections 11-13 added (deep dive, favourite rules + breakdown, current verdict).

@@ -31,3 +31,12 @@ data/
 
 # Prediction log (server-side runtime data)
 predictions_log.jsonl
+
+# Hurdle research data - local only (large); the site uses the compact files below
+hurdle_data/*
+!hurdle_data/raceiq_history.json
+*.xlsx
+racecard_*debug*.txt
+racecard_sample_*.txt
+predictions/*.superseded
+predictions/*.bad_prices

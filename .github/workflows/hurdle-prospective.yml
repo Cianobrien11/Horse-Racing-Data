@@ -14,12 +14,9 @@ name: Daily Hurdle Prospective Forward-Test
 #   * workflow_dispatch always bypasses the gate for manual force-runs.
 #   * freeze must run BEFORE racing -> morning window; settle is safe any time.
 
+# DISABLED 28 Oct 2026: site now shows hurdle scorecards only (scorecard-daily.yml).
+# Schedule removed; manual run still possible.
 on:
-  schedule:
-    - cron: "14 6 * * *"   # 07:14 UK (BST) / 06:14 UK (GMT) - redundant early
-    - cron: "29 7 * * *"   # 08:29 UK (BST) / 07:29 UK (GMT)
-    - cron: "43 7 * * *"   # 08:43 UK (BST) / 07:43 UK (GMT)
-    - cron: "37 8 * * *"   # 09:37 UK (BST) / 08:37 UK (GMT) - covers GMT morning
   workflow_dispatch: {}
 
 permissions:

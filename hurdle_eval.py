@@ -104,7 +104,10 @@ def score_race(runners, race, formula_weights, rng):
     mx = max(s for s, _ in scored)
     tied = [r for s, r in scored if s == mx]
     top = rng.choice(tied)
+    # shuffle before the stable sort so ties are NOT left in finishing order (leak)
+    rng.shuffle(scored)
     scored.sort(key=lambda t: t[0], reverse=True)
+    scored = [(s, r) for s, r in scored if r is top] + [(s, r) for s, r in scored if r is not top]
     return scored, top
 
 def evaluate_formula(races_runners, formula_id, seed=42):

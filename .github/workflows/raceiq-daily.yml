@@ -15,12 +15,9 @@ name: Daily Race IQ cache
 # cron fires first that morning does the work and the rest no-op. This stays
 # correct across the 25 Oct 2026 BST->GMT change with no manual edit.
 
+# DISABLED 28 Oct 2026: site now shows hurdle scorecards only (scorecard-daily.yml).
+# Schedule removed; manual run still possible.
 on:
-  schedule:
-    - cron: "12 6 * * *"   # 07:12 UK (BST) / 06:12 UK (GMT) - redundant early
-    - cron: "27 7 * * *"   # 08:27 UK (BST) / 07:27 UK (GMT)
-    - cron: "41 7 * * *"   # 08:41 UK (BST) / 07:41 UK (GMT)
-    - cron: "33 8 * * *"   # 09:33 UK (BST) / 08:33 UK (GMT) - covers GMT morning
   workflow_dispatch: {}      # allow manual "Run workflow" from the Actions tab
 
 permissions:

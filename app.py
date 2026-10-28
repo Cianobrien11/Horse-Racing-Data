@@ -207,8 +207,140 @@ def _add_amr(df):
 # ==============================================================================
 # ROUTES
 # ==============================================================================
+# ---- Hurdle scorecards: the site's main (and only visible) page -------------
+# Old model pages are HIDDEN, not deleted: they now live under /legacy and /legacy/results.
+import json as _json, glob as _glob, datetime as _dt
+_PRED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "predictions")
+_FWD_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scorecard_forward_log.jsonl")
+
+
+def _uk_today():
+    try:
+        import zoneinfo
+        return _dt.datetime.now(zoneinfo.ZoneInfo("Europe/London")).date().isoformat()
+    except Exception:
+        return _dt.date.today().isoformat()
+
+
+def _scorecard_dates():
+    out = []
+    for p in _glob.glob(os.path.join(_PRED_DIR, "scorecard_*.json")):
+        m = re.search(r"scorecard_(\d{4}-\d{2}-\d{2})\.json$", p)
+        if m:
+            out.append(m.group(1))
+    return sorted(out, reverse=True)
+
+
+def _forward_rows():
+    rows = []
+    if os.path.exists(_FWD_LOG):
+        for line in open(_FWD_LOG, encoding="utf-8"):
+            try:
+                rows.append(_json.loads(line))
+            except Exception:
+                pass
+    return rows
+
+
+def _record(rows):
+    if not rows:
+        return None
+    n = len(rows)
+    pnl = [r["pnl"] for r in rows if r.get("pnl") is not None]
+    fp = [r["fav_pnl"] for r in rows if r.get("fav_pnl") is not None]
+    rules = []
+    for key, label in (("rule_fav_narrowed", "Rule bet: top pick = fav 6/4 or shorter (not UK hcap, 7+ runners, under 3m)"),
+                       ("rule_skip4", "Top pick at 4/1 or shorter"),
+                       ("rule_ire_skip3", "Ireland: top pick at 3/1 or shorter")):
+        rs = [r for r in rows if r.get(key)]
+        p = [r["pnl"] for r in rs if r.get("pnl") is not None]
+        rules.append(dict(label=label, bets=len(rs),
+                          win=round(100 * sum(1 for r in rs if r.get("won")) / len(rs), 1) if rs else None,
+                          roi=round(100 * sum(p) / (10 * len(p)), 1) if p else None))
+    return dict(races=n, days=len({r["date"] for r in rows}),
+                top_half=round(100 * sum(1 for r in rows if r.get("top_half")) / n, 1),
+                random_half=round(100 * sum((r["runners"] // 2) / r["runners"] for r in rows if r.get("runners")) / n, 1),
+                win=round(100 * sum(1 for r in rows if r.get("won")) / n, 1),
+                pl=round(sum(pnl)), roi=round(100 * sum(pnl) / (10 * len(pnl)), 1) if pnl else None,
+                fav_win=round(100 * sum(1 for r in rows if r.get("fav_won")) / n, 1),
+                fav_roi=round(100 * sum(fp) / (10 * len(fp)), 1) if fp else None, rules=rules)
+
+
+def _frac(dec):
+    if not dec:
+        return ""
+    if abs(dec - 2.0) < 0.01:
+        return "Evs"
+    best = None
+    for den in (1, 2, 3, 4, 5, 6, 8, 10, 11, 13, 20):
+        num = round((dec - 1) * den)
+        if num <= 0:
+            continue
+        err = abs((num / den + 1) - dec)
+        if best is None or err < best[0] - 1e-9:
+            best = (err, num, den)
+    return f"{best[1]}/{best[2]}" if best else f"{dec:.2f}"
+
+
+def _build_cards(rows, results):
+    races = {}
+    for r in rows:
+        races.setdefault(r["race_id"], []).append(r)
+    cards = []
+    for rid, hs in races.items():
+        hs.sort(key=lambda h: h.get("rank", 99))
+        h0 = hs[0]
+        horses = []
+        for h in hs:
+            flags = [f for f in (h.get("flags") or "").split(", ") if f and not f.startswith(("AGREE", "WARNING"))]
+            mp = h.get("morning_price")
+            horses.append(dict(rank=h.get("rank"), horse=h.get("horse"), score=h.get("score"),
+                               adj=h.get("adj_score") if h.get("country") == "ENG" and mp else None,
+                               win_pct=h.get("win_pct"), fair=h.get("fair_odds"), price=_frac(mp),
+                               mkt=h.get("market_pct"), top=h.get("rank") == 1, fav=bool(h.get("is_fav")),
+                               rule=bool(h.get("rule_fav_narrowed")),
+                               agree="AGREE" in (h.get("flags") or ""),
+                               warn="WARNING" in (h.get("flags") or ""), flags=flags))
+        cards.append(dict(race_id=rid, time=h0.get("time") or "", course=h0.get("course"), country=h0.get("country"),
+                          type=h0.get("type"), grade=h0.get("grade"), going=h0.get("going"),
+                          distance=h0.get("distance"), n=h0.get("runners") or len(hs), horses=horses,
+                          rule_bet=any(x["rule"] for x in horses), result=results.get(rid)))
+    cards.sort(key=lambda c: c["time"])
+    return cards
+
+
 @app.route("/")
 def index():
+    dates = _scorecard_dates()
+    today = _uk_today()
+    want = request.args.get("date") or (today if today in dates else (dates[0] if dates else None))
+    rows = []
+    if want and want in dates:
+        rows = _json.load(open(os.path.join(_PRED_DIR, f"scorecard_{want}.json"), encoding="utf-8"))
+    fwd = _forward_rows()
+    results = {}
+    for r in fwd:
+        if r.get("date") == want:
+            results[r["race_id"]] = dict(finish=r.get("finish"), won=r.get("won"), sp=r.get("sp"))
+    cards = _build_cards(rows, results)
+    frozen = min((r.get("frozen_ts") for r in rows if r.get("frozen_ts")), default=None)
+    return render_template("scorecards.html", card_date=want, is_today=(want == today), dates=dates[:14],
+                           frozen_ts=frozen, record=_record(fwd),
+                           uk=[c for c in cards if c["country"] == "ENG"],
+                           ire=[c for c in cards if c["country"] == "IRE"],
+                           other=[c for c in cards if c["country"] not in ("ENG", "IRE")])
+
+
+@app.route("/api/scorecards")
+def api_scorecards():
+    want = request.args.get("date") or _uk_today()
+    p = os.path.join(_PRED_DIR, f"scorecard_{want}.json")
+    rows = _json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+    return jsonify(date=want, races=_build_cards(rows, {}), record=_record(_forward_rows()))
+
+
+@app.route("/legacy")
+def legacy_index():
     return render_template("index.html")
 
 
@@ -259,7 +391,7 @@ def performance():
     return jsonify(results_tracker.performance_summary())
 
 
-@app.route("/results")
+@app.route("/legacy/results")
 def results_page():
     return render_template("results.html")
 

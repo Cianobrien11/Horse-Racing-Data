@@ -23,7 +23,7 @@ from __future__ import annotations
 import os, re, json, datetime as _dt
 
 BASE = "https://www.racingtv.com"
-FOREIGN_HINTS = ("south-africa", "france", "usa", "australia", "japan", "uae",
+FOREIGN_HINTS = ("abu-dhabi", "meydan", "jebel-ali", "la-teste", "la-teste-de-buch", "south-africa", "france", "usa", "australia", "japan", "uae",
                  "hong-kong", "longchamp", "keeneland", "fairview", "deauville",
                  "chantilly", "saint-cloud", "meydan",
                  # French jumps/flat tracks observed leaking into the UK/IRE crawl
@@ -100,9 +100,15 @@ def crawl_day(fetch, date, out_dir, store_other=True, profile_cache=None,
     progress(f"[discover] {date}: {len(links)} UK/IRE races")
 
     races, runner_rows, kept = [], [], 0
+    fetched_ok = 0   # result pages that returned real, parseable content
     for cp in links:
         try:
             rtxt = fetch(BASE + cp)
+            # a successfully-rendered result page has the finishing-order table
+            # ('ran.') or the Race IQ block; if neither, the fetch was a stall/
+            # empty capture, not a real 'no hurdles here' page.
+            if rtxt and ("ran." in rtxt or "By Horse" in rtxt or "RACEiQ" in rtxt):
+                fetched_ok += 1
             header = H.result_header(rtxt)
             cls = H.classify_race_type(header or rtxt)
             if cls["discipline"] != "hurdle":
@@ -170,6 +176,28 @@ def crawl_day(fetch, date, out_dir, store_other=True, profile_cache=None,
     out = {"date": date, "generated": _dt.datetime.now().isoformat(timespec="seconds"),
            "store_other": store_other, "n_hurdle_races": kept,
            "races": races, "runners": runner_rows}
+    # HARDENING (2026-10-25): do NOT write a poisoned empty shard. If discovery
+    # FOUND race links for the day (links non-empty) but we parsed ZERO runners,
+    # that's a stall/parse failure, not a genuine no-racing day. Writing it would
+    # create an empty shard that the resumable 'skip if shard exists' logic then
+    # skips forever — the exact bug that silently lost 56 days incl. the entire
+    # Cheltenham Festival. Leave the day UN-written so a later pass retries it.
+    # A legitimately raceless day (discovery returned no links at all) still
+    # writes an empty shard so it isn't retried pointlessly.
+    # Treat as a STALL/FETCH FAILURE (do not write, so it retries) only when
+    # discovery found race links but NOT ONE of them fetched as a real rendered
+    # page. If pages DID render (fetched_ok>0) but none were hurdles, that's a
+    # genuine no-hurdle day and we write the empty shard so it isn't retried.
+    if links and fetched_ok == 0:
+        progress(f"[FAIL] {date}: {len(links)} race links discovered but 0 fetched as rendered "
+                 f"pages (stall/empty capture) -> NOT writing shard (will retry next pass).")
+        return out
+    # extra guard: hurdle races were kept but every one parsed to 0 runners
+    # (table-render race condition) — also a failure worth retrying.
+    if kept > 0 and len(runner_rows) == 0:
+        progress(f"[FAIL] {date}: {kept} hurdle races classified but 0 runners parsed "
+                 f"-> NOT writing shard (will retry next pass).")
+        return out
     with open(shard, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False)
     progress(f"[done] {date}: {kept} hurdle races, {len(runner_rows)} runner rows -> {shard}")
