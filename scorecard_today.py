@@ -97,7 +97,9 @@ def load_history():
     return {k: [(d, iq) for d, iq in v] for k, v in h.items()}
 
 def main():
-    date = sys.argv[1] if len(sys.argv) > 1 else dt.date.today().isoformat()
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    preview = "--preview" in sys.argv
+    date = args[0] if args else dt.date.today().isoformat()
     hist = load_history()
     import zoneinfo
     now_uk = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
@@ -231,7 +233,11 @@ def main():
     json.dump([{k: r[k] for k in ("race_id", "horse", "morning_price", "time")} for r in rows],
               open(os.path.join(HERE, "predictions", f"prices_{date}_{stamp}.json"), "w", encoding="utf-8"), indent=1)
     pj = os.path.join(HERE, "predictions", f"scorecard_{date}.json")
-    if os.path.exists(pj):
+    if preview:
+        pv = os.path.join(HERE, "predictions", f"preview_{date}.json")
+        json.dump([dict(r, preview=True) for r in rows], open(pv, "w", encoding="utf-8"), indent=1)
+        print(f"[preview] {date}: {len(rows)} runners -> {pv} (NOT locked; morning run locks the real picks)")
+    elif os.path.exists(pj):
         print(f"[freeze] {pj} already exists - frozen picks are NOT overwritten (Excel still rebuilt)")
     else:
         json.dump(rows, open(pj, "w", encoding="utf-8"), indent=1)

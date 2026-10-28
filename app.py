@@ -311,12 +311,28 @@ def _build_cards(rows, results):
 
 @app.route("/")
 def index():
-    dates = _scorecard_dates()
+    tab = "tomorrow" if request.args.get("tab") == "tomorrow" else "today"
     today = _uk_today()
-    want = request.args.get("date") or (today if today in dates else (dates[0] if dates else None))
-    rows = []
-    if want and want in dates:
-        rows = _json.load(open(os.path.join(_PRED_DIR, f"scorecard_{want}.json"), encoding="utf-8"))
+    dates = _scorecard_dates()
+
+    def _load(name):
+        p = os.path.join(_PRED_DIR, name)
+        return _json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+
+    is_preview = False
+    if tab == "tomorrow":
+        want = request.args.get("date") or (_dt.date.fromisoformat(today) + _dt.timedelta(days=1)).isoformat()
+        rows = _load(f"scorecard_{want}.json")
+        if rows is None:
+            rows = _load(f"preview_{want}.json"); is_preview = rows is not None
+    else:
+        want = request.args.get("date") or today
+        rows = _load(f"scorecard_{want}.json")
+        if rows is None and want == today:
+            rows = _load(f"preview_{want}.json"); is_preview = rows is not None
+        if rows is None and not request.args.get("date") and dates:
+            want = dates[0]; rows = _load(f"scorecard_{want}.json")
+    rows = rows or []
     fwd = _forward_rows()
     results = {}
     for r in fwd:
@@ -324,8 +340,10 @@ def index():
             results[r["race_id"]] = dict(finish=r.get("finish"), won=r.get("won"), sp=r.get("sp"))
     cards = _build_cards(rows, results)
     frozen = min((r.get("frozen_ts") for r in rows if r.get("frozen_ts")), default=None)
-    return render_template("scorecards.html", card_date=want, is_today=(want == today), dates=dates[:14],
-                           frozen_ts=frozen, record=_record(fwd),
+    return render_template("scorecards.html", tab=tab, is_preview=is_preview,
+                           card_date=(want if rows or tab == "today" else None),
+                           is_today=(want == today), dates=dates[:14], frozen_ts=frozen,
+                           record=_record(fwd) if tab == "today" else None,
                            uk=[c for c in cards if c["country"] == "ENG"],
                            ire=[c for c in cards if c["country"] == "IRE"],
                            other=[c for c in cards if c["country"] not in ("ENG", "IRE")])

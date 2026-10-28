@@ -18,12 +18,19 @@ on:
     - cron: "37 10 * * *"   # 11:37 BST / 10:37 GMT
     - cron: "23 19 * * *"   # evening settle
     - cron: "47 21 * * *"   # late settle
+    - cron: "3 23 * * *"    # 00:03 BST / 23:03 GMT - tomorrow preview
+    - cron: "7 0 * * *"     # 01:07 BST / 00:07 GMT - tomorrow preview (GMT midnight)
+    - cron: "41 0 * * *"    # 01:41 BST / 00:41 GMT - preview retry
   workflow_dispatch:
     inputs:
       date:
         description: "Freeze this date (YYYY-MM-DD). Leave blank for today (UK)."
         required: false
         default: ""
+      preview:
+        description: "Build an unlocked PREVIEW for the date (blank date = tomorrow)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,6 +51,7 @@ jobs:
         id: gate
         env:
           INPUT_DATE: ${{ github.event.inputs.date }}
+          INPUT_PREVIEW: ${{ github.event.inputs.preview }}
         run: |
           python3 - <<'PY'
           import os, json, datetime as dt, zoneinfo
@@ -73,22 +81,36 @@ jobs:
               if ids - done:
                   settle_dates.append(d)
           settle = bool(settle_dates)
+          # Tomorrow preview: around UK midnight (23:00-01:59), once per target date.
+          # After midnight "tomorrow" is the new day; before midnight it's the next day.
+          # After midnight (00:00-01:59) "tomorrow" = today+1. A 23:xx run builds today+2,
+          # which becomes "tomorrow" at midnight (the 00:xx runs retry if cards weren't out yet).
+          tgt = now.date() + dt.timedelta(days=1 if now.hour < 2 else 2)
+          preview_date = tgt.isoformat()
+          preview = (now.hour >= 23 or now.hour < 2) and not os.path.exists(f"predictions/preview_{preview_date}.json") \
+                    and not os.path.exists(f"predictions/scorecard_{preview_date}.json")
+          if manual and os.environ.get("INPUT_PREVIEW") == "true":
+              preview, preview_date = True, (os.environ.get("INPUT_DATE") or "").strip() or (now.date() + dt.timedelta(days=1)).isoformat()
+          if preview:
+              freeze = False
           print(f"UK now {now:%Y-%m-%d %H:%M %Z} | date={date} frozen={frozen} freeze={freeze} | settle={settle_dates}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"freeze={'true' if freeze else 'false'}\n")
               f.write(f"settle={'true' if settle else 'false'}\n")
               f.write(f"date={date}\n")
               f.write(f"settle_dates={' '.join(settle_dates)}\n")
+              f.write(f"preview={'true' if preview else 'false'}\n")
+              f.write(f"preview_date={preview_date}\n")
           PY
 
       - name: Set up Python
-        if: steps.gate.outputs.freeze == 'true' || steps.gate.outputs.settle == 'true'
+        if: steps.gate.outputs.freeze == 'true' || steps.gate.outputs.settle == 'true' || steps.gate.outputs.preview == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install dependencies
-        if: steps.gate.outputs.freeze == 'true' || steps.gate.outputs.settle == 'true'
+        if: steps.gate.outputs.freeze == 'true' || steps.gate.outputs.settle == 'true' || steps.gate.outputs.preview == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install playwright openpyxl
@@ -111,13 +133,21 @@ jobs:
         run: |
           python scorecard_today.py "${{ steps.gate.outputs.date }}"
 
+      - name: Build tomorrow's preview (not locked)
+        if: steps.gate.outputs.preview == 'true'
+        env:
+          PLAYWRIGHT_PROXY: ${{ secrets.PLAYWRIGHT_PROXY }}
+        run: |
+          python scorecard_today.py "${{ steps.gate.outputs.preview_date }}" --preview
+
       - name: Commit scorecards and results
-        if: steps.gate.outputs.freeze == 'true' || steps.gate.outputs.settle == 'true'
+        if: steps.gate.outputs.freeze == 'true' || steps.gate.outputs.settle == 'true' || steps.gate.outputs.preview == 'true'
         run: |
           git config user.name "scorecard-bot"
           git config user.email "actions@users.noreply.github.com"
           git add predictions/scorecard_*.json || true
           git add predictions/prices_*.json || true
+          git add predictions/preview_*.json || true
           git add scorecard_forward_log.jsonl || true
           git add hurdle_data/raceiq_history.json || true
           if git diff --cached --quiet; then echo "Nothing new to commit"; exit 0; fi

@@ -35,19 +35,24 @@ tr.top td{background:rgba(31,111,235,.13)}
 tr.top td.n{font-weight:700}
 .fl{color:var(--mut);font-size:12px}
 .bar{display:inline-block;height:6px;background:var(--top);border-radius:3px;vertical-align:middle;margin-right:6px}
+.tabs{margin-top:10px}.tabs a{display:inline-block;padding:6px 14px;margin-right:6px;border-radius:8px;background:#16212d;color:var(--mut);text-decoration:none;border:1px solid var(--line)}.tabs a.on{background:var(--top);color:#fff;border-color:var(--top)}
 .note{color:var(--mut);font-size:12px;margin:20px 0;line-height:1.5}
 </style>
 </head>
 <body>
 <header>
   <h1>Hurdle Scorecards</h1>
+  <nav class="tabs"><a href="/" class="{{ 'on' if tab == 'today' else '' }}">Today</a><a href="/?tab=tomorrow" class="{{ 'on' if tab == 'tomorrow' else '' }}">Tomorrow</a></nav>
   <div class="sub">
-    {% if card_date %}{{ card_date }}{% if not is_today %} (latest available - today's cards are not built yet){% endif %}{% if frozen_ts %} &middot; picks locked {{ frozen_ts|replace('T',' ') }} UK{% endif %}
+    {% if card_date %}{{ card_date }}
+      {% if is_preview %} &middot; <b>PREVIEW</b> built {{ (frozen_ts or '')|replace('T',' ') }} UK - not locked. The forward-test picks lock on race morning with fresh prices and may differ.
+      {% else %}{% if tab == 'today' and not is_today %} (latest available - today's cards are not built yet){% endif %}{% if frozen_ts %} &middot; picks locked {{ frozen_ts|replace('T',' ') }} UK{% endif %}{% endif %}
+    {% elif tab == 'tomorrow' %}Tomorrow's scorecards are built each night around midnight (UK).
     {% else %}No scorecards yet{% endif %}
   </div>
 </header>
 <main>
-{% if dates %}<div class="dates">{% for d in dates %}<a href="/?date={{ d }}" class="{{ 'on' if d == card_date else '' }}">{{ d }}</a>{% endfor %}</div>{% endif %}
+{% if dates and tab == 'today' %}<div class="dates">{% for d in dates %}<a href="/?date={{ d }}" class="{{ 'on' if d == card_date else '' }}">{{ d }}</a>{% endfor %}</div>{% endif %}
 
 {% if record %}
 <div class="rec"><b>Forward test so far</b> <span class="fl">{{ record.races }} races over {{ record.days }} days, EUR10 level stakes at SP</span>
@@ -93,7 +98,7 @@ tr.top td.n{font-weight:700}
 {% endfor %}
 {% endif %}{% endfor %}
 
-{% if not uk and not ire and not other %}<p>No hurdle races scored for this date.</p>{% endif %}
+{% if not uk and not ire and not other %}<p>{% if tab == 'tomorrow' %}No preview yet for tomorrow - it is built each night around midnight.{% else %}No hurdle races scored for this date.{% endif %}</p>{% endif %}
 
 <div class="note">
   <b>How to read this.</b> Each horse is scored 0-100 against the rest of its race from recent form, jumping gain, completion,
