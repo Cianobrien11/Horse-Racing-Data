@@ -135,6 +135,42 @@ def read_rtv_pace(page, names, date, cp):
         return {}
 
 
+def tf_going_map(page=None):
+    """Fallback going source: Timeform's racing home page lists today's meetings as
+    'Course' then '| Going: ... |' in plain HTML. Only covers TODAY. {ckey(course): going}"""
+    txt = ""
+    try:
+        import urllib.request
+        req = urllib.request.Request("https://www.timeform.com/horse-racing",
+                                     headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/125.0 Safari/537.36"})
+        raw = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+        txt = re.sub(r"<[^>]+>", "\n", raw)
+    except Exception as e:
+        print("  (Timeform direct fetch failed:", str(e)[:80], ")", flush=True)
+    if "Going:" not in txt and page is not None:
+        try:
+            page.goto("https://www.timeform.com/horse-racing", wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_timeout(3000)
+            txt = page.evaluate("() => document.body.innerText") or ""
+        except Exception as e:
+            print("  (Timeform page failed:", str(e)[:80], ")", flush=True)
+    out = {}
+    lines = [l.strip() for l in txt.splitlines() if l.strip()]
+    for i, ln in enumerate(lines):
+        m = re.search(r"Going:\s*([^|]+)", ln)
+        if not m:
+            continue
+        for j in range(i - 1, max(-1, i - 4), -1):
+            name = re.sub(r"\s*\((IRE|GB)\)", "", lines[j]).strip(" |")
+            if name and not name.startswith("Going") and re.search(r"[A-Za-z]", name) and len(name) < 40:
+                k = ckey(name)
+                if k and k not in out:
+                    out[k] = m.group(1).strip().split(" (")[0]
+                break
+    print(f"[going] Timeform: {len(out)} courses {out}", flush=True)
+    return out
+
+
 def furlongs(d):
     f = 0.0
     for p, m in ((r"(\d+)m", 8), (r"(\d+)f", 1), (r"(\d+)y", 1 / 220)):
@@ -198,6 +234,11 @@ def main():
         links = [l for l in links if not any(h in l.split("/")[3] for h in CH.FOREIGN_HINTS)]
         print(f"[cards] {date}: {len(links)} UK/IRE race links", flush=True)
         rp_going = rp_going_map(page, date)
+        if date == now_uk.date().isoformat():
+            for k, v in tf_going_map(page).items():
+                rp_going.setdefault(k, v)
+        if not rp_going:
+            print("  !! no going from Racing Post or Timeform - ground parts of the score will be skipped", flush=True)
         prof = {}
         for cp in links:
             try:
