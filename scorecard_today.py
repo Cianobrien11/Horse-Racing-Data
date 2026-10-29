@@ -186,6 +186,16 @@ def course_bias_led(course, going):
     return (b["led"], b["races"]) if b else (None, 0)
 
 
+_SHJ = os.path.join(HERE, "hurdle_data", "style_history.json")
+_SH = json.load(open(_SHJ, encoding="utf-8"))["horses"] if os.path.exists(_SHJ) else {}
+
+
+def holdup_rate(horse, date):
+    """Shrunk share of the horse's last 5 sectional runs (before date) held up in the rear 40% early."""
+    v = [q for d, q in _SH.get(nkey(horse), []) if d < date][-5:]
+    return (sum(q >= 0.6 for q in v) + 2 * 0.40) / (len(v) + 2), len(v)
+
+
 def furlongs(d):
     f = 0.0
     for p, m in ((r"(\d+)m", 8), (r"(\d+)f", 1), (r"(\d+)y", 1 / 220)):
@@ -325,6 +335,7 @@ def main():
             agree = bool(fav_p and mp[top_i] == fav_p and mp[top_i] <= 2.5)
             narrowed = agree and not (country == "ENG" and cls["bucket"] == "handicap") and len(runners) >= 7 and (fu or 0) < 24
             bias_led, bias_n = course_bias_led(meta.get("course"), meta.get("going"))
+            hr = [holdup_rate(x["horse"], date) for x in runners]
             order = sorted(range(len(runners)), key=lambda i: -s[i])
             for rk, i in enumerate(order, 1):
                 f = fs[i]; flags = []
@@ -346,6 +357,9 @@ def main():
                                  rule_ire_skip3=bool(i == top_i and country == "IRE" and mp[i] and mp[i] <= 4.0),
                                  rule_fav_narrowed=bool(i == top_i and narrowed),
                                  course_led_pct=bias_led, course_bias_races=bias_n,
+                                 holdup_rate=round(hr[i][0], 2), holdup_runs=hr[i][1],
+                                 rule_holdup_fair=bool(hr[i][1] >= 2 and hr[i][0] >= 0.5 and bias_led is not None and bias_led <= 42),
+                                 rule_holdup_3m=bool(hr[i][1] >= 2 and hr[i][0] >= 0.5 and (fu or 0) >= 24),
                                  rule_bias_prominent=bool(i == top_i and bias_led is not None and bias_led >= 55
                                                           and rtv_pace.get(nkey(runners[i]["horse"])) in ("Leader", "Prominent"))))
             print(f"  ok {meta.get('course')} {meta.get('off_time')} {cls['bucket']} ({len(runners)} runners, {country}, "

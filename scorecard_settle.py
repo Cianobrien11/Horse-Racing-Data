@@ -79,6 +79,10 @@ def settle(date):
                 rule_bias_prominent=bool(top.get("rule_bias_prominent")), course_led_pct=top.get("course_led_pct"),
                 adj_top=(max(rs, key=lambda r: r.get("adj_score", r["score"]))["horse"] if rs else None),
                 adj_top_won=bool(R.get(CH._norm(max(rs, key=lambda r: r.get("adj_score", r["score"]))["horse"]), {}).get("finish_pos") == 1),
+                holdup_bets=[dict(rule=rule, horse=h["horse"], sp=(R.get(CH._norm(h["horse"])) or {}).get("sp_dec"),
+                                  finish=(R.get(CH._norm(h["horse"])) or {}).get("finish_pos"))
+                             for h in rs for rule in ("rule_holdup_fair", "rule_holdup_3m") if h.get(rule)
+                             and CH._norm(h["horse"]) in R],
                 settled_ts=dt.datetime.now().isoformat(timespec="seconds"))) + "\n")
             n += 1
         br.close()
@@ -108,6 +112,13 @@ def report():
         p = [r["pnl"] for r in rs if r["pnl"] is not None]
         print(f"{lab}: {len(rs)} bets, top half {100*sum(r['top_half'] for r in rs)/len(rs):.1f}%, "
               f"win {100*sum(r['won'] for r in rs)/len(rs):.1f}%, P/L EUR{sum(p):.0f}, ROI {100*sum(p)/(10*len(p)) if p else 0:.1f}% (at SP)")
+    for rule, lab in (("rule_holdup_fair", "Hold-up types at fairer courses (all qualifying runners)"),
+                      ("rule_holdup_3m", "Hold-up types at 3m+ (all qualifying runners)")):
+        b = [x for r in rows for x in r.get("holdup_bets", []) if x["rule"] == rule and isinstance(x.get("sp"), (int, float))]
+        if not b:
+            print(f"{lab}: no bets yet"); continue
+        p = [(x["sp"] - 1) * 10 if x["finish"] == 1 else -10 for x in b]
+        print(f"{lab}: {len(b)} bets, win {100*sum(x['finish'] == 1 for x in b)/len(b):.1f}%, P/L EUR{sum(p):.0f}, ROI {100*sum(p)/(10*len(p)):.1f}% (at SP)")
     uk = [r for r in rows if r["country"] == "ENG" and "adj_top_won" in r]
     if uk:
         print(f"UK price-adjusted top pick: {len(uk)} races, win {100*sum(r['adj_top_won'] for r in uk)/len(uk):.1f}%")

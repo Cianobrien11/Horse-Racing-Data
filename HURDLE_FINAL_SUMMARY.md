@@ -143,3 +143,28 @@ Where the top pick finishes top half most (2,855 races; held up on the recent 40
 - Rules to record on upcoming races: (1) Ireland - skip if top pick over 3/1; (2) all races - skip if top pick over 4/1; (3) narrowed fav + 6/4 rule above; (4) F26 and best jumping gain in graded races; (5) race-day OR.
 - Daily routine: morning `python scorecard_today.py`, evening `python scorecard_settle.py <date>`, any time `--report`. Price rules need the morning price saved at freeze (not yet added).
 - Sheets: Hurdle_Scorecards_UK_IRE.xlsx - Price limits, Fav 6-4 rule breakdown, Where score works, Single figures, Fitted weights, UK/Ireland scorecards.
+
+## 14. Racing TV sectionals, pace and course bias (29 Oct 2026)
+Data: Racing TV SECTIONALS tab crawled for all 2,856 core races (crawl_sectionals.py); 2,820 have furlong-by-furlong splits for every runner (63/64 courses; the miss was Saratoga, removed as foreign). Parser: rtv_sectionals.py. Pace graded vs same course + trip (early-minus-late leader speed), split into thirds.
+
+What wins at each pace (2,782 races; position a third of the way in):
+| Pace | Races | Fav wins | Winners prominent | Mid-field | Held up |
+|---|---|---|---|---|---|
+| Quick early | 929 | 35.4% | 48% | 33% | 19% |
+| Even | 925 | 39.1% | 52% | 30% | 18% |
+| Slow, sprint finish | 928 | 42.9% | 56% | 26% | 18% |
+- Prominent runners supply ~half of winners at every pace; held-up horses ~18% even when the pace is quick. Stronger on soft/heavy (56-57%), at 2m1f or less (57%); 3m+ is fairest (42% prominent / 25% held up).
+- Course bias (Hurdle_Pace_By_Course_Going.xlsx, course_bias.json): strongest front-runner bias Lingfield 85%, Naas 71%, Newbury 71%, Fakenham, Navan, Killarney, Cork; fairest Carlisle 29%, Perth 35%, Wincanton 36%, Cartmel, Exeter. Ground changes it (Wetherby soft 72% vs good 33%; Navan heavy 78%).
+- CAUTION: in-race position is only known after the race, so these are descriptive, not a betting rule.
+
+Pre-race tests (earlier 60% vs recent 40%, EUR10 at SP) - none improves on the market:
+- Running style from last 3 sectional runs predicts next position only weakly (corr 0.37). Likely leader -22% / -26%; at 2m1f -36% / -44%; at biased courses / soft only "positive" on 69-71 recent bets.
+- Finishing speed (late speed, FSP vs race, seconds behind winner, raw FSP): alone 63-64% top half, but blend weight fitted = 0 for all four - adds nothing to the score.
+- Pace-hidden form (held up in slow race / prominent in quick race / fast finisher beaten narrowly): no flag beats the all-runners reference in both halves.
+- Late speed vs course+going+trip par: fast-vs-par horses win 18-19% vs 12%, but beat the reference by only +1 to +4; "fast finish on a slow day" no value; adding par speed to the score did not help.
+- Jumping + speed: lost 2+ lengths jumping but finished fast -> WORSE than price in both halves (-17 / -14 vs reference). Poor jumping persists; supports jumping gain as the strongest signal.
+- Note: every runner with a sectional last run beat its same-price baseline by ~+4 (earlier) / ~+10 (recent) - a period quirk; tests are judged against that reference.
+
+Verdict: sectionals give a proper pace grade and course/going bias, but no pre-race input from them improves the score. Model frozen; testing stopped.
+
+Site additions (live after push): course-bias badge on each card, Racing TV Pace and Draw prediction column (hurdles have no draw), going fallback from Timeform, and a recorded-only forward rule rule_bias_prominent (top pick predicted Leader/Prominent at a 55%+ front-runner course).

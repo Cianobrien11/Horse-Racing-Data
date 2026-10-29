@@ -258,3 +258,5 @@
 - 27 Oct: price-limit tests 20/1..2/1 done (summary s.10); best skip-over-4/1 -2.9%; Ireland skip-over-3/1 +6.7% (lead). scorecard_today.py: going now read from racecard text (fallback regex + debug dump).
 
 - 27 Oct: summary sections 11-13 added (deep dive, favourite rules + breakdown, current verdict).
+
+- 29 Oct: sectionals crawl + pace/course-bias/running-style/finishing-speed/par/jumping tests done (summary s.14). No pre-race improvement. MODEL FROZEN - testing stopped; forward test running.

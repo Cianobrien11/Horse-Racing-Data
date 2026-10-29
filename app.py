@@ -279,6 +279,12 @@ def _record(rows):
         rules.append(dict(label=label, bets=len(rs),
                           win=round(100 * sum(1 for r in rs if r.get("won")) / len(rs), 1) if rs else None,
                           roi=round(100 * sum(p) / (10 * len(p)), 1) if p else None))
+    for key, label in (("rule_holdup_fair", "Hold-up types at fairer courses (recorded only, every qualifying runner)"),
+                       ("rule_holdup_3m", "Hold-up types at 3m+ (recorded only, every qualifying runner)")):
+        b = [x for r in rows for x in r.get("holdup_bets", []) if x.get("rule") == key and isinstance(x.get("sp"), (int, float))]
+        p = [(x["sp"] - 1) * 10 if x.get("finish") == 1 else -10 for x in b]
+        rules.append(dict(label=label, bets=len(b), win=round(100 * sum(x.get("finish") == 1 for x in b) / len(b), 1) if b else None,
+                          roi=round(100 * sum(p) / (10 * len(p)), 1) if p else None))
     return dict(races=n, days=len({r["date"] for r in rows}),
                 top_half=round(100 * sum(1 for r in rows if r.get("top_half")) / n, 1),
                 random_half=round(100 * sum((r["runners"] // 2) / r["runners"] for r in rows if r.get("runners")) / n, 1),

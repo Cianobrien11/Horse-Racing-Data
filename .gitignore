@@ -40,3 +40,4 @@ racecard_*debug*.txt
 racecard_sample_*.txt
 predictions/*.superseded
 predictions/*.bad_prices
+!hurdle_data/style_history.json
