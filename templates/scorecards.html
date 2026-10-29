@@ -90,7 +90,7 @@ tr.top td.n{font-weight:700}
   <div class="rh">
     <span class="t">{{ r.time }} {{ r.course }}</span>
     <span class="pill">{{ typel.get(r.type, r.type) }}{% if r.grade %} {{ r.grade }}{% endif %}</span>
-    <span class="m">{{ r.distance or '' }} &middot; {{ r.going or 'going n/a' }} &middot; {{ r.n }} runners</span>
+    <span class="m">{{ r.distance or '' }} &middot; {{ r.going or 'going n/a' }} &middot; {{ r.n }} runners{% if r.book %} &middot; book {{ r.book }}%{% endif %}</span>
     {% if r.rule_bet %}<span class="pill rule">RULE BET</span>{% endif %}
     {% if r.result %}
       {% if r.result.get('void') %}<span class="pill res">Void - top pick non-runner</span>
@@ -98,7 +98,7 @@ tr.top td.n{font-weight:700}
     {% endif %}
   </div>
   <div class="wrap"><table class="h">
-    <tr><th>#</th><th class="l">Horse</th><th>Score</th>{% if label == 'UK' %}<th>Adj</th>{% endif %}<th>Win %</th><th>Fair</th><th>Price</th><th>Mkt %</th><th class="l">Notes</th></tr>
+    <tr><th>#</th><th class="l">Horse</th><th>Score</th>{% if label == 'UK' %}<th>Adj</th>{% endif %}<th>Win %</th><th>Fair</th><th>Price</th><th title="Market chance with the bookmaker margin removed, so it adds up to 100% like Win %">Mkt % (fair)</th><th class="l">Notes</th></tr>
     {% for h in r.horses %}
     <tr class="{{ 'top' if h.top else '' }}">
       <td>{{ h.rank }}</td>
@@ -122,7 +122,7 @@ tr.top td.n{font-weight:700}
 <div class="note">
   <b>How to read this.</b> Each horse is scored 0-100 against the rest of its race from recent form, jumping gain, completion,
   Top Speed, record on today's going and experience (+10 for a lone front-runner, -10 for a big switch to softer ground).
-  <b>Win %</b> and <b>Fair</b> odds come from the score; <b>Price</b> and <b>Mkt %</b> are the morning price when the picks were locked.
+  <b>Win %</b> and <b>Fair</b> odds come from the score; <b>Price</b> is the morning price when the picks were locked. <b>Mkt % (fair)</b> is that price with the bookmaker margin removed, so both columns add up to 100% and can be compared directly. <b>Book</b> is what the raw prices add up to (the margin).
   UK <b>Adj</b> takes 20 points off horses priced 10/1 or bigger.
   <b>Best bet</b> = the day's single rule bet with the biggest score gap (backtest: 183 days, ROI +4.1% at SP - not proven). <b>Rule bet</b> = top-scored horse is also the favourite at 6/4 or shorter, not a UK handicap, 7+ runners, under 3 miles.
   <b>Fav not top-scored</b> = short favourites the score rejects lost 11-19% in the backtest.<br>

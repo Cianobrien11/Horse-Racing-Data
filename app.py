@@ -311,6 +311,8 @@ def _build_cards(rows, results):
     for rid, hs in races.items():
         hs.sort(key=lambda h: h.get("rank", 99))
         h0 = hs[0]
+        _pr = [h.get("morning_price") for h in hs if h.get("morning_price")]
+        _book = sum(1 / p for p in _pr) if len(_pr) == len(hs) else None   # needs every runner priced
         horses = []
         for h in hs:
             flags = [f for f in (h.get("flags") or "").split(", ") if f and not f.startswith(("AGREE", "WARNING"))]
@@ -318,13 +320,15 @@ def _build_cards(rows, results):
             horses.append(dict(rank=h.get("rank"), horse=h.get("horse"), score=h.get("score"),
                                adj=h.get("adj_score") if h.get("country") == "ENG" and mp else None,
                                win_pct=h.get("win_pct"), fair=h.get("fair_odds"), price=_frac(mp),
-                               mkt=h.get("market_pct"), top=h.get("rank") == 1, fav=bool(h.get("is_fav")),
+                               mkt=round(100 / mp / _book, 1) if (mp and _book) else None,
+                               mkt_raw=h.get("market_pct"), top=h.get("rank") == 1, fav=bool(h.get("is_fav")),
                                rule=bool(h.get("rule_fav_narrowed")),
                                agree="AGREE" in (h.get("flags") or ""),
                                warn="WARNING" in (h.get("flags") or ""), flags=flags))
         cards.append(dict(race_id=rid, time=h0.get("time") or "", course=h0.get("course"), country=h0.get("country"),
                           type=h0.get("type"), grade=h0.get("grade"), going=h0.get("going"),
                           distance=h0.get("distance"), n=h0.get("runners") or len(hs), horses=horses,
+                          book=round(100 * _book, 1) if _book else None,
                           rule_bet=any(x["rule"] for x in horses), result=results.get(rid)))
     cards.sort(key=lambda c: c["time"])
     return cards

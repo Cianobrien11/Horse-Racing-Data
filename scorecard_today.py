@@ -247,12 +247,12 @@ def main():
     cols = ["course", "time", "type", "grade", "going", "distance", "runners", "rank", "horse", "score", "win_pct", "fair_odds", "flags"]
     for cty, name in (("ENG", "UK"), ("IRE", "Ireland")):
         pen_hdr = "price-adjusted score (-20 if 10/1+)" if cty == "ENG" else "price-adjusted score (no penalty in Ireland)"
-        ws = wb.create_sheet(name); ws.append(cols + ["price (decimal; morning price auto-filled, overwrite if needed)", "value? (price > fair odds x1.2)",
-                                                      "market %", pen_hdr])
+        ws = wb.create_sheet(name); ws.append(cols + ["price (decimal; morning price auto-filled, overwrite if needed)",
+                                                      "market % (raw)", pen_hdr])
         n = 1
         for r in sorted([r for r in rows if r["country"] == cty], key=lambda r: (r["time"] or "", r["rank"])):
             adj = f'=IF(N{n+1}="",J{n+1},IF(N{n+1}>=11,J{n+1}-20,J{n+1}))' if cty == "ENG" else f'=J{n+1}'
-            n += 1; ws.append([r[k] for k in cols] + [r.get("morning_price"), f'=IF(N{n}="","",IF(N{n}>L{n}*1.2,"VALUE",""))',
+            n += 1; ws.append([r[k] for k in cols] + [r.get("morning_price"),
                                                       f'=IF(N{n}="","",ROUND(100/N{n},1))', adj])
         for cc in ws[1]: cc.font = Font(bold=True, color="FFFFFF"); cc.fill = PatternFill("solid", fgColor="1F4E78")
         ws.freeze_panes = "A2"
