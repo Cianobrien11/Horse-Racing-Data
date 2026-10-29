@@ -74,6 +74,67 @@ def rp_going_map(page, date):
     print(f"[going] Racing Post: {len(out)} courses {out}", flush=True)
     return out
 
+PACE_JS = """() => {
+  const labels = ['Rear','Held Up','Midfield','Prominent','Leader'];
+  const hdr = {};
+  for (const el of document.querySelectorAll('div,span,th,p,td')) {
+    const t = (el.innerText || '').trim();
+    if (labels.includes(t) && el.children.length === 0) { const r = el.getBoundingClientRect(); if (r.width > 0 && !(t in hdr)) hdr[t] = r.left + r.width / 2; }
+  }
+  if (Object.keys(hdr).length < 4) return {hdr: hdr, rows: []};
+  const imgs = Array.from(document.querySelectorAll('img')).map(i => i.getBoundingClientRect()).filter(r => r.width > 10 && r.width < 80);
+  const minX = Math.min(...Object.values(hdr)) - 120;
+  const rows = [];
+  for (const el of document.querySelectorAll('div,span,a,td,p')) {
+    if (el.children.length) continue;
+    const t = (el.innerText || '').trim();
+    if (!t || t.length < 3 || labels.includes(t) || /^\\d+$/.test(t)) continue;
+    const r = el.getBoundingClientRect(); if (!r.width) continue;
+    const cy = r.top + r.height / 2;
+    const cand = imgs.filter(b => Math.abs((b.top + b.height / 2) - cy) < 18 && b.left > r.right + 30 && b.left > minX);
+    if (!cand.length) continue;
+    const b = cand.reduce((p, q) => q.left > p.left ? q : p); const cx = b.left + b.width / 2;
+    let best = null, bd = 1e9; for (const [k, x] of Object.entries(hdr)) { const d = Math.abs(x - cx); if (d < bd) { bd = d; best = k; } }
+    rows.push({name: t, pos: best});
+  }
+  return {hdr: hdr, rows: rows};
+}"""
+
+
+def read_rtv_pace(page, names, date, cp):
+    """Click Racing TV's PACE AND DRAW tab and read each runner's predicted position
+    (Rear / Held Up / Midfield / Prominent / Leader). Returns {nkey(name): pos}. Never raises."""
+    try:
+        clicked = False
+        for sel in ("text=PACE AND DRAW", "text=Pace and Draw", "text=Pace And Draw"):
+            try:
+                page.locator(sel).first.click(timeout=4000); clicked = True; break
+            except Exception:
+                pass
+        if not clicked:
+            return {}
+        page.wait_for_timeout(2500)
+        res = page.evaluate(PACE_JS) or {}
+        out = {}
+        want = {nkey(n): n for n in names}
+        for row in res.get("rows", []):
+            k = nkey(row["name"].replace("...", "").replace("\u2026", ""))
+            if len(k) < 4: continue
+            hit = [w for w in want if w == k or (len(k) >= 6 and w.startswith(k))]
+            if len(hit) == 1 and hit[0] not in out:
+                out[hit[0]] = row["pos"]
+        if not out and not os.path.exists(os.path.join(HERE, f"pace_debug_{date}.json")):
+            json.dump(dict(race=cp, result=res), open(os.path.join(HERE, f"pace_debug_{date}.json"), "w", encoding="utf-8"), indent=1)
+        try:
+            page.locator("text=RACECARD").first.click(timeout=2000)
+        except Exception:
+            pass
+        return out
+    except Exception as e:
+        print("  (pace tab not read:", str(e)[:80], ")", flush=True)
+        return {}
+
+
 def furlongs(d):
     f = 0.0
     for p, m in ((r"(\d+)m", 8), (r"(\d+)f", 1), (r"(\d+)y", 1 / 220)):
@@ -191,6 +252,7 @@ def main():
             if lone is not None: s[lone] += LONE_BONUS
             p = SC.probs(s, B)
             prices = extract_prices(txt, [x["horse"] for x in runners])
+            rtv_pace = read_rtv_pace(page, [x["horse"] for x in runners], date, cp)
             mp = [prices.get(nkey(x["horse"])) for x in runners]
             got = [v for v in mp if v]
             book = sum(1 / v for v in got) if got else 0
@@ -220,13 +282,14 @@ def main():
                                  grade=cls.get("grade"), going=meta.get("going"), distance=meta.get("distance"),
                                  runners=len(runners), rank=rk, horse=runners[i]["horse"], score=round(s[i], 1),
                                  win_pct=round(100 * p[i], 1), fair_odds=round(1 / p[i], 2), flags=", ".join(flags),
+                                 rtv_pace=rtv_pace.get(nkey(runners[i]["horse"])),
                                  morning_price=mp[i], market_pct=round(100 / mp[i], 1) if mp[i] else None,
                                  adj_score=round(adj[i], 1), is_top=i == top_i, is_fav=bool(fav_p and mp[i] == fav_p),
                                  rule_skip4=bool(i == top_i and mp[i] and mp[i] <= 5.0),
                                  rule_ire_skip3=bool(i == top_i and country == "IRE" and mp[i] and mp[i] <= 4.0),
                                  rule_fav_narrowed=bool(i == top_i and narrowed)))
             print(f"  ok {meta.get('course')} {meta.get('off_time')} {cls['bucket']} ({len(runners)} runners, {country}, "
-                  f"going {meta.get('going')}, prices {sum(1 for v in mp if v)}/{len(runners)})", flush=True)
+                  f"going {meta.get('going')}, prices {sum(1 for v in mp if v)}/{len(runners)}, pace {len(rtv_pace)}/{len(runners)})", flush=True)
         br.close()
     os.makedirs(os.path.join(HERE, "predictions"), exist_ok=True)
     stamp = dt.datetime.now().strftime("%H%M")

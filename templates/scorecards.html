@@ -37,6 +37,7 @@ tr.top td.n{font-weight:700}
 .bar{display:inline-block;height:6px;background:var(--top);border-radius:3px;vertical-align:middle;margin-right:6px}
 .tabs{margin-top:10px}.tabs a{display:inline-block;padding:6px 14px;margin-right:6px;border-radius:8px;background:#16212d;color:var(--mut);text-decoration:none;border:1px solid var(--line)}.tabs a.on{background:var(--top);color:#fff;border-color:var(--top)}
 .best{background:linear-gradient(90deg,#123d24,#16212d);border:1px solid var(--acc);border-radius:10px;padding:12px 14px;margin:12px 0}.best .bh{font-size:17px;font-weight:700}.best.none{background:var(--card);border-color:var(--line)}
+.pill.bias-fr{background:#5b3a00;color:#ffd38a}.pill.bias-hu{background:#1d3b5c;color:#9fd0ff}.pill.bias-fair{background:#2a3340}
 .note{color:var(--mut);font-size:12px;margin:20px 0;line-height:1.5}
 </style>
 </head>
@@ -91,6 +92,7 @@ tr.top td.n{font-weight:700}
     <span class="t">{{ r.time }} {{ r.course }}</span>
     <span class="pill">{{ typel.get(r.type, r.type) }}{% if r.grade %} {{ r.grade }}{% endif %}</span>
     <span class="m">{{ r.distance or '' }} &middot; {{ r.going or 'going n/a' }} &middot; {{ r.n }} runners{% if r.book %} &middot; book {{ r.book }}%{% endif %}</span>
+    {% if r.bias %}<span class="pill bias-{{ r.bias.cls }}" title="{{ r.bias.scope }}: {{ r.bias.led }}% of winners raced prominently early, {{ r.bias.held }}% held up ({{ r.bias.races }} races)">{{ r.bias.label }} &middot; {{ r.bias.led }}% prominent / {{ r.bias.held }}% held up &middot; {{ r.bias.races }} races{% if r.bias.races < 30 %} (small){% endif %}</span>{% endif %}
     {% if r.rule_bet %}<span class="pill rule">RULE BET</span>{% endif %}
     {% if r.result %}
       {% if r.result.get('void') %}<span class="pill res">Void - top pick non-runner</span>
@@ -98,7 +100,7 @@ tr.top td.n{font-weight:700}
     {% endif %}
   </div>
   <div class="wrap"><table class="h">
-    <tr><th>#</th><th class="l">Horse</th><th>Score</th>{% if label == 'UK' %}<th>Adj</th>{% endif %}<th>Win %</th><th>Fair</th><th>Price</th><th title="Market chance with the bookmaker margin removed, so it adds up to 100% like Win %">Mkt % (fair)</th><th class="l">Notes</th></tr>
+    <tr><th>#</th><th class="l">Horse</th><th>Score</th>{% if label == 'UK' %}<th>Adj</th>{% endif %}<th>Win %</th><th>Fair</th><th>Price</th><th title="Market chance with the bookmaker margin removed, so it adds up to 100% like Win %">Mkt % (fair)</th><th class="l">RTV pace</th><th class="l">Notes</th></tr>
     {% for h in r.horses %}
     <tr class="{{ 'top' if h.top else '' }}">
       <td>{{ h.rank }}</td>
@@ -109,6 +111,7 @@ tr.top td.n{font-weight:700}
       <td>{% if h.fair %}{{ '%.1f'|format(h.fair) }}{% endif %}</td>
       <td>{{ h.price }}</td>
       <td>{{ h.mkt if h.mkt is not none else '' }}</td>
+      <td class="l fl">{{ h.rtv_pace or '' }}</td>
       <td class="l">{% if h.rule %}<span class="pill rule">rule bet</span> {% elif h.agree %}<span class="pill">agree</span> {% endif %}{% if h.warn %}<span class="pill warn">fav not top-scored</span> {% endif %}<span class="fl">{{ h.flags|join(', ') }}</span></td>
     </tr>
     {% endfor %}

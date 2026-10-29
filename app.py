@@ -211,6 +211,26 @@ def _add_amr(df):
 # Old model pages are HIDDEN, not deleted: they now live under /legacy and /legacy/results.
 import json as _json, glob as _glob, datetime as _dt
 from best_bet import pick_best_bet
+_CB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_bias.json")
+_CB = _json.load(open(_CB_PATH, encoding="utf-8"))["courses"] if os.path.exists(_CB_PATH) else {}
+
+
+def _course_bias(course, going):
+    c = _CB.get(re.sub(r"[^a-z]", "", str(course or "").lower()))
+    if not c:
+        return None
+    g = str(going or "").lower()
+    gk = "Heavy" if "heavy" in g else "Good to Soft" if ("good to soft" in g or "good to yielding" in g) \
+        else "Soft" if ("soft" in g or "yield" in g) else "Good" if ("good" in g or "firm" in g) else None
+    if gk and c.get(gk) and c[gk]["races"] >= 12:
+        b = dict(c[gk]); b["scope"] = f"{gk} at this course"
+    elif c.get("ALL"):
+        b = dict(c["ALL"]); b["scope"] = "this course, all going"
+    else:
+        return None
+    b["label"] = ("Front-runner bias" if b["led"] >= 55 else "Hold-up friendly" if b["led"] <= 42 else "Fair")
+    b["cls"] = "fr" if b["led"] >= 55 else "hu" if b["led"] <= 42 else "fair"
+    return b
 _PRED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "predictions")
 _FWD_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scorecard_forward_log.jsonl")
 
@@ -324,11 +344,13 @@ def _build_cards(rows, results):
                                mkt_raw=h.get("market_pct"), top=h.get("rank") == 1, fav=bool(h.get("is_fav")),
                                rule=bool(h.get("rule_fav_narrowed")),
                                agree="AGREE" in (h.get("flags") or ""),
-                               warn="WARNING" in (h.get("flags") or ""), flags=flags))
+                               warn="WARNING" in (h.get("flags") or ""), flags=flags,
+                               rtv_pace=h.get("rtv_pace")))
         cards.append(dict(race_id=rid, time=h0.get("time") or "", course=h0.get("course"), country=h0.get("country"),
                           type=h0.get("type"), grade=h0.get("grade"), going=h0.get("going"),
                           distance=h0.get("distance"), n=h0.get("runners") or len(hs), horses=horses,
                           book=round(100 * _book, 1) if _book else None,
+                          bias=_course_bias(h0.get("course"), h0.get("going")),
                           rule_bet=any(x["rule"] for x in horses), result=results.get(rid)))
     cards.sort(key=lambda c: c["time"])
     return cards

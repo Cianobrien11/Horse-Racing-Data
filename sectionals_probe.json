@@ -1,0 +1,642 @@
+[
+ {
+  "race_id": "2026-04-11|aintree|1355",
+  "course": "aintree",
+  "date": "2026-04-11",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 238,
+  "has_sectionals": true,
+  "furlong_cols": 20
+ },
+ {
+  "race_id": "2025-11-22|ascot|1545",
+  "course": "ascot",
+  "date": "2025-11-22",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 192,
+  "has_sectionals": true,
+  "furlong_cols": 24
+ },
+ {
+  "race_id": "2026-01-29|ayr|1513",
+  "course": "ayr",
+  "date": "2026-01-29",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 303,
+  "has_sectionals": true,
+  "furlong_cols": 24
+ },
+ {
+  "race_id": "2026-09-11|ballinrobe|1634",
+  "course": "ballinrobe",
+  "date": "2026-09-11",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 308,
+  "has_sectionals": true,
+  "furlong_cols": 22
+ },
+ {
+  "race_id": "2026-09-08|bangor-on-dee|1842",
+  "course": "bangor-on-dee",
+  "date": "2026-09-08",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 84,
+  "has_sectionals": true,
+  "furlong_cols": 17
+ },
+ {
+  "race_id": "2026-08-26|bellewstown|1805",
+  "course": "bellewstown",
+  "date": "2026-08-26",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 92,
+  "has_sectionals": true,
+  "furlong_cols": 17
+ },
+ {
+  "race_id": "2025-11-02|carlisle|1402",
+  "course": "carlisle",
+  "date": "2025-11-02",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 220,
+  "has_sectionals": true,
+  "furlong_cols": 20
+ },
+ {
+  "race_id": "2026-08-29|cartmel|1553",
+  "course": "cartmel",
+  "date": "2026-08-29",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 185,
+  "has_sectionals": true,
+  "furlong_cols": 17
+ },
+ {
+  "race_id": "2026-01-21|catterick-bridge|1420",
+  "course": "catterick-bridge",
+  "date": "2026-01-21",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 266,
+  "has_sectionals": true,
+  "furlong_cols": 19
+ },
+ {
+  "race_id": "2025-10-24|cheltenham|1610",
+  "course": "cheltenham",
+  "date": "2025-10-24",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 140,
+  "has_sectionals": true,
+  "furlong_cols": 20
+ },
+ {
+  "race_id": "2026-02-13|chepstow|1340",
+  "course": "chepstow",
+  "date": "2026-02-13",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 208,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2025-12-02|clonmel|1435",
+  "course": "clonmel",
+  "date": "2025-12-02",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 298,
+  "has_sectionals": true,
+  "furlong_cols": 19
+ },
+ {
+  "race_id": "2026-03-19|cork|1530",
+  "course": "cork",
+  "date": "2026-03-19",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 381,
+  "has_sectionals": true,
+  "furlong_cols": 20
+ },
+ {
+  "race_id": "2026-02-05|doncaster|1315",
+  "course": "doncaster",
+  "date": "2026-02-05",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 82,
+  "has_sectionals": true,
+  "furlong_cols": 17
+ },
+ {
+  "race_id": "2026-08-28|down-royal|1737",
+  "course": "down-royal",
+  "date": "2026-08-28",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 232,
+  "has_sectionals": true,
+  "furlong_cols": 17
+ },
+ {
+  "race_id": "2026-06-14|downpatrick|1450",
+  "course": "downpatrick",
+  "date": "2026-06-14",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 206,
+  "has_sectionals": true,
+  "furlong_cols": 19
+ },
+ {
+  "race_id": "2026-03-06|exeter|1510",
+  "course": "exeter",
+  "date": "2026-03-06",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 169,
+  "has_sectionals": true,
+  "furlong_cols": 17
+ },
+ {
+  "race_id": "2025-11-30|fairyhouse|1235",
+  "course": "fairyhouse",
+  "date": "2025-11-30",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 81,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2026-03-13|fakenham|1335",
+  "course": "fakenham",
+  "date": "2026-03-13",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 71,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2025-10-28|ffos-las|1328",
+  "course": "ffos-las",
+  "date": "2025-10-28",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 220,
+  "has_sectionals": true,
+  "furlong_cols": 20
+ },
+ {
+  "race_id": "2026-02-22|fontwell-park|1520",
+  "course": "fontwell-park",
+  "date": "2026-02-22",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 66,
+  "has_sectionals": true,
+  "furlong_cols": 22
+ },
+ {
+  "race_id": "2026-07-29|galway|1735",
+  "course": "galway",
+  "date": "2026-07-29",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 417,
+  "has_sectionals": true,
+  "furlong_cols": 22
+ },
+ {
+  "race_id": "2026-01-22|gowran-park|1420",
+  "course": "gowran-park",
+  "date": "2026-01-22",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 238,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2025-12-30|haydock-park|1305",
+  "course": "haydock-park",
+  "date": "2025-12-30",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 152,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2026-04-06|hereford|1445",
+  "course": "hereford",
+  "date": "2026-04-06",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 128,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2026-04-13|hexham|1400",
+  "course": "hexham",
+  "date": "2026-04-13",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 176,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2026-05-19|huntingdon|1800",
+  "course": "huntingdon",
+  "date": "2026-05-19",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 128,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2025-11-08|kelso|1142",
+  "course": "kelso",
+  "date": "2025-11-08",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 188,
+  "has_sectionals": true,
+  "furlong_cols": 21
+ },
+ {
+  "race_id": "2025-11-24|kempton-park|1430",
+  "course": "kempton-park",
+  "date": "2025-11-24",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 126,
+  "has_sectionals": true,
+  "furlong_cols": 21
+ },
+ {
+  "race_id": "2026-09-03|kilbeggan|1640",
+  "course": "kilbeggan",
+  "date": "2026-09-03",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 146,
+  "has_sectionals": true,
+  "furlong_cols": 19
+ },
+ {
+  "race_id": "2026-08-20|killarney|1743",
+  "course": "killarney",
+  "date": "2026-08-20",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 115,
+  "has_sectionals": true,
+  "furlong_cols": 23
+ },
+ {
+  "race_id": "2025-12-04|leicester|1400",
+  "course": "leicester",
+  "date": "2025-12-04",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 93,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2025-12-28|leopardstown|1245",
+  "course": "leopardstown",
+  "date": "2025-12-28",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 442,
+  "has_sectionals": true,
+  "furlong_cols": 21
+ },
+ {
+  "race_id": "2025-12-28|limerick|1305",
+  "course": "limerick",
+  "date": "2025-12-28",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 259,
+  "has_sectionals": true,
+  "furlong_cols": 21
+ },
+ {
+  "race_id": "2025-11-11|lingfield-park|1242",
+  "course": "lingfield-park",
+  "date": "2025-11-11",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 117,
+  "has_sectionals": true,
+  "furlong_cols": 20
+ },
+ {
+  "race_id": "2026-09-26|listowel|1445",
+  "course": "listowel",
+  "date": "2026-09-26",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 192,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2025-11-06|ludlow|1255",
+  "course": "ludlow",
+  "date": "2025-11-06",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 105,
+  "has_sectionals": true,
+  "furlong_cols": 21
+ },
+ {
+  "race_id": "2026-03-15|market-rasen|1347",
+  "course": "market-rasen",
+  "date": "2026-03-15",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 102,
+  "has_sectionals": true,
+  "furlong_cols": 17
+ },
+ {
+  "race_id": "2026-01-01|musselburgh|1340",
+  "course": "musselburgh",
+  "date": "2026-01-01",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 180,
+  "has_sectionals": true,
+  "furlong_cols": 20
+ },
+ {
+  "race_id": "2026-01-09|naas|1313",
+  "course": "naas",
+  "date": "2026-01-09",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 194,
+  "has_sectionals": true,
+  "furlong_cols": 19
+ },
+ {
+  "race_id": "2025-12-06|navan|1133",
+  "course": "navan",
+  "date": "2025-12-06",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 158,
+  "has_sectionals": true,
+  "furlong_cols": 17
+ },
+ {
+  "race_id": "2025-12-29|newbury|1500",
+  "course": "newbury",
+  "date": "2025-12-29",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 120,
+  "has_sectionals": true,
+  "furlong_cols": 21
+ },
+ {
+  "race_id": "2026-01-27|newcastle|1500",
+  "course": "newcastle",
+  "date": "2026-01-27",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 140,
+  "has_sectionals": true,
+  "furlong_cols": 20
+ },
+ {
+  "race_id": "2026-10-17|newton-abbot|1342",
+  "course": "newton-abbot",
+  "date": "2026-10-17",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 119,
+  "has_sectionals": true,
+  "furlong_cols": 17
+ },
+ {
+  "race_id": "2026-04-24|perth|1547",
+  "course": "perth",
+  "date": "2026-04-24",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 138,
+  "has_sectionals": true,
+  "furlong_cols": 20
+ },
+ {
+  "race_id": "2026-03-09|plumpton|1630",
+  "course": "plumpton",
+  "date": "2026-03-09",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 120,
+  "has_sectionals": true,
+  "furlong_cols": 21
+ },
+ {
+  "race_id": "2026-10-13|punchestown|1410",
+  "course": "punchestown",
+  "date": "2026-10-13",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 176,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2026-07-06|roscommon|1848",
+  "course": "roscommon",
+  "date": "2026-07-06",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 95,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2025-12-05|sandown-park|1530",
+  "course": "sandown-park",
+  "date": "2025-12-05",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 141,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2026-07-05|saratoga|1810",
+  "course": "saratoga",
+  "date": "2026-07-05",
+  "clicked": false,
+  "no_sectionals": false,
+  "split_cells": 0,
+  "has_sectionals": false,
+  "furlong_cols": 0
+ },
+ {
+  "race_id": "2026-09-09|sedgefield|1400",
+  "course": "sedgefield",
+  "date": "2026-09-09",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 84,
+  "has_sectionals": true,
+  "furlong_cols": 21
+ },
+ {
+  "race_id": "2026-07-12|sligo|1340",
+  "course": "sligo",
+  "date": "2026-07-12",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 196,
+  "has_sectionals": true,
+  "furlong_cols": 17
+ },
+ {
+  "race_id": "2025-11-14|southwell|1517",
+  "course": "southwell",
+  "date": "2025-11-14",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 140,
+  "has_sectionals": true,
+  "furlong_cols": 20
+ },
+ {
+  "race_id": "2026-05-30|stratford-on-avon|2050",
+  "course": "stratford-on-avon",
+  "date": "2026-05-30",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 218,
+  "has_sectionals": true,
+  "furlong_cols": 22
+ },
+ {
+  "race_id": "2026-02-03|taunton|1445",
+  "course": "taunton",
+  "date": "2026-02-03",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 112,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2025-11-27|thurles|1357",
+  "course": "thurles",
+  "date": "2025-11-27",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 230,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2026-04-19|tramore|1443",
+  "course": "tramore",
+  "date": "2026-04-19",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 230,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2026-03-28|uttoxeter|1400",
+  "course": "uttoxeter",
+  "date": "2026-03-28",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 115,
+  "has_sectionals": true,
+  "furlong_cols": 23
+ },
+ {
+  "race_id": "2025-11-19|warwick|1400",
+  "course": "warwick",
+  "date": "2025-11-19",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 122,
+  "has_sectionals": true,
+  "furlong_cols": 21
+ },
+ {
+  "race_id": "2025-12-27|wetherby|1300",
+  "course": "wetherby",
+  "date": "2025-12-27",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 176,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ },
+ {
+  "race_id": "2026-05-16|wexford|1440",
+  "course": "wexford",
+  "date": "2026-05-16",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 221,
+  "has_sectionals": true,
+  "furlong_cols": 17
+ },
+ {
+  "race_id": "2026-03-23|wincanton|1515",
+  "course": "wincanton",
+  "date": "2026-03-23",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 177,
+  "has_sectionals": true,
+  "furlong_cols": 15
+ },
+ {
+  "race_id": "2026-01-16|windsor|1240",
+  "course": "windsor",
+  "date": "2026-01-16",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 120,
+  "has_sectionals": true,
+  "furlong_cols": 24
+ },
+ {
+  "race_id": "2026-05-22|worcester|1841",
+  "course": "worcester",
+  "date": "2026-05-22",
+  "clicked": true,
+  "no_sectionals": false,
+  "split_cells": 160,
+  "has_sectionals": true,
+  "furlong_cols": 16
+ }
+]

@@ -1,0 +1,62 @@
+{
+ "atr_warwick_hcap_hurdle": {
+  "url": "https://www.attheraces.com/racecard/Warwick/08-March-2026/1340/sectional-times",
+  "chars": 83,
+  "hits": {
+   "sectional": 0,
+   "furlong": 0,
+   "split": 0,
+   "mph": 0,
+   "finishing speed": 0,
+   "\\d+\\.\\d\\ds": 0,
+   "sample": 0,
+   "xlsx": 0,
+   "jump": 0
+  }
+ },
+ "atr_cheltenham_champion_hurdle": {
+  "url": "https://www.attheraces.com/racecard/Cheltenham/10-March-2026/1600/sectional-times",
+  "chars": 83,
+  "hits": {
+   "sectional": 0,
+   "furlong": 0,
+   "split": 0,
+   "mph": 0,
+   "finishing speed": 0,
+   "\\d+\\.\\d\\ds": 0,
+   "sample": 0,
+   "xlsx": 0,
+   "jump": 0
+  }
+ },
+ "atr_fairyhouse_hurdle": {
+  "url": "https://www.attheraces.com/racecard/Fairyhouse/04-April-2026/1405/sectional-times",
+  "chars": 83,
+  "hits": {
+   "sectional": 0,
+   "furlong": 0,
+   "split": 0,
+   "mph": 0,
+   "finishing speed": 0,
+   "\\d+\\.\\d\\ds": 0,
+   "sample": 0,
+   "xlsx": 0,
+   "jump": 0
+  }
+ },
+ "timeform_sectional_shop": {
+  "url": "https://www.timeform.com/horse-racing/shop/sectional-times",
+  "chars": 8849,
+  "hits": {
+   "sectional": 58,
+   "furlong": 0,
+   "split": 0,
+   "mph": 0,
+   "finishing speed": 1,
+   "\\d+\\.\\d\\ds": 0,
+   "sample": 2,
+   "xlsx": 1,
+   "jump": 0
+  }
+ }
+}
