@@ -76,6 +76,7 @@ def settle(date):
                 morning_price=top.get("morning_price"),
                 rule_skip4=bool(top.get("rule_skip4")), rule_ire_skip3=bool(top.get("rule_ire_skip3")),
                 rule_fav_narrowed=bool(top.get("rule_fav_narrowed")),
+                rule_bias_prominent=bool(top.get("rule_bias_prominent")), course_led_pct=top.get("course_led_pct"),
                 adj_top=(max(rs, key=lambda r: r.get("adj_score", r["score"]))["horse"] if rs else None),
                 adj_top_won=bool(R.get(CH._norm(max(rs, key=lambda r: r.get("adj_score", r["score"]))["horse"]), {}).get("finish_pos") == 1),
                 settled_ts=dt.datetime.now().isoformat(timespec="seconds"))) + "\n")
@@ -99,7 +100,8 @@ def report():
               f"ROI {100*sum(fp)/(10*len(fp)) if fp else 0:.1f}%")
     for rule, lab in (("rule_skip4", "All races: top pick 4/1 or shorter (morning)"),
                       ("rule_ire_skip3", "Ireland: top pick 3/1 or shorter (morning)"),
-                      ("rule_fav_narrowed", "Top pick = fav 6/4 or shorter, not UK hcap, 7+ runners, <3m")):
+                      ("rule_fav_narrowed", "Top pick = fav 6/4 or shorter, not UK hcap, 7+ runners, <3m"),
+                      ("rule_bias_prominent", "Top pick predicted Leader/Prominent at a front-runner-bias course (55%+)")):
         rs = [r for r in rows if r.get(rule)]
         if not rs:
             print(f"{lab}: no bets yet"); continue

@@ -272,7 +272,8 @@ def _record(rows):
     rules = []
     for key, label in (("rule_fav_narrowed", "Rule bet: top pick = fav 6/4 or shorter (not UK hcap, 7+ runners, under 3m)"),
                        ("rule_skip4", "Top pick at 4/1 or shorter"),
-                       ("rule_ire_skip3", "Ireland: top pick at 3/1 or shorter")):
+                       ("rule_ire_skip3", "Ireland: top pick at 3/1 or shorter"),
+                       ("rule_bias_prominent", "Top pick races prominently at a front-runner-bias course (recorded only)")):
         rs = [r for r in rows if r.get(key)]
         p = [r["pnl"] for r in rs if r.get("pnl") is not None]
         rules.append(dict(label=label, bets=len(rs),

@@ -171,6 +171,21 @@ def tf_going_map(page=None):
     return out
 
 
+_CBJ = os.path.join(HERE, "course_bias.json")
+_CB = json.load(open(_CBJ, encoding="utf-8"))["courses"] if os.path.exists(_CBJ) else {}
+
+
+def course_bias_led(course, going):
+    """% of past winners that raced prominently early at this course (on this going if 12+ races)."""
+    c = _CB.get(re.sub(r"[^a-z]", "", str(course or "").lower()))
+    if not c: return None, 0
+    g = str(going or "").lower()
+    gk = "Heavy" if "heavy" in g else "Good to Soft" if ("good to soft" in g or "good to yielding" in g) \
+        else "Soft" if ("soft" in g or "yield" in g) else "Good" if ("good" in g or "firm" in g) else None
+    b = c.get(gk) if gk and c.get(gk) and c[gk]["races"] >= 12 else c.get("ALL")
+    return (b["led"], b["races"]) if b else (None, 0)
+
+
 def furlongs(d):
     f = 0.0
     for p, m in ((r"(\d+)m", 8), (r"(\d+)f", 1), (r"(\d+)y", 1 / 220)):
@@ -309,6 +324,7 @@ def main():
             fu = furlongs(meta.get("distance"))
             agree = bool(fav_p and mp[top_i] == fav_p and mp[top_i] <= 2.5)
             narrowed = agree and not (country == "ENG" and cls["bucket"] == "handicap") and len(runners) >= 7 and (fu or 0) < 24
+            bias_led, bias_n = course_bias_led(meta.get("course"), meta.get("going"))
             order = sorted(range(len(runners)), key=lambda i: -s[i])
             for rk, i in enumerate(order, 1):
                 f = fs[i]; flags = []
@@ -328,7 +344,10 @@ def main():
                                  adj_score=round(adj[i], 1), is_top=i == top_i, is_fav=bool(fav_p and mp[i] == fav_p),
                                  rule_skip4=bool(i == top_i and mp[i] and mp[i] <= 5.0),
                                  rule_ire_skip3=bool(i == top_i and country == "IRE" and mp[i] and mp[i] <= 4.0),
-                                 rule_fav_narrowed=bool(i == top_i and narrowed)))
+                                 rule_fav_narrowed=bool(i == top_i and narrowed),
+                                 course_led_pct=bias_led, course_bias_races=bias_n,
+                                 rule_bias_prominent=bool(i == top_i and bias_led is not None and bias_led >= 55
+                                                          and rtv_pace.get(nkey(runners[i]["horse"])) in ("Leader", "Prominent"))))
             print(f"  ok {meta.get('course')} {meta.get('off_time')} {cls['bucket']} ({len(runners)} runners, {country}, "
                   f"going {meta.get('going')}, prices {sum(1 for v in mp if v)}/{len(runners)}, pace {len(rtv_pace)}/{len(runners)})", flush=True)
         br.close()
