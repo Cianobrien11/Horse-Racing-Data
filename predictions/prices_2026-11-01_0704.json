@@ -1,0 +1,968 @@
+[
+ {
+  "race_id": "2026-11-01|carlisle|1313",
+  "horse": "Cushendun",
+  "morning_price": 34.0,
+  "time": "13:13"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1313",
+  "horse": "Ballyteige",
+  "morning_price": 41.0,
+  "time": "13:13"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1313",
+  "horse": "Keops Des Bordes",
+  "morning_price": 1.909,
+  "time": "13:13"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1313",
+  "horse": "Lauvergnat",
+  "morning_price": 10.0,
+  "time": "13:13"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1313",
+  "horse": "Ocean Master United States",
+  "morning_price": null,
+  "time": "13:13"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1313",
+  "horse": "Ronnie Russet",
+  "morning_price": 3.0,
+  "time": "13:13"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1313",
+  "horse": "Wonder Flying",
+  "morning_price": 13.0,
+  "time": "13:13"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1313",
+  "horse": "Dont Tell Dougie",
+  "morning_price": 151.0,
+  "time": "13:13"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1423",
+  "horse": "Railway Bell",
+  "morning_price": null,
+  "time": "14:23"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1423",
+  "horse": "Perseus Way",
+  "morning_price": null,
+  "time": "14:23"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1423",
+  "horse": "To Chase A Dream",
+  "morning_price": null,
+  "time": "14:23"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1423",
+  "horse": "Wise Eagle",
+  "morning_price": null,
+  "time": "14:23"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1423",
+  "horse": "Supremely West",
+  "morning_price": null,
+  "time": "14:23"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1423",
+  "horse": "Madara",
+  "morning_price": null,
+  "time": "14:23"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1423",
+  "horse": "Listentoyourheart Ire",
+  "morning_price": null,
+  "time": "14:23"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1423",
+  "horse": "Sanilam",
+  "morning_price": null,
+  "time": "14:23"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1423",
+  "horse": "Knickerbockerglory",
+  "morning_price": null,
+  "time": "14:23"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1423",
+  "horse": "Nurse Susan",
+  "morning_price": null,
+  "time": "14:23"
+ },
+ {
+  "race_id": "2026-11-01|carlisle|1423",
+  "horse": "Kamsinas",
+  "morning_price": null,
+  "time": "14:23"
+ },
+ {
+  "race_id": "2026-11-01|cork|1230",
+  "horse": "Marco Du Seuil",
+  "morning_price": 2.875,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-01|cork|1230",
+  "horse": "Walkineezy",
+  "morning_price": 41.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-01|cork|1230",
+  "horse": "Bacharach",
+  "morning_price": 8.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-01|cork|1230",
+  "horse": "Blaze Of Honour",
+  "morning_price": 51.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-01|cork|1230",
+  "horse": "Drom Col Choille",
+  "morning_price": 41.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-01|cork|1230",
+  "horse": "Mailloche",
+  "morning_price": 2.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-01|cork|1230",
+  "horse": "Sierrascope",
+  "morning_price": 9.5,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-01|cork|1230",
+  "horse": "Paidis Pet",
+  "morning_price": 101.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-01|cork|1230",
+  "horse": "Pinkarizon",
+  "morning_price": 19.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-01|cork|1230",
+  "horse": "Liath Mor",
+  "morning_price": 201.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-01|cork|1230",
+  "horse": "Alwaysgoinhome",
+  "morning_price": 201.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Cornelienne",
+  "morning_price": 3.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Lennon Grove",
+  "morning_price": 2.75,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Weaponized",
+  "morning_price": 41.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Cosmic Front",
+  "morning_price": 11.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Lennora",
+  "morning_price": 101.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Not A Whisper",
+  "morning_price": 101.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Afloat B",
+  "morning_price": null,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Filly Butler",
+  "morning_price": 151.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Hillview Lass",
+  "morning_price": 41.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Kildinan Lass",
+  "morning_price": 26.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Miss Stargazer",
+  "morning_price": 101.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Potters Queen",
+  "morning_price": 41.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Soldier Power",
+  "morning_price": 101.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Streamhill",
+  "morning_price": 8.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Tintara",
+  "morning_price": 6.5,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Westies Eile",
+  "morning_price": 51.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Cerulean Summer",
+  "morning_price": 101.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "I Dont Really Care",
+  "morning_price": 8.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Burning Like Fire",
+  "morning_price": 101.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Eagle Doll",
+  "morning_price": 151.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1305",
+  "horse": "Eagle River",
+  "morning_price": 151.0,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Whos Da Goose",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Krabat",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Buddy Holly",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Take The Free",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "In For The Night",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Tir Og",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Man Down",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Feud",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "West Away",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "The Friday Man",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Black Bamboo",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Better Times",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Arion Soldier",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Mount Ferns",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Where Are You Now",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1340",
+  "horse": "Galavanting George",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-01|cork|1415",
+  "horse": "Amina",
+  "morning_price": 21.0,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-01|cork|1415",
+  "horse": "Roc Dino",
+  "morning_price": 2.5,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-01|cork|1415",
+  "horse": "Too Hot To Trot",
+  "morning_price": 7.0,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-01|cork|1415",
+  "horse": "Minella Emperor",
+  "morning_price": 6.5,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-01|cork|1415",
+  "horse": "Theflyingking",
+  "morning_price": 3.25,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-01|cork|1415",
+  "horse": "Siege Of Carthage",
+  "morning_price": 13.0,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Duce Bigalow",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Maciver",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Polly Poppins",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Crypto Crash",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Theanniversary Man",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Euro Maker",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Another Ocana",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Colins Friend",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Chesterbaylad",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Deeter",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "The Monkey Pole",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Sunrise Strider",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Nameyourgame",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Deep Warrior",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Duke Otto",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Champagne Dawn",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Messire Des Bordes",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Mister Loolah",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Nukies Artic",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Maxicourt",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Vairue",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Bridge View Star",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Fairy Meadow",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|cork|1600",
+  "horse": "Middlethird Marvel",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1222",
+  "horse": "Blackwater Lilly",
+  "morning_price": 3.75,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1222",
+  "horse": "Pigeon House",
+  "morning_price": 2.1,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1222",
+  "horse": "Shallow River Ire",
+  "morning_price": null,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1222",
+  "horse": "Mcflo",
+  "morning_price": 51.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1222",
+  "horse": "Stopherandgo",
+  "morning_price": 51.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1257",
+  "horse": "Code Name Cubitt",
+  "morning_price": 2.375,
+  "time": "12:57"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1257",
+  "horse": "Sir Edward Lear",
+  "morning_price": 21.0,
+  "time": "12:57"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1257",
+  "horse": "Tenadaay",
+  "morning_price": 26.0,
+  "time": "12:57"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1257",
+  "horse": "Mio Amico",
+  "morning_price": 201.0,
+  "time": "12:57"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1257",
+  "horse": "Bankatary",
+  "morning_price": 4.5,
+  "time": "12:57"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1257",
+  "horse": "Lightning Tiger",
+  "morning_price": 5.0,
+  "time": "12:57"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1257",
+  "horse": "North Gale",
+  "morning_price": 4.5,
+  "time": "12:57"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1257",
+  "horse": "Trafalger",
+  "morning_price": 51.0,
+  "time": "12:57"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1257",
+  "horse": "Trojan Truth",
+  "morning_price": 67.0,
+  "time": "12:57"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1257",
+  "horse": "T R Five",
+  "morning_price": 201.0,
+  "time": "12:57"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1407",
+  "horse": "Little Lady Rock",
+  "morning_price": 1.615,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1407",
+  "horse": "Blue Topaz",
+  "morning_price": 4.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1407",
+  "horse": "Moyanna",
+  "morning_price": 5.5,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1407",
+  "horse": "Briery Rose",
+  "morning_price": 19.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1517",
+  "horse": "Uptons Mighty Oak",
+  "morning_price": 2.875,
+  "time": "15:17"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1517",
+  "horse": "Nala The Lioness",
+  "morning_price": 5.5,
+  "time": "15:17"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1517",
+  "horse": "Just A Heartbeat",
+  "morning_price": 4.0,
+  "time": "15:17"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1517",
+  "horse": "Kennys Jewel",
+  "morning_price": 5.5,
+  "time": "15:17"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1517",
+  "horse": "Ever Ready B",
+  "morning_price": null,
+  "time": "15:17"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1517",
+  "horse": "Georgies Lady",
+  "morning_price": 23.0,
+  "time": "15:17"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1517",
+  "horse": "Sumatran Tiger",
+  "morning_price": 15.0,
+  "time": "15:17"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1552",
+  "horse": "Check The Score",
+  "morning_price": 6.0,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1552",
+  "horse": "Quick Of The Night",
+  "morning_price": 2.875,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1552",
+  "horse": "Matoury",
+  "morning_price": 21.0,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1552",
+  "horse": "Captain Connor",
+  "morning_price": 6.5,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1552",
+  "horse": "Camshaft",
+  "morning_price": 8.0,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1552",
+  "horse": "Charlie My Boy",
+  "morning_price": 10.0,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1552",
+  "horse": "Simiyann",
+  "morning_price": 9.0,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-01|huntingdon|1552",
+  "horse": "Alan Bresil",
+  "morning_price": 8.0,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1430",
+  "horse": "Song Of The Stars",
+  "morning_price": 1.3,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1430",
+  "horse": "Guildhall Graduate",
+  "morning_price": 23.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1430",
+  "horse": "Earth Maid",
+  "morning_price": 9.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1430",
+  "horse": "Red Moon",
+  "morning_price": 7.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1430",
+  "horse": "Miss Moffett",
+  "morning_price": 21.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Exiguus",
+  "morning_price": 81.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Beau Speed",
+  "morning_price": 6.5,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Big John Ollie",
+  "morning_price": 7.5,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Clonagoose",
+  "morning_price": 26.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "El Dorado",
+  "morning_price": 201.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Half The Battle",
+  "morning_price": 31.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Hidden Mountain",
+  "morning_price": 1.667,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Martial Law",
+  "morning_price": 51.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Midnight Escape",
+  "morning_price": 21.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Navy Boy",
+  "morning_price": 41.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Pride Hill",
+  "morning_price": 10.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Sub Editor",
+  "morning_price": 13.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Tandys Bridge",
+  "morning_price": 17.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Rainbow Tara",
+  "morning_price": 23.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Walk The Hall",
+  "morning_price": 101.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1505",
+  "horse": "Gili Island",
+  "morning_price": 81.0,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1540",
+  "horse": "Herbygoesbananas",
+  "morning_price": 9.5,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1540",
+  "horse": "Eskimo Sam",
+  "morning_price": 12.0,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1540",
+  "horse": "I Love You Sivola",
+  "morning_price": 4.0,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1540",
+  "horse": "Rest Is The Best",
+  "morning_price": 17.0,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1540",
+  "horse": "Katies Melody",
+  "morning_price": 10.0,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1540",
+  "horse": "Dexperado",
+  "morning_price": 34.0,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1540",
+  "horse": "Locked Down Lad",
+  "morning_price": 11.0,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1540",
+  "horse": "Warrioress",
+  "morning_price": 9.5,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-01|worcester|1540",
+  "horse": "Theatre Tom",
+  "morning_price": 2.5,
+  "time": "15:40"
+ }
+]
