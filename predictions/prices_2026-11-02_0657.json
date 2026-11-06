@@ -1,0 +1,416 @@
+[
+ {
+  "race_id": "2026-11-02|plumpton|1330",
+  "horse": "Bold Step",
+  "morning_price": 2.875,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1330",
+  "horse": "Chase The Status",
+  "morning_price": 51.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1330",
+  "horse": "Le Cold Grey",
+  "morning_price": 2.75,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1330",
+  "horse": "Vicomte Le Brave",
+  "morning_price": 67.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1330",
+  "horse": "Baillys Comet",
+  "morning_price": 2.875,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1330",
+  "horse": "Silverhill Freya",
+  "morning_price": 19.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1330",
+  "horse": "Merci Vieil Ami",
+  "morning_price": 81.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Kocktail Bleu",
+  "morning_price": 3.5,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Walk On High",
+  "morning_price": 15.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Let Him B",
+  "morning_price": 5.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Sixty Plus",
+  "morning_price": 17.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Bandjo",
+  "morning_price": 29.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Stream Of Stars",
+  "morning_price": 13.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Maldini Milano",
+  "morning_price": 6.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Nardaran",
+  "morning_price": 7.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Range",
+  "morning_price": 13.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Ike Sport",
+  "morning_price": 21.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Goodwin Ire",
+  "morning_price": null,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Tonaghneave Well",
+  "morning_price": 41.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1430",
+  "horse": "Scorsese Ire",
+  "morning_price": null,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1530",
+  "horse": "Birthday Angel",
+  "morning_price": 5.5,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1530",
+  "horse": "Goodwin Face",
+  "morning_price": 3.5,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1530",
+  "horse": "Unlce Remus",
+  "morning_price": null,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1530",
+  "horse": "Soul Limbo",
+  "morning_price": 6.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1530",
+  "horse": "One Island",
+  "morning_price": 10.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1530",
+  "horse": "Cayman Dancer",
+  "morning_price": 15.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1530",
+  "horse": "Thankyouandplease",
+  "morning_price": 13.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1600",
+  "horse": "Calme Olympien",
+  "morning_price": 7.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1600",
+  "horse": "Coastal Command",
+  "morning_price": 6.5,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1600",
+  "horse": "Everyonesgame",
+  "morning_price": 10.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1600",
+  "horse": "Low Expectations",
+  "morning_price": 6.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1600",
+  "horse": "Kandor",
+  "morning_price": 11.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1600",
+  "horse": "The Boss Bear",
+  "morning_price": 4.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-02|plumpton|1600",
+  "horse": "Keno Black",
+  "morning_price": 4.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Westbrooke Boy",
+  "morning_price": 15.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Moorhead",
+  "morning_price": 81.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Short Sell",
+  "morning_price": 151.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Imperial Sea",
+  "morning_price": 41.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Jetzet",
+  "morning_price": 11.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Midnight Jukebox",
+  "morning_price": 2.5,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Ocean View",
+  "morning_price": 17.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Renes Ocean",
+  "morning_price": 19.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Rices Pool",
+  "morning_price": 2.5,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Ricky Roma",
+  "morning_price": 23.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Ruling Planet",
+  "morning_price": 17.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "The Noble Butler",
+  "morning_price": 17.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Treshnish Point",
+  "morning_price": 126.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1445",
+  "horse": "Land Of Dreams",
+  "morning_price": 101.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1515",
+  "horse": "Dartmouth Rose",
+  "morning_price": 4.0,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1515",
+  "horse": "Our Girl Sal",
+  "morning_price": 3.75,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1515",
+  "horse": "Annie Nail",
+  "morning_price": 19.0,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1515",
+  "horse": "Moveonbuy",
+  "morning_price": 10.0,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1515",
+  "horse": "Blue Marvel",
+  "morning_price": 5.0,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1515",
+  "horse": "Shorten Sassy",
+  "morning_price": 8.0,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1515",
+  "horse": "Davita Blaze",
+  "morning_price": 9.5,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1515",
+  "horse": "Pepite De Saphir",
+  "morning_price": 26.0,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Pottersmattyeeehaa",
+  "morning_price": 11.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Different Drum B",
+  "morning_price": null,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Uptons Mighty Oak",
+  "morning_price": 6.5,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Inca",
+  "morning_price": 2.875,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Anxious Moments",
+  "morning_price": 4.333,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Granny B",
+  "morning_price": 34.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Woodview Lad",
+  "morning_price": 10.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Footage Detectives",
+  "morning_price": 29.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Zara S Universe",
+  "morning_price": 34.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Drumlee Orders",
+  "morning_price": 23.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Dantes Inferno",
+  "morning_price": 11.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "Scoro",
+  "morning_price": 26.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-02|southwell|1545",
+  "horse": "My Boy Beasty",
+  "morning_price": 51.0,
+  "time": "15:45"
+ }
+]

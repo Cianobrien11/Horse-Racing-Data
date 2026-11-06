@@ -1,0 +1,530 @@
+[
+ {
+  "race_id": "2026-11-06|aintree|1240",
+  "horse": "Watery Borren",
+  "morning_price": 2.5,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1240",
+  "horse": "Avide",
+  "morning_price": 13.0,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1240",
+  "horse": "Risky Obsession",
+  "morning_price": 2.5,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1240",
+  "horse": "Aqua Bleu",
+  "morning_price": 5.5,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1350",
+  "horse": "King Ulanda",
+  "morning_price": 13.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1350",
+  "horse": "Bucephalus Ger",
+  "morning_price": null,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1350",
+  "horse": "Star Of Guiting",
+  "morning_price": 8.5,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1350",
+  "horse": "All In You",
+  "morning_price": 3.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1350",
+  "horse": "Lyssenko",
+  "morning_price": 2.875,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1350",
+  "horse": "Dedicated Hero",
+  "morning_price": 10.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1350",
+  "horse": "Manuelito B",
+  "morning_price": null,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1605",
+  "horse": "Mia Sunshine",
+  "morning_price": 7.0,
+  "time": "16:05"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1605",
+  "horse": "Secret Vino",
+  "morning_price": 12.0,
+  "time": "16:05"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1605",
+  "horse": "Word For Word",
+  "morning_price": 19.0,
+  "time": "16:05"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1605",
+  "horse": "Inappropriate Ire",
+  "morning_price": null,
+  "time": "16:05"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1605",
+  "horse": "Knight Templar",
+  "morning_price": 7.0,
+  "time": "16:05"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1605",
+  "horse": "Rewired Ch",
+  "morning_price": null,
+  "time": "16:05"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1605",
+  "horse": "Limier Darthel",
+  "morning_price": 4.0,
+  "time": "16:05"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1605",
+  "horse": "Quaviste",
+  "morning_price": 2.75,
+  "time": "16:05"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1605",
+  "horse": "Whiskeywealth",
+  "morning_price": 41.0,
+  "time": "16:05"
+ },
+ {
+  "race_id": "2026-11-06|aintree|1605",
+  "horse": "Itsinthename",
+  "morning_price": 17.0,
+  "time": "16:05"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1250",
+  "horse": "Wet Sail",
+  "morning_price": 126.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1250",
+  "horse": "Baddy Wood",
+  "morning_price": 13.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1250",
+  "horse": "Max Dairy",
+  "morning_price": 9.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1250",
+  "horse": "Padel Whacker",
+  "morning_price": 41.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1250",
+  "horse": "Smokehouse",
+  "morning_price": 2.25,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1250",
+  "horse": "The Drunken Sailor",
+  "morning_price": 34.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1250",
+  "horse": "The Mad Poet",
+  "morning_price": 3.25,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1250",
+  "horse": "Without Cause",
+  "morning_price": 7.5,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1250",
+  "horse": "Galante De Vassy",
+  "morning_price": 15.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1250",
+  "horse": "King Rolo",
+  "morning_price": 126.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1400",
+  "horse": "Mild Magic",
+  "morning_price": 4.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1400",
+  "horse": "I Love You Sivola",
+  "morning_price": 2.375,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1400",
+  "horse": "Path Of Stars",
+  "morning_price": 7.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1400",
+  "horse": "Stamina Chope",
+  "morning_price": 13.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1400",
+  "horse": "Docteur Romeo",
+  "morning_price": 5.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1435",
+  "horse": "So You Know",
+  "morning_price": 4.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1435",
+  "horse": "Motazzen",
+  "morning_price": 6.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1435",
+  "horse": "Donnie Azoff",
+  "morning_price": 7.5,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1435",
+  "horse": "The Bellhop",
+  "morning_price": 6.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1435",
+  "horse": "Paso Doble",
+  "morning_price": 6.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1435",
+  "horse": "Lynx De Thaix",
+  "morning_price": 6.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1435",
+  "horse": "He S A Latchico",
+  "morning_price": 13.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1435",
+  "horse": "Fire Flyer",
+  "morning_price": 26.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1543",
+  "horse": "Winstons Oath",
+  "morning_price": 2.625,
+  "time": "15:43"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1543",
+  "horse": "Eyeeye",
+  "morning_price": 8.0,
+  "time": "15:43"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1543",
+  "horse": "Raging Al",
+  "morning_price": 8.5,
+  "time": "15:43"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1543",
+  "horse": "Wistmans Prince",
+  "morning_price": 8.0,
+  "time": "15:43"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1543",
+  "horse": "Mystical Mabel",
+  "morning_price": 8.0,
+  "time": "15:43"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1543",
+  "horse": "Ephyra",
+  "morning_price": 41.0,
+  "time": "15:43"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1543",
+  "horse": "Beaufort Breeze",
+  "morning_price": 21.0,
+  "time": "15:43"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1543",
+  "horse": "Pippins Legend",
+  "morning_price": 5.0,
+  "time": "15:43"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1543",
+  "horse": "Callero",
+  "morning_price": 34.0,
+  "time": "15:43"
+ },
+ {
+  "race_id": "2026-11-06|fontwell-park|1543",
+  "horse": "Dusky Spyglass",
+  "morning_price": 126.0,
+  "time": "15:43"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1300",
+  "horse": "Kamille Au Kanada",
+  "morning_price": 1.444,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1300",
+  "horse": "Luna Marquesa",
+  "morning_price": 3.75,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1300",
+  "horse": "Queen Lily",
+  "morning_price": 15.0,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1300",
+  "horse": "Just A Poet",
+  "morning_price": 11.0,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1300",
+  "horse": "Cinnamon Storm",
+  "morning_price": 151.0,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1445",
+  "horse": "High Dancer",
+  "morning_price": 4.5,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1445",
+  "horse": "Kool Raoul",
+  "morning_price": 3.75,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1445",
+  "horse": "Snowrocco",
+  "morning_price": 19.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1445",
+  "horse": "Titanium Ring",
+  "morning_price": 4.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1445",
+  "horse": "Bobby Socks",
+  "morning_price": 11.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1445",
+  "horse": "Hopeless Dancer",
+  "morning_price": 17.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1445",
+  "horse": "Sunset Hill",
+  "morning_price": 13.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1445",
+  "horse": "Punxsutawney Phil",
+  "morning_price": 17.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1445",
+  "horse": "Colonel Jack",
+  "morning_price": 15.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1520",
+  "horse": "Starlet Du Brizais",
+  "morning_price": 81.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1520",
+  "horse": "Boy Aaron",
+  "morning_price": 2.75,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1520",
+  "horse": "Dempseys Diamond",
+  "morning_price": 26.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1520",
+  "horse": "Elusive Dreams",
+  "morning_price": 3.75,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1520",
+  "horse": "Forbidden Cargo",
+  "morning_price": 26.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1520",
+  "horse": "Jet To London",
+  "morning_price": 13.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1520",
+  "horse": "Jeu De Maine",
+  "morning_price": 4.5,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1520",
+  "horse": "Beluga Lagoon",
+  "morning_price": 12.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1520",
+  "horse": "Lipati",
+  "morning_price": 13.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1552",
+  "horse": "Crafty Gael",
+  "morning_price": 5.5,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1552",
+  "horse": "Robert D Ores",
+  "morning_price": 9.0,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1552",
+  "horse": "Masterminding",
+  "morning_price": 13.0,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1552",
+  "horse": "Lady Phoebe",
+  "morning_price": 5.5,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1552",
+  "horse": "After Many Days",
+  "morning_price": 7.5,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1552",
+  "horse": "De Deli Counter",
+  "morning_price": 11.0,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1552",
+  "horse": "The Clonmel Kid",
+  "morning_price": 8.5,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1552",
+  "horse": "Dillarchie",
+  "morning_price": 15.0,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1552",
+  "horse": "Jet Noir",
+  "morning_price": 19.0,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1552",
+  "horse": "Ol Parson",
+  "morning_price": 8.5,
+  "time": "15:52"
+ },
+ {
+  "race_id": "2026-11-06|hexham|1552",
+  "horse": "Getaway Master",
+  "morning_price": 11.0,
+  "time": "15:52"
+ }
+]
