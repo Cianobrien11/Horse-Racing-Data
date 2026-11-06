@@ -41,3 +41,8 @@ racecard_sample_*.txt
 predictions/*.superseded
 predictions/*.bad_prices
 !hurdle_data/style_history.json
+
+# Racing Post data - private research only, never publish
+rp_debug_page.txt
+hurdle_data/rp_results/
+rp_debug_index.txt

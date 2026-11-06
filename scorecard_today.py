@@ -196,6 +196,15 @@ def holdup_rate(horse, date):
     return (sum(q >= 0.6 for q in v) + 2 * 0.40) / (len(v) + 2), len(v)
 
 
+def or_change(x):
+    """Today's OR (profile = race-day mark for today's race) minus OR at the horse's last run with an OR."""
+    od = x.get("or_today")
+    if not isinstance(od, int): return None
+    for f in x.get("form_rows") or []:          # form rows are most-recent first
+        if isinstance(f.get("or"), int): return od - f["or"]
+    return None
+
+
 def furlongs(d):
     f = 0.0
     for p, m in ((r"(\d+)m", 8), (r"(\d+)f", 1), (r"(\d+)y", 1 / 220)):
@@ -336,6 +345,7 @@ def main():
             narrowed = agree and not (country == "ENG" and cls["bucket"] == "handicap") and len(runners) >= 7 and (fu or 0) < 24
             bias_led, bias_n = course_bias_led(meta.get("course"), meta.get("going"))
             hr = [holdup_rate(x["horse"], date) for x in runners]
+            orc = [or_change(x) for x in runners]
             order = sorted(range(len(runners)), key=lambda i: -s[i])
             for rk, i in enumerate(order, 1):
                 f = fs[i]; flags = []
@@ -343,6 +353,8 @@ def main():
                 if f["_soft_switch"]: flags.append("much softer ground")
                 if f["_proven"] and f.get("ground", 0) >= 0.5: flags.append("proven on going")
                 if not f.get("form"): flags.append("no jumps form")
+                if cls["bucket"] == "handicap" and orc[i] is not None and orc[i] <= -5: flags.append(f"WARNING: dropped {-orc[i]} lbs")
+                if cls["bucket"] == "handicap" and orc[i] is not None and -5 < orc[i] < 0: flags.append(f"dropped {-orc[i]} lbs")
                 if fav_p and mp[i] == fav_p and i != top_i: flags.append("WARNING: favourite not top-scored")
                 if i == top_i and agree: flags.append("AGREE: top pick = fav 6/4 or shorter" + (" (rule bet)" if narrowed else " (outside rule)"))
                 rows.append(dict(race_id=race["race_id"], frozen_ts=dt.datetime.now().isoformat(timespec="seconds"),
@@ -358,6 +370,9 @@ def main():
                                  rule_fav_narrowed=bool(i == top_i and narrowed),
                                  course_led_pct=bias_led, course_bias_races=bias_n,
                                  holdup_rate=round(hr[i][0], 2), holdup_runs=hr[i][1],
+                                 or_change=orc[i],
+                                 rule_drop_1to4=bool(cls["bucket"] == "handicap" and orc[i] is not None and -5 < orc[i] < 0),
+                                 rule_drop_5plus=bool(cls["bucket"] == "handicap" and orc[i] is not None and orc[i] <= -5),
                                  rule_holdup_fair=bool(hr[i][1] >= 2 and hr[i][0] >= 0.5 and bias_led is not None and bias_led <= 42),
                                  rule_holdup_3m=bool(hr[i][1] >= 2 and hr[i][0] >= 0.5 and (fu or 0) >= 24),
                                  rule_bias_prominent=bool(i == top_i and bias_led is not None and bias_led >= 55

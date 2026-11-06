@@ -81,7 +81,7 @@ def settle(date):
                 adj_top_won=bool(R.get(CH._norm(max(rs, key=lambda r: r.get("adj_score", r["score"]))["horse"]), {}).get("finish_pos") == 1),
                 holdup_bets=[dict(rule=rule, horse=h["horse"], sp=(R.get(CH._norm(h["horse"])) or {}).get("sp_dec"),
                                   finish=(R.get(CH._norm(h["horse"])) or {}).get("finish_pos"))
-                             for h in rs for rule in ("rule_holdup_fair", "rule_holdup_3m") if h.get(rule)
+                             for h in rs for rule in ("rule_holdup_fair", "rule_holdup_3m", "rule_drop_1to4", "rule_drop_5plus") if h.get(rule)
                              and CH._norm(h["horse"]) in R],
                 settled_ts=dt.datetime.now().isoformat(timespec="seconds"))) + "\n")
             n += 1
@@ -113,7 +113,9 @@ def report():
         print(f"{lab}: {len(rs)} bets, top half {100*sum(r['top_half'] for r in rs)/len(rs):.1f}%, "
               f"win {100*sum(r['won'] for r in rs)/len(rs):.1f}%, P/L EUR{sum(p):.0f}, ROI {100*sum(p)/(10*len(p)) if p else 0:.1f}% (at SP)")
     for rule, lab in (("rule_holdup_fair", "Hold-up types at fairer courses (all qualifying runners)"),
-                      ("rule_holdup_3m", "Hold-up types at 3m+ (all qualifying runners)")):
+                      ("rule_holdup_3m", "Hold-up types at 3m+ (all qualifying runners)"),
+                      ("rule_drop_1to4", "Handicap: dropped 1-4 lbs since last run"),
+                      ("rule_drop_5plus", "Handicap: dropped 5+ lbs (WARNING group)")):
         b = [x for r in rows for x in r.get("holdup_bets", []) if x["rule"] == rule and isinstance(x.get("sp"), (int, float))]
         if not b:
             print(f"{lab}: no bets yet"); continue

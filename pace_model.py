@@ -217,7 +217,7 @@ def main():
     prev = defaultdict(lambda: [0, 0, 0])
     for f in glob.glob(os.path.join(R, "hurdle_data", "sectionals_2425", "*.json")):
         for rid, v in json.load(open(f, encoding="utf-8")).items():
-            sec = v.get("sectionals") if isinstance(v, dict) else None
+            sec = v.get("sectionals") if isinstance(v, dict) and v.get("skip") != "chase" else None
             if not sec: continue
             nf = sec["furlongs"]; a = max(1, nf // 3); n = len(sec["runners"])
             w = next((h for h in sec["runners"] if h.get("finish_pos") == 1 and len(h["pos_at"]) > a), None)
@@ -261,7 +261,7 @@ def main():
     # extra horse history from the 2024-25 season (sectionals only, no SP needed)
     for f in glob.glob(os.path.join(R, "hurdle_data", "sectionals_2425", "*.json")):
         for rid, v in json.load(open(f, encoding="utf-8")).items():
-            sec = v.get("sectionals") if isinstance(v, dict) else None
+            sec = v.get("sectionals") if isinstance(v, dict) and v.get("skip") != "chase" else None
             if not sec: continue
             nf = sec["furlongs"]; a = max(1, nf // 3); n = len(sec["runners"])
             g = GN.get({"good": "Good", "good to soft": "GtS", "soft": "Soft", "heavy": "Heavy"}.get(str(v.get("going") or "").lower().split(" (")[0], ""), "Unknown")

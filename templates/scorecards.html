@@ -112,7 +112,7 @@ tr.top td.n{font-weight:700}
       <td>{{ h.price }}</td>
       <td>{{ h.mkt if h.mkt is not none else '' }}</td>
       <td class="l fl">{{ h.rtv_pace or '' }}</td>
-      <td class="l">{% if h.rule %}<span class="pill rule">rule bet</span> {% elif h.agree %}<span class="pill">agree</span> {% endif %}{% if h.warn %}<span class="pill warn">fav not top-scored</span> {% endif %}<span class="fl">{{ h.flags|join(', ') }}</span></td>
+      <td class="l">{% if h.rule %}<span class="pill rule">rule bet</span> {% elif h.agree %}<span class="pill">agree</span> {% endif %}{% if h.warn %}<span class="pill warn">fav not top-scored</span> {% endif %}{% for fl_ in h.flags %}{% if fl_.startswith('WARNING: dropped') %}<span class="pill warn">{{ fl_[9:] }}</span> {% else %}<span class="fl">{{ fl_ }}</span>{% if not loop.last %}<span class="fl">, </span>{% endif %}{% endif %}{% endfor %}</td>
     </tr>
     {% endfor %}
   </table></div>
@@ -127,7 +127,7 @@ tr.top td.n{font-weight:700}
   Top Speed, record on today's going and experience (+10 for a lone front-runner, -10 for a big switch to softer ground).
   <b>Win %</b> and <b>Fair</b> odds come from the score; <b>Price</b> is the morning price when the picks were locked. <b>Mkt % (fair)</b> is that price with the bookmaker margin removed, so both columns add up to 100% and can be compared directly. <b>Book</b> is what the raw prices add up to (the margin).
   UK <b>Adj</b> takes 20 points off horses priced 10/1 or bigger.
-  <b>Best bet</b> = the day's single rule bet with the biggest score gap (backtest: 183 days, ROI +4.1% at SP - not proven). <b>Rule bet</b> = top-scored horse is also the favourite at 6/4 or shorter, not a UK handicap, 7+ runners, under 3 miles.
+  <b>Dropped 5+ lbs</b> (handicaps) = backtest warning: these horses lost 12-17 points more than horses at the same price in both halves. <b>Best bet</b> = the day's single rule bet with the biggest score gap (backtest: 183 days, ROI +4.1% at SP - not proven). <b>Rule bet</b> = top-scored horse is also the favourite at 6/4 or shorter, not a UK handicap, 7+ runners, under 3 miles.
   <b>Fav not top-scored</b> = short favourites the score rejects lost 11-19% in the backtest.<br>
   Backtest (2,858 races): the top-scored horse finished in the top half 69% of the time (47% at random) but lost 13% at SP.
   This is a ranking tool under forward test, not betting advice.

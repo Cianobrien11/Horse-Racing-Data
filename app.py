@@ -280,7 +280,9 @@ def _record(rows):
                           win=round(100 * sum(1 for r in rs if r.get("won")) / len(rs), 1) if rs else None,
                           roi=round(100 * sum(p) / (10 * len(p)), 1) if p else None))
     for key, label in (("rule_holdup_fair", "Hold-up types at fairer courses (recorded only, every qualifying runner)"),
-                       ("rule_holdup_3m", "Hold-up types at 3m+ (recorded only, every qualifying runner)")):
+                       ("rule_holdup_3m", "Hold-up types at 3m+ (recorded only, every qualifying runner)"),
+                       ("rule_drop_1to4", "Handicap: dropped 1-4 lbs since last run (recorded only)"),
+                       ("rule_drop_5plus", "Handicap: dropped 5+ lbs - warning group (recorded only)")):
         b = [x for r in rows for x in r.get("holdup_bets", []) if x.get("rule") == key and isinstance(x.get("sp"), (int, float))]
         p = [(x["sp"] - 1) * 10 if x.get("finish") == 1 else -10 for x in b]
         rules.append(dict(label=label, bets=len(b), win=round(100 * sum(x.get("finish") == 1 for x in b) / len(b), 1) if b else None,
@@ -342,7 +344,7 @@ def _build_cards(rows, results):
         _book = sum(1 / p for p in _pr) if len(_pr) == len(hs) else None   # needs every runner priced
         horses = []
         for h in hs:
-            flags = [f for f in (h.get("flags") or "").split(", ") if f and not f.startswith(("AGREE", "WARNING"))]
+            flags = [f for f in (h.get("flags") or "").split(", ") if f and not f.startswith(("AGREE", "WARNING: favourite"))]
             mp = h.get("morning_price")
             horses.append(dict(rank=h.get("rank"), horse=h.get("horse"), score=h.get("score"),
                                adj=h.get("adj_score") if h.get("country") == "ENG" and mp else None,
