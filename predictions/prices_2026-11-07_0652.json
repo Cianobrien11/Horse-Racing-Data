@@ -1,0 +1,1040 @@
+[
+ {
+  "race_id": "2026-11-07|aintree|1240",
+  "horse": "Black Eddy",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1240",
+  "horse": "Baron Du Brizais",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1240",
+  "horse": "Old Coast Road",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1240",
+  "horse": "Stick To The Board",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1345",
+  "horse": "Mange Tout",
+  "morning_price": 3.75,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1345",
+  "horse": "Mydaddypaddy",
+  "morning_price": 2.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1345",
+  "horse": "Alexei",
+  "morning_price": 1.615,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1345",
+  "horse": "Melon",
+  "morning_price": 41.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1345",
+  "horse": "Lucky Place Fr",
+  "morning_price": null,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Heather Honey",
+  "morning_price": 13.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "The Egyptian Ginge",
+  "morning_price": 5.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Walden",
+  "morning_price": 8.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Our Guide",
+  "morning_price": 4.333,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Divilabother",
+  "morning_price": 51.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Idem",
+  "morning_price": 13.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Lord Snootie",
+  "morning_price": 34.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Kikijo",
+  "morning_price": 15.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Lihyan",
+  "morning_price": 19.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Red Risk",
+  "morning_price": 29.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Park Princess",
+  "morning_price": 15.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Deep Cave",
+  "morning_price": 15.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "Harbour Lake",
+  "morning_price": 19.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|aintree|1500",
+  "horse": "French Ship",
+  "morning_price": 11.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1210",
+  "horse": "Mo Ghille Mar",
+  "morning_price": 13.0,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1210",
+  "horse": "Miss Fourie",
+  "morning_price": 3.0,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1210",
+  "horse": "Cruisin Susan",
+  "morning_price": 101.0,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1210",
+  "horse": "Sixandahalf",
+  "morning_price": 1.5,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1245",
+  "horse": "Build A Bridge",
+  "morning_price": 3.75,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1245",
+  "horse": "Princess Aveen",
+  "morning_price": 9.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1245",
+  "horse": "Classy Cc",
+  "morning_price": 26.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1245",
+  "horse": "Market Ready",
+  "morning_price": 6.5,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1245",
+  "horse": "Eternal Reward",
+  "morning_price": 7.5,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1245",
+  "horse": "Clody Diamond",
+  "morning_price": 10.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1245",
+  "horse": "Lunar Majesty",
+  "morning_price": 21.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1245",
+  "horse": "Minella Post",
+  "morning_price": 6.5,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1245",
+  "horse": "King Of Westeros",
+  "morning_price": 17.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1245",
+  "horse": "Glenary Prince",
+  "morning_price": 9.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1320",
+  "horse": "Break My Soul",
+  "morning_price": 2.25,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1320",
+  "horse": "Leave In Secret",
+  "morning_price": 6.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1320",
+  "horse": "Indiana Jones Saf",
+  "morning_price": null,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1320",
+  "horse": "Golden Joy",
+  "morning_price": 6.5,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1320",
+  "horse": "Maidenstreetprince",
+  "morning_price": 7.5,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1320",
+  "horse": "Drumgill",
+  "morning_price": 9.5,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1320",
+  "horse": "Mount Frisco",
+  "morning_price": 21.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Baila Conmigo",
+  "morning_price": 4.5,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Storm Bresie",
+  "morning_price": 67.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Lady Luck",
+  "morning_price": 151.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Brady Hartsfield",
+  "morning_price": 3.5,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Cracking Cloud",
+  "morning_price": 19.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Huntin Boots",
+  "morning_price": 2.875,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Loadstone",
+  "morning_price": 8.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Moonlight Quest",
+  "morning_price": 21.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Morris From Mayo",
+  "morning_price": 67.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Quinlan",
+  "morning_price": 67.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Rocky Alfonso",
+  "morning_price": 11.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1350",
+  "horse": "Devine Genius",
+  "morning_price": 101.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1420",
+  "horse": "Reckless",
+  "morning_price": null,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1420",
+  "horse": "Lyrical Park",
+  "morning_price": null,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1420",
+  "horse": "Wartime Leader",
+  "morning_price": null,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1420",
+  "horse": "Got The Honours",
+  "morning_price": null,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1420",
+  "horse": "Meenvee",
+  "morning_price": null,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1420",
+  "horse": "Backinbusiness",
+  "morning_price": null,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1420",
+  "horse": "Jacks Sister",
+  "morning_price": null,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1420",
+  "horse": "Bootscootinboogie",
+  "morning_price": null,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1455",
+  "horse": "Facile Ocean",
+  "morning_price": 5.0,
+  "time": "14:55"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1455",
+  "horse": "Firebrand",
+  "morning_price": 7.5,
+  "time": "14:55"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1455",
+  "horse": "Kome Dans Un Reve",
+  "morning_price": 5.0,
+  "time": "14:55"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1455",
+  "horse": "Cocofred",
+  "morning_price": 4.0,
+  "time": "14:55"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1455",
+  "horse": "Papagei",
+  "morning_price": 6.0,
+  "time": "14:55"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1455",
+  "horse": "Bell Ex Too",
+  "morning_price": 10.0,
+  "time": "14:55"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1455",
+  "horse": "Figero",
+  "morning_price": 26.0,
+  "time": "14:55"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1455",
+  "horse": "Siorai",
+  "morning_price": 21.0,
+  "time": "14:55"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1455",
+  "horse": "Sinbad My Dad",
+  "morning_price": 15.0,
+  "time": "14:55"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Demanding Gerry",
+  "morning_price": 7.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Avandra",
+  "morning_price": 26.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Glory Sky",
+  "morning_price": 29.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Doyen Og",
+  "morning_price": 15.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "A Snow White Park",
+  "morning_price": 2.1,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Pixie Hill",
+  "morning_price": 67.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Lady Fromentro",
+  "morning_price": 13.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "The Chancie Grey",
+  "morning_price": 67.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Graces Legacy",
+  "morning_price": 19.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Certosa",
+  "morning_price": 19.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Kate Knows Best",
+  "morning_price": 13.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Good Bye Milan",
+  "morning_price": 41.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Bearami Creek",
+  "morning_price": 12.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "On A Diamond",
+  "morning_price": 67.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1530",
+  "horse": "Albatala",
+  "morning_price": 11.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Rumble Demosa",
+  "morning_price": 9.5,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Talas Kera",
+  "morning_price": 11.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Kaylas Friend",
+  "morning_price": 7.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Poetic Focus",
+  "morning_price": 5.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Eaglewood",
+  "morning_price": 5.5,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Frontier Rose",
+  "morning_price": 10.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Tropical Twist",
+  "morning_price": 11.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Jolly Dolivate",
+  "morning_price": 8.5,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Inches Away",
+  "morning_price": 23.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Online Order",
+  "morning_price": 21.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Santa Paula",
+  "morning_price": 21.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Carrigeen Ardisia",
+  "morning_price": 51.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Bethpage Theatre",
+  "morning_price": 15.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Final Decision Ch",
+  "morning_price": null,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|gowran-park|1600",
+  "horse": "Ladys Choice",
+  "morning_price": 51.0,
+  "time": "16:00"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1220",
+  "horse": "Finisk Pride",
+  "morning_price": 3.0,
+  "time": "12:20"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1220",
+  "horse": "Gentle Ocean",
+  "morning_price": 5.5,
+  "time": "12:20"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1220",
+  "horse": "Theyre Chancers",
+  "morning_price": 2.875,
+  "time": "12:20"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1220",
+  "horse": "Whiskey On Ice",
+  "morning_price": 4.333,
+  "time": "12:20"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1220",
+  "horse": "Blazing Court",
+  "morning_price": 101.0,
+  "time": "12:20"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1255",
+  "horse": "Dusty Days",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1255",
+  "horse": "Evenwood Sonofagun",
+  "morning_price": 19.0,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1255",
+  "horse": "Old Comrades",
+  "morning_price": 5.0,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1255",
+  "horse": "Tigress Lilly",
+  "morning_price": 5.0,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1255",
+  "horse": "Poetry Man",
+  "morning_price": 13.0,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1255",
+  "horse": "Les S Legacy",
+  "morning_price": 8.0,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1255",
+  "horse": "King Horse France 528673",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1255",
+  "horse": "Asa",
+  "morning_price": 21.0,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1255",
+  "horse": "Zephlyn",
+  "morning_price": 15.0,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1255",
+  "horse": "On The Bubble",
+  "morning_price": 29.0,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1255",
+  "horse": "Dartmouth Star",
+  "morning_price": 34.0,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1330",
+  "horse": "Fairly Fulling",
+  "morning_price": 10.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1330",
+  "horse": "Lester Mail",
+  "morning_price": 5.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1330",
+  "horse": "Gonnino",
+  "morning_price": 13.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1330",
+  "horse": "Benefit Ben",
+  "morning_price": 11.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1330",
+  "horse": "Billable Grant",
+  "morning_price": 12.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1330",
+  "horse": "Lone Star B",
+  "morning_price": null,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1330",
+  "horse": "Starlyte",
+  "morning_price": 10.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1330",
+  "horse": "Forest Blaze",
+  "morning_price": 11.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1330",
+  "horse": "Valtteri Its James",
+  "morning_price": 5.5,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1330",
+  "horse": "Miss Arabella",
+  "morning_price": 19.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1330",
+  "horse": "Annual Invitation",
+  "morning_price": 7.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1545",
+  "horse": "Dreams Ka",
+  "morning_price": 7.5,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1545",
+  "horse": "Hourman",
+  "morning_price": 4.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1545",
+  "horse": "Moon Over America",
+  "morning_price": 4.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1545",
+  "horse": "Heart Above",
+  "morning_price": 9.5,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1545",
+  "horse": "Pure Gold",
+  "morning_price": 9.5,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1545",
+  "horse": "Eloi Du Puy",
+  "morning_price": 17.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1545",
+  "horse": "Winds Of Winter",
+  "morning_price": 15.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1545",
+  "horse": "Fox S Fancy",
+  "morning_price": 13.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1545",
+  "horse": "Nells Son",
+  "morning_price": 9.5,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1545",
+  "horse": "It S All About You",
+  "morning_price": 29.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-07|kelso|1545",
+  "horse": "Jeriko De Baune",
+  "morning_price": 26.0,
+  "time": "15:45"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Chicker",
+  "morning_price": 5.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Lunar Trix",
+  "morning_price": 2.25,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Mouth Watering",
+  "morning_price": 201.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Shah",
+  "morning_price": 26.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Avatar Jet",
+  "morning_price": 51.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Clondaw Buster",
+  "morning_price": 8.5,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Fleu Du Glaye",
+  "morning_price": 11.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Riptide",
+  "morning_price": 13.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Sea Tempest",
+  "morning_price": 5.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "New Chapter",
+  "morning_price": 51.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Cool Ocean",
+  "morning_price": 251.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Lou Des Bordes",
+  "morning_price": 201.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1215",
+  "horse": "Indigo Sky",
+  "morning_price": 81.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1355",
+  "horse": "A Chara",
+  "morning_price": 9.5,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1355",
+  "horse": "Harbour Light",
+  "morning_price": 3.25,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1355",
+  "horse": "Diamond Geezer",
+  "morning_price": 5.0,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1355",
+  "horse": "Pigeon Forge",
+  "morning_price": 7.0,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1355",
+  "horse": "Tiger Orchid",
+  "morning_price": 11.0,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1355",
+  "horse": "Roger Pol",
+  "morning_price": 7.5,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1355",
+  "horse": "Rehill Relic",
+  "morning_price": 19.0,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1355",
+  "horse": "Gold In The Rivers",
+  "morning_price": 17.0,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1355",
+  "horse": "Kintail",
+  "morning_price": 15.0,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1505",
+  "horse": "Nala The Lioness",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1505",
+  "horse": "Sevarana",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1505",
+  "horse": "October Hill",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1505",
+  "horse": "Yeld To Call",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1505",
+  "horse": "La Lolita",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1505",
+  "horse": "Gilbertina",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1505",
+  "horse": "Gower Spirit",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1505",
+  "horse": "Eremenko",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1505",
+  "horse": "Amberelli",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-07|uttoxeter|1505",
+  "horse": "No No Fizz",
+  "morning_price": null,
+  "time": "15:05"
+ }
+]
