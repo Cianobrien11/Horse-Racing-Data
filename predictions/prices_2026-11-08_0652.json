@@ -1,0 +1,776 @@
+[
+ {
+  "race_id": "2026-11-08|ffos-las|1250",
+  "horse": "Tap Tap Shamie",
+  "morning_price": 2.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1250",
+  "horse": "Golden Sanjida",
+  "morning_price": 41.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1250",
+  "horse": "Lirion",
+  "morning_price": 6.5,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1250",
+  "horse": "Bourbon Floridhe",
+  "morning_price": 19.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1250",
+  "horse": "Ideal Du Gazeau",
+  "morning_price": 41.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1250",
+  "horse": "Ink Black Heart",
+  "morning_price": 3.75,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1250",
+  "horse": "Mighty Rhythm",
+  "morning_price": 51.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1250",
+  "horse": "Not Without Danger",
+  "morning_price": 8.5,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1250",
+  "horse": "Totties Moon",
+  "morning_price": 101.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1250",
+  "horse": "Mr Winter",
+  "morning_price": 67.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1250",
+  "horse": "Right Royal Rascal",
+  "morning_price": 67.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1320",
+  "horse": "Churchstone Rover",
+  "morning_price": 34.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1320",
+  "horse": "Genietoile",
+  "morning_price": 9.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1320",
+  "horse": "Debrave Soldier",
+  "morning_price": 3.5,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1320",
+  "horse": "Fine Tuning",
+  "morning_price": 9.5,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1320",
+  "horse": "Itsyourcall",
+  "morning_price": 21.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1320",
+  "horse": "Karaka De Thaix",
+  "morning_price": 3.25,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1320",
+  "horse": "Put The Lights On",
+  "morning_price": 21.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1320",
+  "horse": "Titi Montmartre",
+  "morning_price": 5.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1320",
+  "horse": "Espiritu Park",
+  "morning_price": 13.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1320",
+  "horse": "Ignite The Spark",
+  "morning_price": 151.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1352",
+  "horse": "La Higuera",
+  "morning_price": 13.0,
+  "time": "13:52"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1352",
+  "horse": "Followango",
+  "morning_price": 13.0,
+  "time": "13:52"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1352",
+  "horse": "Getaway Theatre",
+  "morning_price": 6.5,
+  "time": "13:52"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1352",
+  "horse": "Sparkling Duke",
+  "morning_price": 8.5,
+  "time": "13:52"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1352",
+  "horse": "Midweek Voices",
+  "morning_price": 4.5,
+  "time": "13:52"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1352",
+  "horse": "Colonial Empire",
+  "morning_price": 21.0,
+  "time": "13:52"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1352",
+  "horse": "Blue In The West",
+  "morning_price": 10.0,
+  "time": "13:52"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1352",
+  "horse": "River Voyage",
+  "morning_price": 9.0,
+  "time": "13:52"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1352",
+  "horse": "Clondaw Royale",
+  "morning_price": 13.0,
+  "time": "13:52"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1352",
+  "horse": "Mister Barclay",
+  "morning_price": 12.0,
+  "time": "13:52"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1352",
+  "horse": "Stratton Oakmont",
+  "morning_price": 5.5,
+  "time": "13:52"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1427",
+  "horse": "Out Of Focus",
+  "morning_price": 15.0,
+  "time": "14:27"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1427",
+  "horse": "Bound For Glory",
+  "morning_price": 6.5,
+  "time": "14:27"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1427",
+  "horse": "Built By Rossies",
+  "morning_price": 6.0,
+  "time": "14:27"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1427",
+  "horse": "Billy Butcher",
+  "morning_price": 11.0,
+  "time": "14:27"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1427",
+  "horse": "Finjimk",
+  "morning_price": 9.5,
+  "time": "14:27"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1427",
+  "horse": "Nube De Trueno",
+  "morning_price": 34.0,
+  "time": "14:27"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1427",
+  "horse": "Jet Joe",
+  "morning_price": 19.0,
+  "time": "14:27"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1427",
+  "horse": "Corner Forward",
+  "morning_price": 2.375,
+  "time": "14:27"
+ },
+ {
+  "race_id": "2026-11-08|ffos-las|1427",
+  "horse": "Nancefordshore",
+  "morning_price": 8.0,
+  "time": "14:27"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "Whisky Lads",
+  "morning_price": 11.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "Marian Place",
+  "morning_price": 67.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "Caman Hill",
+  "morning_price": 6.5,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "Finest Band",
+  "morning_price": 26.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "Ignite The Moment",
+  "morning_price": 21.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "Low Kick",
+  "morning_price": 4.5,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "Rough And Tough",
+  "morning_price": 67.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "The Mourne Rambler",
+  "morning_price": 1.444,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "An Ceanabhan Ban",
+  "morning_price": 101.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "Fortunate Miss",
+  "morning_price": 51.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "Ataboymiley",
+  "morning_price": 201.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1230",
+  "horse": "Eagle Doll",
+  "morning_price": 201.0,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1300",
+  "horse": "Love Me Tender",
+  "morning_price": 1.727,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-11-08|naas|1300",
+  "horse": "Bartholomew",
+  "morning_price": 3.75,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-11-08|naas|1300",
+  "horse": "Darby Ogill",
+  "morning_price": 13.0,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-11-08|naas|1300",
+  "horse": "Golden Handshake",
+  "morning_price": 17.0,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-11-08|naas|1300",
+  "horse": "Bunker Buster",
+  "morning_price": 7.0,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-11-08|naas|1330",
+  "horse": "Claude Du Val",
+  "morning_price": 11.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1330",
+  "horse": "Muckanagh Lough",
+  "morning_price": 21.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1330",
+  "horse": "Got The Honours",
+  "morning_price": 15.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1330",
+  "horse": "Gold Star Status",
+  "morning_price": 41.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1330",
+  "horse": "Adaboy Mushy",
+  "morning_price": 3.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1330",
+  "horse": "Coq Noir",
+  "morning_price": 7.5,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1330",
+  "horse": "Minella Machine",
+  "morning_price": 2.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1330",
+  "horse": "Straight Bourbon",
+  "morning_price": 101.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1330",
+  "horse": "No Loose Ends",
+  "morning_price": 81.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1330",
+  "horse": "Marine Tycoon",
+  "morning_price": 81.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1330",
+  "horse": "Barrow Side Boy",
+  "morning_price": 81.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Nelson Muntz",
+  "morning_price": 15.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Daboya",
+  "morning_price": 13.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Harpy Eagle",
+  "morning_price": 13.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Fraher Field",
+  "morning_price": 21.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Rockymountainbleu",
+  "morning_price": 26.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Elusive Ogie",
+  "morning_price": 10.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Avondale",
+  "morning_price": 13.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Donnie Devito",
+  "morning_price": 34.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Tinto De Verano",
+  "morning_price": 15.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Le Moulin Rouge",
+  "morning_price": 15.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Riskaway",
+  "morning_price": 8.5,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Ballybawn Belter",
+  "morning_price": 11.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Fad Eadrainn",
+  "morning_price": 13.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Carrigg Island",
+  "morning_price": 21.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Beckett Rock Ire",
+  "morning_price": null,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Brosna Queen",
+  "morning_price": 41.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Park Of Kings",
+  "morning_price": 11.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Mister Pessimistic",
+  "morning_price": 8.5,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Balko Dange",
+  "morning_price": 6.5,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "The Nagger Reidy",
+  "morning_price": 34.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|naas|1404",
+  "horse": "Daily Present",
+  "morning_price": 67.0,
+  "time": "14:04"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1240",
+  "horse": "Moab",
+  "morning_price": 4.5,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1240",
+  "horse": "Bowmore",
+  "morning_price": 3.75,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1240",
+  "horse": "Tune In A Box",
+  "morning_price": 3.5,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1240",
+  "horse": "Letterston Lily",
+  "morning_price": 4.5,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1240",
+  "horse": "Queenie St Clair",
+  "morning_price": 7.5,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1240",
+  "horse": "Minella Crooner",
+  "morning_price": 41.0,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1310",
+  "horse": "Cowboy Casanova",
+  "morning_price": 2.375,
+  "time": "13:10"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1310",
+  "horse": "Kaylan",
+  "morning_price": 3.5,
+  "time": "13:10"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1310",
+  "horse": "Mint Approved",
+  "morning_price": 6.0,
+  "time": "13:10"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1310",
+  "horse": "Prince Rasam",
+  "morning_price": 41.0,
+  "time": "13:10"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1310",
+  "horse": "Triple Edge",
+  "morning_price": 41.0,
+  "time": "13:10"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1310",
+  "horse": "Highbourne Karisma",
+  "morning_price": 6.0,
+  "time": "13:10"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1310",
+  "horse": "Hive Runner",
+  "morning_price": 21.0,
+  "time": "13:10"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1340",
+  "horse": "White Noise",
+  "morning_price": 2.875,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1340",
+  "horse": "Just A Glance",
+  "morning_price": 5.0,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1340",
+  "horse": "Queens Theatre",
+  "morning_price": 6.5,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1340",
+  "horse": "Limerick Lass",
+  "morning_price": 5.5,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1340",
+  "horse": "Porter In The Park",
+  "morning_price": 12.0,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1340",
+  "horse": "Miss Goldfire",
+  "morning_price": 9.5,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1340",
+  "horse": "Rialannah Ireland 416179",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1340",
+  "horse": "Karoline Banbou",
+  "morning_price": 29.0,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1415",
+  "horse": "Flash Man",
+  "morning_price": 4.0,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1415",
+  "horse": "St Pancras",
+  "morning_price": 12.0,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1415",
+  "horse": "Lady Magic France 463242",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1415",
+  "horse": "Rascallion",
+  "morning_price": 7.0,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1415",
+  "horse": "Jaminska",
+  "morning_price": 3.75,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1415",
+  "horse": "Macktoad",
+  "morning_price": 6.0,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1415",
+  "horse": "Easter Icon",
+  "morning_price": 8.5,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1450",
+  "horse": "Nimba",
+  "morning_price": 1.833,
+  "time": "14:50"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1450",
+  "horse": "Clementshill Lad",
+  "morning_price": 11.0,
+  "time": "14:50"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1450",
+  "horse": "Oties Friend",
+  "morning_price": 2.25,
+  "time": "14:50"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1525",
+  "horse": "Port Station",
+  "morning_price": 3.0,
+  "time": "15:25"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1525",
+  "horse": "Joining Force",
+  "morning_price": 13.0,
+  "time": "15:25"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1525",
+  "horse": "Cluain Chormaic",
+  "morning_price": 13.0,
+  "time": "15:25"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1525",
+  "horse": "Wings Of Ayrton",
+  "morning_price": 4.5,
+  "time": "15:25"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1525",
+  "horse": "Novelista",
+  "morning_price": 7.0,
+  "time": "15:25"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1525",
+  "horse": "Gone Country",
+  "morning_price": 5.0,
+  "time": "15:25"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1525",
+  "horse": "Kalif Dairy",
+  "morning_price": 10.0,
+  "time": "15:25"
+ },
+ {
+  "race_id": "2026-11-08|sandown-park|1525",
+  "horse": "Amatchmadeinheaven",
+  "morning_price": 17.0,
+  "time": "15:25"
+ }
+]
