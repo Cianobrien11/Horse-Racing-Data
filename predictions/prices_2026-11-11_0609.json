@@ -1,0 +1,428 @@
+[
+ {
+  "race_id": "2026-11-11|ayr|1340",
+  "horse": "Moon Reign",
+  "morning_price": 5.0,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1340",
+  "horse": "Saint Cunning",
+  "morning_price": 101.0,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1340",
+  "horse": "Zebra Star",
+  "morning_price": 151.0,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1340",
+  "horse": "Jet Of Stars",
+  "morning_price": 2.75,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1340",
+  "horse": "Attin",
+  "morning_price": 1.727,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1340",
+  "horse": "Cool Off",
+  "morning_price": 41.0,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1340",
+  "horse": "Effortless",
+  "morning_price": 67.0,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1340",
+  "horse": "Malinas Party",
+  "morning_price": 34.0,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1340",
+  "horse": "Bondi Road",
+  "morning_price": 251.0,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1340",
+  "horse": "Bracing Brook",
+  "morning_price": 251.0,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1413",
+  "horse": "Athair Mor",
+  "morning_price": 5.0,
+  "time": "14:13"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1413",
+  "horse": "Beat The Retreat Ire",
+  "morning_price": null,
+  "time": "14:13"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1413",
+  "horse": "Kinbara Firstdraft",
+  "morning_price": 13.0,
+  "time": "14:13"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1413",
+  "horse": "Rickety Gate",
+  "morning_price": 4.333,
+  "time": "14:13"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1413",
+  "horse": "Largy Meadow",
+  "morning_price": 8.5,
+  "time": "14:13"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1413",
+  "horse": "Bray Dale",
+  "morning_price": 67.0,
+  "time": "14:13"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1413",
+  "horse": "Dreamings Free",
+  "morning_price": 29.0,
+  "time": "14:13"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1413",
+  "horse": "Jack Dempsey",
+  "morning_price": 3.75,
+  "time": "14:13"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1413",
+  "horse": "Brewdog",
+  "morning_price": 34.0,
+  "time": "14:13"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1413",
+  "horse": "Boston Queen",
+  "morning_price": 67.0,
+  "time": "14:13"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1413",
+  "horse": "Gone With The Tide",
+  "morning_price": 41.0,
+  "time": "14:13"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1443",
+  "horse": "Ballynoe Boy",
+  "morning_price": 4.0,
+  "time": "14:43"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1443",
+  "horse": "Jem In Em",
+  "morning_price": 11.0,
+  "time": "14:43"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1443",
+  "horse": "Tread Softly Now",
+  "morning_price": 8.5,
+  "time": "14:43"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1443",
+  "horse": "Allfor",
+  "morning_price": 3.25,
+  "time": "14:43"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1443",
+  "horse": "Lets Mingle",
+  "morning_price": 6.0,
+  "time": "14:43"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1443",
+  "horse": "Boston Jury",
+  "morning_price": 10.0,
+  "time": "14:43"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1443",
+  "horse": "The Jewellers Pet",
+  "morning_price": 13.0,
+  "time": "14:43"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1443",
+  "horse": "Pyramid Place",
+  "morning_price": 34.0,
+  "time": "14:43"
+ },
+ {
+  "race_id": "2026-11-11|ayr|1443",
+  "horse": "Micks Jet",
+  "morning_price": 41.0,
+  "time": "14:43"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1405",
+  "horse": "Agafay",
+  "morning_price": 2.875,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1405",
+  "horse": "Bump And Run",
+  "morning_price": 15.0,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1405",
+  "horse": "Fika",
+  "morning_price": 5.5,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1405",
+  "horse": "Notre Jacques",
+  "morning_price": 7.5,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1405",
+  "horse": "Rockson Piel",
+  "morning_price": 2.75,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1405",
+  "horse": "Royal Castle",
+  "morning_price": 21.0,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1405",
+  "horse": "Sams Reflection",
+  "morning_price": 29.0,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1435",
+  "horse": "Sky Grove",
+  "morning_price": 7.5,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1435",
+  "horse": "Sears Crossing",
+  "morning_price": 8.5,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1435",
+  "horse": "Frost Moon",
+  "morning_price": 5.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1435",
+  "horse": "Alcarath",
+  "morning_price": 1.909,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1435",
+  "horse": "Hang Out",
+  "morning_price": 7.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1435",
+  "horse": "Get Busy Jumping",
+  "morning_price": 67.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1435",
+  "horse": "Whiteoak Duffy",
+  "morning_price": 251.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1435",
+  "horse": "Dolly Drama",
+  "morning_price": 34.0,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1505",
+  "horse": "Ar Ais Aris",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1505",
+  "horse": "Captain Connor",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1505",
+  "horse": "Mr Rafiki",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1505",
+  "horse": "Solid Performer",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1505",
+  "horse": "Granny B",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1535",
+  "horse": "Brookside La",
+  "morning_price": 2.375,
+  "time": "15:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1535",
+  "horse": "Charisma Cat",
+  "morning_price": 4.0,
+  "time": "15:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1535",
+  "horse": "Static",
+  "morning_price": 6.0,
+  "time": "15:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1535",
+  "horse": "Good To Be Alive",
+  "morning_price": 6.5,
+  "time": "15:35"
+ },
+ {
+  "race_id": "2026-11-11|bangor-on-dee|1535",
+  "horse": "The Cistercian",
+  "morning_price": 8.0,
+  "time": "15:35"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1250",
+  "horse": "Mariole France 484728",
+  "morning_price": null,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1250",
+  "horse": "Mister Des Places",
+  "morning_price": 4.5,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1250",
+  "horse": "Seraphic",
+  "morning_price": 2.5,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1250",
+  "horse": "Henrysbrotherjack",
+  "morning_price": 13.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1250",
+  "horse": "Douglas Dc",
+  "morning_price": 9.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1320",
+  "horse": "Largy Force",
+  "morning_price": 2.5,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1320",
+  "horse": "Arcturus Flame",
+  "morning_price": 5.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1320",
+  "horse": "Kefir Doudairies",
+  "morning_price": 3.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1320",
+  "horse": "Orchard County",
+  "morning_price": 26.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1320",
+  "horse": "Dylans Moon",
+  "morning_price": 6.5,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1451",
+  "horse": "Paddy De Pole",
+  "morning_price": 3.0,
+  "time": "14:51"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1451",
+  "horse": "Secret Trix",
+  "morning_price": 7.5,
+  "time": "14:51"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1451",
+  "horse": "Oakley Ger",
+  "morning_price": null,
+  "time": "14:51"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1451",
+  "horse": "Jackstell",
+  "morning_price": 3.75,
+  "time": "14:51"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1451",
+  "horse": "Jaytee",
+  "morning_price": 7.5,
+  "time": "14:51"
+ },
+ {
+  "race_id": "2026-11-11|warwick|1451",
+  "horse": "I M A Starman",
+  "morning_price": 9.0,
+  "time": "14:51"
+ }
+]
