@@ -1,0 +1,692 @@
+[
+ {
+  "race_id": "2026-11-20|ascot|1245",
+  "horse": "No Way Jay",
+  "morning_price": 2.1,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1245",
+  "horse": "Current Edition",
+  "morning_price": 2.875,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1245",
+  "horse": "Danza Kuduro",
+  "morning_price": 34.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1245",
+  "horse": "Diamonds And Denim",
+  "morning_price": 12.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1245",
+  "horse": "Jet Bay",
+  "morning_price": 12.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1245",
+  "horse": "Norff N Sauff",
+  "morning_price": 34.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1245",
+  "horse": "Affinitive",
+  "morning_price": 9.5,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1245",
+  "horse": "Seven Airs",
+  "morning_price": 81.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1320",
+  "horse": "Without Burlington",
+  "morning_price": 6.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1320",
+  "horse": "Spanish Stroll",
+  "morning_price": 2.5,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1320",
+  "horse": "Expressionless",
+  "morning_price": 41.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1320",
+  "horse": "Prometeo B",
+  "morning_price": null,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1320",
+  "horse": "Push The Limit",
+  "morning_price": 2.5,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1320",
+  "horse": "Premiere Ligne",
+  "morning_price": 7.5,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1430",
+  "horse": "Fasol",
+  "morning_price": 5.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1430",
+  "horse": "Wondering Why",
+  "morning_price": 4.333,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1430",
+  "horse": "Williethebuilder",
+  "morning_price": 8.5,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1430",
+  "horse": "Intellotto",
+  "morning_price": 8.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1430",
+  "horse": "Moveit Like Minnie",
+  "morning_price": 5.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1430",
+  "horse": "Brendas Asking",
+  "morning_price": 8.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1430",
+  "horse": "Ooh Betty",
+  "morning_price": 10.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-20|ascot|1430",
+  "horse": "Gambino",
+  "morning_price": 13.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1200",
+  "horse": "Sacre Chef",
+  "morning_price": 1.5,
+  "time": "12:00"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1200",
+  "horse": "Poetry Of Time",
+  "morning_price": 8.5,
+  "time": "12:00"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1200",
+  "horse": "Elm Creek",
+  "morning_price": 21.0,
+  "time": "12:00"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1200",
+  "horse": "Al Khawaaneej",
+  "morning_price": 41.0,
+  "time": "12:00"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1200",
+  "horse": "Magical Merlot",
+  "morning_price": 4.333,
+  "time": "12:00"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1200",
+  "horse": "Retro Rocket",
+  "morning_price": 201.0,
+  "time": "12:00"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1200",
+  "horse": "Cospicua",
+  "morning_price": 151.0,
+  "time": "12:00"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1200",
+  "horse": "Positive Thoughts",
+  "morning_price": 51.0,
+  "time": "12:00"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1200",
+  "horse": "Gwens Girl",
+  "morning_price": 51.0,
+  "time": "12:00"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1200",
+  "horse": "Risk Averse Rebel",
+  "morning_price": 151.0,
+  "time": "12:00"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1200",
+  "horse": "See Blue",
+  "morning_price": 9.5,
+  "time": "12:00"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1233",
+  "horse": "Nightflyer",
+  "morning_price": 4.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1233",
+  "horse": "Ive Got A Friend",
+  "morning_price": 4.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1233",
+  "horse": "Lipati",
+  "morning_price": 41.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1233",
+  "horse": "Moments Away",
+  "morning_price": 2.5,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1233",
+  "horse": "Little John",
+  "morning_price": 13.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1233",
+  "horse": "Largy Silver",
+  "morning_price": 23.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1233",
+  "horse": "Seeyasunday",
+  "morning_price": 11.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1233",
+  "horse": "Jet To London",
+  "morning_price": 29.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1233",
+  "horse": "Get On Son",
+  "morning_price": 126.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1343",
+  "horse": "Crafty Gael",
+  "morning_price": 5.5,
+  "time": "13:43"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1343",
+  "horse": "Noonetellsmenothin",
+  "morning_price": 6.0,
+  "time": "13:43"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1343",
+  "horse": "Jeteye",
+  "morning_price": 4.333,
+  "time": "13:43"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1343",
+  "horse": "Sunset Hill",
+  "morning_price": 9.0,
+  "time": "13:43"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1343",
+  "horse": "Vanilla Dancer",
+  "morning_price": 8.0,
+  "time": "13:43"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1343",
+  "horse": "East Eagle",
+  "morning_price": 13.0,
+  "time": "13:43"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1343",
+  "horse": "Speed Davis",
+  "morning_price": 8.0,
+  "time": "13:43"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1343",
+  "horse": "Loulou Madrik",
+  "morning_price": 15.0,
+  "time": "13:43"
+ },
+ {
+  "race_id": "2026-11-20|catterick-bridge|1343",
+  "horse": "Quercus Robur",
+  "morning_price": 11.0,
+  "time": "13:43"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "Kimai",
+  "morning_price": 9.5,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "Jpr Two",
+  "morning_price": 67.0,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "All About Trev",
+  "morning_price": 6.0,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "Bande Organisee",
+  "morning_price": 3.0,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "Exciting Ride",
+  "morning_price": 7.0,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "Moments In Time",
+  "morning_price": 5.0,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "Mybluesuedeshoes",
+  "morning_price": 12.0,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "Noble Charge",
+  "morning_price": 15.0,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "Rine Yeats",
+  "morning_price": 21.0,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "Back To Bratton",
+  "morning_price": 101.0,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "Music Song",
+  "morning_price": 26.0,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1120",
+  "horse": "Delilahs Boy",
+  "morning_price": 201.0,
+  "time": "11:20"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Passage Guenot",
+  "morning_price": 6.5,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Clonagoose",
+  "morning_price": 51.0,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Common Sense",
+  "morning_price": 3.5,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Herbies Sock",
+  "morning_price": 6.0,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Whats Your Game",
+  "morning_price": 15.0,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Beau Merle",
+  "morning_price": 41.0,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Commander King",
+  "morning_price": 81.0,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Lingering Glance",
+  "morning_price": 81.0,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Littlebobbydazzler",
+  "morning_price": 13.0,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Sea The Day",
+  "morning_price": 2.75,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Sears Crossing",
+  "morning_price": 34.0,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Debrave Soldier",
+  "morning_price": 26.0,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "The Sky At Night",
+  "morning_price": 126.0,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1150",
+  "horse": "Barrow Hill Lad",
+  "morning_price": 51.0,
+  "time": "11:50"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Hidden Mountain",
+  "morning_price": 2.1,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Old Habits",
+  "morning_price": 3.125,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Victoria Line",
+  "morning_price": 101.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Berkshire Woody",
+  "morning_price": 41.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Blazing Force",
+  "morning_price": 81.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Irishcoffee Has",
+  "morning_price": 26.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Justoneglance",
+  "morning_price": 13.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Mistral Des Bordes",
+  "morning_price": 51.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Moltezuma",
+  "morning_price": 5.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Requiem",
+  "morning_price": 67.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Soviet Sailor",
+  "morning_price": 21.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Auburn Avenue Ire",
+  "morning_price": null,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Riseandcall",
+  "morning_price": 201.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1222",
+  "horse": "Topsham Tide",
+  "morning_price": 67.0,
+  "time": "12:22"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "Crystal Orchard",
+  "morning_price": 6.5,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "Majeur Allen",
+  "morning_price": 4.0,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "Lets Go To Vegas",
+  "morning_price": 15.0,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "Lejo Du Seuil",
+  "morning_price": 4.333,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "Lully Du Houx",
+  "morning_price": 8.0,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "Lipstick",
+  "morning_price": 15.0,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "Laurier Des Obeaux",
+  "morning_price": 15.0,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "Can You Hear Me",
+  "morning_price": 11.0,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "King Of The Road Ire",
+  "morning_price": null,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "King Sacre",
+  "morning_price": 29.0,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "Fils De Roi",
+  "morning_price": 29.0,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1332",
+  "horse": "Mulinas",
+  "morning_price": 9.5,
+  "time": "13:32"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "Mount Washington",
+  "morning_price": 17.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "Jollie Dame",
+  "morning_price": 4.5,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "Red N Yellow",
+  "morning_price": 17.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "Northwest Passage",
+  "morning_price": 2.625,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "Bouquet De Paris",
+  "morning_price": 9.5,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "Zambezi Fix",
+  "morning_price": 23.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "In Limbo",
+  "morning_price": 12.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "Activist",
+  "morning_price": 17.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "Best Trump",
+  "morning_price": 8.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "Golden Wings",
+  "morning_price": 51.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "Mistral St Georges",
+  "morning_price": 21.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-20|chepstow|1442",
+  "horse": "Both Of Us",
+  "morning_price": 23.0,
+  "time": "14:42"
+ }
+]
