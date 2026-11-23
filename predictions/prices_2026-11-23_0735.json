@@ -1,0 +1,614 @@
+[
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Jetzet",
+  "morning_price": 3.75,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Always Stronger",
+  "morning_price": 51.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Dukeboxrock",
+  "morning_price": 34.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Georges Maze",
+  "morning_price": 67.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Grande J",
+  "morning_price": 3.5,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Hunting Call",
+  "morning_price": 5.5,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Looking For Eight",
+  "morning_price": 29.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Lord Des Fresnes",
+  "morning_price": 41.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Seeyasunday",
+  "morning_price": 11.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Soldiers Trick",
+  "morning_price": 11.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "The Gift Shop",
+  "morning_price": 6.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Good Times Roll",
+  "morning_price": 81.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Upweitjack",
+  "morning_price": 101.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1407",
+  "horse": "Dylans Moon",
+  "morning_price": 10.0,
+  "time": "14:07"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Lady Boujee",
+  "morning_price": 67.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Play It Again",
+  "morning_price": 15.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Aeropress",
+  "morning_price": 3.5,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Crazy Alice",
+  "morning_price": 26.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Mysteriosa",
+  "morning_price": 251.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Vale Of Tears",
+  "morning_price": 67.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Madam To You",
+  "morning_price": 13.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Mysti Meadow",
+  "morning_price": 29.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Perfect Package",
+  "morning_price": 7.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Yawl",
+  "morning_price": 41.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Mille Et Une Vies",
+  "morning_price": 1.615,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Shadow Love",
+  "morning_price": 126.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Another Vega",
+  "morning_price": 126.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|bangor-on-dee|1442",
+  "horse": "Gaelic Heather",
+  "morning_price": 251.0,
+  "time": "14:42"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1245",
+  "horse": "My Mate Aj",
+  "morning_price": 2.375,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1245",
+  "horse": "Donegal",
+  "morning_price": 6.5,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1245",
+  "horse": "Aspull",
+  "morning_price": 201.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1245",
+  "horse": "Big Win",
+  "morning_price": 6.5,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1245",
+  "horse": "Double The Dance",
+  "morning_price": 3.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1245",
+  "horse": "Talladale",
+  "morning_price": 17.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1245",
+  "horse": "Vinne",
+  "morning_price": 151.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1245",
+  "horse": "Trapper John",
+  "morning_price": 12.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Chico Magnifica",
+  "morning_price": 2.5,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Mr Zee",
+  "morning_price": 21.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Imperial Trooper",
+  "morning_price": 21.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Unlce Remus",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Dotties Star",
+  "morning_price": 8.5,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Tazman Dan",
+  "morning_price": 4.333,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Zucayan",
+  "morning_price": 29.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Papa Oscar",
+  "morning_price": 12.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Saucats",
+  "morning_price": 26.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Amalfina",
+  "morning_price": 34.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Master Dunraven",
+  "morning_price": 15.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1315",
+  "horse": "Callero",
+  "morning_price": 21.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1453",
+  "horse": "Lets Go Mo",
+  "morning_price": 3.25,
+  "time": "14:53"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1453",
+  "horse": "Zaraquelle",
+  "morning_price": 7.0,
+  "time": "14:53"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1453",
+  "horse": "Palma Springs",
+  "morning_price": 6.0,
+  "time": "14:53"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1453",
+  "horse": "Mistress Fox",
+  "morning_price": 11.0,
+  "time": "14:53"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1453",
+  "horse": "Lady Showtime",
+  "morning_price": 51.0,
+  "time": "14:53"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1453",
+  "horse": "Polkaface",
+  "morning_price": 19.0,
+  "time": "14:53"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1453",
+  "horse": "Conniemak",
+  "morning_price": 5.5,
+  "time": "14:53"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1453",
+  "horse": "Bontessony Doll",
+  "morning_price": 10.0,
+  "time": "14:53"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1453",
+  "horse": "Midnight Pass",
+  "morning_price": 7.5,
+  "time": "14:53"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1523",
+  "horse": "Emerald Breeze",
+  "morning_price": 6.5,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1523",
+  "horse": "Fidendum",
+  "morning_price": 8.0,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1523",
+  "horse": "Dirty Den B",
+  "morning_price": null,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1523",
+  "horse": "Lyrical Choice",
+  "morning_price": 5.0,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1523",
+  "horse": "Vivid Pink",
+  "morning_price": 10.0,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1523",
+  "horse": "Moab",
+  "morning_price": 3.5,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1523",
+  "horse": "Lewisham Grove",
+  "morning_price": 11.0,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1523",
+  "horse": "Beau Quali",
+  "morning_price": 11.0,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1523",
+  "horse": "Faded Fantasy",
+  "morning_price": 15.0,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1523",
+  "horse": "Kentucky River",
+  "morning_price": 23.0,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-11-23|huntingdon|1523",
+  "horse": "Devon Skies",
+  "morning_price": 41.0,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1225",
+  "horse": "Thisonesforyou",
+  "morning_price": 3.25,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1225",
+  "horse": "Aukus",
+  "morning_price": 6.0,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1225",
+  "horse": "Barbury Boy",
+  "morning_price": 4.5,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1225",
+  "horse": "James Choice",
+  "morning_price": 7.5,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1225",
+  "horse": "John Harrison",
+  "morning_price": 34.0,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1225",
+  "horse": "Kiss For An Angel",
+  "morning_price": 67.0,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1225",
+  "horse": "Temple",
+  "morning_price": 5.5,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1225",
+  "horse": "Mathoura",
+  "morning_price": 34.0,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1225",
+  "horse": "Pantiles Gift",
+  "morning_price": 15.0,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1225",
+  "horse": "Stepanov",
+  "morning_price": 15.0,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1255",
+  "horse": "Padel Whacker",
+  "morning_price": 8.5,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1255",
+  "horse": "Storm Dudley",
+  "morning_price": 41.0,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1255",
+  "horse": "Stars Aligning",
+  "morning_price": 1.167,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1255",
+  "horse": "Thatsnotmyname",
+  "morning_price": 10.0,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1355",
+  "horse": "Road To Wembley",
+  "morning_price": null,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1355",
+  "horse": "Ikarak",
+  "morning_price": null,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1355",
+  "horse": "Ernest Gray",
+  "morning_price": null,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1355",
+  "horse": "Idaho Fire",
+  "morning_price": null,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1355",
+  "horse": "East India Express",
+  "morning_price": null,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1355",
+  "horse": "Marsiac",
+  "morning_price": null,
+  "time": "13:55"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1430",
+  "horse": "Jackie Hobbs",
+  "morning_price": 2.375,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1430",
+  "horse": "La Pinsonniere",
+  "morning_price": 13.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1430",
+  "horse": "Hollygrove Cha Cha",
+  "morning_price": 4.333,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1430",
+  "horse": "St Irene",
+  "morning_price": 29.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1430",
+  "horse": "Take No Chances",
+  "morning_price": 3.0,
+  "time": "14:30"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1540",
+  "horse": "Dambuster B",
+  "morning_price": null,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1540",
+  "horse": "Woodstock City",
+  "morning_price": 3.25,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1540",
+  "horse": "Graffiti B",
+  "morning_price": null,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1540",
+  "horse": "A Good Yomp",
+  "morning_price": 6.5,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1540",
+  "horse": "Gallivanted",
+  "morning_price": 5.0,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1540",
+  "horse": "Not At That Price",
+  "morning_price": 12.0,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1540",
+  "horse": "Gordon Grey",
+  "morning_price": 4.333,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1540",
+  "horse": "Savant Du Mesnil",
+  "morning_price": 51.0,
+  "time": "15:40"
+ },
+ {
+  "race_id": "2026-11-23|kempton-park|1540",
+  "horse": "Royal Approval Ire",
+  "morning_price": null,
+  "time": "15:40"
+ }
+]
