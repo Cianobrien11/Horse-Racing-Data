@@ -1,0 +1,440 @@
+[
+ {
+  "race_id": "2026-11-18|ffos-las|1248",
+  "horse": "Short Sell",
+  "morning_price": null,
+  "time": "12:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1248",
+  "horse": "Blinded By Grace",
+  "morning_price": null,
+  "time": "12:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1248",
+  "horse": "Bob Bishop",
+  "morning_price": null,
+  "time": "12:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1248",
+  "horse": "Fozzy Osbourne",
+  "morning_price": null,
+  "time": "12:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1248",
+  "horse": "Jevon",
+  "morning_price": null,
+  "time": "12:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1248",
+  "horse": "Mac Gayveur",
+  "morning_price": null,
+  "time": "12:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1248",
+  "horse": "No Walkover",
+  "morning_price": null,
+  "time": "12:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1248",
+  "horse": "El Dorado",
+  "morning_price": null,
+  "time": "12:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1248",
+  "horse": "Nuptown Girl",
+  "morning_price": null,
+  "time": "12:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1248",
+  "horse": "Petit Galet",
+  "morning_price": null,
+  "time": "12:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1318",
+  "horse": "Quickkick",
+  "morning_price": 3.75,
+  "time": "13:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1318",
+  "horse": "Walk The Hall",
+  "morning_price": 101.0,
+  "time": "13:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1318",
+  "horse": "Clondaw Fame",
+  "morning_price": 41.0,
+  "time": "13:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1318",
+  "horse": "Themsthebreaks",
+  "morning_price": null,
+  "time": "13:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1318",
+  "horse": "Intrastellar",
+  "morning_price": 19.0,
+  "time": "13:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1318",
+  "horse": "Mac J",
+  "morning_price": 101.0,
+  "time": "13:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1318",
+  "horse": "Poets Express",
+  "morning_price": 7.5,
+  "time": "13:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1318",
+  "horse": "Moments In Time",
+  "morning_price": 1.2,
+  "time": "13:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1318",
+  "horse": "Hoeyfield Lad",
+  "morning_price": 151.0,
+  "time": "13:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Valiant Soldier",
+  "morning_price": 6.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Funny Hunny",
+  "morning_price": 12.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "One More Chrome",
+  "morning_price": 101.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Skibidirizz",
+  "morning_price": 126.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Doagh",
+  "morning_price": 13.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Karamel Biscuits",
+  "morning_price": 23.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Merry Away",
+  "morning_price": 1.3,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Cobblers Lad",
+  "morning_price": 67.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Mistral Du Chenet",
+  "morning_price": 41.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Power Of Authority",
+  "morning_price": 151.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Big John Ollie",
+  "morning_price": 51.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Handfulofpromises",
+  "morning_price": 51.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1448",
+  "horse": "Ignite The Spark",
+  "morning_price": 151.0,
+  "time": "14:48"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1518",
+  "horse": "Cauvicourt",
+  "morning_price": 23.0,
+  "time": "15:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1518",
+  "horse": "No Boundaries",
+  "morning_price": 5.5,
+  "time": "15:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1518",
+  "horse": "Yorgunnabeplucky",
+  "morning_price": 9.0,
+  "time": "15:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1518",
+  "horse": "Neeps And Tatties",
+  "morning_price": 13.0,
+  "time": "15:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1518",
+  "horse": "Lara K",
+  "morning_price": 34.0,
+  "time": "15:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1518",
+  "horse": "Billy Butcher",
+  "morning_price": 13.0,
+  "time": "15:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1518",
+  "horse": "Bahati Bahati",
+  "morning_price": 41.0,
+  "time": "15:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1518",
+  "horse": "Blazing Saint",
+  "morning_price": 15.0,
+  "time": "15:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1518",
+  "horse": "Wispit Twob",
+  "morning_price": 5.0,
+  "time": "15:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1518",
+  "horse": "Teletime",
+  "morning_price": 17.0,
+  "time": "15:18"
+ },
+ {
+  "race_id": "2026-11-18|ffos-las|1518",
+  "horse": "For Old Times Sake",
+  "morning_price": 2.875,
+  "time": "15:18"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1233",
+  "horse": "Eagle Warrior",
+  "morning_price": 3.75,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1233",
+  "horse": "Loopy Mag",
+  "morning_price": 9.5,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1233",
+  "horse": "Lord Du Gouet",
+  "morning_price": 1.5,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1233",
+  "horse": "Wings Of The Glen",
+  "morning_price": 51.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1233",
+  "horse": "Koa Beau",
+  "morning_price": 81.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1233",
+  "horse": "Order Driven",
+  "morning_price": 23.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1233",
+  "horse": "Ebchester",
+  "morning_price": 51.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1233",
+  "horse": "Kingsman Mail",
+  "morning_price": 41.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1233",
+  "horse": "Cinnamon Storm",
+  "morning_price": 101.0,
+  "time": "12:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1333",
+  "horse": "Wind Your Neck In",
+  "morning_price": null,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1333",
+  "horse": "De Deli Counter",
+  "morning_price": null,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1333",
+  "horse": "Takeyoutotheisland",
+  "morning_price": null,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1333",
+  "horse": "Kalo Athena",
+  "morning_price": null,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1333",
+  "horse": "Pure Sirloin",
+  "morning_price": null,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1333",
+  "horse": "Monsieur Le Fuzz",
+  "morning_price": null,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1333",
+  "horse": "Jedhi Knight",
+  "morning_price": null,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1333",
+  "horse": "Prince Nino",
+  "morning_price": null,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1333",
+  "horse": "Fearless Dragon",
+  "morning_price": null,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1333",
+  "horse": "Lewa House",
+  "morning_price": null,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1333",
+  "horse": "Solway Primrose",
+  "morning_price": null,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1408",
+  "horse": "Ratemenow",
+  "morning_price": 3.5,
+  "time": "14:08"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1408",
+  "horse": "Jeepydoff Meel",
+  "morning_price": 8.0,
+  "time": "14:08"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1408",
+  "horse": "Shadow Chaser",
+  "morning_price": 7.5,
+  "time": "14:08"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1408",
+  "horse": "Fourofakind",
+  "morning_price": 13.0,
+  "time": "14:08"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1408",
+  "horse": "Je Mr Dawson",
+  "morning_price": 4.5,
+  "time": "14:08"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1408",
+  "horse": "Dantes Inferno",
+  "morning_price": 6.5,
+  "time": "14:08"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1408",
+  "horse": "Khaleesi Queen",
+  "morning_price": 26.0,
+  "time": "14:08"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1408",
+  "horse": "Wise Move Ire",
+  "morning_price": null,
+  "time": "14:08"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1408",
+  "horse": "Pepite De Saphir",
+  "morning_price": 13.0,
+  "time": "14:08"
+ },
+ {
+  "race_id": "2026-11-18|hexham|1408",
+  "horse": "Georges Angel",
+  "morning_price": 51.0,
+  "time": "14:08"
+ }
+]
