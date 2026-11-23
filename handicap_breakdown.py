@@ -1,0 +1,450 @@
+"""handicap_breakdown.py - race-by-race HANDICAP breakdown (flat, hurdle, chase; all distances).
+
+For every UK/IRE handicap on the day, each runner gets a full pre-race breakdown:
+  form (last 6 runs, same code), form on today's going, at this track, at this trip,
+  handicap mark (today's OR vs last winning mark, highest winning mark, best mark placed off,
+  change since last run, ran to a higher mark), last-run in-running comment, whether the
+  last-run form has been FRANKED since (how the horses around it have run), days off,
+  class move, code switch - plus a transparent 0-100 Handicap Breakdown score.
+Score v1 is PRE-DECLARED and frozen (weights below). It is a forward test only - it has not
+been backtested, and the hurdle backtest found mark features alone add little over the market.
+
+Usage:
+  python handicap_breakdown.py --freeze [YYYY-MM-DD]   lock today's (or a date's) breakdowns, pre-race
+  python handicap_breakdown.py --settle YYYY-MM-DD     settle a frozen day after racing
+  python handicap_breakdown.py --settle-recent         settle any unsettled frozen day in the last 4 days
+  python handicap_breakdown.py --report                forward record
+  python handicap_breakdown.py --learn                 rebuild the lessons table (what is working)
+Output: predictions/handicap_<date>.json (immutable), handicap_forward_log.jsonl
+"""
+import os, re, sys, json, time, datetime as dt
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import handicap_review as HR
+LESSONS = os.path.join(HERE, "handicap_lessons.json")
+BASE = "https://www.racingtv.com"
+PRED = os.path.join(HERE, "predictions"); LOG = os.path.join(HERE, "handicap_forward_log.jsonl")
+SCORE_VERSION = "hcap-index-v1-2026-11-23 (internal index, not shown)"
+WEIGHTS = {"form": 25, "mark": 20, "going": 12, "trip": 12, "franked": 10, "course": 8, "comment": 8, "fresh": 5}
+MO = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
+POS_CUES = ["not clear run", "no clear run", "hampered", "short of room", "denied a clear", "stayed on", "kept on",
+            "finished well", "nearest finish", "unlucky", "slowly away", "missed break", "badly hampered", "checked",
+            "squeezed", "awkward start", "too much to do", "ran on", "headway final", "closing"]
+NEG_CUES = ["weakened", "never dangerous", "no extra", "pulled up", "lost action", "bled", "never involved",
+            "tailed off", "always behind", "beaten when", "dropped away", "faded", "no impression",
+            "lost place", "made mistake", "blundered", "unseated", "fell", "jumped badly", "reluctant", "refused"]
+
+
+# ------------------------------------------------------------------ helpers
+def iso(s):
+    m = re.match(r"(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})", s or "")
+    return dt.date(int(m.group(3)), MO[m.group(2).title()], int(m.group(1))).isoformat() if m else None
+
+
+def nk(s): return re.sub(r"[^a-z0-9]", "", re.sub(r"\((?:ire|gb|fr|ger|usa|uk|aus|nz|saf|ity|jpn)\)", "", str(s or "").lower()))
+
+
+def furl(d):
+    f = 0.0
+    for p, m in ((r"(\d+)m", 8), (r"(\d+)f", 1), (r"(\d+)y", 1 / 220)):
+        mm = re.search(p, str(d or ""))
+        if mm: f += float(mm.group(1)) * m
+    return round(f, 2) or None
+
+
+def ggrp(g):
+    g = (g or "").lower()
+    if not g: return None
+    if "std" in g or "standard" in g or "slow" in g or "fast" in g and "firm" not in g: return "AW"
+    if "heavy" in g or g in ("hvy", "hy"): return "Heavy"
+    if ("good" in g or "gd" in g) and ("soft" in g or "sft" in g or "yield" in g): return "GtS"
+    if "soft" in g or "sft" in g or "yield" in g or g in ("ys", "y"): return "Soft"
+    if "firm" in g or "fm" in g: return "GtF"
+    if "good" in g or g in ("gd", "g"): return "Good"
+    return None
+
+
+GNAME = {"AW": "all-weather", "Heavy": "heavy", "Soft": "soft", "GtS": "good to soft", "Good": "good", "GtF": "good to firm/firm"}
+
+
+def code_of(header):
+    h = (header or "").lower()
+    if "hurdle" in h: return "hurdle"
+    if "chase" in h or "steeplechase" in h: return "chase"
+    if "national hunt flat" in h or "bumper" in h: return "nhflat"
+    return "flat"
+
+
+def row_code(t): return {"H": "hurdle", "C": "chase", "F": "flat", "B": "nhflat"}.get(t)
+
+
+def course_match(abbr, slug, amap):
+    if not abbr or not slug: return False
+    if abbr in amap: return amap[abbr] == slug
+    a = abbr.lower(); s = slug.replace("-", "")
+    if not s.startswith(a[0]): return False
+    i = 0
+    for ch in s:
+        if i < len(a) and ch == a[i]: i += 1
+    return i == len(a)
+
+
+def run_score(r):
+    """0-1: 1 = won, falls/PU near 0, otherwise by finishing position in field."""
+    if not r.get("completed"):
+        return 0.0 if r.get("pos_token") in ("F", "UR", "BD", "RO", "REF", "SU") else 0.1
+    fp, fl = r.get("finish_pos"), r.get("field")
+    if not fp or not fl or fl < 2: return 0.5
+    return 0.15 + 0.85 * (fl - fp) / (fl - 1)
+
+
+# ------------------------------------------------------------------ profile form (with beaten + result link)
+def parse_form(text):
+    """Racing TV profile FORM table -> rows most-recent first, incl. beaten distance and result link."""
+    i = text.upper().find("\nFORM\n"); block = text[i:] if i >= 0 else text
+    hrefs = re.findall(r"/results/(\d{4}-\d{2}-\d{2})/([a-z0-9-]+)/(\d{3,4})", text)
+    by_date = {}
+    for d, c, t in hrefs: by_date.setdefault(d, f"/results/{d}/{c}/{t}")
+    dl = [(m.start(), m.group(1)) for m in re.finditer(r"\n(\d{1,2}\s+[A-Z][a-z]{2}\s+\d{4})\n", block)]
+    rows = []
+    for k, (off, dstr) in enumerate(dl):
+        end = dl[k + 1][0] if k + 1 < len(dl) else len(block)
+        cells = [c.strip() for c in block[off:end].split("\n") if c.strip()]
+        ti = next((ci for ci, c in enumerate(cells) if re.fullmatch(r"[HCBF]", c)), None)
+        if ti is None or ti + 1 >= len(cells): continue
+        pm = re.match(r"(F|PU|UR|BD|RO|REF|SU|CO|\d{1,2})(?:/(\d{1,2}))?$", cells[ti + 1])
+        if not pm: continue
+        tok = pm.group(1).upper(); d = iso(dstr)
+        after = cells[ti + 2:]
+        beaten = None
+        if after and re.fullmatch(r"[\d\u00bc\u00bd\u00be\.]+|nse|hd|shd|nk|sh|dht|dist|-", after[0], re.I):
+            beaten = after[0]
+        orv = next((int(c) for c in reversed(after) if re.fullmatch(r"\d{2,3}", c)), None)
+        rows.append(dict(date=d, course=cells[1] if ti >= 2 else None, dist=cells[2] if ti >= 3 else None,
+                         going=cells[3] if ti >= 4 else None, cl=cells[4] if ti >= 5 else None,
+                         type=cells[ti], code=row_code(cells[ti]), pos_token=tok,
+                         finish_pos=int(tok) if tok.isdigit() else None, field=int(pm.group(2)) if pm.group(2) else None,
+                         completed=tok.isdigit(), beaten=beaten, or_=orv, result_path=by_date.get(d)))
+    return rows
+
+
+def last_run_comment(result_text, horse):
+    """In-running comment for `horse` on a Racing TV result page (line after SP in its block)."""
+    lines = [l.strip() for l in (result_text or "").split("\n") if l.strip()]
+    key = nk(horse)
+    for i, l in enumerate(lines):
+        if nk(l) == key or (len(key) > 6 and nk(l).startswith(key)):
+            for l2 in lines[i + 1:i + 18]:
+                if l2.startswith(("J:", "T:")) or len(l2) < 22 or l2.count(" ") < 3: continue
+                if re.match(r"^\d+(st|nd|rd|th)$", l2): break
+                return l2
+    return None
+
+
+def cues(comment):
+    c = (comment or "").lower()
+    return [p for p in POS_CUES if p in c], [n for n in NEG_CUES if n in c]
+
+
+# ------------------------------------------------------------------ the breakdown (pure; testable offline)
+def analyse(horse, rows, today, frank=None, comment=None):
+    """horse: {name, or_today, age}; rows: parse_form output (most recent first, BEFORE today only);
+    today: {date, code, slug, going, furlongs, cls}; frank: {horses, runs, wins, places} or None."""
+    amap = today.get("amap", {})
+    code = today["code"]; same = [r for r in rows if r["code"] == code] or [r for r in rows if r["code"] in (("hurdle", "chase") if code != "flat" else ("flat",))]
+    out = {"positives": [], "negatives": [], "notes": []}
+    comp = {}
+    # FORM
+    f6 = same[:6]
+    out["form_string"] = "-".join((str(r["finish_pos"]) if r["finish_pos"] else r["pos_token"]) for r in f6) or "no form"
+    if f6:
+        w = [0.35, 0.25, 0.17, 0.12, 0.07, 0.04][:len(f6)]
+        comp["form"] = sum(wi * run_score(r) for wi, r in zip(w, f6)) / sum(w)
+        wins6 = sum(1 for r in f6 if r["finish_pos"] == 1); pl6 = sum(1 for r in f6 if r["finish_pos"] and r["finish_pos"] <= 3)
+        if pl6 >= 3: out["positives"].append(f"consistent: placed {pl6} of last {len(f6)}")
+        if wins6: out["positives"].append(f"{wins6} win{'s' if wins6 > 1 else ''} in last {len(f6)}")
+        if len(f6) >= 3 and all((r["finish_pos"] or 99) > (r["field"] or 0) / 2 for r in f6[:3]): out["negatives"].append("bottom half on each of last 3 runs")
+    else:
+        out["negatives"].append(f"no {code} form")
+
+    def rec(sub, label, key):
+        if not sub:
+            out["notes"].append(f"untried {label}"); return
+        runs = len(sub); w = sum(1 for r in sub if r["finish_pos"] == 1); p = sum(1 for r in sub if r["finish_pos"] and r["finish_pos"] <= 3)
+        comp[key] = (p + 0.5 * w + 0.4) / (runs + 1.2)
+        out[key + "_record"] = f"{runs} runs, {w} wins, {p} placed"
+        if runs >= 2 and p / runs >= 0.5: out["positives"].append(f"proven {label} ({w}-{p} from {runs})")
+        elif runs >= 3 and p == 0: out["negatives"].append(f"0 places from {runs} {label}")
+    tg = today.get("going_grp")
+    if not tg: out["notes"].append("going not known yet")
+    if tg: rec([r for r in same if tg and ggrp(r["going"]) == tg], f"on {GNAME.get(tg, 'today’s going')}", "going")
+    rec([r for r in rows if course_match(r["course"], today["slug"], amap) and (r["code"] == code or code != "flat" and r["code"] in ("hurdle", "chase"))], "at this track", "course")
+    tf = today.get("furlongs"); tol = 1.0 if code == "flat" else 2.0
+    rec([r for r in same if tf and furl(r["dist"]) and abs(furl(r["dist"]) - tf) <= tol], "at this trip", "trip")
+    # MARK
+    od = horse.get("or_today"); ors = [(r["date"], r["or_"], r) for r in same if r["or_"]]
+    m = 0.5
+    if od:
+        win_ors = [o for _, o, r in ors if r["finish_pos"] == 1]
+        pl_ors = [o for _, o, r in ors if r["finish_pos"] and r["finish_pos"] <= 3]
+        yr = (dt.date.fromisoformat(today["date"]) - dt.timedelta(days=365)).isoformat()
+        pl12 = [o for d, o, r in ors if d >= yr and r["finish_pos"] and r["finish_pos"] <= 3]
+        out["mark"] = {"today": od, "last_run": ors[0][1] if ors else None, "last_win": win_ors[0] if win_ors else None,
+                       "highest_win": max(win_ors) if win_ors else None, "best_placed_12m": max(pl12) if pl12 else None,
+                       "highest_run_off": max(o for _, o, _ in ors) if ors else None}
+        if win_ors:
+            d_last = od - win_ors[0]
+            if d_last <= 0: m += 0.20; out["positives"].append(f"on a winning mark: {od} vs last win off {win_ors[0]} ({-d_last} lb below)")
+            elif d_last <= 3: m += 0.10; out["positives"].append(f"only {d_last} lb above last winning mark ({win_ors[0]})")
+            elif od - max(win_ors) >= 7: m -= 0.15; out["negatives"].append(f"{od - max(win_ors)} lb above highest winning mark ({max(win_ors)})")
+            if max(win_ors) >= od: out["positives"].append(f"has won off {max(win_ors)} or higher")
+        else:
+            out["notes"].append("yet to win a handicap off any mark" if ors else "no previous mark")
+        if pl12 and max(pl12) > od:
+            m += 0.15; out["positives"].append(f"placed off {max(pl12)} in the last year - runs {max(pl12) - od} lb lower today")
+        if ors:
+            ch = od - ors[0][1]; out["mark"]["change"] = ch
+            if ch <= -5: m -= 0.20; out["negatives"].append(f"dropped {-ch} lb since last run (backtest warning group)")
+            elif ch < 0: m += 0.05; out["positives"].append(f"dropped {-ch} lb since last run")
+            elif ch >= 5: out["notes"].append(f"raised {ch} lb since last run")
+        comp["mark"] = max(0.0, min(1.0, m))
+    else:
+        out["notes"].append("no official rating found")
+    # LAST RUN
+    if same:
+        lr = same[0]
+        days = (dt.date.fromisoformat(today["date"]) - dt.date.fromisoformat(lr["date"])).days
+        out["last_run"] = {"date": lr["date"], "course": lr["course"], "dist": lr["dist"], "going": lr["going"], "class": lr["cl"],
+                           "pos": out["form_string"].split("-")[0], "field": lr["field"], "beaten": lr["beaten"], "or": lr["or_"],
+                           "days": days, "comment": comment}
+        comp["fresh"] = 0.5 if days < 7 else 0.75 if days <= 60 else 0.5 if days <= 120 else 0.3
+        if days > 120: out["negatives"].append(f"off {days} days")
+        if rows and rows[0]["code"] != code: out["notes"].append(f"switching back to {code} from {rows[0]['code']}")
+        try:
+            lc = int(re.search(r"\d", lr["cl"] or "").group()); tc = today.get("cls")
+            if tc and lc and tc > lc: out["positives"].append(f"dropping in class (C{lc} to C{tc})")
+            elif tc and lc and tc < lc: out["notes"].append(f"up in class (C{lc} to C{tc})")
+        except Exception:
+            pass
+        if lr.get("finish_pos") and lr["finish_pos"] <= 3 and lr.get("beaten") and lr["beaten"] not in ("-",):
+            out["notes"].append(f"beaten {lr['beaten']} l last time")
+        if comment:
+            pc, nc = cues(comment); comp["comment"] = max(0.0, min(1.0, 0.5 + 0.15 * len(pc) - 0.15 * len(nc)))
+            if pc: out["positives"].append("last-run excuse/eye-catcher: " + ", ".join(pc))
+            if nc: out["negatives"].append("last-run negatives: " + ", ".join(nc))
+    # FRANKED
+    if frank and frank.get("horses"):
+        out["franked"] = frank
+        comp["franked"] = max(0.0, min(1.0, 0.45 + 0.18 * frank["wins"] + 0.04 * frank["places"]))
+        if frank["wins"]: out["positives"].append(f"last-run form franked: {frank['wins']} winner(s) since from {frank['horses']} horses around it")
+        elif frank["runs"] >= 4: out["negatives"].append(f"last-run form not franked: 0 wins from {frank['runs']} runs since")
+    # SCORE
+    tot = sum(WEIGHTS.values())
+    score = sum(WEIGHTS[k] * comp.get(k, 0.5) for k in WEIGHTS) / tot
+    evid = sum(WEIGHTS[k] for k in WEIGHTS if k in comp) / tot
+    out["components"] = {k: round(v, 2) for k, v in comp.items()}
+    out["score"] = round(100 * (0.5 + (score - 0.5) * (0.4 + 0.6 * evid)), 1)
+    out["evidence"] = round(100 * evid)
+    out["conditions_right"] = sum(1 for k in ("going", "course", "trip") if comp.get(k, 0) >= 0.45)
+    return out
+
+
+# ------------------------------------------------------------------ live: freeze
+def freeze(date):
+    os.makedirs(PRED, exist_ok=True)
+    out_p = os.path.join(PRED, f"handicap_{date}.json")
+    if os.path.exists(out_p):
+        print(f"[freeze] {out_p} exists - immutable, not overwriting"); return
+    import raceiq_hurdle_fields as H
+    import scorecard_today as SCT
+    from crawl_hurdles_runner import make_playwright_fetcher
+    import zoneinfo
+    now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
+    amap_p = os.path.join(HERE, "hurdle_data", "course_abbrev_map.json")
+    amap = json.load(open(amap_p, encoding="utf-8")) if os.path.exists(amap_p) else {}
+    from playwright.sync_api import sync_playwright
+    races, prof, res_cache = [], {}, {}
+    with sync_playwright() as pw:
+        br = pw.chromium.launch(headless=True); page = br.new_context(locale="en-GB").new_page()
+        fetch = make_playwright_fetcher(page)
+        links = []
+        for url in (f"{BASE}/racecards/{date}", f"{BASE}/racecards"):
+            try:
+                page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                page.wait_for_selector(f"a[href*='/racecards/{date}/']", timeout=20000)
+            except Exception:
+                pass
+            page.wait_for_timeout(1500)
+            hrefs = page.evaluate("() => Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href')).join('\\n')") or ""
+            links = sorted(set(re.findall(r"/racecards/" + re.escape(date) + r"/[a-z0-9-]+/\d{3,4}", hrefs)))
+            if links: break
+        import crawl_hurdles as CH
+        links = [l for l in links if not any(h in l.split("/")[3] for h in CH.FOREIGN_HINTS)]
+        print(f"[cards] {date}: {len(links)} UK/IRE races", flush=True)
+        going_map = {}   # Racing Post removed (blocked); Timeform fallback below covers today
+        if date == now.date().isoformat():
+            for k, v in SCT.tf_going_map(page).items(): going_map.setdefault(k, v)
+        t0 = time.time()
+        for cp in links:
+            hhmm = cp.split("/")[-1]
+            if date == now.date().isoformat() and len(hhmm) in (3, 4):
+                off = now.replace(hour=int(hhmm[:-2]), minute=int(hhmm[-2:]), second=0, microsecond=0)
+                if off <= now + dt.timedelta(minutes=5): continue
+            try:
+                page.goto(BASE + cp, wait_until="domcontentloaded", timeout=30000)
+                page.wait_for_selector("a[href*='/profiles/horse/']", timeout=20000)
+            except Exception:
+                pass
+            page.wait_for_timeout(1000)
+            txt = (page.evaluate("() => document.body.innerText") or "") + "\n" + (page.evaluate(
+                "() => Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href')).join('\\n')") or "")
+            hm = re.search(r"\n([^\n]*\(Class \d\)[^\n]*|[^\n]*Handicap[^\n]*)\n", txt)
+            header = hm.group(1).strip() if hm else ""
+            if "handicap" not in header.lower(): continue
+            code = code_of(header)
+            if code == "nhflat": continue
+            meta = H.parse_race_meta(txt, path=cp)
+            slug = cp.split("/")[3]
+            going = meta.get("going") or going_map.get(SCT.ckey(slug))
+            if not going and code == "flat" and "allweather" in (header + txt[:3000]).lower().replace(" ", "").replace("-", ""):
+                going = "Standard"
+            cm = re.search(r"\(Class (\d)\)", header)
+            today = dict(date=date, code=code, slug=slug, going=going, going_grp=ggrp(going) or ("AW" if "allweather" in txt[:3000].lower().replace("-", "").replace(" ", "") else None),
+                         furlongs=furl(meta.get("distance")), cls=int(cm.group(1)) if cm else None, amap=amap)
+            pps = list(dict.fromkeys(re.findall(r"/profiles/horse/[a-z0-9-]+", txt)))
+            if len(pps) < 2: continue
+            prices = SCT.extract_prices(txt, [SCT.slug_name(p) for p in pps])
+            runners = []
+            for pp in pps:
+                if pp not in prof: prof[pp] = fetch(BASE + pp)
+                ptxt = prof[pp]; hdr = H.parse_profile_header(ptxt) if ptxt else {}
+                name = SCT.slug_name(pp)
+                rows = [r for r in parse_form(ptxt) if r["date"] and r["date"] < date]
+                comment, frank = None, None
+                same = [r for r in rows if r["code"] == code] or rows
+                if same and same[0].get("result_path"):
+                    rp = same[0]["result_path"]
+                    if rp not in res_cache: res_cache[rp] = fetch(BASE + rp)
+                    rtxt = res_cache[rp]
+                    comment = last_run_comment(rtxt, name)
+                    try:
+                        res = H.extract_runners(rtxt)
+                    except Exception:
+                        res = []
+                    others = [r for r in res if r.get("profile_path") and r.get("profile_path") != pp and r.get("finish_pos") and r["finish_pos"] <= 4][:4]
+                    fw = fp_ = fr = 0
+                    for o in others:
+                        op = o["profile_path"]
+                        if op not in prof: prof[op] = fetch(BASE + op)
+                        since = [r for r in parse_form(prof[op]) if r["date"] and r["date"] > same[0]["date"] and r["date"] < date]
+                        fr += len(since); fw += sum(1 for r in since if r["finish_pos"] == 1)
+                        fp_ += sum(1 for r in since if r["finish_pos"] and r["finish_pos"] <= 3)
+                    frank = dict(horses=len(others), runs=fr, wins=fw, places=fp_)
+                a = analyse(dict(name=name, or_today=hdr.get("or_today"), age=hdr.get("age")), rows, today, frank, comment)
+                HR.annotate(a, name, code, amap)
+                runners.append(dict(horse=name, profile=pp, age=hdr.get("age"), trainer=hdr.get("trainer"),
+                                    morning_price=prices.get(SCT.nkey(name)), **a))
+            pred = HR.predict(runners)
+            races.append(dict(race_id=f"{date}|{slug}|{hhmm}", date=date, course=meta.get("course"), time=meta.get("off_time"),
+                              title=header, code=code, cls=today["cls"], distance=meta.get("distance"), going=going,
+                              runners=runners, n=len(runners), prediction=pred, frozen_ts=dt.datetime.now().isoformat(timespec="seconds"),
+                              score_version=SCORE_VERSION))
+            print(f"  ok {meta.get('course')} {meta.get('off_time')} {code} handicap, {len(runners)} runners, selection {pred['selection']} "
+                  f"({pred['selection_verdict']}, {pred['confidence']}) | {len(prof)} profiles, {(time.time() - t0) / 60:.0f} min", flush=True)
+        br.close()
+    json.dump(races, open(out_p, "w", encoding="utf-8"), indent=1)
+    print(f"[freeze] {date}: {len(races)} handicaps -> {out_p}")
+
+
+# ------------------------------------------------------------------ settle + report
+def settled_ids():
+    if not os.path.exists(LOG): return set()
+    return {json.loads(l)["race_id"] for l in open(LOG, encoding="utf-8") if l.strip()}
+
+
+def settle(date):
+    p = os.path.join(PRED, f"handicap_{date}.json")
+    if not os.path.exists(p): print("no frozen handicap file for", date); return
+    races = json.load(open(p, encoding="utf-8")); done = settled_ids()
+    todo = [r for r in races if r["race_id"] not in done]
+    if not todo: print("[settle]", date, "nothing to do"); return
+    import raceiq_hurdle_fields as H
+    from crawl_hurdles_runner import make_playwright_fetcher
+    from playwright.sync_api import sync_playwright
+    n = 0
+    with sync_playwright() as pw, open(LOG, "a", encoding="utf-8") as out:
+        br = pw.chromium.launch(headless=True); fetch = make_playwright_fetcher(br.new_context(locale="en-GB").new_page())
+        for r in todo:
+            d, c, t = r["race_id"].split("|")
+            res = H.extract_runners(fetch(f"{BASE}/results/{d}/{c}/{t}"))
+            if not res or not any(x.get("finish_pos") == 1 for x in res): print("  not settled yet:", r["race_id"]); continue
+            R = {nk(x["horse"]): x for x in res}
+            rows = []
+            for h in r["runners"]:
+                x = R.get(nk(h["horse"]))
+                if x is None: continue
+                rows.append(dict(horse=h["horse"], rank=h["rank"], verdict=h.get("verdict"), tags=h.get("tags", []),
+                                 review_points=h.get("review_points"), index=h.get("score"), sp=x.get("sp_dec"), fp=x.get("finish_pos"), race_id=r["race_id"]))
+            if not rows: continue
+            ran = len(res)
+            selname = (r.get("prediction") or {}).get("selection")
+            top = next((q for q in rows if q["horse"] == selname), None) or min(rows, key=lambda q: q["rank"])
+            pl_places = 2 if ran <= 7 else 3 if ran <= 15 else 4
+            sps = [q for q in rows if isinstance(q["sp"], (int, float))]
+            fav = min(sps, key=lambda q: q["sp"]) if sps else None
+            out.write(json.dumps(dict(race_id=r["race_id"], date=d, code=r["code"], ran=ran, top=top["horse"], top_score=top["score"],
+                                      top_sp=top["sp"], top_fp=top["fp"], top_won=top["fp"] == 1, top_placed=bool(top["fp"]) and top["fp"] <= pl_places,
+                                      fav_won=bool(fav) and fav["fp"] == 1, fav_sp=fav["sp"] if fav else None, runners=rows,
+                                      selection_verdict=(r.get("prediction") or {}).get("selection_verdict"),
+                                      confidence=(r.get("prediction") or {}).get("confidence"),
+                                      prediction_version=(r.get("prediction") or {}).get("version"),
+                                      post_race=HR.post_race_text(r, rows),
+                                      score_version=r.get("score_version"))) + "\n")
+            n += 1
+        br.close()
+    print(f"[settle] {date}: {n} handicaps settled")
+    L = HR.learn(LOG, LESSONS); print(f"[learn] {L['races']} races, {L['settled_runners']} runners in the lessons table")
+    report()
+
+
+def settle_recent():
+    import zoneinfo
+    now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
+    for k in range(0, 5):
+        d = (now.date() - dt.timedelta(days=k)).isoformat()
+        if k == 0 and now.hour < 21: continue
+        if os.path.exists(os.path.join(PRED, f"handicap_{d}.json")): settle(d)
+
+
+def report():
+    rows = [json.loads(l) for l in open(LOG, encoding="utf-8") if l.strip()] if os.path.exists(LOG) else []
+    if not rows: print("no settled handicaps yet"); return
+    for grp in ("ALL", "flat", "hurdle", "chase"):
+        rs = [r for r in rows if grp == "ALL" or r["code"] == grp]
+        if not rs: continue
+        n = len(rs); p = [((r["top_sp"] - 1) if r["top_won"] else -1) for r in rs if isinstance(r["top_sp"], (int, float))]
+        rnd = sum(1 / r["ran"] for r in rs) / n
+        print(f"{grp}: {n} races | top-rated won {100 * sum(r['top_won'] for r in rs) / n:.1f}% (random {100 * rnd:.1f}%), placed "
+              f"{100 * sum(r['top_placed'] for r in rs) / n:.1f}% | EUR10 P/L {10 * sum(p):.0f}, ROI {100 * sum(p) / len(p) if p else 0:.1f}% | "
+              f"favourite won {100 * sum(r['fav_won'] for r in rs) / n:.1f}%")
+    for c in ("strong", "open race", "no selection"):
+        rs = [r for r in rows if r.get("confidence") == c]
+        if rs:
+            p = [((r["top_sp"] - 1) if r["top_won"] else -1) for r in rs if isinstance(r["top_sp"], (int, float))]
+            print(f"  selection confidence '{c}': {len(rs)} races, won {100 * sum(r['top_won'] for r in rs) / len(rs):.1f}%, "
+                  f"placed {100 * sum(r['top_placed'] for r in rs) / len(rs):.1f}%, ROI {100 * sum(p) / len(p) if p else 0:.1f}%")
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if "--freeze" in a:
+        i = a.index("--freeze"); d = a[i + 1] if len(a) > i + 1 and not a[i + 1].startswith("--") else None
+        if not d:
+            import zoneinfo; d = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London")).date().isoformat()
+        freeze(d)
+    elif "--settle" in a: settle(a[a.index("--settle") + 1])
+    elif "--settle-recent" in a: settle_recent()
+    elif "--report" in a: report()
+    elif "--learn" in a:
+        L = HR.learn(LOG, LESSONS)
+        for d in L["table"][:40]: print(d)
+    else: print(__doc__)

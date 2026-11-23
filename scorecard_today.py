@@ -267,7 +267,7 @@ def main():
             br.close(); return
         links = [l for l in links if not any(h in l.split("/")[3] for h in CH.FOREIGN_HINTS)]
         print(f"[cards] {date}: {len(links)} UK/IRE race links", flush=True)
-        rp_going = rp_going_map(page, date)
+        rp_going = {}   # Racing Post going lookup removed 23 Nov 2026 (site blocks automated access)
         if date == now_uk.date().isoformat():
             for k, v in tf_going_map(page).items():
                 rp_going.setdefault(k, v)

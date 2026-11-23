@@ -44,7 +44,7 @@ tr.top td.n{font-weight:700}
 <body>
 <header>
   <h1>Hurdle Scorecards</h1>
-  <nav class="tabs"><a href="/" class="{{ 'on' if tab == 'today' else '' }}">Today</a><a href="/?tab=tomorrow" class="{{ 'on' if tab == 'tomorrow' else '' }}">Tomorrow</a></nav>
+  <nav class="tabs"><a href="/" class="{{ 'on' if tab == 'today' else '' }}">Today</a><a href="/?tab=tomorrow" class="{{ 'on' if tab == 'tomorrow' else '' }}">Tomorrow</a><a href="/handicaps">Handicaps</a></nav>
   <div class="sub">
     {% if card_date %}{{ card_date }}
       {% if is_preview %} &middot; <b>PREVIEW</b> built {{ (frozen_ts or '')|replace('T',' ') }} UK - not locked. The forward-test picks lock on race morning with fresh prices and may differ.

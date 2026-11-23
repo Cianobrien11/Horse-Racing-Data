@@ -42,7 +42,7 @@ concurrency:
 jobs:
   scorecards:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 240
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
@@ -133,6 +133,21 @@ jobs:
         run: |
           python scorecard_today.py "${{ steps.gate.outputs.date }}"
 
+      - name: Build and lock today's HANDICAP breakdowns
+        if: steps.gate.outputs.freeze == 'true'
+        continue-on-error: true
+        timeout-minutes: 150
+        env:
+          PLAYWRIGHT_PROXY: ${{ secrets.PLAYWRIGHT_PROXY }}
+        run: |
+          python handicap_breakdown.py --freeze "${{ steps.gate.outputs.date }}"
+
+      - name: Settle handicap breakdowns
+        if: steps.gate.outputs.settle == 'true'
+        continue-on-error: true
+        run: |
+          python handicap_breakdown.py --settle-recent || true
+
       - name: Build tomorrow's preview (not locked)
         if: steps.gate.outputs.preview == 'true'
         env:
@@ -148,6 +163,8 @@ jobs:
           git add predictions/scorecard_*.json || true
           git add predictions/prices_*.json || true
           git add predictions/preview_*.json || true
+          git add predictions/handicap_*.json || true
+          git add handicap_forward_log.jsonl || true
           git add scorecard_forward_log.jsonl || true
           git add hurdle_data/raceiq_history.json || true
           if git diff --cached --quiet; then echo "Nothing new to commit"; exit 0; fi

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handicap Breakdown{% if card_date %} - {{ card_date }}{% endif %}</title>
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#243446;--txt:#e6edf3;--mut:#8aa0b4;--acc:#3fb950;--warn:#f0a020;--top:#1f6feb;--bad:#f85149}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
+header{padding:16px 18px;border-bottom:1px solid var(--line)}h1{margin:0;font-size:20px}.sub{color:var(--mut);margin-top:4px}
+main{max-width:1150px;margin:0 auto;padding:14px}
+.tabs{margin-top:10px}.tabs a{display:inline-block;padding:6px 14px;margin-right:6px;border-radius:8px;background:#16212d;color:var(--mut);text-decoration:none;border:1px solid var(--line)}
+.tabs a.on{background:var(--top);color:#fff;border-color:var(--top)}
+.filters a{color:var(--mut);margin-right:12px;text-decoration:none}.filters a.on{color:var(--txt);font-weight:600}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.race{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
+.rh{padding:10px 14px;border-bottom:1px solid var(--line)}.rh .t{font-weight:700;font-size:16px}.rh .m{color:var(--mut)}
+.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;background:#243446;margin-right:4px}
+.res{background:#30363d}
+details{border-top:1px solid var(--line)}details[open]{background:rgba(31,111,235,.06)}
+summary{list-style:none;cursor:pointer;padding:8px 14px;display:grid;grid-template-columns:28px 1.6fr 60px 80px 70px 90px 1fr;gap:8px;align-items:center}
+summary::-webkit-details-marker{display:none}
+.top summary{background:rgba(31,111,235,.13)}
+.n{font-weight:600}.fl{color:var(--mut);font-size:12px}
+.bar{display:inline-block;height:6px;border-radius:3px;background:var(--top);vertical-align:middle;margin-right:6px}
+.body{padding:4px 14px 12px 50px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.body h4{margin:6px 0 2px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.pos li{color:#8ddb9b}.neg li{color:#ff9a8f}.nts li{color:var(--mut)}ul{margin:2px 0;padding-left:18px}
+.kv span{display:inline-block;min-width:150px;color:var(--mut)}
+.v0{background:#1f5f33;color:#c9f5d3}.v1{background:#4a4210;color:#f5e9a8}.v2{background:#2a3340;color:#c7d1db}.v3{background:#5c1f1f;color:#ffc9c3}
+.pred{padding:8px 14px;border-bottom:1px solid var(--line);background:rgba(63,185,80,.07)}.review{grid-column:1/-1;line-height:1.55;margin:4px 0 6px}
+.post{padding:6px 14px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+table.ls{border-collapse:collapse;width:100%}table.ls td,table.ls th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}table.ls td:first-child,table.ls th:first-child{text-align:left}
+.note{color:var(--mut);font-size:12px;margin:20px 0;line-height:1.5}
+@media(max-width:760px){summary{grid-template-columns:24px 1fr 50px 60px}summary .hide{display:none}.body{grid-template-columns:1fr;padding-left:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Handicap Reviews</h1>
+  <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps" class="on">Handicaps</a></nav>
+  <div class="sub">{% if card_date %}{{ card_date }}{% if frozen_ts %} &middot; locked {{ frozen_ts|replace('T',' ') }} UK{% endif %} &middot; flat, hurdle and chase handicaps, UK &amp; Ireland{% else %}No handicap breakdowns yet - built each morning before racing.{% endif %}</div>
+</header>
+<main>
+{% if dates %}<div class="filters">{% for d in dates %}<a href="/handicaps?date={{ d }}{% if code %}&code={{ code }}{% endif %}" class="{{ 'on' if d == card_date else '' }}">{{ d }}</a>{% endfor %}</div>{% endif %}
+<div class="filters" style="margin-top:6px"><a href="/handicaps?view=lessons" class="{{ 'on' if show_lessons else '' }}">What's working (lessons)</a></div>
+<div class="filters" style="margin-top:6px">{% for c,l in [('','All'),('flat','Flat'),('hurdle','Hurdles'),('chase','Chases')] %}<a href="/handicaps?{% if card_date %}date={{ card_date }}&{% endif %}code={{ c }}" class="{{ 'on' if (code or '') == c else '' }}">{{ l }}</a>{% endfor %}</div>
+
+{% if record %}<div class="rec"><b>Forward test so far</b> <span class="fl">(top-rated horse, EUR10 at SP)</span><br>
+{% for g in record %}<span class="fl">{{ g.label }}:</span> {{ g.races }} races, selection won {{ g.win }}% (random {{ g.rand }}%), placed {{ g.placed }}%, ROI {{ g.roi }}% &middot; favourite won {{ g.fav }}%<br>{% endfor %}
+{% for g in conf %}<span class="fl">Confidence "{{ g.label }}":</span> {{ g.races }} races, won {{ g.win }}%, placed {{ g.placed }}%, ROI {{ g.roi }}%<br>{% endfor %}</div>{% endif %}
+{% if show_lessons %}
+<div class="rec"><b>What's working</b> <span class="fl">- every settled runner, grouped by the evidence in its review. "Edge" = actual win % minus the win % its SP implied (positive = the market under-rated that evidence). Small samples mean nothing yet; this table is what the prediction rules will be revised from.</span>
+{% if lessons and lessons.table %}<p class="fl">{{ lessons.races }} races, {{ lessons.settled_runners }} runners, rules {{ lessons.version }}</p>
+<table class="ls"><tr><th>Evidence</th><th>Runners</th><th>Win %</th><th>Place %</th><th>SP-implied %</th><th>Edge</th></tr>
+{% for d in lessons.table %}<tr><td>{{ 'Verdict: ' if d.kind == 'verdict' else '' }}{{ d.label }}</td><td>{{ d.runners }}</td><td>{{ d.win }}</td><td>{{ d.place }}</td><td>{{ d.implied }}</td><td style="color:{{ '#8ddb9b' if d.edge > 0 else '#ff9a8f' }}">{{ '%+.1f'|format(d.edge) }}</td></tr>{% endfor %}</table>
+{% else %}<p>No settled races yet - the table fills in after the first evening settle.</p>{% endif %}</div>
+{% endif %}
+
+{% for r in races %}
+<div class="race">
+  <div class="rh"><span class="t">{{ r.time }} {{ r.course }}</span>
+    <span class="pill">{{ r.code|capitalize }} handicap{% if r.cls %} &middot; C{{ r.cls }}{% endif %}</span>
+    <span class="m">{{ r.distance or '' }} &middot; {{ r.going or 'going n/a' }} &middot; {{ r.n }} runners</span>
+    {% if r.result %}<span class="pill res">Top-rated finished {{ r.result.top_fp or 'n/a' }}{% if r.result.top_won %} - WON{% endif %}</span>{% endif %}
+    <div class="fl">{{ r.title }}</div></div>
+  {% if r.prediction %}<div class="pred"><b>Prediction:</b> {{ r.prediction.selection or 'no selection' }}{% if r.prediction.selection_verdict %} <span class="fl">({{ r.prediction.selection_verdict }})</span>{% endif %}
+    {% if r.prediction.dangers %} &middot; dangers: {{ r.prediction.dangers|join(', ') }}{% endif %} &middot; <span class="fl">confidence: {{ r.prediction.confidence }}</span></div>{% endif %}
+  {% for h in r.runners %}
+  <details class="{{ 'top' if h.rank == 1 else '' }}">
+    <summary>
+      <span>{{ h.rank }}</span>
+      <span class="n">{{ h.horse }}{% if h.age %} <span class="fl">{{ h.age }}yo</span>{% endif %}</span>
+      <span><span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}[h.verdict] if h.verdict else 2 }}">{{ h.verdict or '-' }}</span></span>
+      <span class="fl">OR {{ h.mark.today if h.mark else '-' }}{% if h.mark and h.mark.change is not none and h.mark.change != 0 %} ({{ '%+d'|format(h.mark.change) }}){% endif %}</span>
+      <span class="fl hide">{{ h.price or '' }}</span>
+      <span class="fl hide">{{ h.form_string }}</span>
+      <span class="fl hide">{% if h.positives %}<span style="color:#8ddb9b">+{{ h.positives|length }}</span>{% endif %} {% if h.negatives %}<span style="color:#ff9a8f">&minus;{{ h.negatives|length }}</span>{% endif %} &middot; conditions {{ h.conditions_right }}/3 &middot; evidence {{ h.evidence }}%</span>
+    </summary>
+    <div class="body">
+      <div class="review">{{ h.review }}</div>
+      <div>
+        <h4>Form</h4>
+        <div class="kv"><span>Last 6 ({{ r.code }})</span>{{ h.form_string }}</div>
+        <div class="kv"><span>On today's going</span>{{ h.going_record or 'untried' }}</div>
+        <div class="kv"><span>At this track</span>{{ h.course_record or 'untried' }}</div>
+        <div class="kv"><span>At this trip</span>{{ h.trip_record or 'untried' }}</div>
+        {% if h.last_run %}<h4>Last run</h4>
+        <div class="kv"><span>{{ h.last_run.date }}, {{ h.last_run.days }} days ago</span>{{ h.last_run.course }} {{ h.last_run.dist }} {{ h.last_run.going }} C{{ h.last_run.class }}</div>
+        <div class="kv"><span>Result</span>{{ h.last_run.pos }}/{{ h.last_run.field }}{% if h.last_run.beaten %}, beaten {{ h.last_run.beaten }}{% endif %}{% if h.last_run.or %}, off {{ h.last_run.or }}{% endif %}</div>
+        <div class="kv"><span>Comment</span><i>{{ h.last_run.comment or 'not available' }}</i></div>{% endif %}
+        {% if h.franked %}<div class="kv"><span>Form franked since?</span>{{ h.franked.wins }} wins, {{ h.franked.places }} placed from {{ h.franked.runs }} runs by {{ h.franked.horses }} horses around it</div>{% endif %}
+      </div>
+      <div>
+        {% if h.mark %}<h4>Handicap mark</h4>
+        <div class="kv"><span>Today / last run</span>{{ h.mark.today }} / {{ h.mark.last_run or '-' }}</div>
+        <div class="kv"><span>Last / highest winning mark</span>{{ h.mark.last_win or '-' }} / {{ h.mark.highest_win or '-' }}</div>
+        <div class="kv"><span>Best mark placed off (12m)</span>{{ h.mark.best_placed_12m or '-' }}</div>
+        <div class="kv"><span>Highest mark run off</span>{{ h.mark.highest_run_off or '-' }}</div>{% endif %}
+        {% if h.positives %}<h4>For</h4><ul class="pos">{% for p in h.positives %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+        {% if h.negatives %}<h4>Against</h4><ul class="neg">{% for p in h.negatives %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+        {% if h.notes %}<h4>Notes</h4><ul class="nts">{% for p in h.notes %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    </div>
+  </details>
+  {% endfor %}
+  {% if r.result and r.result.post_race %}<div class="post"><b>After the race:</b> {{ r.result.post_race }}</div>{% endif %}
+</div>
+{% endfor %}
+{% if card_date and not races %}<p>No handicaps match this filter.</p>{% endif %}
+<div class="note"><b>How this works:</b> every horse gets a written review from its evidence - form in this code, record on today's going,
+at this track and trip, handicap mark against its winning and placed marks, the last-run comment and whether that form has been franked since.
+The review sorts it into Leading claims, Each-way claims, Needs to improve or Opposable, and the prediction comes from those verdicts.
+There is no fixed score: after each race every runner's evidence and result is logged, and the "What's working" table shows which
+evidence is actually beating the market. The prediction rules will be revised from that table over time (current rules: review-v1, 23 Nov 2026).
+Treat it as a forward test, not betting advice.</div>
+</main>
+</body>
+</html>

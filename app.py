@@ -410,6 +410,49 @@ def index():
                            other=[c for c in cards if c["country"] not in ("ENG", "IRE")])
 
 
+@app.route("/handicaps")
+def handicaps_page():
+    dates = sorted({re.search(r"handicap_(\d{4}-\d{2}-\d{2})\.json$", p).group(1)
+                    for p in _glob.glob(os.path.join(_PRED_DIR, "handicap_*.json"))}, reverse=True)
+    today = _uk_today()
+    want = request.args.get("date") or (today if today in dates else (dates[0] if dates else None))
+    code = request.args.get("code") or ""
+    races = []
+    if want and want in dates:
+        races = _json.load(open(os.path.join(_PRED_DIR, f"handicap_{want}.json"), encoding="utf-8"))
+    logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
+    log = [_json.loads(l) for l in open(logp, encoding="utf-8") if l.strip()] if os.path.exists(logp) else []
+    res = {r["race_id"]: r for r in log}
+    for r in races:
+        r["result"] = res.get(r["race_id"])
+        for h in r["runners"]:
+            h["price"] = _frac(h.get("morning_price"))
+    if code: races = [r for r in races if r.get("code") == code]
+    races.sort(key=lambda r: r.get("time") or "")
+    rec = []
+    for lab, g in (("All", None), ("Flat", "flat"), ("Hurdles", "hurdle"), ("Chases", "chase")):
+        rs = [r for r in log if g is None or r.get("code") == g]
+        if not rs: continue
+        p = [((r["top_sp"] - 1) if r["top_won"] else -1) for r in rs if isinstance(r.get("top_sp"), (int, float))]
+        rec.append(dict(label=lab, races=len(rs), win=round(100 * sum(r["top_won"] for r in rs) / len(rs), 1),
+                        rand=round(100 * sum(1 / r["ran"] for r in rs) / len(rs), 1),
+                        placed=round(100 * sum(r["top_placed"] for r in rs) / len(rs), 1),
+                        roi=round(100 * sum(p) / len(p), 1) if p else None,
+                        fav=round(100 * sum(r["fav_won"] for r in rs) / len(rs), 1)))
+    frozen = races[0].get("frozen_ts") if races else None
+    lp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_lessons.json")
+    lessons = _json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else None
+    conf = []
+    for c_ in ("strong", "open race", "no selection"):
+        rs = [r for r in log if r.get("confidence") == c_]
+        if rs:
+            p = [((r["top_sp"] - 1) if r["top_won"] else -1) for r in rs if isinstance(r.get("top_sp"), (int, float))]
+            conf.append(dict(label=c_, races=len(rs), win=round(100 * sum(r["top_won"] for r in rs) / len(rs), 1),
+                             placed=round(100 * sum(r["top_placed"] for r in rs) / len(rs), 1), roi=round(100 * sum(p) / len(p), 1) if p else None))
+    return render_template("handicap.html", card_date=want, dates=dates[:14], races=races, code=code, record=rec, frozen_ts=frozen,
+                           lessons=lessons, conf=conf, show_lessons=request.args.get("view") == "lessons")
+
+
 @app.route("/api/scorecards")
 def api_scorecards():
     want = request.args.get("date") or _uk_today()

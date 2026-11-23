@@ -46,3 +46,5 @@ predictions/*.bad_prices
 rp_debug_page.txt
 hurdle_data/rp_results/
 rp_debug_index.txt
+
+daytrading/
