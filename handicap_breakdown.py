@@ -259,7 +259,8 @@ def freeze(date):
     from crawl_hurdles_runner import make_playwright_fetcher
     import zoneinfo
     now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
-    amap_p = os.path.join(HERE, "hurdle_data", "course_abbrev_map.json")
+    amap_p = os.path.join(HERE, "course_abbrev_map.json")
+    if not os.path.exists(amap_p): amap_p = os.path.join(HERE, "hurdle_data", "course_abbrev_map.json")
     amap = json.load(open(amap_p, encoding="utf-8")) if os.path.exists(amap_p) else {}
     from playwright.sync_api import sync_playwright
     races, prof, res_cache = [], {}, {}
@@ -339,7 +340,15 @@ def freeze(date):
                         fr += len(since); fw += sum(1 for r in since if r["finish_pos"] == 1)
                         fp_ += sum(1 for r in since if r["finish_pos"] and r["finish_pos"] <= 3)
                     frank = dict(horses=len(others), runs=fr, wins=fw, places=fp_)
+                style_comments = [dict(date=same[0]["date"], comment=comment)] if same and comment else []
+                for r2 in same[1:3]:
+                    rp2 = r2.get("result_path")
+                    if not rp2: continue
+                    if rp2 not in res_cache: res_cache[rp2] = fetch(BASE + rp2)
+                    c2 = last_run_comment(res_cache[rp2], name)
+                    if c2: style_comments.append(dict(date=r2["date"], comment=c2))
                 a = analyse(dict(name=name, or_today=hdr.get("or_today"), age=hdr.get("age")), rows, today, frank, comment)
+                a["style_comments"] = style_comments
                 HR.annotate(a, name, code, amap)
                 runners.append(dict(horse=name, profile=pp, age=hdr.get("age"), trainer=hdr.get("trainer"),
                                     morning_price=prices.get(SCT.nkey(name)), **a))
@@ -391,9 +400,10 @@ def settle(date):
             pl_places = 2 if ran <= 7 else 3 if ran <= 15 else 4
             sps = [q for q in rows if isinstance(q["sp"], (int, float))]
             fav = min(sps, key=lambda q: q["sp"]) if sps else None
-            out.write(json.dumps(dict(race_id=r["race_id"], date=d, code=r["code"], ran=ran, top=top["horse"], top_score=top["score"],
+            out.write(json.dumps(dict(race_id=r["race_id"], date=d, code=r["code"], ran=ran, top=top["horse"], top_score=top.get("index"),
                                       top_sp=top["sp"], top_fp=top["fp"], top_won=top["fp"] == 1, top_placed=bool(top["fp"]) and top["fp"] <= pl_places,
-                                      fav_won=bool(fav) and fav["fp"] == 1, fav_sp=fav["sp"] if fav else None, runners=rows,
+                                      fav_won=bool(fav) and fav["fp"] == 1, fav_sp=fav["sp"] if fav else None, fav=fav["horse"] if fav else None,
+                                      winner=next((q["horse"] for q in rows if q["fp"] == 1), None), winner_sp=next((q["sp"] for q in rows if q["fp"] == 1), None), runners=rows,
                                       selection_verdict=(r.get("prediction") or {}).get("selection_verdict"),
                                       confidence=(r.get("prediction") or {}).get("confidence"),
                                       prediction_version=(r.get("prediction") or {}).get("version"),

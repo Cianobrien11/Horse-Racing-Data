@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hurdle Scorecards{% if card_date %} - {{ card_date }}{% endif %}</title>
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#243446;--txt:#e6edf3;--mut:#8aa0b4;--acc:#3fb950;--warn:#f0a020;--top:#1f6feb}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
+header{padding:16px 18px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px}
+.sub{color:var(--mut);margin-top:4px}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.dates a{color:var(--mut);margin-right:10px;text-decoration:none;white-space:nowrap}
+.dates a.on{color:var(--txt);font-weight:600}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.rec table{border-collapse:collapse;width:100%;margin-top:6px}
+.rec td{padding:4px 6px;border-bottom:1px solid var(--line)}
+h2{font-size:16px;margin:22px 0 8px}
+.race{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.rh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line)}
+.rh .t{font-weight:700;font-size:16px}
+.rh .m{color:var(--mut)}
+.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;background:#243446}
+.pill.rule{background:var(--acc);color:#04130a;font-weight:700}
+.pill.warn{background:var(--warn);color:#1a1000}
+.pill.res{background:#30363d}
+.wrap{overflow-x:auto}
+table.h{width:100%;border-collapse:collapse;min-width:640px}
+table.h th{font-weight:500;color:var(--mut);text-align:right;padding:6px 8px;font-size:12px}
+table.h td{padding:6px 8px;text-align:right;border-top:1px solid var(--line)}
+table.h th.l,table.h td.l{text-align:left}
+tr.top td{background:rgba(31,111,235,.13)}
+tr.top td.n{font-weight:700}
+.fl{color:var(--mut);font-size:12px}
+.bar{display:inline-block;height:6px;background:var(--top);border-radius:3px;vertical-align:middle;margin-right:6px}
+.tabs{margin-top:10px}.tabs a{display:inline-block;padding:6px 14px;margin-right:6px;border-radius:8px;background:#16212d;color:var(--mut);text-decoration:none;border:1px solid var(--line)}.tabs a.on{background:var(--top);color:#fff;border-color:var(--top)}
+.best{background:linear-gradient(90deg,#123d24,#16212d);border:1px solid var(--acc);border-radius:10px;padding:12px 14px;margin:12px 0}.best .bh{font-size:17px;font-weight:700}.best.none{background:var(--card);border-color:var(--line)}
+.pill.bias-fr{background:#5b3a00;color:#ffd38a}.pill.bias-hu{background:#1d3b5c;color:#9fd0ff}.pill.bias-fair{background:#2a3340}
+.note{color:var(--mut);font-size:12px;margin:20px 0;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hurdle Scorecards</h1>
+  <nav class="tabs"><a href="/" class="{{ 'on' if tab == 'today' else '' }}">Today</a><a href="/?tab=tomorrow" class="{{ 'on' if tab == 'tomorrow' else '' }}">Tomorrow</a><a href="/handicaps">Handicaps</a></nav>
+  <div class="sub">
+    {% if card_date %}{{ card_date }}
+      {% if is_preview %} &middot; <b>PREVIEW</b> built {{ (frozen_ts or '')|replace('T',' ') }} UK - not locked. The forward-test picks lock on race morning with fresh prices and may differ.
+      {% else %}{% if tab == 'today' and not is_today %} (latest available - today's cards are not built yet){% endif %}{% if frozen_ts %} &middot; picks locked {{ frozen_ts|replace('T',' ') }} UK{% endif %}{% endif %}
+    {% elif tab == 'tomorrow' %}Tomorrow's scorecards are built each night around midnight (UK).
+    {% else %}No scorecards yet{% endif %}
+  </div>
+</header>
+<main>
+{% if dates and tab == 'today' %}<div class="dates">{% for d in dates %}<a href="/?date={{ d }}" class="{{ 'on' if d == card_date else '' }}">{{ d }}</a>{% endfor %}</div>{% endif %}
+
+
+{% if card_date %}
+{% if best %}
+<div class="best">
+  <div class="fl">BEST BET OF THE DAY{% if is_preview %} (preview - may change when picks lock){% endif %}</div>
+  <div class="bh">{{ best.horse }} &middot; {{ best.time }} {{ best.course }} &middot; {{ best.price }}</div>
+  <div class="fl">{{ best.tier_label }}. Score {{ best.score }} ({{ best.gap }} clear of {{ best.second }}), win {{ best.win_pct }}% (fair {{ '%.1f'|format(best.fair_odds) }}), {{ best.runners }} runners.
+  {% if best.also_qualified %}{{ best.also_qualified }} other race{{ 's' if best.also_qualified != 1 else '' }} also qualified.{% endif %}
+  {% if best.result %}<b>Result: finished {{ best.result.get('finish') }}{% if best.result.get('won') %} - WON{% endif %}.</b>{% endif %}</div>
+  {% if best_record %}<div class="fl">Best-bet record: {{ best_record.bets }} bets, won {{ best_record.win }}%, ROI {{ best_record.roi }}% (EUR{{ best_record.pl }} at EUR10 SP)</div>{% endif %}
+</div>
+{% else %}
+<div class="best none"><div class="fl">BEST BET OF THE DAY</div><div class="bh">No best bet {{ 'tomorrow' if tab == 'tomorrow' else 'today' }}</div>
+<div class="fl">No top-scored horse is also the favourite at 6/4 or shorter (outside UK handicaps, 7+ runners, under 3 miles){% if is_preview %} on the preview prices{% endif %}.
+{% if best_record %} Best-bet record: {{ best_record.bets }} bets, won {{ best_record.win }}%, ROI {{ best_record.roi }}%.{% endif %}</div></div>
+{% endif %}
+{% endif %}
+
+{% if record %}
+<div class="rec"><b>Forward test so far</b> <span class="fl">{{ record.races }} races over {{ record.days }} days, EUR10 level stakes at SP</span>
+<table>
+<tr><td>Top-scored horse</td><td>top half {{ record.top_half }}% (random {{ record.random_half }}%)</td><td>won {{ record.win }}%</td><td>ROI {{ record.roi if record.roi is not none else '-' }}% (EUR{{ record.pl }})</td></tr>
+<tr><td>Favourite</td><td></td><td>won {{ record.fav_win }}%</td><td>ROI {{ record.fav_roi if record.fav_roi is not none else '-' }}%</td></tr>
+{% for ru in record.rules %}<tr><td colspan="2" class="fl">{{ ru.label }}</td><td>{{ ru.bets }} bets{% if ru.bets %}, won {{ ru.win }}%{% endif %}</td><td>{% if ru.bets %}ROI {{ ru.roi }}%{% endif %}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+{% set typel = {'handicap': 'Handicap', 'other': 'Novice / maiden', 'graded': 'Graded'} %}
+{% for label, group in [('UK', uk), ('Ireland', ire), ('Other', other)] %}{% if group %}
+<h2>{{ label }} - {{ group|length }} race{{ 's' if group|length != 1 else '' }}</h2>
+{% for r in group %}
+<div class="race">
+  <div class="rh">
+    <span class="t">{{ r.time }} {{ r.course }}</span>
+    <span class="pill">{{ typel.get(r.type, r.type) }}{% if r.grade %} {{ r.grade }}{% endif %}</span>
+    <span class="m">{{ r.distance or '' }} &middot; {{ r.going or 'going n/a' }} &middot; {{ r.n }} runners{% if r.book %} &middot; book {{ r.book }}%{% endif %}</span>
+    {% if r.bias %}<span class="pill bias-{{ r.bias.cls }}" title="{{ r.bias.scope }}: {{ r.bias.led }}% of winners raced prominently early, {{ r.bias.held }}% held up ({{ r.bias.races }} races)">{{ r.bias.label }} &middot; {{ r.bias.led }}% prominent / {{ r.bias.held }}% held up &middot; {{ r.bias.races }} races{% if r.bias.races < 30 %} (small){% endif %}</span>{% endif %}
+    {% if r.rule_bet %}<span class="pill rule">RULE BET</span>{% endif %}
+    {% if r.result %}
+      {% if r.result.get('void') %}<span class="pill res">Void - top pick non-runner</span>
+      {% else %}<span class="pill res">Top pick finished {{ r.result.get('finish') }}{% if r.result.get('won') %} - WON{% endif %}{% if r.result.get('sp') %} (SP {{ '%.2f'|format(r.result.get('sp')) }}){% endif %}</span>{% endif %}
+    {% endif %}
+  </div>
+  <div class="wrap"><table class="h">
+    <tr><th>#</th><th class="l">Horse</th><th>Score</th>{% if label == 'UK' %}<th>Adj</th>{% endif %}<th>Win %</th><th>Fair</th><th>Price</th><th title="Market chance with the bookmaker margin removed, so it adds up to 100% like Win %">Mkt % (fair)</th><th class="l">RTV pace</th><th class="l">Notes</th></tr>
+    {% for h in r.horses %}
+    <tr class="{{ 'top' if h.top else '' }}">
+      <td>{{ h.rank }}</td>
+      <td class="l n">{{ h.horse }}{% if h.fav %} <span class="fl">fav</span>{% endif %}</td>
+      <td>{{ h.score }}</td>
+      {% if label == 'UK' %}<td>{{ h.adj if h.adj is not none else '' }}</td>{% endif %}
+      <td class="l" style="text-align:right">{% if h.win_pct %}<span class="bar" style="width:{{ [h.win_pct * 2, 80]|min|int }}px"></span>{{ h.win_pct }}{% endif %}</td>
+      <td>{% if h.fair %}{{ '%.1f'|format(h.fair) }}{% endif %}</td>
+      <td>{{ h.price }}</td>
+      <td>{{ h.mkt if h.mkt is not none else '' }}</td>
+      <td class="l fl">{{ h.rtv_pace or '' }}</td>
+      <td class="l">{% if h.rule %}<span class="pill rule">rule bet</span> {% elif h.agree %}<span class="pill">agree</span> {% endif %}{% if h.warn %}<span class="pill warn">fav not top-scored</span> {% endif %}{% for fl_ in h.flags %}{% if fl_.startswith('WARNING: dropped') %}<span class="pill warn">{{ fl_[9:] }}</span> {% else %}<span class="fl">{{ fl_ }}</span>{% if not loop.last %}<span class="fl">, </span>{% endif %}{% endif %}{% endfor %}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+</div>
+{% endfor %}
+{% endif %}{% endfor %}
+
+{% if not uk and not ire and not other %}<p>{% if tab == 'tomorrow' %}No preview yet for tomorrow - it is built each night around midnight.{% else %}No hurdle races scored for this date.{% endif %}</p>{% endif %}
+
+<div class="note">
+  <b>How to read this.</b> Each horse is scored 0-100 against the rest of its race from recent form, jumping gain, completion,
+  Top Speed, record on today's going and experience (+10 for a lone front-runner, -10 for a big switch to softer ground).
+  <b>Win %</b> and <b>Fair</b> odds come from the score; <b>Price</b> is the morning price when the picks were locked. <b>Mkt % (fair)</b> is that price with the bookmaker margin removed, so both columns add up to 100% and can be compared directly. <b>Book</b> is what the raw prices add up to (the margin).
+  UK <b>Adj</b> takes 20 points off horses priced 10/1 or bigger.
+  <b>Dropped 5+ lbs</b> (handicaps) = backtest warning: these horses lost 12-17 points more than horses at the same price in both halves. <b>Best bet</b> = the day's single rule bet with the biggest score gap (backtest: 183 days, ROI +4.1% at SP - not proven). <b>Rule bet</b> = top-scored horse is also the favourite at 6/4 or shorter, not a UK handicap, 7+ runners, under 3 miles.
+  <b>Fav not top-scored</b> = short favourites the score rejects lost 11-19% in the backtest.<br>
+  Backtest (2,858 races): the top-scored horse finished in the top half 69% of the time (47% at random) but lost 13% at SP.
+  This is a ranking tool under forward test, not betting advice.
+</div>
+</main>
+</body>
+</html>

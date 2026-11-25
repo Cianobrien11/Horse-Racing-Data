@@ -39,6 +39,25 @@ tr.top td.n{font-weight:700}
 .best{background:linear-gradient(90deg,#123d24,#16212d);border:1px solid var(--acc);border-radius:10px;padding:12px 14px;margin:12px 0}.best .bh{font-size:17px;font-weight:700}.best.none{background:var(--card);border-color:var(--line)}
 .pill.bias-fr{background:#5b3a00;color:#ffd38a}.pill.bias-hu{background:#1d3b5c;color:#9fd0ff}.pill.bias-fair{background:#2a3340}
 .note{color:var(--mut);font-size:12px;margin:20px 0;line-height:1.5}
+
+html{scroll-behavior:smooth}
+.bar2{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.96);border-bottom:1px solid #243446;padding:8px 14px}
+.bar2 .row{max-width:1150px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar2 select,.bar2 input{background:#16212d;color:#e6edf3;border:1px solid #243446;border-radius:8px;padding:6px 8px;font-size:13px}
+.chip{display:inline-block;padding:5px 11px;border-radius:14px;border:1px solid #243446;background:#16212d;color:#8aa0b4;cursor:pointer;font-size:12px;text-decoration:none}
+.chip.on{background:#1f6feb;border-color:#1f6feb;color:#fff}.btn{padding:5px 10px;border-radius:8px;border:1px solid #243446;background:#16212d;color:#e6edf3;cursor:pointer;font-size:12px}
+.sp{flex:1}.hid{display:none!important}
+.meet{margin:14px 0}.meet>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1b2836;border:1px solid #243446;border-radius:10px}
+.meet>summary::-webkit-details-marker,.race>summary::-webkit-details-marker{display:none}
+.meet>summary .cn2{font-size:17px;font-weight:700}.caret{transition:transform .15s;color:#8aa0b4}details[open]>summary .caret{transform:rotate(90deg)}
+.mbody{border:1px solid #243446;border-top:0;border-radius:0 0 10px 10px;padding:6px 8px 8px;background:#121c27}
+.times{display:flex;gap:6px;flex-wrap:wrap;padding:4px 6px 8px}.times a{font-size:12px;color:#8aa0b4;text-decoration:none;border:1px solid #243446;border-radius:6px;padding:2px 7px}
+details.race{margin:8px 0;scroll-margin-top:64px}
+.race>summary{list-style:none;cursor:pointer;padding:10px 14px;display:grid;grid-template-columns:18px 62px 1fr auto;gap:10px;align-items:center}
+.race[open]>summary{border-bottom:1px solid #243446}.race .tm{font-weight:700;font-size:16px}.pk{font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}.kpi{background:#16212d;border:1px solid #243446;border-radius:10px;padding:8px 12px}.kpi b{display:block;font-size:20px}.kpi span{color:#8aa0b4;font-size:12px}
+.totop{position:fixed;right:16px;bottom:16px;z-index:30}
+@media(max-width:820px){.race>summary{grid-template-columns:14px 52px 1fr}.race>summary .pk{grid-column:2/-1}}
 </style>
 </head>
 <body>
@@ -53,10 +72,19 @@ tr.top td.n{font-weight:700}
     {% else %}No scorecards yet{% endif %}
   </div>
 </header>
+{% set cards = uk + ire + other %}
+{% set courses = cards|map(attribute='course')|unique|list %}
+<div class="bar2"><div class="row">
+  {% if dates and tab == 'today' %}<select title="Date" onchange="location='/?date='+this.value">{% for d in dates %}<option value="{{ d }}" {{ 'selected' if d == card_date else '' }}>{{ d }}</option>{% endfor %}</select>{% endif %}
+  <select id="fCourse"><option value="">All courses ({{ courses|length }})</option>{% for c in courses|sort %}<option>{{ c }}</option>{% endfor %}</select>
+  <select id="fRace"><option value="">Jump to race...</option>{% for r in cards|sort(attribute='time') %}<option value="{{ r.race_id|replace('|','-') }}" data-c="{{ r.course }}">{{ r.time }} {{ r.course }}</option>{% endfor %}</select>
+  <span class="chip on" data-k="cty" data-v="">All</span><span class="chip" data-k="cty" data-v="ENG">UK</span><span class="chip" data-k="cty" data-v="IRE">Ireland</span>
+  <select id="fType"><option value="">All race types</option><option value="handicap">Handicap</option><option value="other">Novice / maiden</option><option value="graded">Graded</option></select>
+  <label class="fl"><input type="checkbox" id="fRule"> rule bets only</label>
+  <input type="search" id="fHorse" placeholder="Find a horse...">
+  <span class="sp"></span><button class="btn" id="bOpen">Expand all</button><button class="btn" id="bClose">Collapse all</button>
+</div></div>
 <main>
-{% if dates and tab == 'today' %}<div class="dates">{% for d in dates %}<a href="/?date={{ d }}" class="{{ 'on' if d == card_date else '' }}">{{ d }}</a>{% endfor %}</div>{% endif %}
-
-
 {% if card_date %}
 {% if best %}
 <div class="best">
@@ -83,30 +111,35 @@ tr.top td.n{font-weight:700}
 </table></div>
 {% endif %}
 
+
+{% if cards %}<div class="kpis">
+  <div class="kpi"><b>{{ cards|length }}</b><span>hurdle races &middot; {{ courses|length }} meetings</span></div>
+  <div class="kpi"><b>{{ cards|sum(attribute='n') }}</b><span>runners scored</span></div>
+  <div class="kpi"><b>{{ cards|selectattr('rule_bet')|list|length }}</b><span>rule bets</span></div>
+  {% set st = cards|selectattr('result')|list %}<div class="kpi"><b>{{ st|length }}{% if st %} / {{ st|selectattr('result.won')|list|length }} won{% endif %}</b><span>races settled{% if st %} / top pick won{% endif %}</span></div>
+</div>{% endif %}
 {% set typel = {'handicap': 'Handicap', 'other': 'Novice / maiden', 'graded': 'Graded'} %}
-{% for label, group in [('UK', uk), ('Ireland', ire), ('Other', other)] %}{% if group %}
-<h2>{{ label }} - {{ group|length }} race{{ 's' if group|length != 1 else '' }}</h2>
-{% for r in group %}
-<div class="race">
-  <div class="rh">
-    <span class="t">{{ r.time }} {{ r.course }}</span>
-    <span class="pill">{{ typel.get(r.type, r.type) }}{% if r.grade %} {{ r.grade }}{% endif %}</span>
-    <span class="m">{{ r.distance or '' }} &middot; {{ r.going or 'going n/a' }} &middot; {{ r.n }} runners{% if r.book %} &middot; book {{ r.book }}%{% endif %}</span>
-    {% if r.bias %}<span class="pill bias-{{ r.bias.cls }}" title="{{ r.bias.scope }}: {{ r.bias.led }}% of winners raced prominently early, {{ r.bias.held }}% held up ({{ r.bias.races }} races)">{{ r.bias.label }} &middot; {{ r.bias.led }}% prominent / {{ r.bias.held }}% held up &middot; {{ r.bias.races }} races{% if r.bias.races < 30 %} (small){% endif %}</span>{% endif %}
-    {% if r.rule_bet %}<span class="pill rule">RULE BET</span>{% endif %}
-    {% if r.result %}
-      {% if r.result.get('void') %}<span class="pill res">Void - top pick non-runner</span>
-      {% else %}<span class="pill res">Top pick finished {{ r.result.get('finish') }}{% if r.result.get('won') %} - WON{% endif %}{% if r.result.get('sp') %} (SP {{ '%.2f'|format(r.result.get('sp')) }}){% endif %}</span>{% endif %}
-    {% endif %}
-  </div>
+{% for course, rs in cards|groupby('course') %}
+<details class="meet" open data-course="{{ course }}">
+  <summary><span class="caret">&#9656;</span><span class="cn2">{{ course }}</span><span class="fl">{{ 'UK' if (rs|first).country == 'ENG' else 'Ireland' if (rs|first).country == 'IRE' else (rs|first).country }} &middot; {{ rs|length }} race{{ 's' if rs|length != 1 }} &middot; {{ (rs|first).going or 'going n/a' }}</span>
+  {% if (rs|first).bias %}{% set b = (rs|first).bias %}<span class="pill bias-{{ b.cls }}" title="{{ b.scope }}">{{ b.label }} &middot; {{ b.led }}% prominent / {{ b.held }}% held up &middot; {{ b.races }} races</span>{% endif %}</summary>
+  <div class="mbody"><div class="times">{% for r in rs|sort(attribute='time') %}<a href="#" data-goto="{{ r.race_id|replace('|','-') }}">{{ r.time }}{% if r.result and r.result.get('won') %} &#10003;{% endif %}</a>{% endfor %}</div>
+  {% for r in rs|sort(attribute='time') %}{% set t0 = r.horses|first %}
+  <details class="race" id="{{ r.race_id|replace('|','-') }}" data-cty="{{ r.country }}" data-type="{{ r.type }}" data-rule="{{ 1 if r.rule_bet else 0 }}" data-horses="{{ r.horses|map(attribute='horse')|join('|')|lower }}">
+    <summary><span class="caret">&#9656;</span><span class="tm">{{ r.time }}</span>
+      <div><span class="pill">{{ typel.get(r.type, r.type) }}{% if r.grade %} {{ r.grade }}{% endif %}</span><span class="fl">{{ r.distance or '' }} &middot; {{ r.going or 'going n/a' }} &middot; {{ r.n }} runners{% if r.book %} &middot; book {{ r.book }}%{% endif %}</span></div>
+      <div class="pk">{% if t0 %}<b>{{ t0.horse }}</b> <span class="fl">{{ t0.score }}{% if t0.price %} &middot; {{ t0.price }}{% endif %}</span>{% endif %}
+        {% if r.rule_bet %}<span class="pill rule">RULE BET</span>{% endif %}
+        {% if r.result %}{% if r.result.get('void') %}<span class="pill res">void</span>{% else %}<span class="pill res">{{ 'WON' if r.result.get('won') else 'finished ' ~ r.result.get('finish') }}{% if r.result.get('sp') %} (SP {{ '%.2f'|format(r.result.get('sp')) }}){% endif %}</span>{% endif %}{% endif %}</div>
+    </summary>
   <div class="wrap"><table class="h">
-    <tr><th>#</th><th class="l">Horse</th><th>Score</th>{% if label == 'UK' %}<th>Adj</th>{% endif %}<th>Win %</th><th>Fair</th><th>Price</th><th title="Market chance with the bookmaker margin removed, so it adds up to 100% like Win %">Mkt % (fair)</th><th class="l">RTV pace</th><th class="l">Notes</th></tr>
+    <tr><th>#</th><th class="l">Horse</th><th>Score</th>{% if r.country == 'ENG' %}<th>Adj</th>{% endif %}<th>Win %</th><th>Fair</th><th>Price</th><th title="Market chance with the bookmaker margin removed, so it adds up to 100% like Win %">Mkt % (fair)</th><th class="l">RTV pace</th><th class="l">Notes</th></tr>
     {% for h in r.horses %}
     <tr class="{{ 'top' if h.top else '' }}">
       <td>{{ h.rank }}</td>
       <td class="l n">{{ h.horse }}{% if h.fav %} <span class="fl">fav</span>{% endif %}</td>
       <td>{{ h.score }}</td>
-      {% if label == 'UK' %}<td>{{ h.adj if h.adj is not none else '' }}</td>{% endif %}
+      {% if r.country == 'ENG' %}<td>{{ h.adj if h.adj is not none else '' }}</td>{% endif %}
       <td class="l" style="text-align:right">{% if h.win_pct %}<span class="bar" style="width:{{ [h.win_pct * 2, 80]|min|int }}px"></span>{{ h.win_pct }}{% endif %}</td>
       <td>{% if h.fair %}{{ '%.1f'|format(h.fair) }}{% endif %}</td>
       <td>{{ h.price }}</td>
@@ -116,12 +149,12 @@ tr.top td.n{font-weight:700}
     </tr>
     {% endfor %}
   </table></div>
-</div>
+  </details>
+  {% endfor %}</div>
+</details>
 {% endfor %}
-{% endif %}{% endfor %}
-
-{% if not uk and not ire and not other %}<p>{% if tab == 'tomorrow' %}No preview yet for tomorrow - it is built each night around midnight.{% else %}No hurdle races scored for this date.{% endif %}</p>{% endif %}
-
+<p class="fl hid" id="none">No races match these filters.</p>
+{% if not cards %}<p>{% if tab == 'tomorrow' %}No preview yet for tomorrow - it is built each night around midnight.{% else %}No hurdle races scored for this date.{% endif %}</p>{% endif %}
 <div class="note">
   <b>How to read this.</b> Each horse is scored 0-100 against the rest of its race from recent form, jumping gain, completion,
   Top Speed, record on today's going and experience (+10 for a lone front-runner, -10 for a big switch to softer ground).
@@ -133,5 +166,24 @@ tr.top td.n{font-weight:700}
   This is a ranking tool under forward test, not betting advice.
 </div>
 </main>
+<button class="btn totop" onclick="scrollTo(0,0)">&#8593; Top</button>
+<script>
+(function(){var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))},cty='';
+function apply(){var c=$('#fCourse').value,ty=$('#fType').value,ru=$('#fRule').checked,q=($('#fHorse').value||'').trim().toLowerCase(),shown=0;
+ $$('.meet').forEach(function(m){var any=0;if(c&&m.dataset.course!==c){m.classList.add('hid');return}
+  m.querySelectorAll('.race').forEach(function(r){var ok=(!cty||r.dataset.cty===cty)&&(!ty||r.dataset.type===ty)&&(!ru||r.dataset.rule==='1')&&(!q||r.dataset.horses.indexOf(q)>=0);r.classList.toggle('hid',!ok);if(ok){any++;if(q)r.open=true}});
+  m.classList.toggle('hid',!any);shown+=any});
+ $$('#fRace option').forEach(function(o){if(o.value)o.hidden=!!(c&&o.dataset.c!==c)});$('#none').classList.toggle('hid',shown>0||!$('.meet'))}
+function go(id){var r=document.getElementById(id);if(!r)return;var m=r.closest('.meet');m.classList.remove('hid');m.open=true;r.classList.remove('hid');r.open=true;r.scrollIntoView({block:'start'});history.replaceState(null,'','#'+id)}
+$$('.chip[data-k]').forEach(function(ch){ch.onclick=function(){cty=ch.dataset.v;$$('.chip[data-k]').forEach(function(x){x.classList.toggle('on',x===ch)});apply()}});
+$('#fCourse').onchange=apply;$('#fType').onchange=apply;$('#fRule').onchange=apply;$('#fHorse').oninput=apply;
+$('#fRace').onchange=function(){if(this.value)go(this.value);this.value=''};
+$$('.times a').forEach(function(a){a.onclick=function(e){e.preventDefault();go(a.dataset.goto)}});
+$('#bOpen').onclick=function(){$$('.meet:not(.hid),.race:not(.hid)').forEach(function(d){d.open=true})};$('#bClose').onclick=function(){$$('.race').forEach(function(d){d.open=false})};
+apply();
+if(location.hash)go(location.hash.slice(1));else{var now=new Date(),hm=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+ var rs=$$('.race'),nx=rs.filter(function(r){return r.querySelector('.tm').textContent>=hm}).sort(function(a,b){return a.querySelector('.tm').textContent<b.querySelector('.tm').textContent?-1:1})[0];
+ if(nx&&'{{ tab }}'==='today'&&'{{ card_date }}'===now.toISOString().slice(0,10))nx.open=true;else if(rs[0])rs[0].open=true}})();
+</script>
 </body>
 </html>

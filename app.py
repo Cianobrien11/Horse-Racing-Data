@@ -211,6 +211,7 @@ def _add_amr(df):
 # Old model pages are HIDDEN, not deleted: they now live under /legacy and /legacy/results.
 import json as _json, glob as _glob, datetime as _dt
 from best_bet import pick_best_bet
+import handicap_review as _HR
 _CB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_bias.json")
 _CB = _json.load(open(_CB_PATH, encoding="utf-8"))["courses"] if os.path.exists(_CB_PATH) else {}
 
@@ -410,6 +411,10 @@ def index():
                            other=[c for c in cards if c["country"] not in ("ENG", "IRE")])
 
 
+_AMAP_P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_abbrev_map.json")
+_AMAP = _json.load(open(_AMAP_P, encoding="utf-8")) if os.path.exists(_AMAP_P) else {}
+
+
 @app.route("/handicaps")
 def handicaps_page():
     dates = sorted({re.search(r"handicap_(\d{4}-\d{2}-\d{2})\.json$", p).group(1)
@@ -427,6 +432,16 @@ def handicaps_page():
         r["result"] = res.get(r["race_id"])
         for h in r["runners"]:
             h["price"] = _frac(h.get("morning_price"))
+            try:
+                h["style_info"] = _HR.running_style(h)
+                h["review_paras"] = _HR.write_review(h, r, _AMAP)
+                h["stats"] = _HR.explain_stats(h, r, _AMAP)
+            except Exception as e:
+                h["review_paras"] = [h.get("review", "")]; h["stats"] = []
+        try:
+            r["overview"] = _HR.race_overview(r, _AMAP)
+        except Exception:
+            r["overview"] = None
     if code: races = [r for r in races if r.get("code") == code]
     races.sort(key=lambda r: r.get("time") or "")
     rec = []
