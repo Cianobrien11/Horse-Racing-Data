@@ -387,6 +387,8 @@ def enrich_race(race, amap=None):
                         evidence=f"{ev['label']} ({ev['overall']}%)", warnings=len(wn),
                         draw=cx["draw"], jockey=(cx["jockey"] or "") + (f" ({cx['claim']})" if cx["claim"] else ""), trainer=cx["trainer"],
                         weight=cx.get("weight_txt"), rpr=hc.get("rpr"), ts=hc.get("ts"))
+    try: today_patterns(race)
+    except Exception: pass
     return race
 
 
@@ -646,3 +648,212 @@ def winner_tracker(log):
                 pace_n=len(pf), pace_right=sum(1 for v in pf if v["pace_forecast"] == v["pace_actual"]),
                 found=found, sel_won=sum(1 for v in races if v.get("sel_fp") == 1),
                 styles={s: sum(1 for v in races if v.get("winner_style") == s) for s in ("led", "prominent", "mid-division", "held up")})
+
+
+
+# ------------------------------------------------------------------ combination PATTERNS (tracked like factors)
+def _lr(h): return h.get("last_run") or {}
+def _m(h): return h.get("mark") or {}
+def _pos(h):
+    p = str(_lr(h).get("pos") or "")
+    return int(p) if p.isdigit() else None
+def _bl(h): return beaten_lengths(_lr(h).get("beaten"))
+def ran_well_last(h):
+    """Ran well last time = won, placed 2nd/3rd, or beaten 3 lengths or less."""
+    p = _pos(h)
+    return p is not None and (p <= 3 or ((_bl(h) or 99) <= 3))
+def won_last(h): return _pos(h) == 1
+def close_2nd3rd(h): p = _pos(h); return p in (2, 3) and (_bl(h) or 99) <= 2
+def below_win(h, n):
+    m = _m(h); return m.get("today") and m.get("last_win") is not None and m["last_win"] - m["today"] >= n
+def at_or_below_win(h): m = _m(h); return m.get("today") and m.get("last_win") is not None and m["today"] <= m["last_win"]
+def below_best_placed(h, n):
+    m = _m(h); return m.get("today") and m.get("best_placed_12m") and m["best_placed_12m"] - m["today"] >= n
+def ch(h): return _m(h).get("change")
+def days(h): return _lr(h).get("days")
+def tg(h, t): return t in (h.get("tags") or [])
+def proven_n(h): return sum(tg(h, t) for t in ("proven_going", "proven_track", "proven_trip"))
+def mrank(h): return h.get("_mrank") or 99
+
+PATTERNS = [
+    ("p_ranwell", "Ran well last time (top 3 or beaten 3 l or less)", ran_well_last),
+    ("p_wonlast", "Won last time out", won_last),
+    ("p_close_placed", "Placed 2nd/3rd last time, beaten 2 l or less", close_2nd3rd),
+    ("p_wonlast_up", "Won last time and raised in the weights", lambda h: won_last(h) and (ch(h) or 0) > 0),
+    ("p_wonlast_up5", "Won last time and raised 5+ lb", lambda h: won_last(h) and (ch(h) or 0) >= 5),
+    ("p_ranwell_drop", "Ran well last time AND dropped in the weights", lambda h: ran_well_last(h) and (ch(h) or 0) < 0),
+    ("p_ranwell_same", "Ran well last time AND same mark", lambda h: ran_well_last(h) and ch(h) == 0),
+    ("p_below5_ranwell", "5+ lb below last winning mark AND ran well last time", lambda h: below_win(h, 5) and ran_well_last(h)),
+    ("p_below5_poor", "5+ lb below last winning mark but ran poorly last time", lambda h: below_win(h, 5) and _pos(h) is not None and not ran_well_last(h)),
+    ("p_atwin_ranwell", "On/below last winning mark AND ran well last time", lambda h: at_or_below_win(h) and ran_well_last(h)),
+    ("p_belowplaced_ranwell", "3+ lb below best placed mark (12m) AND ran well last time", lambda h: below_best_placed(h, 3) and ran_well_last(h)),
+    ("p_ranwell_fresh", "Ran well last time AND back within 30 days", lambda h: ran_well_last(h) and days(h) is not None and days(h) <= 30),
+    ("p_ranwell_quick", "Ran well last time AND quick return (under 8 days)", lambda h: ran_well_last(h) and days(h) is not None and days(h) < 8),
+    ("p_ranwell_classdrop", "Ran well last time AND dropping in class", lambda h: ran_well_last(h) and tg(h, "class_drop")),
+    ("p_ranwell_classrise", "Ran well last time AND up in class", lambda h: ran_well_last(h) and tg(h, "class_rise")),
+    ("p_ranwell_franked", "Ran well last time AND that form franked since", lambda h: ran_well_last(h) and tg(h, "form_franked")),
+    ("p_excuse_drop", "Excuse last time AND dropped in the weights", lambda h: tg(h, "comment_excuse") and (ch(h) or 0) < 0),
+    ("p_excuse_below_win", "Excuse last time AND on/below last winning mark", lambda h: tg(h, "comment_excuse") and at_or_below_win(h)),
+    ("p_drop5_ranwell", "Dropped 5+ lb but still ran well last time", lambda h: (ch(h) or 0) <= -5 and ran_well_last(h)),
+    ("p_drop5_poor", "Dropped 5+ lb after a poor run", lambda h: (ch(h) or 0) <= -5 and _pos(h) is not None and not ran_well_last(h)),
+    ("p_track_trip", "Proven at the track AND the trip", lambda h: tg(h, "proven_track") and tg(h, "proven_trip")),
+    ("p_all3", "Proven on going, track AND trip", lambda h: proven_n(h) == 3),
+    ("p_cd_ranwell", "Course-and-distance proven AND ran well last time", lambda h: tg(h, "proven_track") and tg(h, "proven_trip") and ran_well_last(h)),
+    ("p_going_ranwell", "Proven on the going AND ran well last time", lambda h: tg(h, "proven_going") and ran_well_last(h)),
+    ("p_absence_atwin", "Off 120+ days AND on/below last winning mark", lambda h: (days(h) or 0) > 120 and at_or_below_win(h)),
+    ("p_consistent_below_win", "Consistent (placed 3 of 6) AND on/below last winning mark", lambda h: tg(h, "consistent") and at_or_below_win(h)),
+    ("p_never_won_ranwell", "Never won a handicap but ran well last time", lambda h: tg(h, "never_won_hcap") and ran_well_last(h)),
+    ("p_claim_ranwell", "Jockey claiming AND ran well last time", lambda h: (_a(h, "cx", "claim") or 0) > 0 and ran_well_last(h)),
+    ("p_fav_ranwell", "Favourite AND ran well last time", lambda h: h.get("_fav") and ran_well_last(h)),
+    ("p_top3mkt_below_win", "Top 3 in the market AND on/below last winning mark", lambda h: mrank(h) <= 3 and at_or_below_win(h)),
+    ("p_big_ranwell", "10/1+ AND ran well last time", lambda h: (h.get("morning_price") or 0) >= 11 and ran_well_last(h)),
+    ("p_big_below5", "10/1+ AND 5+ lb below last winning mark", lambda h: (h.get("morning_price") or 0) >= 11 and below_win(h, 5)),
+    ("p_held_strongpace", "Usually held up AND strong pace forecast", lambda h: (h.get("style_info") or {}).get("style") == "held up" and h.get("_pace") == "strong"),
+    ("p_front_slowpace", "Usually leads/prominent AND slow pace forecast", lambda h: (h.get("style_info") or {}).get("style") in ("led", "prominent") and h.get("_pace") == "slow"),
+]
+PATTERN_KEYS = {k for k, _, _ in PATTERNS}
+FACTORS.extend(PATTERNS)
+
+_orig_review = post_race_review
+
+
+def post_race_review(race, result, comments):
+    pace = (race.get("shape") or {}).get("pace")
+    for h in race.get("runners") or []: h["_pace"] = pace
+    v = _orig_review(race, result, comments)
+    if v:
+        pats = [lab for k, lab, f in PATTERNS if k in v["factors"]]
+        v["patterns"] = pats
+        if pats: v["text"].insert(min(3, len(v["text"])), "Patterns it matched: " + "; ".join(pats) + ".")
+        else: v["text"].insert(min(3, len(v["text"])), "It matched none of the tracked patterns (e.g. ran well last time, below its last winning mark).")
+    return v
+
+
+_orig_tracker = winner_tracker
+
+
+def winner_tracker(log):
+    t = _orig_tracker(log)
+    if t:
+        lab2key = {lab: k for k, lab, _ in FACTORS}
+        t["patterns"] = [r for r in t["rows"] if lab2key.get(r["label"]) in PATTERN_KEYS]
+        t["rows"] = [r for r in t["rows"] if lab2key.get(r["label"]) not in PATTERN_KEYS]
+    return t
+
+
+def today_patterns(race):
+    """Pre-race: which tracked patterns each runner matches today (shown on the horse card)."""
+    _mark_market(race); pace = (race.get("shape") or {}).get("pace")
+    for h in race.get("runners") or []:
+        h["_pace"] = pace
+        h["patterns"] = [lab for k, lab, f in PATTERNS if _safe(f, h)]
+
+
+
+# ------------------------------------------------------------------ more patterns (v2, 25 Nov 2026)
+def _rows(h):
+    rc = h.get("_rc") or {}
+    rows = h.get("form_rows") or []
+    same = [r for r in rows if r.get("code") == rc.get("code")]
+    return rows, same
+def _bl_r(r): return beaten_lengths(r.get("beaten"))
+def _well_r(r): return bool(r.get("finish_pos")) and (r["finish_pos"] <= 3 or (_bl_r(r) or 99) <= 3)
+def _days_between(a, b):
+    import datetime as dt
+    try: return (dt.date.fromisoformat(a) - dt.date.fromisoformat(b)).days
+    except Exception: return None
+def _recn(h, key):
+    rc = _rec(h.get(key)); return rc if rc else (0, 0, 0)
+def _wt(h): return (h.get("card") or {}).get("weight_carried") or (h.get("card") or {}).get("weight_lbs")
+def _field_wts(h): return (h.get("_rc") or {}).get("wts") or []
+def _dist_up(h):
+    rc = h.get("_rc") or {}; _, same = _rows(h)
+    if not same or not rc.get("f"): return None
+    f0 = furlongs(same[0].get("dist")); return (rc["f"] - f0) if f0 else None
+def _in6_won(h): _, s = _rows(h); return any(r.get("finish_pos") == 1 for r in s[:6])
+def _yr_ago(h):
+    import datetime as dt
+    d = (h.get("_rc") or {}).get("date")
+    return (dt.date.fromisoformat(d) - dt.timedelta(days=365)).isoformat() if d else None
+
+PATTERNS2 = [
+    # consistency / improving form
+    ("q_close2", "Beaten 3 l or less in each of its last 2 runs", lambda h: len(_rows(h)[1]) >= 2 and all(_well_r(r) for r in _rows(h)[1][:2])),
+    ("q_placed2of3", "Placed in 2 of its last 3 runs", lambda h: sum(1 for r in _rows(h)[1][:3] if r.get("finish_pos") and r["finish_pos"] <= 3) >= 2),
+    ("q_improving3", "Finishing position improved on each of its last 3 runs", lambda h: (lambda p: len(p) == 3 and all(p[i] is not None for i in range(3)) and p[0] < p[1] < p[2])([r.get("finish_pos") for r in _rows(h)[1][:3]])),
+    ("q_nonfin_last", "Failed to finish last time", lambda h: bool(_rows(h)[1]) and not _rows(h)[1][0].get("finish_pos")),
+    # deeper mark
+    ("q_near_hiwin_well", "Within 3 lb of its highest winning mark AND ran well last time", lambda h: _m(h).get("highest_win") and abs(_m(h)["today"] - _m(h)["highest_win"]) <= 3 and ran_well_last(h)),
+    ("q_won_higher_12m", "Won off a higher mark in the last 12 months", lambda h: any(r.get("finish_pos") == 1 and r.get("or_") and _m(h).get("today") and r["or_"] > _m(h)["today"] and (_yr_ago(h) or "") <= r["date"] for r in _rows(h)[1])),
+    ("q_down5_6runs_well", "Mark down 5+ lb over its last 6 runs AND ran well last time", lambda h: (lambda rr: len(rr) >= 4 and _m(h).get("today") and rr[-1] - _m(h)["today"] >= 5)([r["or_"] for r in _rows(h)[1][:6] if r.get("or_")]) and ran_well_last(h)),
+    ("q_up5_6runs", "Mark up 5+ lb over its last 6 runs", lambda h: (lambda rr: len(rr) >= 4 and _m(h).get("today") and _m(h)["today"] - rr[-1] >= 5)([r["or_"] for r in _rows(h)[1][:6] if r.get("or_")])),
+    # course / going
+    ("q_cwin_atwin", "Course winner AND on/below last winning mark", lambda h: _recn(h, "course_record")[1] >= 1 and at_or_below_win(h)),
+    ("q_goingproven_classdrop", "Proven on the going AND dropping in class", lambda h: tg(h, "proven_going") and tg(h, "class_drop")),
+    ("q_cwin_fresh60", "Course winner returning after 60+ days", lambda h: _recn(h, "course_record")[1] >= 1 and (days(h) or 0) >= 60),
+    ("q_cwin_2plus", "Won 2+ times at this course", lambda h: _recn(h, "course_record")[1] >= 2),
+    ("q_going_win", "Has won on today's going", lambda h: _recn(h, "going_record")[1] >= 1),
+    ("q_going_untried", "Untried on today's going", lambda h: tg(h, "untried_going")),
+    # fitness / timing
+    ("q_second_back", "Second run back after a 90+ day break", lambda h: (lambda s: len(s) >= 2 and (_days_between(s[0]["date"], s[1]["date"]) or 0) >= 90)(_rows(h)[0])),
+    ("q_won_back14", "Back within 14 days after a win", lambda h: won_last(h) and (days(h) or 99) <= 14),
+    ("q_fresh_proven", "First run for 60+ days AND has won fresh before", lambda h: (days(h) or 0) >= 60 and any(
+        r.get("finish_pos") == 1 and (_days_between(r["date"], s2["date"]) or 0) >= 60 for r, s2 in zip(_rows(h)[0][:-1], _rows(h)[0][1:]))),
+    ("q_busy", "3+ runs in the last 60 days", lambda h: (lambda d: d is not None and sum(1 for r in _rows(h)[0] if (_days_between(d, r["date"]) or 999) <= 60) >= 3)((h.get("_rc") or {}).get("date"))),
+    # code / trip / first handicap
+    ("q_switch_well", "Switching code AND ran well in the other code last time", lambda h: tg(h, "code_switch") and bool(_rows(h)[0]) and _well_r(_rows(h)[0][0])),
+    ("q_first_hcap_well", "First handicap (no previous mark) AND ran well last time", lambda h: _m(h).get("today") and _m(h).get("last_run") is None and bool(_rows(h)[0]) and _well_r(_rows(h)[0][0])),
+    ("q_uptrip_strong", "Up in trip AND finished strongly last time", lambda h: (_dist_up(h) or 0) >= 1 and any(w in (_lr(h).get("comment") or "").lower() for w in ("stayed on", "kept on", "ran on", "finished well", "nearest finish"))),
+    ("q_downtrip_faded", "Down in trip AND faded last time", lambda h: (_dist_up(h) or 0) <= -1 and any(w in (_lr(h).get("comment") or "").lower() for w in ("weakened", "faded", "no extra", "tired"))),
+    # weight / claim / draw
+    ("q_claim_light", "Jockey claiming AND carrying under 8-7 (119 lb)", lambda h: (_a(h, "cx", "claim") or 0) > 0 and (_wt(h) or 999) < 119),
+    ("q_lowwt_well", "Lowest weight in the field AND ran well last time", lambda h: _wt(h) and _field_wts(h) and _wt(h) == min(_field_wts(h)) and ran_well_last(h)),
+    ("q_topwt_well", "Top weight AND ran well last time", lambda h: _wt(h) and _field_wts(h) and _wt(h) == max(_field_wts(h)) and ran_well_last(h)),
+    ("q_lowdraw_front", "Flat: drawn in the lowest third AND usually leads/prominent", lambda h: (h.get("_rc") or {}).get("code") == "flat" and (h.get("card") or {}).get("draw") and (h["card"]["draw"] <= (h["_rc"].get("n") or 99) / 3) and (h.get("style_info") or {}).get("style") in ("led", "prominent")),
+    ("q_highdraw_front", "Flat: drawn in the highest third AND usually leads/prominent", lambda h: (h.get("_rc") or {}).get("code") == "flat" and (h.get("card") or {}).get("draw") and (h["card"]["draw"] > 2 * (h["_rc"].get("n") or 0) / 3) and (h.get("style_info") or {}).get("style") in ("led", "prominent")),
+    # market
+    ("q_fav_poorlast", "Favourite AND ran poorly last time", lambda h: h.get("_fav") and _pos(h) is not None and not ran_well_last(h)),
+    ("q_mkt3to5_well", "3rd-5th in the market AND ran well last time", lambda h: 3 <= mrank(h) <= 5 and ran_well_last(h)),
+    ("q_20plus_won6", "20/1+ AND won in its last 6", lambda h: (h.get("morning_price") or 0) >= 21 and _in6_won(h)),
+]
+PATTERNS.extend(PATTERNS2); FACTORS.extend(PATTERNS2); PATTERN_KEYS.update(k for k, _, _ in PATTERNS2)
+
+
+def _set_rc(race):
+    wts = [((h.get("card") or {}).get("weight_carried") or (h.get("card") or {}).get("weight_lbs")) for h in race.get("runners") or []]
+    rc = dict(code=race.get("code"), f=furlongs(race.get("distance")), n=race.get("n") or len(race.get("runners") or []),
+              date=race.get("date") or (race.get("race_id") or "").split("|")[0], wts=[w for w in wts if w])
+    for h in race.get("runners") or []: h["_rc"] = rc
+
+
+_tp_prev = today_patterns
+def today_patterns(race):
+    _set_rc(race); _tp_prev(race)
+
+_prr_prev = post_race_review
+def post_race_review(race, result, comments):
+    _set_rc(race); v = _prr_prev(race, result, comments)
+    if v: v["date"] = race.get("date") or (race.get("race_id") or "").split("|")[0]
+    return v
+
+_wt_prev = winner_tracker
+def winner_tracker(log):
+    """Adds a stability check: lift in the earlier half of settled races vs the later half.
+    A pattern is only 'holding up' if it is above average in BOTH halves with 15+ runners in each."""
+    t = _wt_prev(log)
+    if not t: return t
+    revs = sorted([r["review"] for r in log if r.get("review")], key=lambda v: v.get("date") or "")
+    half = len(revs) // 2
+    lab2key = {lab: k for k, lab, _ in FACTORS}
+    def lift(vs, key):
+        n = sum(v.get("field_factors", {}).get(key, 0) for v in vs); w = sum(1 for v in vs if key in v.get("factors", []))
+        base = len(vs) / max(1, sum(v.get("n", 0) for v in vs))
+        return (round((w / n) / base, 2) if n and base else None), n
+    for rows in (t["rows"], t.get("patterns", [])):
+        for r in rows:
+            k = lab2key.get(r["label"])
+            (l1, n1), (l2, n2) = lift(revs[:half], k), lift(revs[half:], k)
+            r["lift1"], r["lift2"] = l1, l2
+            r["holds"] = bool(l1 and l2 and l1 > 1.1 and l2 > 1.1 and n1 >= 15 and n2 >= 15)
+    t["n_tests"] = len(t["rows"]) + len(t.get("patterns", []))
+    return t
