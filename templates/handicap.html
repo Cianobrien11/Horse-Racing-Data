@@ -243,7 +243,42 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 .cs{background:rgba(96,165,250,.32);color:#bfdbfe}.won{background:rgba(74,222,128,.32);color:#bbf7d0}
 .grid3 .box:nth-child(1){border-top:3px solid #60a5fa}.grid3 .box:nth-child(2){border-top:3px solid #4ade80}.grid3 .box:nth-child(3){border-top:3px solid #fbbf24}
 .best{background:linear-gradient(120deg,rgba(74,222,128,.14),rgba(96,165,250,.12));border-color:rgba(74,222,128,.45)}
+
+/* ---- phone layout v8 ---- */
+.bnav{display:none}
+@media(max-width:820px){
+ body{font-size:15px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ header{padding:calc(10px + env(safe-area-inset-top)) 14px 8px}header h1{font-size:19px}header .sub{font-size:12px;margin:2px 0 4px}
+ header .tabs{display:none}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#16213a;border-top:1px solid #3a4a60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{flex:1;text-align:center;color:#a3b1c4;text-decoration:none;font-size:11px;padding:4px 0;border-radius:10px}
+ .bnav a b{display:block;font-size:19px;line-height:1.1}.bnav a.on{color:#7dd3fc;background:rgba(96,165,250,.12)}
+ .bar .row,.bar2 .row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px}.bar .row::-webkit-scrollbar,.bar2 .row::-webkit-scrollbar{display:none}
+ .bar select,.bar2 select,.bar input,.bar2 input,.chip,.btn{flex:0 0 auto;min-height:38px;font-size:14px}
+ .bar .sp,.bar2 .sp,#bOpen,#bClose{display:none}
+ main{padding:8px 8px 20px}.kpis{grid-template-columns:repeat(2,1fr);gap:6px}.kpi b{font-size:17px}
+ .meet>summary{padding:12px;min-height:48px}.meet>summary .pill{display:none}
+ .times{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.times a{flex:0 0 auto;padding:7px 12px;font-size:14px}
+ .race>summary{grid-template-columns:14px 50px 1fr;padding:12px 10px;min-height:56px}
+ .race>summary .pk{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+ .thead{display:none}
+ .runner>summary{grid-template-columns:30px 1fr auto;padding:11px 10px;min-height:52px;row-gap:2px}
+ .runner>summary>span:nth-child(3){grid-column:3;grid-row:1}
+ .runner>summary>span:nth-child(5){display:block!important;grid-column:3;grid-row:2;text-align:right;font-weight:600}
+ .runner>summary>span:nth-child(4){display:block!important;grid-column:2;grid-row:2;font-size:12px}
+ .body{padding:6px 10px 12px;grid-template-columns:1fr}.grid3,.grid3[style]{grid-template-columns:1fr!important}
+ .box{padding:10px}.big{font-size:17px}table.st td.v{white-space:normal}
+ .shape{gap:6px}.shape span{font-size:12px;padding:4px 8px}
+ .opps{grid-template-columns:1fr}.ck{width:20px;height:20px}
+ .wrap{overflow-x:auto}table.h{font-size:13px}table.h th:nth-child(n+8),table.h td:nth-child(n+8){display:none}
+ .totop{bottom:calc(76px + env(safe-area-inset-bottom));right:12px;border-radius:20px}
+ .cmpbar{bottom:calc(76px + env(safe-area-inset-bottom))}#cmpPanel{inset:4% 2%}
+ .note{font-size:12px}
+}
 </style>
+<link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#16213a">
+<link rel="apple-touch-icon" href="/static/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Find The Gap">
 </head>
 <body>
 <header>
@@ -318,6 +353,20 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <p class="fl">No value ranking yet: a model probability needs settled races to calibrate it, and the scorecard backtest showed every uncalibrated "value" signal lost. These lists say where the evidence points, not that the price is wrong.</p>
 </details>
 {% endif %}
+
+<details class="rec panel" {{ 'open' if wt else '' }}><summary><b>Why winners won - tracker</b> <span class="fl">{% if wt %}({{ wt.races }} settled races){% else %}(fills in after the evening settle){% endif %}</span></summary>
+{% if wt %}
+<div class="kpis" style="margin-top:8px">
+ <div class="kpi"><b>{{ wt.found }} / {{ wt.races }}</b><span>winners our review had in its top 3</span></div>
+ <div class="kpi"><b>{{ wt.sel_won }}</b><span>selections won</span></div>
+ <div class="kpi"><b>{% if wt.pace_n %}{{ wt.pace_right }} / {{ wt.pace_n }}{% else %}-{% endif %}</b><span>pace forecasts right</span></div>
+ <div class="kpi"><b>{{ wt.styles['led'] + wt.styles['prominent'] }} / {{ wt.styles['held up'] }}</b><span>winners up with the pace / held up</span></div>
+</div>
+<table class="ls"><tr><th>Pre-race factor</th><th>Winners with it</th><th>Runners with it</th><th>Win %</th><th>95% range</th><th>Lift vs average ({{ wt.base }}%)</th><th>% of all winners</th></tr>
+{% for r_ in wt.rows %}<tr><td>{{ r_.label }}</td><td>{{ r_.winners }}</td><td>{{ r_.runners }}</td><td>{{ r_.win }}</td><td class="fl">{{ r_.lo }}-{{ r_.hi }}</td>
+<td class="{{ 'tg' if (r_.lift or 0) > 1.2 else 'tr' if (r_.lift or 0) < 0.8 else '' }}"><b>{{ r_.lift }}x</b></td><td>{{ r_.share }}%</td></tr>{% endfor %}</table>
+<p class="fl">Lift = how much more often runners with that factor win than an average runner. Above 1.2 shows up in winners more than chance; the 95% range shows how unsure that is - with few races almost every range is wide, so wait for ~100 races before trusting a row. This measures winning, not profit; the "What's working" table checks the same evidence against the SP.</p>
+{% endif %}</details>
 <details class="rec panel"><summary><b>Handicap model performance</b> <span class="fl">{% if dash %}({{ dash.tot.n }} settled selections over {{ dash.days }} days){% else %}(awaiting settled races){% endif %}</span></summary>
 {% if dash %}{% set t = dash.tot %}
 <div class="kpis" style="margin-top:8px">
@@ -420,7 +469,12 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
     </div>
     </details>
     {% endfor %}
-    {% if r.result and r.result.post_race %}<div class="post"><b>After the race:</b> {{ r.result.post_race }}</div>{% endif %}
+    {% if r.result and r.result.review %}{% set v = r.result.review %}
+    <div class="sec ov" style="border-left-color:#fbbf24;background:rgba(251,191,36,.08)"><h3>Race review: why {{ v.winner }} won
+      <span class="pill {{ 'won' if v.found == 'review' else 'v3' }}">{{ 'review had it in the top 3' if v.found == 'review' else 'review missed it' }}</span></h3>
+      {% for para in v.text %}<p>{{ para }}</p>{% endfor %}
+      {% if v.stood %}<div class="shape">{% for s_ in v.stood %}<span>{{ s_ }}</span>{% endfor %}</div>{% endif %}</div>
+    {% elif r.result and r.result.post_race %}<div class="post"><b>After the race:</b> {{ r.result.post_race }}</div>{% endif %}
   </details>
   {% endfor %}
   </div>
@@ -456,7 +510,7 @@ Treat it as a forward test, not betting advice.</div>
     $$('#fRace option').forEach(function(o){if(o.value)o.hidden=!!(c&&o.dataset.c!==c)});
     var n=$('#none'); if(n) n.classList.toggle('hid',shown>0||!document.querySelector('.meet')); save();
   }
-  function go(id){var r=document.getElementById(id); if(!r)return; var m=r.closest('.meet'); m.classList.remove('hid'); m.open=true; r.classList.remove('hid'); r.open=true; r.scrollIntoView({block:'start'}); history.replaceState(null,'','#'+id)}
+  function go(id){var r=document.getElementById(id); if(!r)return; var m=r.closest('.meet'); m.classList.remove('hid'); m.open=true; r.classList.remove('hid'); r.open=true; r.scrollIntoView({block:'start'}); try{history.replaceState(null,'','#'+id)}catch(e){}}
   $$('.chip[data-code]').forEach(function(ch){ch.onclick=function(){code=ch.dataset.code; $$('.chip[data-code]').forEach(function(x){x.classList.toggle('on',x===ch)}); apply()}});
   ['#fCourse','#fConf'].forEach(function(s){$(s).onchange=apply}); $('#fHorse').oninput=apply;
   $('#fRace').onchange=function(){var v=this.value; if(v) go(v.replace(/^r\d+-/,'')); this.value=''};
@@ -492,5 +546,7 @@ document.getElementById('cmpGo').onclick=function(){var hs=sel().map(function(c)
  rows.forEach(function(r){h+='<tr><td class="fl">'+r[0]+'</td>'+hs.map(function(x){var v=x[r[1]];return '<td class="v">'+(v===null||v===undefined||v===''?'-':v)+'</td>'}).join('')+'</tr>'});
  document.getElementById('cmpT').innerHTML=h+'</table>';document.getElementById('cmpPanel').classList.remove('hid')};})();
 </script>
+<nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow"><b>&#9654;</b>Tomorrow</a><a href="/handicaps" class="on"><b>&#9878;</b>Handicaps</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}</script>
 </body>
 </html>

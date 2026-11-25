@@ -416,6 +416,13 @@ _AMAP_P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_abbre
 _AMAP = _json.load(open(_AMAP_P, encoding="utf-8")) if os.path.exists(_AMAP_P) else {}
 
 
+@app.route("/sw.js")
+def service_worker():
+    from flask import send_from_directory
+    r = send_from_directory(os.path.join(os.path.dirname(os.path.abspath(__file__)), "static"), "sw.js", mimetype="application/javascript")
+    r.headers["Cache-Control"] = "no-cache"; return r
+
+
 @app.route("/handicaps")
 def handicaps_page():
     dates = sorted({re.search(r"handicap_(\d{4}-\d{2}-\d{2})\.json$", p).group(1)
@@ -472,7 +479,7 @@ def handicaps_page():
                              placed=round(100 * sum(r["top_placed"] for r in rs) / len(rs), 1), roi=round(100 * sum(p) / len(p), 1) if p else None))
     return render_template("handicap.html", card_date=want, dates=dates[:14], races=races, code=code, record=rec, frozen_ts=frozen,
                            lessons=lessons, conf=conf, show_lessons=request.args.get("view") == "lessons",
-                           opps=_HA.opportunities(races), dash=_HA.dashboard(log))
+                           opps=_HA.opportunities(races), dash=_HA.dashboard(log), wt=_HA.winner_tracker(log))
 
 
 @app.route("/api/scorecards")

@@ -402,7 +402,8 @@ def settle(date):
         br = pw.chromium.launch(headless=True); fetch = make_playwright_fetcher(br.new_context(locale="en-GB").new_page())
         for r in todo:
             d, c, t = r["race_id"].split("|")
-            res = H.extract_runners(fetch(f"{BASE}/results/{d}/{c}/{t}"))
+            rtxt = fetch(f"{BASE}/results/{d}/{c}/{t}")
+            res = H.extract_runners(rtxt)
             if not res or not any(x.get("finish_pos") == 1 for x in res): print("  not settled yet:", r["race_id"]); continue
             R = {nk(x["horse"]): x for x in res}
             rows = []
@@ -417,6 +418,12 @@ def settle(date):
                 rows.append(dict(horse=h["horse"], rank=h["rank"], verdict=h.get("verdict"), tags=h.get("tags", []) + _xt(h),
                                  review_points=h.get("review_points"), index=h.get("score"), sp=x.get("sp_dec"), fp=x.get("finish_pos"), race_id=r["race_id"]))
             if not rows: continue
+            try:
+                import handicap_assess as HA2
+                cms = {x["horse"]: last_run_comment(rtxt, x["horse"]) for x in res}
+                review = HA2.post_race_review(r, [dict(horse=x["horse"], fp=x.get("finish_pos"), sp=x.get("sp_dec")) for x in res], cms)
+            except Exception as e:
+                print("  (review failed:", e, ")"); review = None
             ran = len(res)
             selname = (r.get("prediction") or {}).get("selection")
             top = next((q for q in rows if q["horse"] == selname), None) or min(rows, key=lambda q: q["rank"])
@@ -430,7 +437,7 @@ def settle(date):
                                       selection_verdict=(r.get("prediction") or {}).get("selection_verdict"),
                                       confidence=(r.get("prediction") or {}).get("confidence"),
                                       prediction_version=(r.get("prediction") or {}).get("version"),
-                                      post_race=HR.post_race_text(r, rows),
+                                      post_race=HR.post_race_text(r, rows), review=review,
                                       score_version=r.get("score_version"))) + "\n")
             n += 1
         br.close()

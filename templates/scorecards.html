@@ -230,7 +230,42 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 .cs{background:rgba(96,165,250,.32);color:#bfdbfe}.won{background:rgba(74,222,128,.32);color:#bbf7d0}
 .grid3 .box:nth-child(1){border-top:3px solid #60a5fa}.grid3 .box:nth-child(2){border-top:3px solid #4ade80}.grid3 .box:nth-child(3){border-top:3px solid #fbbf24}
 .best{background:linear-gradient(120deg,rgba(74,222,128,.14),rgba(96,165,250,.12));border-color:rgba(74,222,128,.45)}
+
+/* ---- phone layout v8 ---- */
+.bnav{display:none}
+@media(max-width:820px){
+ body{font-size:15px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ header{padding:calc(10px + env(safe-area-inset-top)) 14px 8px}header h1{font-size:19px}header .sub{font-size:12px;margin:2px 0 4px}
+ header .tabs{display:none}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#16213a;border-top:1px solid #3a4a60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{flex:1;text-align:center;color:#a3b1c4;text-decoration:none;font-size:11px;padding:4px 0;border-radius:10px}
+ .bnav a b{display:block;font-size:19px;line-height:1.1}.bnav a.on{color:#7dd3fc;background:rgba(96,165,250,.12)}
+ .bar .row,.bar2 .row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px}.bar .row::-webkit-scrollbar,.bar2 .row::-webkit-scrollbar{display:none}
+ .bar select,.bar2 select,.bar input,.bar2 input,.chip,.btn{flex:0 0 auto;min-height:38px;font-size:14px}
+ .bar .sp,.bar2 .sp,#bOpen,#bClose{display:none}
+ main{padding:8px 8px 20px}.kpis{grid-template-columns:repeat(2,1fr);gap:6px}.kpi b{font-size:17px}
+ .meet>summary{padding:12px;min-height:48px}.meet>summary .pill{display:none}
+ .times{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.times a{flex:0 0 auto;padding:7px 12px;font-size:14px}
+ .race>summary{grid-template-columns:14px 50px 1fr;padding:12px 10px;min-height:56px}
+ .race>summary .pk{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+ .thead{display:none}
+ .runner>summary{grid-template-columns:30px 1fr auto;padding:11px 10px;min-height:52px;row-gap:2px}
+ .runner>summary>span:nth-child(3){grid-column:3;grid-row:1}
+ .runner>summary>span:nth-child(5){display:block!important;grid-column:3;grid-row:2;text-align:right;font-weight:600}
+ .runner>summary>span:nth-child(4){display:block!important;grid-column:2;grid-row:2;font-size:12px}
+ .body{padding:6px 10px 12px;grid-template-columns:1fr}.grid3,.grid3[style]{grid-template-columns:1fr!important}
+ .box{padding:10px}.big{font-size:17px}table.st td.v{white-space:normal}
+ .shape{gap:6px}.shape span{font-size:12px;padding:4px 8px}
+ .opps{grid-template-columns:1fr}.ck{width:20px;height:20px}
+ .wrap{overflow-x:auto}table.h{font-size:13px}table.h th:nth-child(n+8),table.h td:nth-child(n+8){display:none}
+ .totop{bottom:calc(76px + env(safe-area-inset-bottom));right:12px;border-radius:20px}
+ .cmpbar{bottom:calc(76px + env(safe-area-inset-bottom))}#cmpPanel{inset:4% 2%}
+ .note{font-size:12px}
+}
 </style>
+<link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#16213a">
+<link rel="apple-touch-icon" href="/static/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Find The Gap">
 </head>
 <body>
 <header>
@@ -346,7 +381,7 @@ function apply(){var c=$('#fCourse').value,ty=$('#fType').value,ru=$('#fRule').c
   m.querySelectorAll('.race').forEach(function(r){var ok=(!cty||r.dataset.cty===cty)&&(!ty||r.dataset.type===ty)&&(!ru||r.dataset.rule==='1')&&(!q||r.dataset.horses.indexOf(q)>=0);r.classList.toggle('hid',!ok);if(ok){any++;if(q)r.open=true}});
   m.classList.toggle('hid',!any);shown+=any});
  $$('#fRace option').forEach(function(o){if(o.value)o.hidden=!!(c&&o.dataset.c!==c)});$('#none').classList.toggle('hid',shown>0||!$('.meet'))}
-function go(id){var r=document.getElementById(id);if(!r)return;var m=r.closest('.meet');m.classList.remove('hid');m.open=true;r.classList.remove('hid');r.open=true;r.scrollIntoView({block:'start'});history.replaceState(null,'','#'+id)}
+function go(id){var r=document.getElementById(id);if(!r)return;var m=r.closest('.meet');m.classList.remove('hid');m.open=true;r.classList.remove('hid');r.open=true;r.scrollIntoView({block:'start'});try{history.replaceState(null,'','#'+id)}catch(e){}}
 $$('.chip[data-k]').forEach(function(ch){ch.onclick=function(){cty=ch.dataset.v;$$('.chip[data-k]').forEach(function(x){x.classList.toggle('on',x===ch)});apply()}});
 $('#fCourse').onchange=apply;$('#fType').onchange=apply;$('#fRule').onchange=apply;$('#fHorse').oninput=apply;
 $('#fRace').onchange=function(){if(this.value)go(this.value);this.value=''};
@@ -357,5 +392,7 @@ if(location.hash)go(location.hash.slice(1));else{var now=new Date(),hm=('0'+now.
  var rs=$$('.race'),nx=rs.filter(function(r){return r.querySelector('.tm').textContent>=hm}).sort(function(a,b){return a.querySelector('.tm').textContent<b.querySelector('.tm').textContent?-1:1})[0];
  if(nx&&'{{ tab }}'==='today'&&'{{ card_date }}'===now.toISOString().slice(0,10))nx.open=true;else if(rs[0])rs[0].open=true}})();
 </script>
+<nav class="bnav"><a href="/" class="{{ 'on' if tab == 'today' else '' }}"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow" class="{{ 'on' if tab == 'tomorrow' else '' }}"><b>&#9654;</b>Tomorrow</a><a href="/handicaps"><b>&#9878;</b>Handicaps</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}</script>
 </body>
 </html>

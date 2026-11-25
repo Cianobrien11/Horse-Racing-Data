@@ -482,3 +482,167 @@ def dashboard(log):
     calib = [dict(verdict=v, band=b, n=c[2], wins=c[0], exp=round(c[1], 1), ae=round(c[0] / c[1], 2) if c[1] else None)
              for (v, b), c in sorted(cal.items())]
     return dict(tot=tot, groups=groups, calib=calib, days=len({b["date"] for b in bets}))
+
+
+
+# ------------------------------------------------------------------ post-race review + "why it won" tracking
+FACTORS = [  # (key, label, test on an enriched runner h)
+    ("verdict_lead", "Verdict: Leading claims", lambda h: h.get("verdict") == "Leading claims"),
+    ("verdict_ew", "Verdict: Each-way claims", lambda h: h.get("verdict") == "Each-way claims"),
+    ("verdict_opp", "Verdict: Opposable", lambda h: h.get("verdict") == "Opposable"),
+    ("hcap_understate", "Handicap: mark may understate ability", lambda h: _a(h, "hcap", "cat") == "Mark may understate ability"),
+    ("hcap_drop_well", "Handicap: dropping despite running well", lambda h: _a(h, "hcap", "cat") == "Dropping despite running well"),
+    ("hcap_fair", "Handicap: fairly treated / below last win", lambda h: _a(h, "hcap", "cat") in ("Fairly treated", "Below last winning mark")),
+    ("hcap_drop_bad", "Handicap: dropping - out of form", lambda h: _a(h, "hcap", "cat") == "Dropping - out of form"),
+    ("hcap_unproven", "Handicap: unproven off a mark", lambda h: _a(h, "hcap", "cat") == "Unproven off a mark"),
+    ("hcap_needs", "Handicap: needs to find improvement", lambda h: _a(h, "hcap", "cat") == "Needs to find improvement"),
+    ("suit_well", "Suitability: well suited", lambda h: _a(h, "suit", "label") == "Well suited"),
+    ("suit_q", "Suitability: questionable", lambda h: _a(h, "suit", "label") == "Questionable"),
+    ("proven_going", "Proven on the going", lambda h: "proven_going" in (h.get("tags") or [])),
+    ("proven_track", "Proven at the track", lambda h: "proven_track" in (h.get("tags") or [])),
+    ("proven_trip", "Proven at the trip", lambda h: "proven_trip" in (h.get("tags") or [])),
+    ("good_form", "Good recent form", lambda h: "good_recent_form" in (h.get("tags") or [])),
+    ("recent_winner", "Won in last 6", lambda h: "recent_winner" in (h.get("tags") or [])),
+    ("excuse", "Last-run excuse / eye-catcher", lambda h: "comment_excuse" in (h.get("tags") or [])),
+    ("franked", "Last-run form franked", lambda h: "form_franked" in (h.get("tags") or [])),
+    ("class_drop", "Dropping in class", lambda h: "class_drop" in (h.get("tags") or [])),
+    ("drop_1to4", "Dropped 1-4 lb", lambda h: "dropped_1to4" in (h.get("tags") or [])),
+    ("drop_5", "Dropped 5+ lb", lambda h: "dropped_5plus" in (h.get("tags") or [])),
+    ("raised_5", "Raised 5+ lb", lambda h: "raised_5plus" in (h.get("tags") or [])),
+    ("long_abs", "Off 120+ days", lambda h: "long_absence" in (h.get("tags") or [])),
+    ("quick", "Quick return (<7 days)", lambda h: "quick_return" in (h.get("tags") or [])),
+    ("claim", "Jockey claiming", lambda h: (_a(h, "cx", "claim") or 0) > 0),
+    ("style_front", "Usually leads / prominent", lambda h: (h.get("style_info") or {}).get("style") in ("led", "prominent")),
+    ("style_held", "Usually held up", lambda h: (h.get("style_info") or {}).get("style") == "held up"),
+    ("fav", "Market favourite", lambda h: h.get("_fav", False)),
+    ("top3_mkt", "Top 3 in the market", lambda h: (h.get("_mrank") or 99) <= 3),
+    ("big_price", "Morning price 10/1+", lambda h: (h.get("morning_price") or 0) >= 11),
+    ("evid_low", "Very low / low evidence", lambda h: _a(h, "evid", "label") in ("Low", "Very low")),
+]
+
+
+def _a(h, part, key):
+    return ((h.get("assess") or {}).get(part) or {}).get(key)
+
+
+def _mark_market(race):
+    rs = [h for h in race.get("runners") or [] if h.get("morning_price")]
+    rs.sort(key=lambda h: h["morning_price"])
+    for k, h in enumerate(rs, 1): h["_mrank"] = k
+    if rs: rs[0]["_fav"] = True
+
+
+def actual_pace(comments):
+    """Rough actual-pace read from the result comments of the first 4 home + leader words."""
+    txt = " ".join(c.lower() for c in comments if c)
+    if not txt: return None
+    contested = sum(txt.count(w) for w in ("disputed lead", "with leader", "pressed leader", "joint lead", "dueled", "duelled"))
+    strong = sum(txt.count(w) for w in ("strong pace", "good pace", "went off fast", "set strong", "overraced", "weakened", "faded", "tired"))
+    slow = sum(txt.count(w) for w in ("steady pace", "slow pace", "steadily run", "dawdled", "made all", "made virtually all", "led throughout"))
+    if strong + contested >= 3 and strong + contested > slow: return "strong"
+    if slow >= 2 and slow > strong: return "slow"
+    return "even"
+
+
+def post_race_review(race, result, comments):
+    """race: frozen race already enriched; result: [{horse, fp, sp}] all finishers/non-finishers;
+    comments: {horse: in-running comment}. Returns a dict stored in the log and shown on the page."""
+    _mark_market(race)
+    by = {re.sub(r"[^a-z0-9]", "", h["horse"].lower()): h for h in race.get("runners") or []}
+    res = sorted([x for x in result if x.get("fp")], key=lambda x: x["fp"])
+    if not res: return None
+    win = res[0]; wh = by.get(re.sub(r"[^a-z0-9]", "", win["horse"].lower())) or {}
+    pred = race.get("prediction") or {}; sel = pred.get("selection")
+    fp_of = {re.sub(r"[^a-z0-9]", "", x["horse"].lower()): x["fp"] for x in result}
+    selfp = fp_of.get(re.sub(r"[^a-z0-9]", "", (sel or "").lower()))
+    stood = [lab for key, lab, f in FACTORS if wh and _safe(f, wh)]
+    # areas where winner ranked best in the field (pre-race)
+    rs = race.get("runners") or []
+    best = []
+    def rank_of(val_fn, high=True):
+        vals = [(val_fn(h), h) for h in rs if val_fn(h) is not None]
+        if not vals or val_fn(wh) is None: return None
+        vals.sort(key=lambda x: -x[0] if high else x[0])
+        return 1 + [h for _, h in vals].index(wh) if wh in [h for _, h in vals] else None
+    for lab, fn, hi in (("review rank", lambda h: -(h.get("rank") or 99), True),
+                        ("performance vs OR", lambda h: _a(h, "hcap", "perf_adv"), True),
+                        ("suitability", lambda h: _a(h, "suit", "pts"), True),
+                        ("evidence", lambda h: _a(h, "evid", "overall"), True),
+                        ("market", lambda h: h.get("morning_price"), False)):
+        try:
+            rk = rank_of(fn, hi)
+        except Exception:
+            rk = None
+        if rk: best.append((lab, rk))
+    wc = comments.get(win["horse"]) or ""
+    try:
+        import handicap_review as _HR
+        wstyle = _HR.style_from_comment(wc)
+    except Exception:
+        wstyle = None
+    ap = actual_pace([comments.get(x["horse"]) for x in res[:4]] + [wc])
+    pp = (race.get("shape") or {}).get("pace")
+    # written review
+    P = []
+    wp = _frac(win.get("sp")) if win.get("sp") else "?"
+    P.append(f"{win['horse']} won at {wp}" + (f" ({wh.get('verdict')} on our review, ranked {wh.get('rank')} of {len(rs)})" if wh else "") + ".")
+    if wc: P.append(f"How it won: \u201c{wc}\u201d" + (f" - raced {wstyle}." if wstyle else "."))
+    if wh:
+        A = wh.get("assess") or {}
+        bits = []
+        if A.get("hcap"): bits.append(f"handicap: {A['hcap']['cat'].lower()}" + (f" ({A['hcap']['why']})" if A['hcap'].get('why') else ""))
+        if A.get("suit"): bits.append(f"conditions: {A['suit']['label'].lower()}")
+        if wh.get("positives"): bits.append("for it beforehand: " + "; ".join(wh["positives"][:3]))
+        if wh.get("negatives"): bits.append("against it: " + "; ".join(wh["negatives"][:2]))
+        if bits: P.append("Pre-race evidence - " + ". ".join(bits) + ".")
+        top_areas = [f"{lab} ({'best' if rk == 1 else _ord(rk)} in the field)" for lab, rk in best if rk <= 3]
+        if top_areas: P.append("Where it stood out before the race: " + ", ".join(top_areas) + ".")
+        else: P.append("It did not stand out on any of our pre-race measures - a result the review missed.")
+    if pp and pp != "unknown" or ap:
+        P.append(f"Pace: forecast {pp or 'not forecast'}, actual looked {ap or 'unclear'} from the race comments"
+                 + (" - forecast right." if pp == ap else " - forecast wrong." if pp not in (None, 'unknown') and ap else "."))
+    if sel:
+        P.append(f"Our selection {sel} finished {_ord(selfp) if selfp else 'unplaced / did not finish'}"
+                 + (f"; comment: \u201c{comments.get(sel)}\u201d." if comments.get(sel) else "."))
+    if len(res) >= 2:
+        P.append("Placed: " + ", ".join(f"{_ord(x['fp'])} {x['horse']} ({_frac(x.get('sp')) or '?'}, {(by.get(re.sub(r'[^a-z0-9]', '', x['horse'].lower())) or {}).get('verdict', '-')})" for x in res[1:4]) + ".")
+    missed = "review" if wh and (wh.get("rank") or 99) <= 3 else "missed"
+    return dict(winner=win["horse"], winner_sp=win.get("sp"), winner_verdict=wh.get("verdict"), winner_rank=wh.get("rank"),
+                winner_hcap=_a(wh, "hcap", "cat"), winner_suit=_a(wh, "suit", "label"), winner_style=wstyle,
+                winner_mrank=wh.get("_mrank"), factors=[k for k, lab, f in FACTORS if wh and _safe(f, wh)], stood=stood,
+                best_areas=best, pace_forecast=pp, pace_actual=ap, sel=sel, sel_fp=selfp, found=missed, text=P,
+                field_factors={k: sum(1 for h in rs if _safe(f, h)) for k, lab, f in FACTORS}, n=len(rs))
+
+
+def _safe(f, h):
+    try: return bool(f(h))
+    except Exception: return False
+
+
+def _ord(n):
+    try: n = int(n)
+    except Exception: return str(n)
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def winner_tracker(log):
+    """Across settled races: for each factor, share of WINNERS that had it vs share of RUNNERS that had it.
+    Lift > 1 = factor shows up in winners more often than chance; wins/runners with a 95% range."""
+    races = [r.get("review") for r in log if r.get("review")]
+    if not races: return None
+    rows = []
+    for key, lab, f in FACTORS:
+        w = sum(1 for v in races if key in v.get("factors", []))
+        n = sum(v.get("field_factors", {}).get(key, 0) for v in races)
+        if not n: continue
+        lo, hi = wilson(w, n)
+        base = len(races) / max(1, sum(v.get("n", 0) for v in races))
+        rows.append(dict(label=lab, winners=w, runners=n, win=round(100 * w / n, 1), lo=lo, hi=hi,
+                         lift=round((w / n) / base, 2) if base else None, share=round(100 * w / len(races))))
+    rows.sort(key=lambda r: -(r["lift"] or 0))
+    pf = [v for v in races if v.get("pace_forecast") not in (None, "unknown") and v.get("pace_actual")]
+    found = sum(1 for v in races if v.get("found") == "review")
+    return dict(races=len(races), rows=rows, base=round(100 * len(races) / max(1, sum(v.get("n", 0) for v in races)), 1),
+                pace_n=len(pf), pace_right=sum(1 for v in pf if v["pace_forecast"] == v["pace_actual"]),
+                found=found, sel_won=sum(1 for v in races if v.get("sel_fp") == 1),
+                styles={s: sum(1 for v in races if v.get("winner_style") == s) for s in ("led", "prominent", "mid-division", "held up")})
