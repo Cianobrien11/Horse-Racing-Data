@@ -71,7 +71,7 @@ table.ls{border-collapse:collapse;width:100%}table.ls td,table.ls th{padding:5px
       <span>{{ h.rank }}</span>
       <span class="n">{{ h.horse }}{% if h.age %} <span class="fl">{{ h.age }}yo</span>{% endif %}</span>
       <span><span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}[h.verdict] if h.verdict else 2 }}">{{ h.verdict or '-' }}</span></span>
-      <span class="fl">OR {{ h.mark.today if h.mark else '-' }}{% if h.mark and h.mark.change is not none and h.mark.change != 0 %} ({{ '%+d'|format(h.mark.change) }}){% endif %}</span>
+      <span class="fl">OR {{ h.mark.get('today') if h.mark else '-' }}{% set ch = h.mark.get('change') if h.mark else none %}{% if ch is not none and ch != 0 %} ({{ '%+d'|format(ch) }}){% endif %}</span>
       <span class="fl hide">{{ h.price or '' }}</span>
       <span class="fl hide">{{ h.form_string }}</span>
       <span class="fl hide">{% if h.positives %}<span style="color:#8ddb9b">+{{ h.positives|length }}</span>{% endif %} {% if h.negatives %}<span style="color:#ff9a8f">&minus;{{ h.negatives|length }}</span>{% endif %} &middot; conditions {{ h.conditions_right }}/3 &middot; evidence {{ h.evidence }}%</span>
@@ -92,10 +92,10 @@ table.ls{border-collapse:collapse;width:100%}table.ls td,table.ls th{padding:5px
       </div>
       <div>
         {% if h.mark %}<h4>Handicap mark</h4>
-        <div class="kv"><span>Today / last run</span>{{ h.mark.today }} / {{ h.mark.last_run or '-' }}</div>
-        <div class="kv"><span>Last / highest winning mark</span>{{ h.mark.last_win or '-' }} / {{ h.mark.highest_win or '-' }}</div>
-        <div class="kv"><span>Best mark placed off (12m)</span>{{ h.mark.best_placed_12m or '-' }}</div>
-        <div class="kv"><span>Highest mark run off</span>{{ h.mark.highest_run_off or '-' }}</div>{% endif %}
+        <div class="kv"><span>Today / last run</span>{{ h.mark.get('today') }} / {{ h.mark.get('last_run') or '-' }}</div>
+        <div class="kv"><span>Last / highest winning mark</span>{{ h.mark.get('last_win') or '-' }} / {{ h.mark.get('highest_win') or '-' }}</div>
+        <div class="kv"><span>Best mark placed off (12m)</span>{{ h.mark.get('best_placed_12m') or '-' }}</div>
+        <div class="kv"><span>Highest mark run off</span>{{ h.mark.get('highest_run_off') or '-' }}</div>{% endif %}
         {% if h.positives %}<h4>For</h4><ul class="pos">{% for p in h.positives %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
         {% if h.negatives %}<h4>Against</h4><ul class="neg">{% for p in h.negatives %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
         {% if h.notes %}<h4>Notes</h4><ul class="nts">{% for p in h.notes %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
