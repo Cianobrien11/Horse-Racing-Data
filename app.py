@@ -212,6 +212,7 @@ def _add_amr(df):
 import json as _json, glob as _glob, datetime as _dt
 from best_bet import pick_best_bet
 import handicap_review as _HR
+import handicap_assess as _HA
 _CB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_bias.json")
 _CB = _json.load(open(_CB_PATH, encoding="utf-8"))["courses"] if os.path.exists(_CB_PATH) else {}
 
@@ -425,6 +426,7 @@ def handicaps_page():
     races = []
     if want and want in dates:
         races = _json.load(open(os.path.join(_PRED_DIR, f"handicap_{want}.json"), encoding="utf-8"))
+        races = [r for r in races if not _HA.is_foreign(r)]
     logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
     log = [_json.loads(l) for l in open(logp, encoding="utf-8") if l.strip()] if os.path.exists(logp) else []
     res = {r["race_id"]: r for r in log}
@@ -442,6 +444,10 @@ def handicaps_page():
             r["overview"] = _HR.race_overview(r, _AMAP)
         except Exception:
             r["overview"] = None
+        try:
+            _HA.enrich_race(r, _AMAP)
+        except Exception as e:
+            print("assess failed", r.get("race_id"), e)
     if code: races = [r for r in races if r.get("code") == code]
     races.sort(key=lambda r: r.get("time") or "")
     rec = []
@@ -465,7 +471,8 @@ def handicaps_page():
             conf.append(dict(label=c_, races=len(rs), win=round(100 * sum(r["top_won"] for r in rs) / len(rs), 1),
                              placed=round(100 * sum(r["top_placed"] for r in rs) / len(rs), 1), roi=round(100 * sum(p) / len(p), 1) if p else None))
     return render_template("handicap.html", card_date=want, dates=dates[:14], races=races, code=code, record=rec, frozen_ts=frozen,
-                           lessons=lessons, conf=conf, show_lessons=request.args.get("view") == "lessons")
+                           lessons=lessons, conf=conf, show_lessons=request.args.get("view") == "lessons",
+                           opps=_HA.opportunities(races), dash=_HA.dashboard(log))
 
 
 @app.route("/api/scorecards")

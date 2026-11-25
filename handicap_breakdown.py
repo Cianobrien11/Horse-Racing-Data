@@ -284,6 +284,12 @@ def freeze(date):
         going_map = {}   # Racing Post removed (blocked); Timeform fallback below covers today
         if date == now.date().isoformat():
             for k, v in SCT.tf_going_map(page).items(): going_map.setdefault(k, v)
+        try:
+            import racing_api_pro as RAP
+            pro_cards = RAP.racecards(date)
+            print(f"[racing-api] {len(pro_cards)} races" if pro_cards else "[racing-api] not configured - RPR/TS/trainer form skipped", flush=True)
+        except Exception as e:
+            pro_cards = {}; print("[racing-api] failed:", e)
         t0 = time.time()
         for cp in links:
             hhmm = cp.split("/")[-1]
@@ -314,6 +320,7 @@ def freeze(date):
             pps = list(dict.fromkeys(re.findall(r"/profiles/horse/[a-z0-9-]+", txt)))
             if len(pps) < 2: continue
             prices = SCT.extract_prices(txt, [SCT.slug_name(p) for p in pps])
+            if len(pps) >= 5: prices = {k: v for k, v in prices.items() if not (v and v <= 1.25)}
             runners = []
             for pp in pps:
                 if pp not in prof: prof[pp] = fetch(BASE + pp)
@@ -349,9 +356,20 @@ def freeze(date):
                     if c2: style_comments.append(dict(date=r2["date"], comment=c2))
                 a = analyse(dict(name=name, or_today=hdr.get("or_today"), age=hdr.get("age")), rows, today, frank, comment)
                 a["style_comments"] = style_comments
+                a["form_rows"] = [{k: r_.get(k) for k in ("date", "course", "dist", "going", "cl", "code", "pos_token", "finish_pos", "field", "beaten", "or_")}
+                                  for r_ in rows[:12]]
                 HR.annotate(a, name, code, amap)
                 runners.append(dict(horse=name, profile=pp, age=hdr.get("age"), trainer=hdr.get("trainer"),
                                     morning_price=prices.get(SCT.nkey(name)), **a))
+            try:
+                import racecard_extras as RCX
+                RCX.attach(runners, RCX.parse_card_runners(txt))
+            except Exception as e:
+                print("  (card extras failed:", e, ")")
+            try:
+                if pro_cards: RAP.attach(runners, meta.get("course"), meta.get("off_time"), pro_cards)
+            except Exception as e:
+                print("  (racing api failed:", e, ")")
             pred = HR.predict(runners)
             races.append(dict(race_id=f"{date}|{slug}|{hhmm}", date=date, course=meta.get("course"), time=meta.get("off_time"),
                               title=header, code=code, cls=today["cls"], distance=meta.get("distance"), going=going,
@@ -388,10 +406,15 @@ def settle(date):
             if not res or not any(x.get("finish_pos") == 1 for x in res): print("  not settled yet:", r["race_id"]); continue
             R = {nk(x["horse"]): x for x in res}
             rows = []
+            try:
+                import handicap_assess as HA
+                HA.enrich_race(r); _xt = lambda h: HA.learn_tags(h, r)
+            except Exception:
+                _xt = lambda h: []
             for h in r["runners"]:
                 x = R.get(nk(h["horse"]))
                 if x is None: continue
-                rows.append(dict(horse=h["horse"], rank=h["rank"], verdict=h.get("verdict"), tags=h.get("tags", []),
+                rows.append(dict(horse=h["horse"], rank=h["rank"], verdict=h.get("verdict"), tags=h.get("tags", []) + _xt(h),
                                  review_points=h.get("review_points"), index=h.get("score"), sp=x.get("sp_dec"), fp=x.get("finish_pos"), race_id=r["race_id"]))
             if not rows: continue
             ran = len(res)
