@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winners - why they won</title>
+<style>
+:root{--bg:#0f1720;--card:#16212d;--card2:#1b2836;--line:#243446;--txt:#e6edf3;--mut:#8aa0b4;--acc:#3fb950;--warn:#f0a020;--top:#1f6feb;--bad:#f85149}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
+header{padding:14px 18px 0;border-bottom:1px solid var(--line)}h1{margin:0;font-size:20px}.sub{color:var(--mut);margin:4px 0 10px}
+.tabs a{display:inline-block;padding:6px 14px;margin-right:6px;border-radius:8px 8px 0 0;color:var(--mut);text-decoration:none;border:1px solid transparent;border-bottom:0}
+.tabs a.on{background:var(--card);color:var(--txt);border-color:var(--line)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 14px}
+.bar .row{max-width:1150px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=search]{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px}
+input[type=search]{min-width:170px}
+.chip{display:inline-block;padding:5px 11px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;font-size:12px;text-decoration:none;user-select:none}
+.chip.on{background:var(--top);border-color:var(--top);color:#fff}
+.btn{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;font-size:12px}
+.sp{flex:1}
+main{max-width:1150px;margin:0 auto;padding:12px 14px 40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:4px 0 12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.kpi b{display:block;font-size:20px}.kpi span{color:var(--mut);font-size:12px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+details.panel>summary{cursor:pointer;list-style:none}details.panel>summary::-webkit-details-marker{display:none}
+.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;background:#243446;margin-right:4px;white-space:nowrap}
+.res{background:#30363d}.won{background:#1f5f33;color:#c9f5d3}
+.v0{background:#1f5f33;color:#c9f5d3}.v1{background:#4a4210;color:#f5e9a8}.v2{background:#2a3340;color:#c7d1db}.v3{background:#5c1f1f;color:#ffc9c3}
+.cs{background:#123a6b;color:#cfe3ff}.co{background:#2a3340;color:#c7d1db}.cn{background:#3a2a10;color:#f5d9a8}
+/* meetings */
+.meet{margin:14px 0}.meet>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card2);border:1px solid var(--line);border-radius:10px}
+.meet>summary::-webkit-details-marker{display:none}.meet[open]>summary{border-radius:10px 10px 0 0}
+.meet>summary .cn2{font-size:17px;font-weight:700}.caret{transition:transform .15s;color:var(--mut)}details[open]>summary .caret{transform:rotate(90deg)}
+.mbody{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:6px 8px 8px;background:#121c27}
+.times{display:flex;gap:6px;flex-wrap:wrap;padding:4px 6px 8px}.times a{font-size:12px;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:2px 7px}.times a:hover{color:var(--txt)}
+/* races */
+.race{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden;scroll-margin-top:64px}
+.race>summary{list-style:none;cursor:pointer;padding:10px 14px;display:grid;grid-template-columns:18px 62px 1fr auto;gap:10px;align-items:center}
+.race>summary::-webkit-details-marker{display:none}.race[open]>summary{border-bottom:1px solid var(--line)}
+.race .tm{font-weight:700;font-size:16px}.race .ttl{color:var(--mut);font-size:12px;margin-top:2px}.race .pk{font-size:13px}
+.sec{padding:8px 14px;border-bottom:1px solid var(--line)}
+.pred{background:rgba(63,185,80,.07)}.ov{background:rgba(31,111,235,.06);line-height:1.55}.ov p{margin:4px 0;max-width:960px}
+.thead,.runner>summary{display:grid;grid-template-columns:26px minmax(150px,1.5fr) 128px 86px 56px 140px 104px 1fr;gap:8px;align-items:center}
+.thead{padding:6px 14px;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+.runner{border-bottom:1px solid var(--line)}.runner:last-child{border-bottom:0}
+.runner>summary{list-style:none;cursor:pointer;padding:8px 14px}.runner>summary::-webkit-details-marker{display:none}
+.runner>summary:hover{background:rgba(255,255,255,.03)}.runner[open]{background:rgba(31,111,235,.05)}.runner.sel>summary{box-shadow:inset 3px 0 0 var(--acc)}
+.n{font-weight:600}.fl{color:var(--mut);font-size:12px}
+.fig{font-family:Consolas,monospace;font-size:12px;letter-spacing:.5px}.fig i{font-style:normal;color:#8ddb9b;font-weight:700}
+.body{padding:4px 14px 12px 48px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.body h4{margin:6px 0 2px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.pos li{color:#8ddb9b}.neg li{color:#ff9a8f}.nts li{color:var(--mut)}ul{margin:2px 0;padding-left:18px}
+.review{grid-column:1/-1;line-height:1.6;margin:4px 0 6px;max-width:900px}.review p{margin:0 0 8px}
+table.ls{border-collapse:collapse;width:100%}table.ls td,table.ls th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}table.ls td:first-child,table.ls th:first-child{text-align:left}
+table.st td{text-align:left;vertical-align:top}table.st td.v{white-space:nowrap;font-weight:600}table.st th{text-align:left}
+.post{padding:8px 14px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+.note{color:var(--mut);font-size:12px;margin:20px 0;line-height:1.5}
+.hid{display:none!important}.empty{color:var(--mut);padding:20px;text-align:center}
+.totop{position:fixed;right:16px;bottom:16px;z-index:30}
+@media(max-width:820px){.thead{display:none}.runner>summary{grid-template-columns:22px 1fr 110px}.runner>summary .hide{display:none}
+ .race>summary{grid-template-columns:14px 52px 1fr}.race>summary .pk{grid-column:2/-1}.body{grid-template-columns:1fr;padding-left:14px}}
+
+.sec h3{margin:2px 0 6px;font-size:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.box{background:#121c27;border:1px solid var(--line);border-radius:8px;padding:8px 10px}.box h5{margin:0 0 4px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:18px;font-weight:700}.tg{color:#8ddb9b}.tr{color:#ff9a8f}.ta{color:#f5d98a}.tn{color:var(--mut)}
+.wl li{margin:2px 0}.warn{background:rgba(240,160,32,.1);border:1px solid rgba(240,160,32,.35);border-radius:8px;padding:6px 10px;margin:6px 0;font-size:12px}
+.warn.sev{background:rgba(248,81,73,.12);border-color:rgba(248,81,73,.45)}
+.opps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px}.opps ol{margin:4px 0;padding-left:18px}.opps li{margin:3px 0}
+.opps a{color:var(--txt)}.shape{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}.shape span{background:#121c27;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.cmpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;background:#1f6feb;color:#fff;border-radius:20px;padding:7px 14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.cmpbar button{margin-left:8px}#cmpPanel{position:fixed;inset:6% 4%;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#cmpPanel table td{text-align:left;vertical-align:top}.sortby{font-size:12px;color:var(--mut)}.sortby select{padding:3px 6px}
+.ck{margin-right:4px;vertical-align:middle}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+
+/* ---- colour theme v3 ---- */
+body{background:radial-gradient(1200px 600px at 10% -10%,rgba(31,111,235,.18),transparent 60%),radial-gradient(900px 500px at 110% 0%,rgba(163,113,247,.14),transparent 60%),#0d141c}
+header{background:linear-gradient(90deg,#0f2a4a,#1a1f4a 55%,#2a1a45);border-bottom:2px solid #3b82f6}
+header h1{background:linear-gradient(90deg,#7dd3fc,#a78bfa,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:22px}
+.tabs a.on{background:linear-gradient(180deg,#1f6feb,#1a4fb0);color:#fff;border-color:#3b82f6}
+.bar,.bar2{background:rgba(13,20,28,.94);border-bottom:1px solid #2b3f5c;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.chip.on{background:linear-gradient(90deg,#1f6feb,#7c3aed);border-color:transparent}
+.kpi{border-left:4px solid #3b82f6;background:linear-gradient(135deg,#16212d,#1a2740)}
+.kpi:nth-child(2){border-left-color:#22c55e}.kpi:nth-child(3){border-left-color:#f59e0b}.kpi:nth-child(4){border-left-color:#a855f7}.kpi:nth-child(5){border-left-color:#ef4444}
+.kpi b{color:#e8f1ff}
+.meet>summary{background:linear-gradient(90deg,#173252,#1b2836 70%);border-color:#2b4a72}
+.meet>summary .cn2{color:#93c5fd}
+.meet[data-course] .times a{background:#132033;border-color:#2b4a72;color:#bcd7ff}.times a:hover{background:#1f6feb;color:#fff}
+.race{border-color:#2b3f5c}
+.race[data-code="flat"]{border-left:4px solid #22c55e}.race[data-code="hurdle"]{border-left:4px solid #3b82f6}.race[data-code="chase"]{border-left:4px solid #f97316}
+.race[data-type="handicap"]{border-left:4px solid #f59e0b}.race[data-type="other"]{border-left:4px solid #22c55e}.race[data-type="graded"]{border-left:4px solid #a855f7}
+.race[open]>summary{background:linear-gradient(90deg,rgba(59,130,246,.12),transparent)}
+.race .tm{color:#7dd3fc}
+.pred{background:linear-gradient(90deg,rgba(34,197,94,.16),rgba(34,197,94,.03));border-left:3px solid #22c55e}
+.ov{background:linear-gradient(90deg,rgba(59,130,246,.14),rgba(59,130,246,.02));border-left:3px solid #3b82f6}
+.thead{background:#132033;color:#9fb8d6}
+.runner:nth-of-type(even)>summary{background:rgba(255,255,255,.015)}
+.runner.sel>summary{background:linear-gradient(90deg,rgba(34,197,94,.18),transparent 60%);box-shadow:inset 4px 0 0 #22c55e}
+.runner[open]{background:rgba(59,130,246,.07)}
+.v0{background:linear-gradient(90deg,#15803d,#16a34a);color:#fff}.v1{background:linear-gradient(90deg,#a16207,#ca8a04);color:#fff}
+.v2{background:#334155;color:#e2e8f0}.v3{background:linear-gradient(90deg,#991b1b,#dc2626);color:#fff}
+.cs{background:linear-gradient(90deg,#1d4ed8,#7c3aed);color:#fff}.co{background:#334155;color:#e2e8f0}.cn{background:#78350f;color:#fde68a}
+.won{background:linear-gradient(90deg,#15803d,#22c55e);color:#fff}.res{background:#3f3f46}
+.pill.rule{background:linear-gradient(90deg,#0ea5e9,#22c55e);color:#fff}.pill.warn{background:#b45309;color:#fff}
+.box{background:linear-gradient(160deg,#122033,#101a26);border-color:#2b3f5c}
+.grid3 .box:nth-child(1){border-top:3px solid #3b82f6}.grid3 .box:nth-child(2){border-top:3px solid #22c55e}.grid3 .box:nth-child(3){border-top:3px solid #f59e0b}
+.box h5{color:#9fb8d6}
+.tg{color:#4ade80}.tr{color:#f87171}.ta{color:#fbbf24}
+.shape span{background:#132033;border-color:#2b4a72}
+.warn{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.5)}.warn.sev{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.6)}
+.fig i{color:#4ade80}
+table.ls th{color:#9fb8d6;background:#132033}
+.best{background:linear-gradient(120deg,#14532d,#1e3a8a);border:1px solid #22c55e;box-shadow:0 0 18px rgba(34,197,94,.25)}
+.best.none{background:linear-gradient(120deg,#1f2937,#1e293b);border-color:#334155;box-shadow:none}
+.bar,.bar2 select,.bar input{border-color:#2b4a72}
+tr.top td{background:rgba(34,197,94,.12)}
+.cmpbar{background:linear-gradient(90deg,#1f6feb,#7c3aed)}
+
+/* ---- bright theme v4 ---- */
+:root{--bg:#f5f8fc;--card:#ffffff;--card2:#eef4ff;--line:#dbe4f0;--txt:#1e293b;--mut:#5b6b80;--top:#2563eb}
+body{background:linear-gradient(180deg,#eaf2ff 0%,#f7f9fc 280px,#fbfcfe 100%);color:#1e293b}
+header{background:linear-gradient(100deg,#2563eb,#7c3aed 55%,#db2777);border-bottom:0;color:#fff;box-shadow:0 4px 18px rgba(37,99,235,.25)}
+header h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;font-size:24px;letter-spacing:.2px}
+header .sub{color:rgba(255,255,255,.88)}
+.tabs a{color:rgba(255,255,255,.85)}.tabs a.on{background:#fff;color:#2563eb;border-color:#fff}
+.bar,.bar2{background:rgba(255,255,255,.95);border-bottom:1px solid #dbe4f0;box-shadow:0 2px 10px rgba(30,41,59,.06)}
+select,input[type=search],.bar2 select,.bar2 input{background:#fff;color:#1e293b;border:1px solid #cbd5e1}
+.chip,.btn{background:#fff;color:#334155;border-color:#cbd5e1}.chip:hover,.btn:hover{background:#eef4ff}
+.chip.on{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
+.fl,.sub,.note{color:#5b6b80}
+.kpi{background:#fff;border:1px solid #dbe4f0;border-left:5px solid #2563eb;box-shadow:0 2px 8px rgba(30,41,59,.05)}
+.kpi:nth-child(2){border-left-color:#16a34a}.kpi:nth-child(3){border-left-color:#f59e0b}.kpi:nth-child(4){border-left-color:#9333ea}.kpi:nth-child(5){border-left-color:#ef4444}
+.kpi b{color:#0f172a}.kpi span{color:#5b6b80}
+.rec{background:#fff;border-color:#dbe4f0;box-shadow:0 2px 8px rgba(30,41,59,.04)}
+.meet>summary{background:linear-gradient(90deg,#dbeafe,#f5f3ff);border-color:#c7d7f5;color:#1e293b}
+.meet>summary .cn2{color:#1d4ed8}.caret{color:#64748b}
+.mbody{background:#f8fbff;border-color:#c7d7f5}
+.times a,.meet[data-course] .times a{background:#fff;border-color:#c7d7f5;color:#1d4ed8}.times a:hover{background:#2563eb;color:#fff}
+.race{background:#fff;border-color:#dbe4f0;box-shadow:0 1px 6px rgba(30,41,59,.05)}
+.race[open]>summary{background:linear-gradient(90deg,#eff6ff,#fff);border-bottom-color:#dbe4f0}
+.race .tm{color:#2563eb}.race .ttl{color:#64748b}
+.pred{background:linear-gradient(90deg,#dcfce7,#f7fef9);border-left:4px solid #16a34a;color:#14532d}
+.ov{background:linear-gradient(90deg,#e0ecff,#f8fbff);border-left:4px solid #2563eb;color:#1e293b}
+.thead{background:#f1f5fb;color:#475569;border-color:#dbe4f0}
+.runner{border-color:#eef2f7}.runner>summary:hover{background:#f5f9ff}
+.runner:nth-of-type(even)>summary{background:#fafcff}
+.runner.sel>summary{background:linear-gradient(90deg,#dcfce7,#fff 65%);box-shadow:inset 4px 0 0 #16a34a}
+.runner[open]{background:#f7faff}
+.n{color:#0f172a}
+.pill{background:#e2e8f0;color:#334155}
+.v0{background:#16a34a;color:#fff}.v1{background:#f59e0b;color:#fff}.v2{background:#cbd5e1;color:#1e293b}.v3{background:#ef4444;color:#fff}
+.cs{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff}.co{background:#e2e8f0;color:#334155}.cn{background:#fef3c7;color:#92400e}
+.won{background:#16a34a;color:#fff}.res{background:#e2e8f0;color:#334155}
+.pill.rule{background:linear-gradient(90deg,#0ea5e9,#16a34a);color:#fff}.pill.warn{background:#f59e0b;color:#fff}
+.box{background:#fff;border:1px solid #dbe4f0;box-shadow:0 1px 6px rgba(30,41,59,.05)}
+.grid3 .box:nth-child(1){border-top:4px solid #2563eb}.grid3 .box:nth-child(2){border-top:4px solid #16a34a}.grid3 .box:nth-child(3){border-top:4px solid #f59e0b}
+.box h5,.body h4{color:#475569}
+.tg{color:#15803d}.tr{color:#dc2626}.ta{color:#b45309}.tn{color:#64748b}
+.pos li{color:#15803d}.neg li{color:#dc2626}.nts li{color:#64748b}
+.shape span{background:#f1f5fb;border-color:#dbe4f0;color:#334155}
+.warn{background:#fff7e6;border-color:#fcd34d;color:#78350f}.warn.sev{background:#fee2e2;border-color:#fca5a5;color:#7f1d1d}
+.fig{color:#334155}.fig i{color:#16a34a}
+table.ls td,table.ls th{border-color:#eef2f7}table.ls th{background:#f1f5fb;color:#475569}
+.best{background:linear-gradient(120deg,#dcfce7,#dbeafe);border:1px solid #86efac;box-shadow:0 4px 16px rgba(22,163,74,.15);color:#14532d}
+.best .bh{color:#0f172a}.best.none{background:linear-gradient(120deg,#f1f5f9,#eef2ff);border-color:#cbd5e1;box-shadow:none;color:#334155}
+tr.top td{background:#dcfce7}
+table.h th{background:#f1f5fb;color:#475569}table.h td{border-color:#eef2f7}
+.post{color:#475569;border-color:#eef2f7}
+#cmpPanel{background:#fff;color:#1e293b;border-color:#dbe4f0}.cmpbar{background:linear-gradient(90deg,#2563eb,#7c3aed)}
+.totop{background:#2563eb;color:#fff;border:0}
+a{color:#1d4ed8}
+
+/* ---- calm theme v5 ---- */
+body{background:#f6f8fb}
+header{background:#1e3a8a;box-shadow:0 2px 8px rgba(30,58,138,.18)}
+.tabs a.on{background:#fff;color:#1e3a8a}
+.chip.on{background:#1e40af;color:#fff}
+.kpi,.kpi:nth-child(n){border-left:4px solid #93c5fd;box-shadow:none}
+.meet>summary{background:#eef3fb;border-color:#d6e0ef}.meet>summary .cn2{color:#1e3a8a}
+.race[data-code],.race[data-type]{border-left-width:3px}
+.race[data-code="flat"]{border-left-color:#86efac}.race[data-code="hurdle"]{border-left-color:#93c5fd}.race[data-code="chase"]{border-left-color:#fdba74}
+.race[data-type="handicap"]{border-left-color:#fcd34d}.race[data-type="other"]{border-left-color:#86efac}.race[data-type="graded"]{border-left-color:#c4b5fd}
+.race[open]>summary{background:#f8fafd}
+.race .tm{color:#1e3a8a}
+.pred{background:#f0fdf4;border-left:3px solid #86efac}
+.ov{background:#f5f8fd;border-left:3px solid #93c5fd}
+.runner.sel>summary{background:#f0fdf4;box-shadow:inset 3px 0 0 #4ade80}
+.v0{background:#dcfce7;color:#166534}.v1{background:#fef3c7;color:#92400e}.v2{background:#f1f5f9;color:#475569}.v3{background:#fee2e2;color:#991b1b}
+.cs{background:#dbeafe;color:#1e40af}.co{background:#f1f5f9;color:#475569}.cn{background:#fef3c7;color:#92400e}
+.won{background:#dcfce7;color:#166534}.pill.rule{background:#e0f2fe;color:#075985}.pill.warn{background:#fef3c7;color:#92400e}
+.grid3 .box:nth-child(n){border-top:3px solid #cbd5e1}
+.best{background:#f0fdf4;border:1px solid #bbf7d0;box-shadow:none}
+.cmpbar,.totop{background:#1e40af}
+
+/* ---- soft dark theme v6 ---- */
+:root{--bg:#1c2533;--card:#263142;--card2:#2c3a4f;--line:#3a4a60;--txt:#e5ebf3;--mut:#a3b1c4;--top:#60a5fa}
+body{background:#1c2533;color:#e5ebf3}
+header{background:#16213a;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.tabs a{color:#c7d2e3}.tabs a.on{background:#263142;color:#93c5fd;border-color:#3a4a60}
+.bar,.bar2{background:rgba(28,37,51,.96);border-bottom:1px solid #3a4a60;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+select,input[type=search],.bar2 select,.bar2 input{background:#263142;color:#e5ebf3;border:1px solid #3a4a60}
+.chip,.btn{background:#263142;color:#c7d2e3;border-color:#3a4a60}.chip:hover,.btn:hover{background:#2c3a4f}
+.chip.on{background:#3b5b8f;color:#fff;border-color:#3b5b8f}
+.fl,.sub,.note,.kpi span,.race .ttl{color:#a3b1c4}
+.kpi,.kpi:nth-child(n){background:#263142;border:1px solid #3a4a60;border-left:4px solid #5b8bd0}.kpi b{color:#f1f5fb}
+.rec,.race,.box,#cmpPanel{background:#263142;border-color:#3a4a60;color:#e5ebf3;box-shadow:none}
+.meet>summary{background:#2c3a4f;border-color:#3a4a60}.meet>summary .cn2{color:#93c5fd}
+.mbody{background:#202a3a;border-color:#3a4a60}
+.times a,.meet[data-course] .times a{background:#263142;border-color:#3a4a60;color:#bcd3f5}.times a:hover{background:#3b5b8f;color:#fff}
+.race[open]>summary{background:#2a3648}.race .tm{color:#93c5fd}
+.pred{background:rgba(74,222,128,.08);border-left:3px solid #4ade80;color:#d1fae5}
+.ov{background:rgba(96,165,250,.08);border-left:3px solid #60a5fa;color:#e5ebf3}
+.thead,table.ls th,table.h th{background:#2c3a4f;color:#a3b1c4}
+.runner,table.ls td,table.ls th,table.h td{border-color:#334257}
+.runner>summary:hover,.runner:nth-of-type(even)>summary{background:#2a3648}
+.runner.sel>summary{background:rgba(74,222,128,.10);box-shadow:inset 3px 0 0 #4ade80}
+.runner[open]{background:#2a3648}.n,.best .bh{color:#f1f5fb}
+.pill{background:#334257;color:#d6deea}
+.v0{background:rgba(74,222,128,.18);color:#86efac}.v1{background:rgba(251,191,36,.18);color:#fcd34d}.v2{background:#334257;color:#cbd5e1}.v3{background:rgba(248,113,113,.18);color:#fca5a5}
+.cs{background:rgba(96,165,250,.2);color:#93c5fd}.co{background:#334257;color:#cbd5e1}.cn{background:rgba(251,191,36,.18);color:#fcd34d}
+.won{background:rgba(74,222,128,.2);color:#86efac}.res{background:#334257;color:#cbd5e1}
+.pill.rule{background:rgba(56,189,248,.18);color:#7dd3fc}.pill.warn{background:rgba(251,191,36,.18);color:#fcd34d}
+.grid3 .box:nth-child(n){border-top:3px solid #4b5d78}.box h5,.body h4{color:#a3b1c4}
+.tg,.pos li{color:#86efac}.tr,.neg li{color:#fca5a5}.ta{color:#fcd34d}.tn,.nts li{color:#a3b1c4}
+.shape span{background:#2c3a4f;border-color:#3a4a60;color:#d6deea}
+.warn{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.4);color:#fde68a}.warn.sev{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.45);color:#fecaca}
+.fig{color:#d6deea}.fig i{color:#86efac}
+.best{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.35);color:#d1fae5}.best.none{background:#263142;border-color:#3a4a60;color:#c7d2e3}
+tr.top td{background:rgba(74,222,128,.10)}.post{color:#a3b1c4;border-color:#334257}
+a{color:#93c5fd}.cmpbar,.totop{background:#3b5b8f;color:#fff}
+
+/* ---- soft dark + colour v7 ---- */
+header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
+.tabs a.on{color:#7dd3fc}
+.chip.on{background:linear-gradient(90deg,#2563eb,#4f46e5);border-color:transparent}
+.kpi:nth-child(1){border-left-color:#60a5fa}.kpi:nth-child(2){border-left-color:#4ade80}.kpi:nth-child(3){border-left-color:#fbbf24}.kpi:nth-child(4){border-left-color:#c084fc}.kpi:nth-child(5){border-left-color:#f87171}
+.meet>summary{background:linear-gradient(90deg,#2b4166,#2c3a4f 70%);border-color:#3f5a85}
+.race[data-code="flat"]{border-left:4px solid #4ade80}.race[data-code="hurdle"]{border-left:4px solid #60a5fa}.race[data-code="chase"]{border-left:4px solid #fb923c}
+.race[data-type="handicap"]{border-left:4px solid #fbbf24}.race[data-type="other"]{border-left:4px solid #4ade80}.race[data-type="graded"]{border-left:4px solid #c084fc}
+.race .tm{color:#7dd3fc}
+.pred{background:rgba(74,222,128,.13)}.ov{background:rgba(96,165,250,.13)}
+.runner.sel>summary{background:linear-gradient(90deg,rgba(74,222,128,.18),transparent 70%)}
+.v0{background:rgba(74,222,128,.28);color:#bbf7d0}.v1{background:rgba(251,191,36,.28);color:#fde68a}.v3{background:rgba(248,113,113,.28);color:#fecaca}
+.cs{background:rgba(96,165,250,.32);color:#bfdbfe}.won{background:rgba(74,222,128,.32);color:#bbf7d0}
+.grid3 .box:nth-child(1){border-top:3px solid #60a5fa}.grid3 .box:nth-child(2){border-top:3px solid #4ade80}.grid3 .box:nth-child(3){border-top:3px solid #fbbf24}
+.best{background:linear-gradient(120deg,rgba(74,222,128,.14),rgba(96,165,250,.12));border-color:rgba(74,222,128,.45)}
+
+/* ---- phone layout v8 ---- */
+.bnav{display:none}
+@media(max-width:820px){
+ body{font-size:15px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ header{padding:calc(10px + env(safe-area-inset-top)) 14px 8px}header h1{font-size:19px}header .sub{font-size:12px;margin:2px 0 4px}
+ header .tabs{display:none}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#16213a;border-top:1px solid #3a4a60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{flex:1;text-align:center;color:#a3b1c4;text-decoration:none;font-size:11px;padding:4px 0;border-radius:10px}
+ .bnav a b{display:block;font-size:19px;line-height:1.1}.bnav a.on{color:#7dd3fc;background:rgba(96,165,250,.12)}
+ .bar .row,.bar2 .row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px}.bar .row::-webkit-scrollbar,.bar2 .row::-webkit-scrollbar{display:none}
+ .bar select,.bar2 select,.bar input,.bar2 input,.chip,.btn{flex:0 0 auto;min-height:38px;font-size:14px}
+ .bar .sp,.bar2 .sp,#bOpen,#bClose{display:none}
+ main{padding:8px 8px 20px}.kpis{grid-template-columns:repeat(2,1fr);gap:6px}.kpi b{font-size:17px}
+ .meet>summary{padding:12px;min-height:48px}.meet>summary .pill{display:none}
+ .times{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.times a{flex:0 0 auto;padding:7px 12px;font-size:14px}
+ .race>summary{grid-template-columns:14px 50px 1fr;padding:12px 10px;min-height:56px}
+ .race>summary .pk{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+ .thead{display:none}
+ .runner>summary{grid-template-columns:30px 1fr auto;padding:11px 10px;min-height:52px;row-gap:2px}
+ .runner>summary>span:nth-child(3){grid-column:3;grid-row:1}
+ .runner>summary>span:nth-child(5){display:block!important;grid-column:3;grid-row:2;text-align:right;font-weight:600}
+ .runner>summary>span:nth-child(4){display:block!important;grid-column:2;grid-row:2;font-size:12px}
+ .body{padding:6px 10px 12px;grid-template-columns:1fr}.grid3,.grid3[style]{grid-template-columns:1fr!important}
+ .box{padding:10px}.big{font-size:17px}table.st td.v{white-space:normal}
+ .shape{gap:6px}.shape span{font-size:12px;padding:4px 8px}
+ .opps{grid-template-columns:1fr}.ck{width:20px;height:20px}
+ .wrap{overflow-x:auto}table.h{font-size:13px}table.h th:nth-child(n+8),table.h td:nth-child(n+8){display:none}
+ .totop{bottom:calc(76px + env(safe-area-inset-bottom));right:12px;border-radius:20px}
+ .cmpbar{bottom:calc(76px + env(safe-area-inset-bottom))}#cmpPanel{inset:4% 2%}
+ .note{font-size:12px}
+}
+</style>
+<link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#16213a">
+<link rel="apple-touch-icon" href="/static/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Find The Gap">
+</head>
+<body>
+<header>
+  <h1>Winners &mdash; why they won</h1>
+  <div class="sub">Every settled handicap: what won, where it stood out before the race, and which patterns keep producing winners - by track, race type, going and trip.</div>
+  <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps">Handicaps</a><a href="/winners" class="on">Winners</a></nav>
+</header>
+<form class="bar" method="get" action="/winners"><div class="row">
+  
+  <select name="course" onchange="this.form.submit()"><option value="">All tracks</option><option value="Dundalk" >Dundalk</option><option value="Hereford" >Hereford</option><option value="Kempton Park" >Kempton Park</option><option value="Newcastle" >Newcastle</option><option value="Wetherby" >Wetherby</option></select>
+  
+  <select name="code" onchange="this.form.submit()"><option value="">All race types</option><option value="chase" >Chase</option><option value="flat" >Flat</option><option value="hurdle" >Hurdle</option></select>
+  
+  <select name="going" onchange="this.form.submit()"><option value="">All going</option><option value="Good" >Good</option><option value="Standard" >Standard</option></select>
+  
+  <select name="trip" onchange="this.form.submit()"><option value="">All trips</option><option value="1m1f-1m4f" >1m1f-1m4f</option><option value="1m5f+" >1m5f+</option><option value="2m3f-2m7f" >2m3f-2m7f</option><option value="3m+" >3m+</option><option value="5-6f" >5-6f</option><option value="7f-1m" >7f-1m</option><option value="Up to 2m2f" >Up to 2m2f</option></select>
+  
+  
+  <span class="sp"></span><span class="fl">24 of 24 settled races</span>
+</div></form>
+<main>
+
+<div class="kpis">
+  <div class="kpi"><b>24</b><span>races</span></div>
+  <div class="kpi"><b>33%</b><span>winners in our review's top 3</span></div>
+  <div class="kpi"><b>8%</b><span>selection won</span></div>
+  <div class="kpi"><b>12%</b><span>favourite won</span></div>
+  <div class="kpi"><b>12/1</b><span>median winning SP (62% at 10/1+)</span></div>
+  <div class="kpi"><b>0% / 100%</b><span>winners up with the pace / held up</span></div>
+</div>
+
+<details class="rec panel" open><summary><b>Breakdowns</b> <span class="fl">(click a row's label to filter)</span></summary>
+<div class="opps" style="margin-top:8px"><div class="box"><h5>By track</h5>
+<table class="ls"><tr><th>Group</th><th>Races</th><th>In top 3</th><th>Fav won</th><th>Median SP</th><th>Front / held</th><th>Most common winner patterns</th></tr>
+<tr><td><a href="/winners?course=Newcastle">Newcastle</a></td>
+<td>7</td><td>29%</td><td>14%</td><td>12/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (57%); Proven on the going AND ran well last time (43%); 10/1+ AND ran well last time (29%)</td></tr><tr><td><a href="/winners?course=Dundalk">Dundalk</a></td>
+<td>5</td><td>20%</td><td>0%</td><td>16/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Excuse last time AND dropped in the weights (40%); Ran well last time (top 3 or beaten 3 l or less) (40%); On/below last winning mark AND ran well last time (40%)</td></tr><tr><td><a href="/winners?course=Wetherby">Wetherby</a></td>
+<td>5</td><td>40%</td><td>40%</td><td>11/2</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (80%); Won last time out (60%); Ran well last time AND back within 30 days (60%)</td></tr><tr><td><a href="/winners?course=Hereford">Hereford</a></td>
+<td>4</td><td>50%</td><td>0%</td><td>11/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Proven on the going AND dropping in class (25%); Has won on today's going (25%); Dropped 5+ lb after a poor run (25%)</td></tr><tr><td><a href="/winners?course=Kempton%20Park">Kempton Park</a></td>
+<td>3</td><td>33%</td><td>0%</td><td>33/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Excuse last time AND dropped in the weights (33%); Has won on today's going (33%)</td></tr></table></div><div class="box"><h5>By race type</h5>
+<table class="ls"><tr><th>Group</th><th>Races</th><th>In top 3</th><th>Fav won</th><th>Median SP</th><th>Front / held</th><th>Most common winner patterns</th></tr>
+<tr><td><a href="/winners?code=flat">Flat</a></td>
+<td>15</td><td>27%</td><td>7%</td><td>12/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (40%); Excuse last time AND dropped in the weights (27%); Ran well last time AND back within 30 days (20%)</td></tr><tr><td><a href="/winners?code=hurdle">Hurdle</a></td>
+<td>5</td><td>20%</td><td>20%</td><td>11/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (40%); Ran well last time AND back within 30 days (40%); Dropped 5+ lb after a poor run (20%)</td></tr><tr><td><a href="/winners?code=chase">Chase</a></td>
+<td>4</td><td>75%</td><td>25%</td><td>15/2</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Has won on today's going (50%); Ran well last time (top 3 or beaten 3 l or less) (50%); Won last time out (50%)</td></tr></table></div><div class="box"><h5>By going</h5>
+<table class="ls"><tr><th>Group</th><th>Races</th><th>In top 3</th><th>Fav won</th><th>Median SP</th><th>Front / held</th><th>Most common winner patterns</th></tr>
+<tr><td><a href="/winners?going=Standard">Standard</a></td>
+<td>15</td><td>27%</td><td>7%</td><td>12/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (40%); Excuse last time AND dropped in the weights (27%); Ran well last time AND back within 30 days (20%)</td></tr><tr><td><a href="/winners?going=Good">Good</a></td>
+<td>9</td><td>44%</td><td>22%</td><td>17/2</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (44%); Has won on today's going (33%); Won last time out (33%)</td></tr></table></div><div class="box"><h5>By trip</h5>
+<table class="ls"><tr><th>Group</th><th>Races</th><th>In top 3</th><th>Fav won</th><th>Median SP</th><th>Front / held</th><th>Most common winner patterns</th></tr>
+<tr><td><a href="/winners?trip=7f-1m">7f-1m</a></td>
+<td>9</td><td>44%</td><td>11%</td><td>11/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (56%); Ran well last time AND back within 30 days (33%); Excuse last time AND dropped in the weights (33%)</td></tr><tr><td><a href="/winners?trip=2m3f-2m7f">2m3f-2m7f</a></td>
+<td>3</td><td>0%</td><td>33%</td><td>11/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (67%); Ran well last time AND back within 30 days (67%); Won last time out (33%)</td></tr><tr><td><a href="/winners?trip=3m%2B">3m+</a></td>
+<td>3</td><td>100%</td><td>0%</td><td>12/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Has won on today's going (67%); Excuse last time AND dropped in the weights (33%); Ran well last time (top 3 or beaten 3 l or less) (33%)</td></tr><tr><td><a href="/winners?trip=5-6f">5-6f</a></td>
+<td>3</td><td>0%</td><td>0%</td><td>25/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">5+ lb below last winning mark but ran poorly last time (33%); Course winner AND on/below last winning mark (33%); Won 2+ times at this course (33%)</td></tr><tr><td><a href="/winners?trip=Up%20to%202m2f">Up to 2m2f</a></td>
+<td>3</td><td>33%</td><td>33%</td><td>15/2</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Proven on the going AND dropping in class (33%); Has won on today's going (33%); Dropped 5+ lb after a poor run (33%)</td></tr><tr><td><a href="/winners?trip=1m1f-1m4f">1m1f-1m4f</a></td>
+<td>2</td><td>0%</td><td>0%</td><td>40/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (50%); Placed 2nd/3rd last time, beaten 2 l or less (50%); 10/1+ AND ran well last time (50%)</td></tr><tr><td><a href="/winners?trip=1m5f%2B">1m5f+</a></td>
+<td>1</td><td>0%</td><td>0%</td><td>28/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Excuse last time AND dropped in the weights (100%); Untried on today's going (100%)</td></tr></table></div><div class="box"><h5>By class</h5>
+<table class="ls"><tr><th>Group</th><th>Races</th><th>In top 3</th><th>Fav won</th><th>Median SP</th><th>Front / held</th><th>Most common winner patterns</th></tr>
+<tr><td>Class 4</td>
+<td>7</td><td>29%</td><td>29%</td><td>11/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (71%); Won last time out (43%); Ran well last time AND back within 30 days (43%)</td></tr><tr><td>Class 5</td>
+<td>7</td><td>43%</td><td>14%</td><td>11/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Has won on today's going (43%); Proven on the going AND dropping in class (29%); Dropped 5+ lb after a poor run (14%)</td></tr><tr><td>Unknown</td>
+<td>5</td><td>20%</td><td>0%</td><td>16/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Excuse last time AND dropped in the weights (40%); Ran well last time (top 3 or beaten 3 l or less) (40%); On/below last winning mark AND ran well last time (40%)</td></tr><tr><td>Class 6</td>
+<td>4</td><td>50%</td><td>0%</td><td>12/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Excuse last time AND dropped in the weights (50%); Ran well last time (top 3 or beaten 3 l or less) (25%); Ran well last time AND same mark (25%)</td></tr><tr><td>Class 3</td>
+<td>1</td><td>0%</td><td>0%</td><td>12/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (100%); Won last time out (100%); Won last time and raised in the weights (100%)</td></tr></table></div><div class="box"><h5>Race type x going</h5>
+<table class="ls"><tr><th>Group</th><th>Races</th><th>In top 3</th><th>Fav won</th><th>Median SP</th><th>Front / held</th><th>Most common winner patterns</th></tr>
+<tr><td>Flat - Standard</td>
+<td>15</td><td>27%</td><td>7%</td><td>12/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (40%); Excuse last time AND dropped in the weights (27%); Ran well last time AND back within 30 days (20%)</td></tr><tr><td>Hurdle - Good</td>
+<td>5</td><td>20%</td><td>20%</td><td>11/1</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Ran well last time (top 3 or beaten 3 l or less) (40%); Ran well last time AND back within 30 days (40%); Dropped 5+ lb after a poor run (20%)</td></tr><tr><td>Chase - Good</td>
+<td>4</td><td>75%</td><td>25%</td><td>15/2</td><td class="fl">0 / 100</td>
+<td class="fl" style="text-align:left">Has won on today's going (50%); Ran well last time (top 3 or beaten 3 l or less) (50%); Won last time out (50%)</td></tr></table></div></div>
+<p class="fl">Small groups (under ~20 races) are anecdotes, not patterns.</p></details>
+
+
+<details class="rec panel" open><summary><b>Patterns (combinations)</b> <span class="fl">for the races selected above</span></summary>
+<table class="ls" style="margin-top:8px"><tr><th>Pattern</th><th>Winners</th><th>Runners</th><th>Win %</th><th>95% range</th><th>Lift</th><th>Earlier / later</th><th>% of winners</th></tr>
+<tr><td>Ran well last time AND up in class</td><td>2</td><td>7</td><td>28.6</td><td class="fl">8.2-64.1</td>
+<td class="tg"><b>3.4x</b></td><td class="fl">- / 3.78</td><td>8%</td></tr><tr><td>Won last time and raised 5+ lb</td><td>3</td><td>12</td><td>25.0</td><td class="fl">8.9-53.2</td>
+<td class="tg"><b>2.98x</b></td><td class="fl">- / 4.86</td><td>12%</td></tr><tr><td>Usually leads/prominent AND slow pace forecast</td><td>1</td><td>4</td><td>25.0</td><td class="fl">4.6-69.9</td>
+<td class="tg"><b>2.98x</b></td><td class="fl">- / 11.33</td><td>4%</td></tr><tr><td>On/below last winning mark AND ran well last time</td><td>3</td><td>17</td><td>17.6</td><td class="fl">6.2-41.0</td>
+<td class="tg"><b>2.1x</b></td><td class="fl">3.12 / 1.26</td><td>12%</td></tr><tr><td>Excuse last time AND dropped in the weights</td><td>5</td><td>30</td><td>16.7</td><td class="fl">7.3-33.6</td>
+<td class="tg"><b>1.99x</b></td><td class="fl">2.34 / 1.62</td><td>21%</td></tr><tr><td>Won last time out</td><td>4</td><td>25</td><td>16.0</td><td class="fl">6.4-34.7</td>
+<td class="tg"><b>1.91x</b></td><td class="fl">- / 3.49</td><td>17%</td></tr><tr><td>Favourite AND ran well last time</td><td>3</td><td>19</td><td>15.8</td><td class="fl">5.5-37.6</td>
+<td class="tg"><b>1.88x</b></td><td class="fl">- / 4.25</td><td>12%</td></tr><tr><td>Won last time and raised in the weights</td><td>3</td><td>21</td><td>14.3</td><td class="fl">5.0-34.6</td>
+<td class="tg"><b>1.7x</b></td><td class="fl">- / 3.4</td><td>12%</td></tr><tr><td>Back within 14 days after a win</td><td>1</td><td>7</td><td>14.3</td><td class="fl">2.6-51.3</td>
+<td class="tg"><b>1.7x</b></td><td class="fl">- / 3.78</td><td>4%</td></tr><tr><td>5+ lb below last winning mark AND ran well last time</td><td>1</td><td>8</td><td>12.5</td><td class="fl">2.2-47.1</td>
+<td class="tg"><b>1.49x</b></td><td class="fl">4.17 / -</td><td>4%</td></tr><tr><td>Consistent (placed 3 of 6) AND on/below last winning mark</td><td>1</td><td>8</td><td>12.5</td><td class="fl">2.2-47.1</td>
+<td class="tg"><b>1.49x</b></td><td class="fl">2.08 / -</td><td>4%</td></tr><tr><td>10/1+ AND ran well last time</td><td>4</td><td>32</td><td>12.5</td><td class="fl">5.0-28.1</td>
+<td class="tg"><b>1.49x</b></td><td class="fl">1.04 / 1.7</td><td>17%</td></tr><tr><td>Dropped 5+ lb after a poor run</td><td>1</td><td>9</td><td>11.1</td><td class="fl">2.0-43.5</td>
+<td class="tg"><b>1.32x</b></td><td class="fl">2.08 / -</td><td>4%</td></tr><tr><td>Proven on the going AND dropping in class</td><td>2</td><td>18</td><td>11.1</td><td class="fl">3.1-32.8</td>
+<td class="tg"><b>1.32x</b></td><td class="fl">1.56 / 1.13</td><td>8%</td></tr><tr><td>Excuse last time AND on/below last winning mark</td><td>2</td><td>20</td><td>10.0</td><td class="fl">2.8-30.1</td>
+<td class=""><b>1.19x</b></td><td class="fl">2.08 / -</td><td>8%</td></tr><tr><td>Ran well last time (top 3 or beaten 3 l or less)</td><td>10</td><td>104</td><td>9.6</td><td class="fl">5.3-16.8</td>
+<td class=""><b>1.15x</b></td><td class="fl">0.49 / 1.71</td><td>42%</td></tr><tr><td>Ran well last time AND back within 30 days</td><td>6</td><td>66</td><td>9.1</td><td class="fl">4.2-18.4</td>
+<td class=""><b>1.08x</b></td><td class="fl">0.32 / 2.1</td><td>25%</td></tr><tr><td>Proven on the going AND ran well last time</td><td>4</td><td>46</td><td>8.7</td><td class="fl">3.4-20.3</td>
+<td class=""><b>1.04x</b></td><td class="fl">- / 1.97</td><td>17%</td></tr><tr><td>Placed 2nd/3rd last time, beaten 2 l or less</td><td>2</td><td>24</td><td>8.3</td><td class="fl">2.3-25.8</td>
+<td class=""><b>0.99x</b></td><td class="fl">1.04 / 0.94</td><td>8%</td></tr><tr><td>Within 3 lb of its highest winning mark AND ran well last time</td><td>2</td><td>25</td><td>8.0</td><td class="fl">2.2-25.0</td>
+<td class=""><b>0.95x</b></td><td class="fl">0.89 / 1.03</td><td>8%</td></tr><tr><td>Untried on today's going</td><td>2</td><td>26</td><td>7.7</td><td class="fl">2.1-24.1</td>
+<td class=""><b>0.92x</b></td><td class="fl">1.25 / 0.71</td><td>8%</td></tr><tr><td>Ran well last time AND dropped in the weights</td><td>1</td><td>15</td><td>6.7</td><td class="fl">1.2-29.8</td>
+<td class="tr"><b>0.79x</b></td><td class="fl">1.56 / -</td><td>4%</td></tr><tr><td>Ran well last time AND dropping in class</td><td>1</td><td>16</td><td>6.2</td><td class="fl">1.1-28.3</td>
+<td class="tr"><b>0.74x</b></td><td class="fl">- / 1.62</td><td>4%</td></tr><tr><td>3rd-5th in the market AND ran well last time</td><td>2</td><td>34</td><td>5.9</td><td class="fl">1.6-19.1</td>
+<td class="tr"><b>0.7x</b></td><td class="fl">0.83 / 0.6</td><td>8%</td></tr><tr><td>3+ lb below best placed mark (12m) AND ran well last time</td><td>1</td><td>18</td><td>5.6</td><td class="fl">1.0-25.8</td>
+<td class="tr"><b>0.66x</b></td><td class="fl">1.14 / -</td><td>4%</td></tr><tr><td>Has won on today's going</td><td>6</td><td>112</td><td>5.4</td><td class="fl">2.5-11.2</td>
+<td class="tr"><b>0.64x</b></td><td class="fl">0.43 / 0.84</td><td>25%</td></tr><tr><td>Ran well last time AND same mark</td><td>2</td><td>40</td><td>5.0</td><td class="fl">1.4-16.5</td>
+<td class="tr"><b>0.6x</b></td><td class="fl">- / 1.13</td><td>8%</td></tr><tr><td>5+ lb below last winning mark but ran poorly last time</td><td>1</td><td>23</td><td>4.3</td><td class="fl">0.8-21.0</td>
+<td class="tr"><b>0.52x</b></td><td class="fl">- / 1.42</td><td>4%</td></tr><tr><td>Never won a handicap but ran well last time</td><td>1</td><td>25</td><td>4.0</td><td class="fl">0.7-19.5</td>
+<td class="tr"><b>0.48x</b></td><td class="fl">- / 0.76</td><td>4%</td></tr><tr><td>Course winner AND on/below last winning mark</td><td>1</td><td>28</td><td>3.6</td><td class="fl">0.6-17.7</td>
+<td class="tr"><b>0.43x</b></td><td class="fl">- / 1.03</td><td>4%</td></tr><tr><td>Won 2+ times at this course</td><td>1</td><td>41</td><td>2.4</td><td class="fl">0.4-12.6</td>
+<td class="tr"><b>0.29x</b></td><td class="fl">- / 0.76</td><td>4%</td></tr><tr><td>Ran well last time AND that form franked since</td><td>1</td><td>42</td><td>2.4</td><td class="fl">0.4-12.3</td>
+<td class="tr"><b>0.28x</b></td><td class="fl">- / 0.63</td><td>4%</td></tr><tr><td>Ran well last time AND quick return (under 8 days)</td><td>0</td><td>7</td><td>0.0</td><td class="fl">0.0-35.4</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr><tr><td>Dropped 5+ lb but still ran well last time</td><td>0</td><td>1</td><td>0.0</td><td class="fl">0.0-79.3</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr><tr><td>Proven at the track AND the trip</td><td>0</td><td>30</td><td>0.0</td><td class="fl">-0.0-11.4</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr><tr><td>Proven on going, track AND trip</td><td>0</td><td>26</td><td>0.0</td><td class="fl">0.0-12.9</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr><tr><td>Course-and-distance proven AND ran well last time</td><td>0</td><td>18</td><td>0.0</td><td class="fl">0.0-17.6</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr><tr><td>Off 120+ days AND on/below last winning mark</td><td>0</td><td>5</td><td>0.0</td><td class="fl">-0.0-43.4</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr><tr><td>Top 3 in the market AND on/below last winning mark</td><td>0</td><td>9</td><td>0.0</td><td class="fl">0.0-29.9</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr><tr><td>10/1+ AND 5+ lb below last winning mark</td><td>0</td><td>14</td><td>0.0</td><td class="fl">0.0-21.5</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr><tr><td>Usually held up AND strong pace forecast</td><td>0</td><td>5</td><td>0.0</td><td class="fl">-0.0-43.4</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr><tr><td>Course winner returning after 60+ days</td><td>0</td><td>12</td><td>0.0</td><td class="fl">0.0-24.3</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr><tr><td>Favourite AND ran poorly last time</td><td>0</td><td>5</td><td>0.0</td><td class="fl">-0.0-43.4</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr></table>
+</details>
+<details class="rec panel"><summary><b>Single factors</b></summary>
+<table class="ls" style="margin-top:8px"><tr><th>Factor</th><th>Winners</th><th>Runners</th><th>Win %</th><th>95% range</th><th>Lift</th><th>Earlier / later</th><th>% of winners</th></tr>
+<tr><td>Raised 5+ lb</td><td>3</td><td>15</td><td>20.0</td><td class="fl">7.0-45.2</td>
+<td class="tg"><b>2.38x</b></td><td class="fl">- / 4.25</td><td>12%</td></tr><tr><td>Handicap: needs to find improvement</td><td>3</td><td>19</td><td>15.8</td><td class="fl">5.5-37.6</td>
+<td class="tg"><b>1.88x</b></td><td class="fl">1.39 / 2.27</td><td>12%</td></tr><tr><td>Market favourite</td><td>3</td><td>24</td><td>12.5</td><td class="fl">4.3-31.0</td>
+<td class="tg"><b>1.49x</b></td><td class="fl">- / 2.83</td><td>12%</td></tr><tr><td>Usually leads / prominent</td><td>12</td><td>97</td><td>12.4</td><td class="fl">7.2-20.4</td>
+<td class="tg"><b>1.47x</b></td><td class="fl">1.0 / 1.93</td><td>50%</td></tr><tr><td>Last-run excuse / eye-catcher</td><td>11</td><td>97</td><td>11.3</td><td class="fl">6.5-19.2</td>
+<td class="tg"><b>1.35x</b></td><td class="fl">1.02 / 1.65</td><td>46%</td></tr><tr><td>Proven at the trip</td><td>8</td><td>77</td><td>10.4</td><td class="fl">5.4-19.2</td>
+<td class="tg"><b>1.24x</b></td><td class="fl">0.68 / 1.7</td><td>33%</td></tr><tr><td>Good recent form</td><td>12</td><td>121</td><td>9.9</td><td class="fl">5.8-16.5</td>
+<td class=""><b>1.18x</b></td><td class="fl">0.86 / 1.44</td><td>50%</td></tr><tr><td>Won in last 6</td><td>11</td><td>111</td><td>9.9</td><td class="fl">5.6-16.9</td>
+<td class=""><b>1.18x</b></td><td class="fl">0.96 / 1.34</td><td>46%</td></tr><tr><td>Verdict: Each-way claims</td><td>18</td><td>183</td><td>9.8</td><td class="fl">6.3-15.0</td>
+<td class=""><b>1.17x</b></td><td class="fl">1.05 / 1.29</td><td>75%</td></tr><tr><td>Dropped 1-4 lb</td><td>13</td><td>134</td><td>9.7</td><td class="fl">5.8-15.9</td>
+<td class=""><b>1.16x</b></td><td class="fl">1.48 / 0.78</td><td>54%</td></tr><tr><td>Very low / low evidence <span class="pill won">holding up</span></td><td>22</td><td>227</td><td>9.7</td><td class="fl">6.5-14.2</td>
+<td class=""><b>1.15x</b></td><td class="fl">1.2 / 1.11</td><td>92%</td></tr><tr><td>Handicap: unproven off a mark</td><td>10</td><td>108</td><td>9.3</td><td class="fl">5.1-16.2</td>
+<td class=""><b>1.1x</b></td><td class="fl">1.34 / 0.87</td><td>42%</td></tr><tr><td>Dropped 5+ lb</td><td>1</td><td>11</td><td>9.1</td><td class="fl">1.6-37.7</td>
+<td class=""><b>1.08x</b></td><td class="fl">1.79 / -</td><td>4%</td></tr><tr><td>Morning price 10/1+</td><td>13</td><td>147</td><td>8.8</td><td class="fl">5.2-14.5</td>
+<td class=""><b>1.05x</b></td><td class="fl">1.14 / 0.97</td><td>54%</td></tr><tr><td>Verdict: Leading claims</td><td>3</td><td>38</td><td>7.9</td><td class="fl">2.7-20.8</td>
+<td class=""><b>0.94x</b></td><td class="fl">0.69 / 1.13</td><td>12%</td></tr><tr><td>Proven on the going</td><td>6</td><td>78</td><td>7.7</td><td class="fl">3.6-15.8</td>
+<td class=""><b>0.92x</b></td><td class="fl">0.61 / 1.23</td><td>25%</td></tr><tr><td>Handicap: fairly treated / below last win</td><td>6</td><td>87</td><td>6.9</td><td class="fl">3.2-14.2</td>
+<td class=""><b>0.82x</b></td><td class="fl">0.82 / 0.83</td><td>25%</td></tr><tr><td>Suitability: well suited</td><td>7</td><td>107</td><td>6.5</td><td class="fl">3.2-12.9</td>
+<td class="tr"><b>0.78x</b></td><td class="fl">0.44 / 1.13</td><td>29%</td></tr><tr><td>Suitability: questionable</td><td>6</td><td>94</td><td>6.4</td><td class="fl">3.0-13.2</td>
+<td class="tr"><b>0.76x</b></td><td class="fl">1.1 / 0.31</td><td>25%</td></tr><tr><td>Dropping in class</td><td>3</td><td>47</td><td>6.4</td><td class="fl">2.2-17.2</td>
+<td class="tr"><b>0.76x</b></td><td class="fl">0.69 / 0.78</td><td>12%</td></tr><tr><td>Verdict: Opposable</td><td>3</td><td>53</td><td>5.7</td><td class="fl">1.9-15.4</td>
+<td class="tr"><b>0.67x</b></td><td class="fl">1.17 / -</td><td>12%</td></tr><tr><td>Top 3 in the market</td><td>4</td><td>72</td><td>5.6</td><td class="fl">2.2-13.4</td>
+<td class="tr"><b>0.66x</b></td><td class="fl">- / 1.26</td><td>17%</td></tr><tr><td>Proven at the track</td><td>4</td><td>73</td><td>5.5</td><td class="fl">2.2-13.3</td>
+<td class="tr"><b>0.65x</b></td><td class="fl">0.36 / 0.89</td><td>17%</td></tr><tr><td>Last-run form franked</td><td>5</td><td>107</td><td>4.7</td><td class="fl">2.0-10.5</td>
+<td class="tr"><b>0.56x</b></td><td class="fl">0.64 / 0.47</td><td>21%</td></tr><tr><td>Usually held up</td><td>3</td><td>78</td><td>3.8</td><td class="fl">1.3-10.7</td>
+<td class="tr"><b>0.46x</b></td><td class="fl">0.85 / -</td><td>12%</td></tr><tr><td>Off 120+ days</td><td>1</td><td>30</td><td>3.3</td><td class="fl">0.6-16.7</td>
+<td class="tr"><b>0.4x</b></td><td class="fl">1.39 / -</td><td>4%</td></tr><tr><td>Handicap: dropping - out of form</td><td>1</td><td>43</td><td>2.3</td><td class="fl">0.4-12.1</td>
+<td class="tr"><b>0.28x</b></td><td class="fl">0.5 / -</td><td>4%</td></tr><tr><td>Quick return (<7 days)</td><td>0</td><td>14</td><td>0.0</td><td class="fl">0.0-21.5</td>
+<td class="tr"><b>0.0x</b></td><td class="fl">- / -</td><td>0%</td></tr></table>
+<p class="fl">Lift = how much more often runners with it win than an average runner (8.4%). 71 factors and patterns are tested at once, so some will look strong by luck; "holding up" = above average in both the earlier and later half of these races with 15+ runners in each. This measures winning, not profit.</p>
+</details>
+
+<details class="rec panel" open><summary><b>Race-by-race reviews</b> <span class="fl">(latest 24)</span></summary>
+
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">20:30</span>
+  <div><b>Kempton Park</b> <span class="pill">Flat C5</span><span class="fl">2026-11-25 &middot; 7f &middot; Standard</span></div>
+  <div class="pk"><b>King Cherry</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>King Cherry won at 33/1 (Each-way claims on our review, ranked 13 of 14).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: needs to find improvement (6 lb above its highest winning mark). conditions: questionable. for it beforehand: 1 win in last 6; placed off 60 in the last year - runs 1 lb lower today. against it: last-run negatives: weakened.</p><p>Patterns it matched: Has won on today's going.</p><p>It did not stand out on any of our pre-race measures - a result the review missed.</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Split Elevens finished 2nd.</p><p>Placed: 2nd Split Elevens (3/1, Leading claims), 3rd Pints In Peace (33/1, Each-way claims), 4th Billy Mill (11/2, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: needs to find improvement</span><span>Suitability: questionable</span><span>Won in last 6</span><span>Morning price 10/1+</span><span>Very low / low evidence</span><span>Has won on today's going</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">20:00</span>
+  <div><b>Kempton Park</b> <span class="pill">Flat C5</span><span class="fl">2026-11-25 &middot; 1m 2f 219y &middot; Standard</span></div>
+  <div class="pk"><b>Star Of Dubai</b> <span class="fl">Opposable</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Star Of Dubai won at 40/1 (Opposable on our review, ranked 14 of 14).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: unproven off a mark (lightly raced in handicaps - its mark is still unknown territory). conditions: neutral / unknown. for it beforehand: dropped 2 lb since last run; last-run form franked: 2 winner(s) since from 4 horses around it. against it: bottom half on each of last 3 runs; last-run negatives: weakened, tailed off.</p><p>It matched none of the tracked patterns (e.g. ran well last time, below its last winning mark).</p><p>It did not stand out on any of our pre-race measures - a result the review missed.</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Ghost Story finished 8th.</p><p>Placed: 2nd Glenna (4/1, Each-way claims), 3rd Lunella (16/1, Each-way claims), 4th Lucky Luna (25/1, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Opposable</span><span>Handicap: unproven off a mark</span><span>Last-run form franked</span><span>Dropped 1-4 lb</span><span>Morning price 10/1+</span><span>Very low / low evidence</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">18:30</span>
+  <div><b>Newcastle</b> <span class="pill">Flat C6</span><span class="fl">2026-11-25 &middot; 7f 14y &middot; Standard</span></div>
+  <div class="pk"><b>Joud</b> <span class="fl">Each-way claims</span> <span class="pill won">in top 3</span></div></summary>
+  <div class="sec ov"><p>Joud won at 8/1 (Each-way claims on our review, ranked 3 of 13).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: unproven off a mark (lightly raced in handicaps - its mark is still unknown territory). conditions: well suited. for it beforehand: consistent: placed 3 of last 6; proven on all-weather (0-3 from 5); proven at this track (0-1 from 2). against it: last-run negatives: no extra.</p><p>Patterns it matched: Ran well last time (top 3 or beaten 3 l or less); Ran well last time AND same mark; Ran well last time AND back within 30 days; Ran well last time AND that form franked since; Proven on the going AND ran well last time; Never won a handicap but ran well last time; 3rd-5th in the market AND ran well last time.</p><p>Where it stood out before the race: review rank (3rd in the field), suitability (2nd in the field).</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Yaahobby finished 6th.</p><p>Placed: 2nd Toy Soldier (33/1, Each-way claims), 3rd Ganthorpe (40/1, Opposable), 4th Sovereign Class (6/1, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: unproven off a mark</span><span>Suitability: well suited</span><span>Proven on the going</span><span>Proven at the trip</span><span>Good recent form</span><span>Last-run form franked</span><span>Usually leads / prominent</span><span>Very low / low evidence</span><span>Ran well last time (top 3 or beaten 3 l or less)</span><span>Ran well last time AND same mark</span><span>Ran well last time AND back within 30 days</span><span>Ran well last time AND that form franked since</span><span>Proven on the going AND ran well last time</span><span>Never won a handicap but ran well last time</span><span>3rd-5th in the market AND ran well last time</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">18:25</span>
+  <div><b>Kempton Park</b> <span class="pill">Flat C6</span><span class="fl">2026-11-25 &middot; 1m &middot; Standard</span></div>
+  <div class="pk"><b>Blue Celestial</b> <span class="fl">Each-way claims</span> <span class="pill won">in top 3</span></div></summary>
+  <div class="sec ov"><p>Blue Celestial won at 11/1 (Each-way claims on our review, ranked 2 of 14).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: unproven off a mark (lightly raced in handicaps - its mark is still unknown territory). conditions: well suited. for it beforehand: proven on all-weather (0-7 from 12); proven at this track (0-3 from 5); placed off 62 in the last year - runs 3 lb lower today.</p><p>Patterns it matched: Excuse last time AND dropped in the weights.</p><p>Where it stood out before the race: review rank (2nd in the field), suitability (best in the field), evidence (2nd in the field).</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Karakula Dancer finished 7th.</p><p>Placed: 2nd Wield (40/1, Opposable), 3rd Blue Hill (11/2, Each-way claims), 4th Heated Moment (28/1, Opposable).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: unproven off a mark</span><span>Suitability: well suited</span><span>Proven on the going</span><span>Proven at the track</span><span>Good recent form</span><span>Last-run excuse / eye-catcher</span><span>Dropped 1-4 lb</span><span>Very low / low evidence</span><span>Excuse last time AND dropped in the weights</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">18:00</span>
+  <div><b>Newcastle</b> <span class="pill">Flat C6</span><span class="fl">2026-11-25 &middot; 7f 14y &middot; Standard</span></div>
+  <div class="pk"><b>Take The A Train</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Take The A Train won at 12/1 (Each-way claims on our review, ranked 5 of 13).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: unproven off a mark (lightly raced in handicaps - its mark is still unknown territory). conditions: suited. for it beforehand: proven at this track (0-2 from 3); placed off 52 in the last year - runs 3 lb lower today; dropped 1 lb since last run. against it: last-run form not franked: 0 wins from 5 runs since.</p><p>Patterns it matched: Excuse last time AND dropped in the weights.</p><p>Where it stood out before the race: suitability (3rd in the field).</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Tomorrow Day finished 3rd.</p><p>Placed: 2nd Poet B (11/1, Opposable), 3rd Tomorrow Day (4/1, Leading claims), 4th Mickey Mongoose (20/1, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: unproven off a mark</span><span>Proven at the track</span><span>Good recent form</span><span>Last-run excuse / eye-catcher</span><span>Dropped 1-4 lb</span><span>Usually leads / prominent</span><span>Morning price 10/1+</span><span>Very low / low evidence</span><span>Excuse last time AND dropped in the weights</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">17:30</span>
+  <div><b>Newcastle</b> <span class="pill">Flat C6</span><span class="fl">2026-11-25 &middot; 5f &middot; Standard</span></div>
+  <div class="pk"><b>Powernap</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Powernap won at 25/1 (Each-way claims on our review, ranked 12 of 14).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: no clear handicap edge (nothing in its mark history stands out either way). conditions: questionable. for it beforehand: 1 win in last 6; dropped 2 lb since last run. against it: 0 places from 3 on all-weather.</p><p>It matched none of the tracked patterns (e.g. ran well last time, below its last winning mark).</p><p>It did not stand out on any of our pre-race measures - a result the review missed.</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Dc Cogent finished 10th.</p><p>Placed: 2nd Golden Havana (11/1, Each-way claims), 3rd Henery Hawk (9/1, Each-way claims), 4th Crypto Quest (18/1, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Suitability: questionable</span><span>Won in last 6</span><span>Dropped 1-4 lb</span><span>Morning price 10/1+</span><span>Very low / low evidence</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">17:00</span>
+  <div><b>Newcastle</b> <span class="pill">Flat C5</span><span class="fl">2026-11-25 &middot; 1m 5y &middot; Standard</span></div>
+  <div class="pk"><b>Shadow Boxer</b> <span class="fl">Leading claims</span> <span class="pill won">in top 3</span></div></summary>
+  <div class="sec ov"><p>Shadow Boxer won at 7/2 (Leading claims on our review, ranked 1 of 9).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: unproven off a mark (lightly raced in handicaps - its mark is still unknown territory). conditions: well suited. for it beforehand: consistent: placed 3 of last 3; proven on all-weather (0-3 from 3); proven at this trip (0-3 from 3).</p><p>Patterns it matched: Ran well last time (top 3 or beaten 3 l or less); Ran well last time AND back within 30 days; Ran well last time AND dropping in class; Proven on the going AND ran well last time; Favourite AND ran well last time; Proven on the going AND dropping in class.</p><p>Where it stood out before the race: review rank (best in the field), suitability (2nd in the field), market (best in the field).</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Shadow Boxer finished 1st; comment: “Held up in rear, headway 2f out, led final 100 yards”.</p><p>Placed: 2nd Aqua Bear (13/2, Each-way claims), 3rd Skewsby (50/1, Each-way claims), 4th Blue To Blue (9/1, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Leading claims</span><span>Handicap: unproven off a mark</span><span>Suitability: well suited</span><span>Proven on the going</span><span>Proven at the trip</span><span>Good recent form</span><span>Last-run excuse / eye-catcher</span><span>Dropping in class</span><span>Usually leads / prominent</span><span>Market favourite</span><span>Top 3 in the market</span><span>Very low / low evidence</span><span>Ran well last time (top 3 or beaten 3 l or less)</span><span>Ran well last time AND back within 30 days</span><span>Ran well last time AND dropping in class</span><span>Proven on the going AND ran well last time</span><span>Favourite AND ran well last time</span><span>Proven on the going AND dropping in class</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">16:40</span>
+  <div><b>Dundalk</b> <span class="pill">Flat</span><span class="fl">2026-11-25 &middot; 1m &middot; Standard</span></div>
+  <div class="pk"><b>Tachos</b> <span class="fl">Leading claims</span> <span class="pill won">in top 3</span></div></summary>
+  <div class="sec ov"><p>Tachos won at 16/1 (Leading claims on our review, ranked 2 of 15).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: fairly treated (within 3 lb of its last winning mark (72)). conditions: well suited. for it beforehand: consistent: placed 4 of last 6; 1 win in last 6; proven on all-weather (0-1 from 2).</p><p>Patterns it matched: Ran well last time (top 3 or beaten 3 l or less); Placed 2nd/3rd last time, beaten 2 l or less; On/below last winning mark AND ran well last time; Excuse last time AND on/below last winning mark; Consistent (placed 3 of 6) AND on/below last winning mark; 10/1+ AND ran well last time; Within 3 lb of its highest winning mark AND ran well last time.</p><p>Where it stood out before the race: review rank (2nd in the field).</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Exquisite Acclaim finished 2nd.</p><p>Placed: 2nd Exquisite Acclaim (11/1, Leading claims), 3rd Gavoo (9/2, Each-way claims), 4th Bishopton (8/1, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Leading claims</span><span>Handicap: fairly treated / below last win</span><span>Suitability: well suited</span><span>Good recent form</span><span>Won in last 6</span><span>Last-run excuse / eye-catcher</span><span>Usually leads / prominent</span><span>Morning price 10/1+</span><span>Very low / low evidence</span><span>Ran well last time (top 3 or beaten 3 l or less)</span><span>Placed 2nd/3rd last time, beaten 2 l or less</span><span>On/below last winning mark AND ran well last time</span><span>Excuse last time AND on/below last winning mark</span><span>Consistent (placed 3 of 6) AND on/below last winning mark</span><span>10/1+ AND ran well last time</span><span>Within 3 lb of its highest winning mark AND ran well last time</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">16:25</span>
+  <div><b>Newcastle</b> <span class="pill">Flat C4</span><span class="fl">2026-11-25 &middot; 6f &middot; Standard</span></div>
+  <div class="pk"><b>Venture Capital B</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Venture Capital B won at 11/1 (Each-way claims on our review, ranked 7 of 11).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: below last winning mark (18 lb below its last winning mark (90); check whether it is still as good). conditions: well suited. for it beforehand: proven at this track (2-3 from 6); on a winning mark: 72 vs last win off 90 (18 lb below); has won off 90 or higher.</p><p>Patterns it matched: 5+ lb below last winning mark but ran poorly last time; Course winner AND on/below last winning mark; Won 2+ times at this course; Has won on today's going.</p><p>It did not stand out on any of our pre-race measures - a result the review missed.</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Angel Love finished 8th.</p><p>Placed: 2nd Dandy Magic (10/1, Each-way claims), 3rd Saffron Dandy (66/1, Each-way claims), 4th Diligent Resdev (9/2, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: fairly treated / below last win</span><span>Suitability: well suited</span><span>Proven at the track</span><span>Dropped 1-4 lb</span><span>Very low / low evidence</span><span>5+ lb below last winning mark but ran poorly last time</span><span>Course winner AND on/below last winning mark</span><span>Won 2+ times at this course</span><span>Has won on today's going</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">16:06</span>
+  <div><b>Dundalk</b> <span class="pill">Flat</span><span class="fl">2026-11-25 &middot; 1m &middot; Standard</span></div>
+  <div class="pk"><b>Desert Of The Sea</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Desert Of The Sea won at 17/2 (Each-way claims on our review, ranked 9 of 15).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: unproven off a mark (lightly raced in handicaps - its mark is still unknown territory). conditions: questionable. for it beforehand: placed off 42 in the last year - runs 1 lb lower today; dropped 1 lb since last run; last-run form franked: 1 winner(s) since from 4 horses around it. against it: last-run negatives: weakened, no extra.</p><p>It matched none of the tracked patterns (e.g. ran well last time, below its last winning mark).</p><p>It did not stand out on any of our pre-race measures - a result the review missed.</p><p>Pace: forecast strong, actual looked even from the race comments - forecast wrong.</p><p>Our selection Liamo finished 7th.</p><p>Placed: 2nd Exceeding Ire (11/1, Each-way claims), 3rd Teffian Warrior (12/1, Opposable), 4th May Night (50/1, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: unproven off a mark</span><span>Suitability: questionable</span><span>Last-run form franked</span><span>Dropped 1-4 lb</span><span>Usually leads / prominent</span><span>Very low / low evidence</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">15:55</span>
+  <div><b>Newcastle</b> <span class="pill">Flat C3</span><span class="fl">2026-11-25 &middot; 1m 5y &middot; Standard</span></div>
+  <div class="pk"><b>Canvas</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Canvas won at 12/1 (Each-way claims on our review, ranked 8 of 13).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: needs to find improvement (6 lb above its highest winning mark). conditions: suited. for it beforehand: consistent: placed 4 of last 6; 2 wins in last 6; proven on all-weather (2-2 from 4).</p><p>Patterns it matched: Ran well last time (top 3 or beaten 3 l or less); Won last time out; Won last time and raised in the weights; Won last time and raised 5+ lb; Ran well last time AND up in class; Proven on the going AND ran well last time; 10/1+ AND ran well last time; Has won on today's going.</p><p>It did not stand out on any of our pre-race measures - a result the review missed.</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Nepal finished 13th.</p><p>Placed: 2nd Lost Signal (15/2, Each-way claims), 3rd Rhoscolyn (11/1, Leading claims), 4th Previous (25/1, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: needs to find improvement</span><span>Proven on the going</span><span>Good recent form</span><span>Won in last 6</span><span>Last-run excuse / eye-catcher</span><span>Raised 5+ lb</span><span>Usually leads / prominent</span><span>Morning price 10/1+</span><span>Very low / low evidence</span><span>Ran well last time (top 3 or beaten 3 l or less)</span><span>Won last time out</span><span>Won last time and raised in the weights</span><span>Won last time and raised 5+ lb</span><span>Ran well last time AND up in class</span><span>Proven on the going AND ran well last time</span><span>10/1+ AND ran well last time</span><span>Has won on today's going</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">15:31</span>
+  <div><b>Dundalk</b> <span class="pill">Flat</span><span class="fl">2026-11-25 &middot; 1m &middot; Standard</span></div>
+  <div class="pk"><b>Jasmine Affanalis</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Jasmine Affanalis won at 15/2 (Each-way claims on our review, ranked 6 of 16).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: below last winning mark (6 lb below its last winning mark (59); check whether it is still as good). conditions: questionable. for it beforehand: 1 win in last 6; on a winning mark: 53 vs last win off 59 (6 lb below); has won off 59 or higher. against it: 0 places from 6 on all-weather; 0 places from 6 at this track.</p><p>Patterns it matched: Ran well last time (top 3 or beaten 3 l or less); Ran well last time AND dropped in the weights; 5+ lb below last winning mark AND ran well last time; On/below last winning mark AND ran well last time; 3+ lb below best placed mark (12m) AND ran well last time; Ran well last time AND back within 30 days; Excuse last time AND dropped in the weights; Excuse last time AND on/below last winning mark; 3rd-5th in the market AND ran well last time.</p><p>It did not stand out on any of our pre-race measures - a result the review missed.</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Roman Harry finished 14th.</p><p>Placed: 2nd Pure Valour (66/1, Opposable), 3rd Manhattan Dandy (50/1, Each-way claims), 4th Miss Abby Jools (33/1, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: fairly treated / below last win</span><span>Suitability: questionable</span><span>Good recent form</span><span>Won in last 6</span><span>Last-run excuse / eye-catcher</span><span>Dropped 1-4 lb</span><span>Usually held up</span><span>Very low / low evidence</span><span>Ran well last time (top 3 or beaten 3 l or less)</span><span>Ran well last time AND dropped in the weights</span><span>5+ lb below last winning mark AND ran well last time</span><span>On/below last winning mark AND ran well last time</span><span>3+ lb below best placed mark (12m) AND ran well last time</span><span>Ran well last time AND back within 30 days</span><span>Excuse last time AND dropped in the weights</span><span>Excuse last time AND on/below last winning mark</span><span>3rd-5th in the market AND ran well last time</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="hurdle"><summary><span class="caret">&#9656;</span><span class="tm">15:07</span>
+  <div><b>Hereford</b> <span class="pill">Hurdle C5</span><span class="fl">2026-11-25 &middot; 2m 53y &middot; Good</span></div>
+  <div class="pk"><b>Stopherandgo</b> <span class="fl">Opposable</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Stopherandgo won at 17/2 (Opposable on our review, ranked 11 of 11).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: dropping - out of form (mark down 7 lb because it has not been running well (close up in 0 of last 0)). conditions: questionable. against it: bottom half on each of last 3 runs; 0 places from 4 on good.</p><p>Patterns it matched: Dropped 5+ lb after a poor run.</p><p>Where it stood out before the race: evidence (best in the field).</p><p>Pace: forecast slow, actual looked even from the race comments - forecast wrong.</p><p>Our selection Silvereen finished 8th.</p><p>Placed: 2nd Ritaan (9/1, Opposable), 3rd Adba (16/1, Each-way claims), 4th Ashpriors (28/1, Opposable).</p>
+  <div class="shape"><span>Verdict: Opposable</span><span>Handicap: dropping - out of form</span><span>Suitability: questionable</span><span>Dropped 5+ lb</span><span>Dropped 5+ lb after a poor run</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="chase"><summary><span class="caret">&#9656;</span><span class="tm">14:46</span>
+  <div><b>Wetherby</b> <span class="pill">Chase C4</span><span class="fl">2026-11-25 &middot; 1m 7f 36y &middot; Good</span></div>
+  <div class="pk"><b>Albie Littlewood</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Albie Littlewood won at 3/2 (Each-way claims on our review, ranked 6 of 8).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: needs to find improvement (8 lb above its highest winning mark). conditions: suited. for it beforehand: 1 win in last 1; last-run excuse/eye-catcher: ran on. against it: 8 lb above highest winning mark (112).</p><p>Patterns it matched: Ran well last time (top 3 or beaten 3 l or less); Won last time out; Won last time and raised in the weights; Won last time and raised 5+ lb; Favourite AND ran well last time; Untried on today's going.</p><p>Where it stood out before the race: market (best in the field).</p><p>Pace: forecast even, actual looked even from the race comments - forecast right.</p><p>Our selection Smart Decision finished 5th.</p><p>Placed: 2nd Kazar Forez (16/1, Each-way claims), 3rd Ninna Collina (12/1, Each-way claims), 4th Gaelic Rover (5/1, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: needs to find improvement</span><span>Proven at the trip</span><span>Good recent form</span><span>Won in last 6</span><span>Last-run excuse / eye-catcher</span><span>Raised 5+ lb</span><span>Market favourite</span><span>Top 3 in the market</span><span>Very low / low evidence</span><span>Ran well last time (top 3 or beaten 3 l or less)</span><span>Won last time out</span><span>Won last time and raised in the weights</span><span>Won last time and raised 5+ lb</span><span>Favourite AND ran well last time</span><span>Untried on today's going</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="chase"><summary><span class="caret">&#9656;</span><span class="tm">14:37</span>
+  <div><b>Hereford</b> <span class="pill">Chase C4</span><span class="fl">2026-11-25 &middot; 3m 1f 44y &middot; Good</span></div>
+  <div class="pk"><b>Minella Blueway</b> <span class="fl">Each-way claims</span> <span class="pill won">in top 3</span></div></summary>
+  <div class="sec ov"><p>Minella Blueway won at 12/1 (Each-way claims on our review, ranked 3 of 5).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: fairly treated (within 3 lb of its last winning mark (115)). conditions: suited. for it beforehand: proven at this trip (2-5 from 9); on a winning mark: 115 vs last win off 115 (0 lb below); has won off 115 or higher. against it: bottom half on each of last 3 runs; last-run negatives: weakened, lost place.</p><p>It matched none of the tracked patterns (e.g. ran well last time, below its last winning mark).</p><p>Where it stood out before the race: review rank (3rd in the field), evidence (3rd in the field).</p><p>Pace: forecast even, actual looked even from the race comments - forecast right.</p><p>Our selection Edgewell finished 3rd.</p><p>Placed: 2nd Law Of Supply (15/8, Each-way claims), 3rd Edgewell (12/1, Leading claims), 4th Doctor Midas (7/2, Opposable).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: fairly treated / below last win</span><span>Proven at the trip</span><span>Dropped 1-4 lb</span><span>Usually leads / prominent</span><span>Morning price 10/1+</span><span>Very low / low evidence</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">14:31</span>
+  <div><b>Dundalk</b> <span class="pill">Flat</span><span class="fl">2026-11-25 &middot; 2m &middot; Standard</span></div>
+  <div class="pk"><b>Goodie Girl</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Goodie Girl won at 28/1 (Each-way claims on our review, ranked 7 of 15).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: unproven off a mark (lightly raced in handicaps - its mark is still unknown territory). conditions: neutral / unknown. for it beforehand: dropped 2 lb since last run; last-run excuse/eye-catcher: kept on. against it: bottom half on each of last 3 runs.</p><p>Patterns it matched: Excuse last time AND dropped in the weights; Untried on today's going.</p><p>It did not stand out on any of our pre-race measures - a result the review missed.</p><p>Pace: forecast even, actual looked even from the race comments - forecast right.</p><p>Our selection Young Churchill finished 2nd.</p><p>Placed: 2nd Young Churchill (2/1, Leading claims), 3rd Grey Fable (8/1, Each-way claims), 4th Chant Dor (15/2, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: unproven off a mark</span><span>Last-run excuse / eye-catcher</span><span>Dropped 1-4 lb</span><span>Usually held up</span><span>Morning price 10/1+</span><span>Very low / low evidence</span><span>Excuse last time AND dropped in the weights</span><span>Untried on today's going</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">14:25</span>
+  <div><b>Newcastle</b> <span class="pill">Flat C4</span><span class="fl">2026-11-25 &middot; 1m 2f 42y &middot; Standard</span></div>
+  <div class="pk"><b>Triple Force</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Triple Force won at 22/1 (Each-way claims on our review, ranked 11 of 12).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: no clear handicap edge (nothing in its mark history stands out either way). conditions: well suited. for it beforehand: proven at this trip (2-7 from 11); last-run excuse/eye-catcher: kept on. against it: last-run form not franked: 0 wins from 5 runs since.</p><p>Patterns it matched: Ran well last time (top 3 or beaten 3 l or less); Placed 2nd/3rd last time, beaten 2 l or less; 10/1+ AND ran well last time.</p><p>Where it stood out before the race: suitability (2nd in the field), evidence (best in the field).</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Per Contra finished 5th.</p><p>Placed: 2nd Geo (12/1, Each-way claims), 3rd Always Happy (7/2, Each-way claims), 4th Tropical Sands (11/2, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Suitability: well suited</span><span>Proven at the trip</span><span>Good recent form</span><span>Last-run excuse / eye-catcher</span><span>Usually leads / prominent</span><span>Morning price 10/1+</span><span>Very low / low evidence</span><span>Ran well last time (top 3 or beaten 3 l or less)</span><span>Placed 2nd/3rd last time, beaten 2 l or less</span><span>10/1+ AND ran well last time</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="hurdle"><summary><span class="caret">&#9656;</span><span class="tm">14:16</span>
+  <div><b>Wetherby</b> <span class="pill">Hurdle C4</span><span class="fl">2026-11-25 &middot; 2m 3f 154y &middot; Good</span></div>
+  <div class="pk"><b>Punxsutawney Phil</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Punxsutawney Phil won at 12/1 (Each-way claims on our review, ranked 4 of 9).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: fairly treated (within 3 lb of its last winning mark (107)). conditions: neutral / unknown. for it beforehand: 1 win in last 6; on a winning mark: 107 vs last win off 107 (0 lb below); has won off 107 or higher. against it: bottom half on each of last 3 runs; last-run negatives: no extra.</p><p>Patterns it matched: Ran well last time (top 3 or beaten 3 l or less); Ran well last time AND same mark; On/below last winning mark AND ran well last time; Ran well last time AND back within 30 days; 10/1+ AND ran well last time; Usually leads/prominent AND slow pace forecast; Within 3 lb of its highest winning mark AND ran well last time.</p><p>It did not stand out on any of our pre-race measures - a result the review missed.</p><p>Pace: forecast slow, actual looked even from the race comments - forecast wrong.</p><p>Our selection Hay Max finished 4th.</p><p>Placed: 2nd La Lolita (11/1, Needs to improve), 3rd Theatre Tom (5/2, Needs to improve), 4th Hay Max (5/1, Leading claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: fairly treated / below last win</span><span>Won in last 6</span><span>Usually leads / prominent</span><span>Morning price 10/1+</span><span>Very low / low evidence</span><span>Ran well last time (top 3 or beaten 3 l or less)</span><span>Ran well last time AND same mark</span><span>On/below last winning mark AND ran well last time</span><span>Ran well last time AND back within 30 days</span><span>10/1+ AND ran well last time</span><span>Usually leads/prominent AND slow pace forecast</span><span>Within 3 lb of its highest winning mark AND ran well last time</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="hurdle"><summary><span class="caret">&#9656;</span><span class="tm">14:07</span>
+  <div><b>Hereford</b> <span class="pill">Hurdle C5</span><span class="fl">2026-11-25 &middot; 2m 3f 147y &middot; Good</span></div>
+  <div class="pk"><b>V Power</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>V Power won at 11/1 (Each-way claims on our review, ranked 10 of 11).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: unproven off a mark (lightly raced in handicaps - its mark is still unknown territory). conditions: neutral / unknown. for it beforehand: proven at this trip (0-1 from 2); dropped 1 lb since last run. against it: last-run negatives: weakened.</p><p>It matched none of the tracked patterns (e.g. ran well last time, below its last winning mark).</p><p>It did not stand out on any of our pre-race measures - a result the review missed.</p><p>Pace: forecast even, actual looked even from the race comments - forecast right.</p><p>Our selection Little Pi finished 3rd.</p><p>Placed: 2nd Gone In Sixty (10/1, Each-way claims), 3rd Little Pi (9/1, Leading claims), 4th Knighton (15/2, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: unproven off a mark</span><span>Dropped 1-4 lb</span><span>Morning price 10/1+</span><span>Very low / low evidence</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="flat"><summary><span class="caret">&#9656;</span><span class="tm">14:01</span>
+  <div><b>Dundalk</b> <span class="pill">Flat</span><span class="fl">2026-11-25 &middot; 5f &middot; Standard</span></div>
+  <div class="pk"><b>Frescobaldi</b> <span class="fl">Opposable</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Frescobaldi won at 50/1 (Opposable on our review, ranked 13 of 13).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: unproven off a mark (lightly raced in handicaps - its mark is still unknown territory). conditions: questionable. for it beforehand: dropped 2 lb since last run. against it: bottom half on each of last 3 runs; 0 places from 6 at this trip.</p><p>It matched none of the tracked patterns (e.g. ran well last time, below its last winning mark).</p><p>It did not stand out on any of our pre-race measures - a result the review missed.</p><p>Pace: forecast unknown, actual looked even from the race comments.</p><p>Our selection Collective Power finished 5th.</p><p>Placed: 2nd Chicago Call (15/2, Opposable), 3rd The Highway Rat (11/1, Each-way claims), 4th Genesis (12/1, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Opposable</span><span>Handicap: unproven off a mark</span><span>Suitability: questionable</span><span>Dropped 1-4 lb</span><span>Usually leads / prominent</span><span>Morning price 10/1+</span><span>Very low / low evidence</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="hurdle"><summary><span class="caret">&#9656;</span><span class="tm">13:46</span>
+  <div><b>Wetherby</b> <span class="pill">Hurdle C4</span><span class="fl">2026-11-25 &middot; 2m 3f 154y &middot; Good</span></div>
+  <div class="pk"><b>Kefir Doudairies</b> <span class="fl">Each-way claims</span> <span class="pill v3">missed</span></div></summary>
+  <div class="sec ov"><p>Kefir Doudairies won at 13/8 (Each-way claims on our review, ranked 4 of 10).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: unproven off a mark (lightly raced in handicaps - its mark is still unknown territory). conditions: neutral / unknown. for it beforehand: 1 win in last 5; proven at this trip (1-2 from 4).</p><p>Patterns it matched: Ran well last time (top 3 or beaten 3 l or less); Won last time out; Ran well last time AND back within 30 days; Favourite AND ran well last time; Back within 14 days after a win.</p><p>Where it stood out before the race: market (best in the field).</p><p>Pace: forecast even, actual looked even from the race comments - forecast right.</p><p>Our selection Bertie S Ballet finished 4th.</p><p>Placed: 2nd Kaikoura (18/1, Opposable), 3rd El Gavilan (5/2, Each-way claims), 4th Bertie S Ballet (17/2, Leading claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Handicap: unproven off a mark</span><span>Proven at the trip</span><span>Good recent form</span><span>Won in last 6</span><span>Market favourite</span><span>Top 3 in the market</span><span>Very low / low evidence</span><span>Ran well last time (top 3 or beaten 3 l or less)</span><span>Won last time out</span><span>Ran well last time AND back within 30 days</span><span>Favourite AND ran well last time</span><span>Back within 14 days after a win</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="chase"><summary><span class="caret">&#9656;</span><span class="tm">13:31</span>
+  <div><b>Hereford</b> <span class="pill">Chase C5</span><span class="fl">2026-11-25 &middot; 2m 8y &middot; Good</span></div>
+  <div class="pk"><b>Lheur De Gloire</b> <span class="fl">Each-way claims</span> <span class="pill won">in top 3</span></div></summary>
+  <div class="sec ov"><p>Lheur De Gloire won at 15/2 (Each-way claims on our review, ranked 2 of 7).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: no clear handicap edge (nothing in its mark history stands out either way). conditions: suited. for it beforehand: 1 win in last 2; proven on good (1-1 from 2); proven at this trip (1-1 from 2). against it: off 162 days.</p><p>Patterns it matched: Proven on the going AND dropping in class; Has won on today's going.</p><p>Where it stood out before the race: review rank (2nd in the field), suitability (2nd in the field), evidence (3rd in the field).</p><p>Pace: forecast even, actual looked even from the race comments - forecast right.</p><p>Our selection Prairie Queen finished 5th.</p><p>Placed: 2nd Mavis Pike (7/1, Opposable), 3rd Monark Wood (14/1, Each-way claims), 4th Mystic Wind (66/1, Opposable).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Proven on the going</span><span>Proven at the trip</span><span>Good recent form</span><span>Won in last 6</span><span>Last-run form franked</span><span>Dropping in class</span><span>Dropped 1-4 lb</span><span>Off 120+ days</span><span>Usually held up</span><span>Very low / low evidence</span><span>Proven on the going AND dropping in class</span><span>Has won on today's going</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="chase"><summary><span class="caret">&#9656;</span><span class="tm">13:16</span>
+  <div><b>Wetherby</b> <span class="pill">Chase C4</span><span class="fl">2026-11-25 &middot; 3m 45y &middot; Good</span></div>
+  <div class="pk"><b>Jeteye</b> <span class="fl">Each-way claims</span> <span class="pill won">in top 3</span></div></summary>
+  <div class="sec ov"><p>Jeteye won at 11/2 (Each-way claims on our review, ranked 3 of 12).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: no clear handicap edge (nothing in its mark history stands out either way). conditions: well suited. for it beforehand: consistent: placed 4 of last 6; 3 wins in last 6; proven on good (2-3 from 5).</p><p>Patterns it matched: Ran well last time (top 3 or beaten 3 l or less); Won last time out; Won last time and raised in the weights; Won last time and raised 5+ lb; Ran well last time AND back within 30 days; Ran well last time AND up in class; Proven on the going AND ran well last time; Has won on today's going.</p><p>Where it stood out before the race: review rank (3rd in the field), suitability (3rd in the field), evidence (best in the field), market (2nd in the field).</p><p>Pace: forecast even, actual looked even from the race comments - forecast right.</p><p>Our selection Slaney Opera finished 7th.</p><p>Placed: 2nd The Big Breac (11/1, Each-way claims), 3rd Dearkeithandkaty (7/1, Each-way claims), 4th Ski Lodge (13/2, Each-way claims).</p>
+  <div class="shape"><span>Verdict: Each-way claims</span><span>Suitability: well suited</span><span>Proven on the going</span><span>Proven at the track</span><span>Good recent form</span><span>Won in last 6</span><span>Last-run excuse / eye-catcher</span><span>Raised 5+ lb</span><span>Usually leads / prominent</span><span>Top 3 in the market</span><span>Ran well last time (top 3 or beaten 3 l or less)</span><span>Won last time out</span><span>Won last time and raised in the weights</span><span>Won last time and raised 5+ lb</span><span>Ran well last time AND back within 30 days</span><span>Ran well last time AND up in class</span><span>Proven on the going AND ran well last time</span><span>Has won on today's going</span></div></div>
+</details>
+<details class="race" style="margin-top:8px" data-code="hurdle"><summary><span class="caret">&#9656;</span><span class="tm">12:46</span>
+  <div><b>Wetherby</b> <span class="pill">Hurdle C5</span><span class="fl">2026-11-25 &middot; 3m 26y &middot; Good</span></div>
+  <div class="pk"><b>Final Straw</b> <span class="fl">Leading claims</span> <span class="pill won">in top 3</span></div></summary>
+  <div class="sec ov"><p>Final Straw won at 16/1 (Leading claims on our review, ranked 1 of 12).</p><p>How it won: “Held up in rear, headway 2f out, led final 100 yards” - raced held up.</p><p>Pre-race evidence - handicap: fairly treated (within 3 lb of its last winning mark (95)). conditions: suited. for it beforehand: 2 wins in last 6; proven at this trip (2-2 from 3); only 2 lb above last winning mark (95). against it: bottom half on each of last 3 runs; last-run negatives: never dangerous.</p><p>Patterns it matched: Excuse last time AND dropped in the weights; Has won on today's going.</p><p>Where it stood out before the race: review rank (best in the field).</p><p>Pace: forecast even, actual looked even from the race comments - forecast right.</p><p>Our selection Final Straw finished 1st; comment: “Held up in rear, headway 2f out, led final 100 yards”.</p><p>Placed: 2nd I Heard A Rumour (5/4, Each-way claims), 3rd Rock Armour (66/1, Opposable), 4th Smart Bucks (25/1, Opposable).</p>
+  <div class="shape"><span>Verdict: Leading claims</span><span>Handicap: fairly treated / below last win</span><span>Proven at the trip</span><span>Won in last 6</span><span>Last-run excuse / eye-catcher</span><span>Last-run form franked</span><span>Dropping in class</span><span>Dropped 1-4 lb</span><span>Usually leads / prominent</span><span>Morning price 10/1+</span><span>Very low / low evidence</span><span>Excuse last time AND dropped in the weights</span><span>Has won on today's going</span></div></div>
+</details>
+</details>
+
+<div class="note">Built from the evening settle of every UK/IRE handicap on the Handicaps tab. Pre-race evidence only is used to describe each winner; nothing here changes the locked predictions. Treat as research, not betting advice.</div>
+</main>
+<nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow"><b>&#9654;</b>Tomorrow</a><a href="/handicaps"><b>&#9878;</b>Handicaps</a><a href="/winners" class="on"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+</body>
+</html>

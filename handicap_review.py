@@ -65,6 +65,8 @@ def tags_for(a):
     if "last-run negatives" in neg: t.append("comment_negative")
     fr = a.get("franked") or {}
     if fr.get("wins"): t.append("form_franked")
+    if (a.get("franked2") or {}).get("wins"): t.append("form_franked2")
+    if fr.get("wins") or (a.get("franked2") or {}).get("wins"): t.append("form_franked_any")
     elif fr.get("runs", 0) >= 4: t.append("form_not_franked")
     lr = a.get("last_run") or {}
     if lr.get("days") is not None:
@@ -369,6 +371,11 @@ def write_review(h, race, amap=None):
     if si:
         P.append(f"Running style: {si['label'].lower()} - based on {si['n']} recent run{'s' if si['n'] > 1 else ''}"
                  + ("" if si["consistent"] else ", though it has raced in different positions") + ".")
+    f2 = h.get("franked2")
+    if f2 and f2.get("horses"):
+        P.append(f"Second-last run: the {f2['horses']} horses closest to it that day have run {f2['runs']} times since, winning {f2['wins']}"
+                 + (f" ({', '.join(f2.get('winners') or [])})" if f2.get("winners") else "") + "."
+                 + (" That form has been franked too." if f2["wins"] else ""))
     pr = frac_price(h.get("morning_price"))
     tail = f"Overall: {h.get('verdict')}."
     pos = [p for p in h.get("positives", [])][:3]; neg = [n for n in h.get("negatives", [])][:2]
@@ -415,6 +422,10 @@ def explain_stats(h, race, amap=None):
     if fr and fr.get("horses"):
         rows.append(("Form franked", f"{fr['wins']} win{'s' if fr['wins'] != 1 else ''}, {fr['places']} top-3 from {fr['runs']} runs by {fr['horses']} horses",
                      "How the horses that finished around it last time have run since. Winners coming out of the race 'frank' (boost) the form."))
+    f2 = h.get("franked2")
+    if f2 and f2.get("horses"):
+        rows.append(("Second-last run franked", f"{f2['wins']} win{'s' if f2['wins'] != 1 else ''}, {f2['places']} top-3 from {f2['runs']} runs by {f2['horses']} horses",
+                     "Same check as Form franked, for the race before last: how the horses that finished around it have run since."))
     if h.get("morning_price"):
         rows.append(("Morning price", f"{frac_price(h['morning_price'])} (~{round(100 / h['morning_price'])}%)",
                      "Odds when the review was locked, and the chance they imply (100 / decimal odds). The bookmaker margin is still included."))

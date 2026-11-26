@@ -423,16 +423,47 @@ def service_worker():
     r.headers["Cache-Control"] = "no-cache"; return r
 
 
+@app.route("/winners")
+def winners_page():
+    logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
+    log = [_json.loads(l) for l in open(logp, encoding="utf-8") if l.strip()] if os.path.exists(logp) else []
+    # older settled rows: fill course / going / type from the frozen card if the review lacks them
+    cache = {}
+    for r in log:
+        v = r.get("review")
+        if not v or v.get("course"): continue
+        d = r.get("date") or r["race_id"].split("|")[0]
+        if d not in cache:
+            fp = os.path.join(_PRED_DIR, f"handicap_{d}.json")
+            cache[d] = {x["race_id"]: x for x in _json.load(open(fp, encoding="utf-8"))} if os.path.exists(fp) else {}
+        rc = cache[d].get(r["race_id"]) or {}
+        v.update(course=rc.get("course") or r["race_id"].split("|")[1].replace("-", " ").title(), code=rc.get("code") or r.get("code"),
+                 going=rc.get("going"), going_grp=_HA.going_group(rc.get("going")), cls=rc.get("cls"), distance=rc.get("distance"),
+                 trip=_HA.trip_band(rc.get("distance"), rc.get("code") or r.get("code")), time=rc.get("time"), date=d, race_id=r["race_id"])
+    a_ = request.args
+    data = _HA.winners_page_data(log, a_.get("course", ""), a_.get("code", ""), a_.get("going", ""), a_.get("trip", ""))
+    return render_template("winners.html", d=data, f=dict(course=a_.get("course", ""), code=a_.get("code", ""),
+                                                          going=a_.get("going", ""), trip=a_.get("trip", "")))
+
+
 @app.route("/handicaps")
 def handicaps_page():
     dates = sorted({re.search(r"handicap_(\d{4}-\d{2}-\d{2})\.json$", p).group(1)
                     for p in _glob.glob(os.path.join(_PRED_DIR, "handicap_*.json"))}, reverse=True)
     today = _uk_today()
+    tomorrow = (_dt.date.fromisoformat(today) + _dt.timedelta(days=1)).isoformat()
+    pv = sorted({re.search(r"handicap_preview_(\d{4}-\d{2}-\d{2})\.json$", p).group(1)
+                 for p in _glob.glob(os.path.join(_PRED_DIR, "handicap_preview_*.json"))}, reverse=True)
+    pv = [d for d in pv if d >= today and d not in dates]
+    dates = sorted(set(dates) | set(pv), reverse=True)
     want = request.args.get("date") or (today if today in dates else (dates[0] if dates else None))
+    if request.args.get("tab") == "tomorrow": want = tomorrow
     code = request.args.get("code") or ""
-    races = []
-    if want and want in dates:
+    races = []; is_preview = False
+    if want and os.path.exists(os.path.join(_PRED_DIR, f"handicap_{want}.json")):
         races = _json.load(open(os.path.join(_PRED_DIR, f"handicap_{want}.json"), encoding="utf-8"))
+    elif want and os.path.exists(os.path.join(_PRED_DIR, f"handicap_preview_{want}.json")):
+        races = _json.load(open(os.path.join(_PRED_DIR, f"handicap_preview_{want}.json"), encoding="utf-8")); is_preview = True
         races = [r for r in races if not _HA.is_foreign(r)]
     logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
     log = [_json.loads(l) for l in open(logp, encoding="utf-8") if l.strip()] if os.path.exists(logp) else []
@@ -479,7 +510,8 @@ def handicaps_page():
                              placed=round(100 * sum(r["top_placed"] for r in rs) / len(rs), 1), roi=round(100 * sum(p) / len(p), 1) if p else None))
     return render_template("handicap.html", card_date=want, dates=dates[:14], races=races, code=code, record=rec, frozen_ts=frozen,
                            lessons=lessons, conf=conf, show_lessons=request.args.get("view") == "lessons",
-                           opps=_HA.opportunities(races), dash=_HA.dashboard(log), wt=_HA.winner_tracker(log))
+                           opps=_HA.opportunities(races), dash=_HA.dashboard(log), wt=_HA.winner_tracker(log),
+                           is_preview=is_preview, today=today, tomorrow=tomorrow)
 
 
 @app.route("/api/scorecards")

@@ -42,7 +42,7 @@ concurrency:
 jobs:
   scorecards:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 330
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
@@ -154,6 +154,15 @@ jobs:
           PLAYWRIGHT_PROXY: ${{ secrets.PLAYWRIGHT_PROXY }}
         run: |
           python scorecard_today.py "${{ steps.gate.outputs.preview_date }}" --preview
+
+      - name: Build tomorrow's HANDICAP reviews (preview, not locked)
+        if: steps.gate.outputs.preview == 'true'
+        continue-on-error: true
+        timeout-minutes: 170
+        env:
+          PLAYWRIGHT_PROXY: ${{ secrets.PLAYWRIGHT_PROXY }}
+        run: |
+          python handicap_breakdown.py --preview "${{ steps.gate.outputs.preview_date }}"
 
       - name: Commit scorecards and results
         if: steps.gate.outputs.freeze == 'true' || steps.gate.outputs.settle == 'true' || steps.gate.outputs.preview == 'true'

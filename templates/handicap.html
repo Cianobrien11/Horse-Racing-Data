@@ -283,11 +283,12 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <body>
 <header>
   <h1>Handicap Reviews</h1>
-  <div class="sub">{% if card_date %}{{ card_date }}{% if frozen_ts %} &middot; locked {{ frozen_ts|replace('T',' ') }} UK{% endif %} &middot; flat, hurdle and chase handicaps, UK &amp; Ireland{% else %}No handicap breakdowns yet - built each morning before racing.{% endif %}</div>
-  <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps" class="on">Handicaps</a></nav>
+  <div class="sub">{% if is_preview %}<b style="color:#fcd34d">PREVIEW for {{ card_date }}</b> - built the night before, not locked. Prices and going are not final; the locked reviews are built on race morning and may differ. &middot; {% endif %}{% if card_date %}{{ card_date }}{% if frozen_ts %} &middot; locked {{ frozen_ts|replace('T',' ') }} UK{% endif %} &middot; flat, hurdle and chase handicaps, UK &amp; Ireland{% else %}No handicap breakdowns yet - built each morning before racing.{% endif %}</div>
+  <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps" class="on">Handicaps</a><a href="/winners">Winners</a></nav>
 </header>
 
 <div class="bar"><div class="row">
+  <a class="chip {{ 'on' if card_date == today else '' }}" href="/handicaps?date={{ today }}">Today</a><a class="chip {{ 'on' if card_date == tomorrow else '' }}" href="/handicaps?tab=tomorrow">Tomorrow</a>
   {% if dates %}<select id="fDate" title="Date" onchange="location='/handicaps?date='+this.value">{% for d in dates %}<option value="{{ d }}" {{ 'selected' if d == card_date else '' }}>{{ d }}</option>{% endfor %}</select>{% endif %}
   {% set courses = races|map(attribute='course')|unique|list %}
   <select id="fCourse" title="Course"><option value="">All courses ({{ courses|length }})</option>{% for c in courses|sort %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select>
@@ -320,7 +321,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <p><b>Best mark placed off</b> - recent proof of level: if it placed off 80 and races off 76, it is 4 lb better off than when it ran well.</p>
 <p><b>Change since last run</b> - small drops usually follow a fair run; big drops (5 lb+) usually follow poor runs and have been a warning sign in our hurdle backtest.</p>
 <p><b>Going / track / trip record</b> - runs, wins and top-three finishes (top three includes wins). "Untried" is not a negative, just unknown.</p>
-<p><b>Form franked</b> - how the horses around it last time have run since. If they have won, the form is stronger than it looked.</p>
+<p><b>Form franked</b> - how the horses that finished around it (first 4 home) in its LAST race have run since; if they have won, the form is stronger than it looked. <b>Second-last run franked</b> is the same check for the race before that. Tracked patterns: last or second-last franked, both franked, franked and ran well in it, second-last franked and dropped in the weights.</p>
 <p><b>Race comment</b> - the official in-running note on its last run. Trouble in running ("short of room", "hampered", "slowly away") can mean it is better than the result.</p>
 <p><b>Running style</b> - where the horse usually races early (front-runner, prominent, mid-division, held up), from Racing TV sectionals and the in-running comments of its recent runs. The race overview uses it to forecast the pace: no front-runner = likely steady pace; 3+ = likely strong pace, which helps hold-up horses. In our backtest, a horse's usual position only loosely predicts where it races next time (correlation 0.37), so it is a guide only.</p>
 <p><b>Handicap assessment</b> - ability vs mark. <i>Mark may understate ability</i>: recent estimated performances above today's OR, or placed off a higher mark recently with a close finish. <i>Dropping despite running well</i>: the mark has fallen 3+ lb over its recent runs while it kept finishing close up. <i>Dropping - out of form</i>: the mark is falling because it is running badly. <i>Needs to find improvement</i>: 6+ lb above its best winning mark or its recent performances.</p>
@@ -553,7 +554,7 @@ document.getElementById('cmpGo').onclick=function(){var hs=sel().map(function(c)
  rows.forEach(function(r){h+='<tr><td class="fl">'+r[0]+'</td>'+hs.map(function(x){var v=x[r[1]];return '<td class="v">'+(v===null||v===undefined||v===''?'-':v)+'</td>'}).join('')+'</tr>'});
  document.getElementById('cmpT').innerHTML=h+'</table>';document.getElementById('cmpPanel').classList.remove('hid')};})();
 </script>
-<nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow"><b>&#9654;</b>Tomorrow</a><a href="/handicaps" class="on"><b>&#9878;</b>Handicaps</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow"><b>&#9654;</b>Tomorrow</a><a href="/handicaps" class="on"><b>&#9878;</b>Handicaps</a><a href="/winners"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
 <script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}</script>
 </body>
 </html>

@@ -249,9 +249,11 @@ def analyse(horse, rows, today, frank=None, comment=None):
 
 
 # ------------------------------------------------------------------ live: freeze
-def freeze(date):
+def freeze(date, preview=False):
     os.makedirs(PRED, exist_ok=True)
-    out_p = os.path.join(PRED, f"handicap_{date}.json")
+    out_p = os.path.join(PRED, f"handicap_preview_{date}.json" if preview else f"handicap_{date}.json")
+    if preview and os.path.exists(os.path.join(PRED, f"handicap_{date}.json")):
+        print(f"[preview] {date} already locked - no preview needed"); return
     if os.path.exists(out_p):
         print(f"[freeze] {out_p} exists - immutable, not overwriting"); return
     import raceiq_hurdle_fields as H
@@ -329,24 +331,30 @@ def freeze(date):
                 rows = [r for r in parse_form(ptxt) if r["date"] and r["date"] < date]
                 comment, frank = None, None
                 same = [r for r in rows if r["code"] == code] or rows
-                if same and same[0].get("result_path"):
-                    rp = same[0]["result_path"]
-                    if rp not in res_cache: res_cache[rp] = fetch(BASE + rp)
-                    rtxt = res_cache[rp]
-                    comment = last_run_comment(rtxt, name)
+                def _frank(row):
+                    """How the first 4 home (other than this horse) in `row`'s race have run since."""
+                    rp_ = row.get("result_path")
+                    if not rp_: return None, None
+                    if rp_ not in res_cache: res_cache[rp_] = fetch(BASE + rp_)
+                    rt_ = res_cache[rp_]
                     try:
-                        res = H.extract_runners(rtxt)
+                        res_ = H.extract_runners(rt_)
                     except Exception:
-                        res = []
-                    others = [r for r in res if r.get("profile_path") and r.get("profile_path") != pp and r.get("finish_pos") and r["finish_pos"] <= 4][:4]
-                    fw = fp_ = fr = 0
-                    for o in others:
+                        res_ = []
+                    oth = [r for r in res_ if r.get("profile_path") and r.get("profile_path") != pp and r.get("finish_pos") and r["finish_pos"] <= 4][:4]
+                    fw = fp_ = fr = 0; winners = []
+                    for o in oth:
                         op = o["profile_path"]
                         if op not in prof: prof[op] = fetch(BASE + op)
-                        since = [r for r in parse_form(prof[op]) if r["date"] and r["date"] > same[0]["date"] and r["date"] < date]
-                        fr += len(since); fw += sum(1 for r in since if r["finish_pos"] == 1)
+                        since = [r for r in parse_form(prof[op]) if r["date"] and r["date"] > row["date"] and r["date"] < date]
+                        fr += len(since); w_ = sum(1 for r in since if r["finish_pos"] == 1); fw += w_
                         fp_ += sum(1 for r in since if r["finish_pos"] and r["finish_pos"] <= 3)
-                    frank = dict(horses=len(others), runs=fr, wins=fw, places=fp_)
+                        if w_: winners.append(o.get("horse") or SCT.slug_name(op))
+                    return dict(horses=len(oth), runs=fr, wins=fw, places=fp_, winners=winners, date=row["date"]), rt_
+                if same:
+                    frank, rtxt = _frank(same[0])
+                    if rtxt: comment = last_run_comment(rtxt, name)
+                frank2 = _frank(same[1])[0] if len(same) >= 2 else None
                 style_comments = [dict(date=same[0]["date"], comment=comment)] if same and comment else []
                 for r2 in same[1:3]:
                     rp2 = r2.get("result_path")
@@ -356,6 +364,9 @@ def freeze(date):
                     if c2: style_comments.append(dict(date=r2["date"], comment=c2))
                 a = analyse(dict(name=name, or_today=hdr.get("or_today"), age=hdr.get("age")), rows, today, frank, comment)
                 a["style_comments"] = style_comments
+                if frank2 and frank2.get("horses"):
+                    a["franked2"] = frank2
+                    if frank2["wins"]: a["positives"].append(f"second-last run form franked: {frank2['wins']} winner(s) since from {frank2['horses']} horses around it")
                 a["form_rows"] = [{k: r_.get(k) for k in ("date", "course", "dist", "going", "cl", "code", "pos_token", "finish_pos", "field", "beaten", "or_")}
                                   for r_ in rows[:12]]
                 HR.annotate(a, name, code, amap)
@@ -481,6 +492,11 @@ if __name__ == "__main__":
         if not d:
             import zoneinfo; d = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London")).date().isoformat()
         freeze(d)
+    elif "--preview" in a:
+        i = a.index("--preview"); d = a[i + 1] if len(a) > i + 1 and not a[i + 1].startswith("--") else None
+        if not d:
+            import zoneinfo; d = (dt.datetime.now(zoneinfo.ZoneInfo("Europe/London")).date() + dt.timedelta(days=1)).isoformat()
+        freeze(d, preview=True)
     elif "--settle" in a: settle(a[a.index("--settle") + 1])
     elif "--settle-recent" in a: settle_recent()
     elif "--report" in a: report()

@@ -857,3 +857,92 @@ def winner_tracker(log):
             r["holds"] = bool(l1 and l2 and l1 > 1.1 and l2 > 1.1 and n1 >= 15 and n2 >= 15)
     t["n_tests"] = len(t["rows"]) + len(t.get("patterns", []))
     return t
+
+
+
+# ------------------------------------------------------------------ winners tab: track / race type / going breakdowns
+GOING_GRP = [("heavy", "Heavy"), ("soft to heavy", "Soft/Heavy"), ("yielding to soft", "Soft"), ("soft", "Soft"), ("good to soft", "Good to soft"),
+             ("yielding", "Good to soft"), ("good to yielding", "Good to soft"), ("good to firm", "Good to firm"), ("firm", "Firm"), ("good", "Good"),
+             ("standard to slow", "Standard/Slow"), ("slow", "Standard/Slow"), ("standard", "Standard")]
+
+
+def going_group(g):
+    g0 = (g or "").lower().strip()
+    if not g0: return "Unknown"
+    for k, lab in GOING_GRP:
+        if k in g0: return lab
+    return g0.title()
+
+
+def trip_band(dist, code):
+    f = furlongs(dist)
+    if not f: return "Unknown"
+    if code == "flat": return "5-6f" if f <= 6.5 else "7f-1m" if f <= 8.5 else "1m1f-1m4f" if f <= 12.5 else "1m5f+"
+    return "Up to 2m2f" if f <= 18.5 else "2m3f-2m7f" if f <= 23 else "3m+"
+
+
+_prr_prev2 = post_race_review
+def post_race_review(race, result, comments):
+    v = _prr_prev2(race, result, comments)
+    if v:
+        v.update(course=race.get("course"), code=race.get("code"), going=race.get("going"), going_grp=going_group(race.get("going")),
+                 cls=race.get("cls"), distance=race.get("distance"), trip=trip_band(race.get("distance"), race.get("code")),
+                 time=race.get("time"), race_id=race.get("race_id"))
+    return v
+
+
+def _summ(revs):
+    n = len(revs)
+    sps = [v["winner_sp"] for v in revs if isinstance(v.get("winner_sp"), (int, float))]
+    st = {s: sum(1 for v in revs if v.get("winner_style") == s) for s in ("led", "prominent", "mid-division", "held up")}
+    known = sum(st.values())
+    pat = {}
+    for v in revs:
+        for p in v.get("patterns", []): pat[p] = pat.get(p, 0) + 1
+    top = sorted(pat.items(), key=lambda kv: -kv[1])[:3]
+    return dict(races=n, found=round(100 * sum(1 for v in revs if v.get("found") == "review") / n) if n else 0,
+                sel=round(100 * sum(1 for v in revs if v.get("sel_fp") == 1) / n) if n else 0,
+                fav=round(100 * sum(1 for v in revs if v.get("winner_mrank") == 1) / n) if n else 0,
+                med_sp=_frac(sorted(sps)[len(sps) // 2]) if sps else "-",
+                big=round(100 * sum(1 for s in sps if s >= 11) / len(sps)) if sps else 0,
+                front=round(100 * (st["led"] + st["prominent"]) / known) if known else None,
+                held=round(100 * st["held up"] / known) if known else None,
+                top=[(p, round(100 * c / n)) for p, c in top])
+
+
+def winners_page_data(log, f_course="", f_code="", f_going="", f_trip=""):
+    revs_all = [r["review"] for r in log if r.get("review")]
+    def keep(v):
+        return ((not f_course or v.get("course") == f_course) and (not f_code or v.get("code") == f_code)
+                and (not f_going or v.get("going_grp") == f_going) and (not f_trip or v.get("trip") == f_trip))
+    sel = [r for r in log if r.get("review") and keep(r["review"])]
+    revs = [r["review"] for r in sel]
+    opts = dict(course=sorted({v.get("course") for v in revs_all if v.get("course")}),
+                code=sorted({v.get("code") for v in revs_all if v.get("code")}),
+                going=sorted({v.get("going_grp") for v in revs_all if v.get("going_grp")}),
+                trip=sorted({v.get("trip") for v in revs_all if v.get("trip")}))
+    groups = []
+    for title, key in (("By track", "course"), ("By race type", "code"), ("By going", "going_grp"), ("By trip", "trip"),
+                       ("By class", "cls"), ("Race type x going", None)):
+        g = {}
+        for v in revs:
+            k = f"{(v.get('code') or '?').title()} - {v.get('going_grp') or '?'}" if key is None else (
+                f"Class {v.get('cls')}" if key == "cls" and v.get("cls") else (v.get(key) or "Unknown"))
+            g.setdefault(k, []).append(v)
+        rows = [dict(label=k, **_summ(vs)) for k, vs in g.items()]
+        rows.sort(key=lambda r: (-r["races"], r["label"]))
+        groups.append(dict(title=title, rows=rows))
+    recent = sorted(revs, key=lambda v: ((v.get("date") or ""), (v.get("time") or "")), reverse=True)[:60]
+    return dict(tracker=winner_tracker(sel), groups=groups, recent=recent, opts=opts, total=len(revs_all), shown=len(revs),
+                summary=_summ(revs) if revs else None)
+
+
+PATTERNS3 = [
+    ("q_franked2", "Second-last race franked (a horse from it has won since)", lambda h: ((h.get("franked2") or {}).get("wins") or 0) > 0),
+    ("q_franked_any", "Last OR second-last race franked", lambda h: ((h.get("franked") or {}).get("wins") or 0) > 0 or ((h.get("franked2") or {}).get("wins") or 0) > 0),
+    ("q_franked_both", "Last AND second-last race both franked", lambda h: ((h.get("franked") or {}).get("wins") or 0) > 0 and ((h.get("franked2") or {}).get("wins") or 0) > 0),
+    ("q_franked_any_well", "Last or second-last race franked AND ran well in it", lambda h: (((h.get("franked") or {}).get("wins") or 0) > 0 and ran_well_last(h))
+        or (((h.get("franked2") or {}).get("wins") or 0) > 0 and (lambda s: len(s) >= 2 and _well_r(s[1]))(_rows(h)[1]))),
+    ("q_franked2_drop", "Second-last race franked AND dropped in the weights", lambda h: ((h.get("franked2") or {}).get("wins") or 0) > 0 and (ch(h) or 0) < 0),
+]
+PATTERNS.extend(PATTERNS3); FACTORS.extend(PATTERNS3); PATTERN_KEYS.update(k for k, _, _ in PATTERNS3)
