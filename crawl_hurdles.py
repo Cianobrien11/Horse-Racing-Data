@@ -23,7 +23,7 @@ from __future__ import annotations
 import os, re, json, datetime as _dt
 
 BASE = "https://www.racingtv.com"
-FOREIGN_HINTS = ("happy-valley", "sha-tin", "kranji", "meydan", "abu-dhabi", "meydan", "jebel-ali", "la-teste", "la-teste-de-buch", "south-africa", "france", "usa", "australia", "japan", "uae",
+FOREIGN_HINTS = ("bahrain", "sakhir", "vaal", "kenilworth", "turffontein", "greyville", "scottsville", "fairview", "durbanville", "flamingo-park", "hollywoodbets", "doha", "al-rayyan", "riyadh", "king-abdulaziz", "jebel-ali", "happy-valley", "sha-tin", "kranji", "meydan", "abu-dhabi", "meydan", "jebel-ali", "la-teste", "la-teste-de-buch", "south-africa", "france", "usa", "australia", "japan", "uae",
                  "hong-kong", "longchamp", "keeneland", "fairview", "deauville",
                  "chantilly", "saint-cloud", "meydan",
                  # French jumps/flat tracks observed leaking into the UK/IRE crawl

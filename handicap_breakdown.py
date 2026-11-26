@@ -457,13 +457,24 @@ def settle(date):
     report()
 
 
+def resettle(date):
+    """Drop this date's settled rows (e.g. settled before reviews existed) and settle it again."""
+    if os.path.exists(LOG):
+        keep = [l for l in open(LOG, encoding="utf-8") if l.strip() and json.loads(l).get("date") != date]
+        open(LOG, "w", encoding="utf-8").writelines(keep)
+    settle(date)
+
+
 def settle_recent():
     import zoneinfo
     now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
     for k in range(0, 5):
         d = (now.date() - dt.timedelta(days=k)).isoformat()
         if k == 0 and now.hour < 21: continue
-        if os.path.exists(os.path.join(PRED, f"handicap_{d}.json")): settle(d)
+        if os.path.exists(os.path.join(PRED, f"handicap_{d}.json")):
+            rows = [json.loads(l) for l in open(LOG, encoding="utf-8") if l.strip()] if os.path.exists(LOG) else []
+            if any(r.get("date") == d and not r.get("review") for r in rows): resettle(d)
+            else: settle(d)
 
 
 def report():
@@ -499,6 +510,7 @@ if __name__ == "__main__":
         freeze(d, preview=True)
     elif "--settle" in a: settle(a[a.index("--settle") + 1])
     elif "--settle-recent" in a: settle_recent()
+    elif "--resettle" in a: resettle(a[a.index("--resettle") + 1])
     elif "--report" in a: report()
     elif "--learn" in a:
         L = HR.learn(LOG, LESSONS)

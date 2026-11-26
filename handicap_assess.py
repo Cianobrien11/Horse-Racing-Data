@@ -333,7 +333,7 @@ def betting(h, mk):
 
 
 # ------------------------------------------------------------------ enrich a race (page time)
-FOREIGN = ("happy valley", "sha tin", "kranji", "meydan", "saratoga", "auteuil")
+FOREIGN = ("happy valley", "sha tin", "kranji", "meydan", "saratoga", "auteuil", "bahrain", "sakhir", "vaal", "kenilworth", "turffontein", "greyville", "scottsville", "fairview", "south africa", "doha", "riyadh")
 
 
 def is_foreign(race):
