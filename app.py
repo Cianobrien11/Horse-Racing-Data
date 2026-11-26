@@ -461,7 +461,8 @@ def combined_page():
     hraces = [r for r in hraces if not _HA.is_foreign(r)]
     races = _BL.merge(srows, hraces)
     for r in races:
-        for x in r["runners"]: x["price_txt"] = _frac(x.get("price"))
+        for x in r["runners"]:
+            x["price_txt"] = _frac(x.get("price")); x["spot"] = _BL.spotlight(x)
     dates = sorted({re.search(r"_(\d{4}-\d{2}-\d{2})\.json$", p).group(1) for p in
                     _glob.glob(os.path.join(_PRED_DIR, "scorecard_*.json")) + _glob.glob(os.path.join(_PRED_DIR, "handicap_2*.json"))}, reverse=True)[:14]
     # forward record over every frozen day

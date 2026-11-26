@@ -125,3 +125,18 @@ def record(score_log, hcap_log, frozen_by_date):
         bs = [b for b in bets if f(b)]
         if bs: out["groups"].append(dict(label=lab, **s(bs)))
     return out
+
+
+
+def spotlight(x):
+    """One-line 'spotlight' for the racecard view, from the review (or scorecard flags)."""
+    h = x.get("h") or {}; sc = x.get("s") or {}
+    pos = [p for p in (h.get("positives") or []) if p]; neg = [n for n in (h.get("negatives") or []) if n]
+    bits = []
+    if pos: bits.append(pos[0][0].upper() + pos[0][1:])
+    if len(pos) > 1: bits.append(pos[1])
+    t = "; ".join(bits)
+    if neg: t += (" - but " if t else "") + neg[0]
+    if not t and sc.get("flags"): t = sc["flags"]
+    if not t: t = "Little evidence either way."
+    return t[:220] + ("." if not t.endswith(".") else "")

@@ -289,98 +289,110 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 .det{padding:8px 14px 12px 46px;line-height:1.55}.det p{margin:4px 0}
 @media(max-width:820px){.cl{grid-template-columns:24px 1fr 58px 64px}.cl .hide{display:none}.det{padding-left:12px}}
 </style>
+<style>
+.strip{position:sticky;top:0;z-index:20;background:#16213a;border-bottom:1px solid #3a4a60;padding:8px 14px}
+.strip .row{max-width:900px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cs_{font-weight:700;text-transform:uppercase;font-size:13px;text-decoration:underline;color:#e5ebf3;margin-right:6px}
+.tb{border:1px solid #4b5d78;background:#263142;color:#e5ebf3;border-radius:4px;padding:4px 9px;font-size:13px;cursor:pointer}
+.tb.on{background:#e5ebf3;color:#16213a;font-weight:700}.tb.ag{box-shadow:inset 0 -3px 0 #4ade80}
+.wrap9{max-width:900px;margin:0 auto;padding:12px 14px 80px}
+.dt{display:inline-block;background:#1e3a8a;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px}
+.rt{display:flex;align-items:center;gap:10px;margin:8px 0 2px}.rt .t{background:#e5ebf3;color:#16213a;font-weight:800;padding:2px 8px;border-radius:4px;font-size:20px}.rt .c{font-size:24px;font-weight:700}
+.rtitle{color:#c7d2e3;font-size:13px}
+.cond{background:#263142;border:1px solid #3a4a60;border-radius:6px;padding:10px 12px;margin:10px 0}
+.cond .r1{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px}.cond b{color:#f1f5fb}
+.vtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 6px}.vtabs span{text-align:center;padding:7px;border-radius:5px;background:#2c3a4f;font-size:13px;cursor:pointer}.vtabs span.on{background:#0f172a;color:#fff;font-weight:700}
+.vpane{font-size:14px;line-height:1.5}.vpane .nap{display:inline-flex;align-items:center;gap:10px;border:1px solid #3a4a60;border-radius:6px;padding:8px 10px;margin-top:6px}
+.odds{background:#dc2626;color:#fff;font-weight:800;border-radius:5px;padding:7px 0;width:88px;text-align:center;font-size:17px;display:inline-block}
+.odds.np{background:#475569}
+.hdr{display:grid;grid-template-columns:60px 1fr 140px 190px 96px;gap:8px;padding:8px 12px;color:#93a4bb;font-size:11px;text-transform:uppercase;background:#202a3a;border-radius:6px;margin-top:10px}
+.rc{background:#263142;border:1px solid #3a4a60;border-radius:8px;margin:8px 0;overflow:hidden}.rc.top{border-color:#4ade80;box-shadow:0 0 0 1px rgba(74,222,128,.35)}
+.rc .m{display:grid;grid-template-columns:60px 1fr 140px 190px 96px;gap:8px;padding:10px 12px;align-items:center}
+.no{font-size:22px;font-weight:800;line-height:1}.no small{display:block;font-size:11px;color:#a3b1c4;font-weight:400}
+.hn{font-size:19px;font-weight:700;color:#f1f5fb}.hn sup{font-size:11px;color:#a3b1c4;font-weight:400;margin-left:3px}
+.sub2{font-size:12px;color:#a3b1c4;margin-top:2px}.sub2 b{color:#e5ebf3}
+.jt{font-size:12px;color:#c7d2e3;line-height:1.5}.jt b{color:#a3b1c4;font-weight:400}
+.strow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 12px 8px;font-size:12px;color:#a3b1c4;flex-wrap:wrap}
+.strow .btns span{border:1px solid #4b5d78;border-radius:4px;padding:2px 8px;margin-left:4px;cursor:pointer;color:#e5ebf3;font-size:11px}.strow .btns span.on{background:#e5ebf3;color:#16213a}
+.spot{padding:2px 12px 12px}.spot h4{margin:4px 0;font-size:14px;letter-spacing:.03em;color:#f1f5fb}
+.spot .box2{background:#1f2938;border-radius:6px;padding:9px 11px;font-size:14px;line-height:1.5}
+.xpane{padding:0 12px 12px;font-size:13px;line-height:1.55;color:#d6deea}.xpane p{margin:5px 0}
+.bl{display:inline-block;min-width:34px;text-align:center;font-weight:800;border-radius:4px;padding:1px 5px;background:rgba(96,165,250,.22);color:#bfdbfe}
+@media(max-width:700px){.hdr{display:none}.rc .m{grid-template-columns:44px 1fr 92px}.rc .m .jtc{grid-column:2/3}.rc .m .agew{display:none}.odds{width:78px;font-size:15px}.hn{font-size:17px}}
+</style>
 </head>
 <body>
-<header>
+<header style="padding-bottom:0">
   <h1>Combined</h1>
-  <div class="sub">{% if is_preview %}<b style="color:#fcd34d">PREVIEW</b> - not locked, prices not final &middot; {% endif %}{{ card_date }} &middot; one blended score from the hurdle scorecard and the handicap review &middot; <span class="untested">{{ version }}</span></div>
+  <div class="sub">{% if is_preview %}<b style="color:#fcd34d">PREVIEW</b> - not locked &middot; {% endif %}{{ card_date }} &middot; blended scorecard + handicap review &middot; <span class="untested">{{ version }}</span></div>
   <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps">Handicaps</a><a href="/combined" class="on">Combined</a><a href="/winners">Winners</a></nav>
 </header>
-<div class="bar"><div class="row">
-  <a class="chip {{ 'on' if card_date == today else '' }}" href="/combined">Today</a><a class="chip {{ 'on' if card_date == tomorrow else '' }}" href="/combined?tab=tomorrow">Tomorrow</a>
-  {% set courses = races|map(attribute='course')|unique|list %}
-  <select id="fCourse"><option value="">All courses</option>{% for c in courses|sort %}<option>{{ c }}</option>{% endfor %}</select>
-  <select id="fCode"><option value="">All races</option><option value="hurdle">Hurdles</option><option value="flat">Flat handicaps</option><option value="chase">Chase handicaps</option></select>
-  <label class="chip"><input type="checkbox" id="fAgree" style="vertical-align:middle"> Agree only</label>
-  <input type="search" id="fHorse" placeholder="Find a horse...">
+{% if not races %}<div class="wrap9"><div class="rec"><p>No cards for {{ card_date }} yet. Today's are built from 6am; tomorrow's preview around midnight.</p>
+<p><a class="chip" href="/combined">Today</a> <a class="chip" href="/combined?tab=tomorrow">Tomorrow</a></p></div></div>{% else %}
+{% set courses = races|map(attribute='course')|unique|list %}
+<div class="strip"><div class="row">
+  <select id="cSel">{% for c in courses %}<option>{{ c }}</option>{% endfor %}</select>
+  <span id="times"></span>
+  <span style="flex:1"></span>
+  <a class="tb {{ 'on' if card_date == today else '' }}" href="/combined" style="text-decoration:none">Today</a><a class="tb {{ 'on' if card_date == tomorrow else '' }}" href="/combined?tab=tomorrow" style="text-decoration:none">Tomorrow</a>
 </div></div>
-<main>
-{% if not races %}<div class="rec"><p>No cards for {{ card_date }} yet. Today's are built from 6am; tomorrow's preview around midnight.</p></div>{% else %}
-
-<div class="kpis">
-  <div class="kpi"><b>{{ races|length }}</b><span>races &middot; {{ courses|length }} meetings</span></div>
-  <div class="kpi"><b>{{ races|selectattr('source','equalto','both')|list|length }}</b><span>hurdle handicaps (both systems)</span></div>
-  <div class="kpi"><b>{{ races|selectattr('agree')|list|length }}</b><span>races where score and review agree</span></div>
-  <div class="kpi"><b>{% if rec %}{{ rec.all.n }} / {{ '%+.0f'|format(rec.all.roi) }}%{% else %}-{% endif %}</b><span>blend pick: settled bets / ROI at SP</span></div>
+<div class="wrap9">
+{% for r in races %}{% set p = r.pick %}{% set pr = r.prediction or {} %}
+<section class="race1 hid" id="{{ r.race_id|replace('|','-') }}" data-course="{{ r.course }}" data-time="{{ r.time }}" data-agree="{{ 1 if r.agree else 0 }}">
+  <span class="dt">{{ card_date }}</span>
+  <div class="rt"><span class="t">{{ r.time }}</span><span class="c">{{ r.course }}</span></div>
+  <div class="rtitle">{{ r.distance or '' }} &middot; {{ r.title or ((r.code|capitalize) ~ (' handicap' if r.type == 'handicap' or r.code != 'hurdle' else ' ' ~ {'other':'novice / maiden','graded':(r.grade or 'graded')}.get(r.type, r.type))) }}</div>
+  <div class="cond">
+    <div class="r1"><span><b>{{ r.code|capitalize }}</b>, {{ 'Handicap' if r.type == 'handicap' or r.code != 'hurdle' else {'other':'Novice / maiden','graded':(r.grade or 'Graded')}.get(r.type, r.type) }}{% if r.cls %}, Class {{ r.cls }}{% endif %}</span>
+      <span>Runners: <b>{{ r.n }}</b> &middot; Going: <b>{{ r.going or 'n/a' }}</b>{% if r.book %} &middot; Book <b>{{ r.book }}%</b>{% endif %}</span></div>
+    <div class="vtabs"><span class="on" data-v="v">Verdict</span><span data-v="s">Blend</span><span data-v="i">How it works</span></div>
+    <div class="vpane" data-v="v">{% if p %}
+      <div><b>FIND THE GAP</b> <span class="fl">verdict</span>{% if r.agree %} <span class="src agree">score and review agree</span>{% endif %}</div>
+      <p style="margin:4px 0">{{ p.spot }}</p>
+      <div class="nap"><b style="font-size:16px">{{ p.horse }}</b><span class="fl">blend {{ p.blend }} &middot; chance {{ p.blend_pct }}%{% if r.gap is not none %} &middot; {{ r.gap }} clear{% endif %}</span><span class="odds {{ '' if p.price_txt else 'np' }}" style="width:auto;padding:4px 12px;font-size:15px">{{ p.price_txt or 'n/p' }}</span></div>
+      {% if pr.dangers %}<p class="fl" style="margin:6px 0 0">Review dangers: {{ pr.dangers|join(', ') }} &middot; review confidence: {{ pr.confidence }}</p>{% endif %}
+    {% endif %}</div>
+    <div class="vpane hid" data-v="s"><table class="ls"><tr><th>Horse</th><th>Blend</th><th>Chance</th><th>Market</th><th>Score</th><th>Review</th></tr>
+      {% for x in r.runners %}<tr><td>{{ x.horse }}</td><td><span class="bl">{{ x.blend if x.blend is not none else '-' }}</span></td><td>{{ x.blend_pct ~ '%' if x.blend_pct else '-' }}</td><td>{{ x.mkt ~ '%' if x.mkt else '-' }}</td><td>{{ x.score if x.score is not none else '-' }}</td><td>{{ x.verdict or '-' }}</td></tr>{% endfor %}</table></div>
+    <div class="vpane hid fl" data-v="i">Blend 0-100: scorecard and review each rescaled within the race (best = 100); hurdle handicaps average both, other hurdles use the scorecard, flat/chase handicaps the review (index + verdict). Chance % sums to 100 per race; Market % is the morning price with the margin removed. {{ version }} - untested, tracked forward only.</div>
+  </div>
+  <div class="hdr"><span>No / draw</span><span>Horse</span><span class="agew">Age / weight</span><span>Jockey / trainer</span><span style="text-align:right">Odds</span></div>
+  {% for x in r.runners %}{% set h = x.h or {} %}{% set cd = h.card or (x.s or {}).card or {} %}{% set mk = h.mark or {} %}{% set lr = h.last_run or {} %}
+  <div class="rc {{ 'top' if loop.first else '' }}">
+    <div class="m">
+      <div class="no">{{ cd.saddle or x.blend_rank }}{% if cd.draw %}<small>({{ cd.draw }})</small>{% endif %}</div>
+      <div><div class="hn">{{ x.horse }}{% if lr.days %}<sup>{{ lr.days }}</sup>{% endif %}{% if cd.headgear %}<sup>{{ cd.headgear }}</sup>{% endif %}</div>
+        <div class="sub2">{% if h.form_string %}Form <b>{{ h.form_string }}</b> &middot; {% endif %}OR:<b>{{ mk.get('today') or '-' }}</b>{% if mk.get('change') %} ({{ '%+d'|format(mk.get('change')) }}){% endif %} &middot; Blend:<span class="bl">{{ x.blend if x.blend is not none else '-' }}</span>{% if x.score is not none %} &middot; Score:<b>{{ x.score }}</b>{% endif %}</div></div>
+      <div class="jt agew">{{ (h.age or (x.s or {}).get('age') or '-') }}yo{% if cd.weight_lbs %}<br>{{ cd.weight_lbs // 14 }}st {{ cd.weight_lbs % 14 }}lb{% endif %}</div>
+      <div class="jt jtc"><b>J:</b> {{ cd.jockey or '-' }}{% if cd.claim %} ({{ cd.claim }}){% endif %}<br><b>T:</b> {{ cd.trainer or h.trainer or '-' }}</div>
+      <div style="text-align:right"><span class="odds {{ '' if x.price_txt else 'np' }}">{{ x.price_txt or 'n/p' }}</span>{% if x.blend_pct %}<div class="fl" style="margin-top:3px">{{ x.blend_pct }}% vs mkt {{ x.mkt ~ '%' if x.mkt else '-' }}</div>{% endif %}</div>
+    </div>
+    <div class="strow"><span>{% if x.verdict %}<span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}[x.verdict] }}">{{ x.verdict }}</span>{% endif %}{% if loop.first %} <span class="src agree">blend pick</span>{% endif %}</span>
+      <span class="btns"><span class="on" data-p="spot">Spotlight</span>{% if h.review_paras or h.review %}<span data-p="rev">Review</span>{% endif %}{% if h.form_rows %}<span data-p="form">Form</span>{% endif %}</span></div>
+    <div class="spot pn" data-p="spot"><h4>SPOTLIGHT</h4><div class="box2">{{ x.spot }}</div></div>
+    {% if h.review_paras or h.review %}<div class="xpane pn hid" data-p="rev">{% for para in (h.review_paras or [h.review]) %}<p>{{ para }}</p>{% endfor %}
+      <p><a href="/handicaps?date={{ card_date }}#{{ r.race_id|replace('|','-') }}">Full assessment on Handicaps &rarr;</a></p></div>{% endif %}
+    {% if h.form_rows %}<div class="xpane pn hid" data-p="form"><table class="ls"><tr><th>Date</th><th>Course</th><th>Dist</th><th>Going</th><th>Pos</th><th>Btn</th><th>OR</th></tr>
+      {% for f_ in h.form_rows[:6] %}<tr><td>{{ f_.date }}</td><td>{{ f_.course }}</td><td>{{ f_.dist }}</td><td>{{ f_.going }}</td><td>{{ f_.finish_pos or f_.pos_token }}{% if f_.field %}/{{ f_.field }}{% endif %}</td><td>{{ f_.beaten or '' }}</td><td>{{ f_.or_ or '' }}</td></tr>{% endfor %}</table></div>{% endif %}
+  </div>{% endfor %}
+</section>{% endfor %}
+<div class="rec" style="margin-top:16px"><b>Blend record (forward test)</b>{% if rec %} <span class="fl">{{ rec.all.n }} bets, won {{ rec.all.win }}% (expected {{ rec.all.exp }}%), ROI {{ '%+.1f'|format(rec.all.roi) }}% at SP</span>
+ {% for g in rec.groups %}<div class="fl">{{ g.label }}: {{ g.n }} bets, won {{ g.win }}%, ROI {{ '%+.1f'|format(g.roi) }}%</div>{% endfor %}{% else %} <span class="fl">no settled races yet</span>{% endif %}</div>
 </div>
-
-<div class="opps">
- <div class="box"><h5>Today's shortlist</h5><span class="mini">Biggest blend gaps; races where both systems agree first. Not proven - see record.</span>
- <ol class="short">{% for r in short %}<li><a href="#" data-goto="{{ r.race_id|replace('|','-') }}"><b>{{ r.pick.horse }}</b></a> <span class="fl">{{ r.time }} {{ r.course }} &middot; {{ r.pick.price_txt or '-' }} &middot; blend {{ r.pick.blend }} ({{ r.pick.blend_pct }}%), {{ r.gap }} clear</span>
-   {% if r.agree %}<span class="src agree">agree</span>{% endif %}</li>{% endfor %}</ol></div>
- {% if best %}<div class="box"><h5>Scorecard best bet</h5><div class="big">{{ best.horse }}</div><span class="fl">{{ best.time }} {{ best.course }} &middot; score {{ best.score }} &middot; {{ best.tier_label }}</span></div>{% endif %}
- <div class="box"><h5>Blend record (forward test)</h5>{% if rec %}
-  <table class="ls"><tr><th>Group</th><th>Bets</th><th>Won</th><th>Expected</th><th>ROI</th></tr>
-  <tr><td><b>All</b></td><td>{{ rec.all.n }}</td><td>{{ rec.all.win }}%</td><td class="fl">{{ rec.all.exp }}%</td><td class="{{ 'tg' if rec.all.roi >= 0 else 'tr' }}">{{ '%+.1f'|format(rec.all.roi) }}%</td></tr>
-  {% for g in rec.groups %}<tr><td>{{ g.label }}</td><td>{{ g.n }}</td><td>{{ g.win }}%</td><td class="fl">{{ g.exp }}%</td><td class="{{ 'tg' if g.roi >= 0 else 'tr' }}">{{ '%+.1f'|format(g.roi) }}%</td></tr>{% endfor %}</table>
-  <span class="mini">EUR10 on the blend's top pick at SP. "Expected" = average blend chance; if Won stays well below it, the blend is over-confident.</span>
-  {% else %}<span class="fl">No settled races yet.</span>{% endif %}</div>
-</div>
-
-{% for course, rs in races|groupby('course') %}
-<details class="meet" open data-course="{{ course }}">
- <summary><span class="caret">&#9656;</span><span class="cn2">{{ course }}</span><span class="fl">{{ rs|length }} race{{ 's' if rs|length != 1 }} &middot; {{ (rs|first).going or 'going n/a' }}</span></summary>
- <div class="mbody"><div class="times">{% for r in rs|sort(attribute='time') %}<a href="#" data-goto="{{ r.race_id|replace('|','-') }}">{{ r.time }}</a>{% endfor %}</div>
- {% for r in rs|sort(attribute='time') %}{% set p = r.pick %}
- <details class="race" id="{{ r.race_id|replace('|','-') }}" data-code="{{ r.code }}" data-agree="{{ 1 if r.agree else 0 }}" data-horses="{{ r.runners|map(attribute='horse')|join('|')|lower }}">
-  <summary><span class="caret">&#9656;</span><span class="tm">{{ r.time }}</span>
-   <div><span class="pill">{{ r.code|capitalize }} {{ 'handicap' if r.type == 'handicap' or r.code != 'hurdle' else {'other':'novice/maiden','graded':(r.grade or 'graded')}.get(r.type, r.type) }}</span>
-    <span class="src {{ 'both' if r.source == 'both' else '' }}">{{ {'both':'score + review','scorecard':'score only','review':'review only'}[r.source] }}</span>
-    <span class="fl">{{ r.distance or '' }} &middot; {{ r.n }} runners</span></div>
-   <div class="pk">{% if p %}<b>{{ p.horse }}</b> <span class="fl">{{ p.price_txt or '' }} &middot; {{ p.blend }}</span>{% endif %}{% if r.agree %} <span class="src agree">agree</span>{% endif %}</div>
-  </summary>
-  <div class="thead cl"><span>#</span><span>Horse</span><span>Blend</span><span>Chance</span><span>Market</span><span>Price</span><span>Score / review</span></div>
-  {% for x in r.runners %}
-  <details class="runner {{ 'sel' if loop.first else '' }}" data-h="{{ x.horse|lower }}">
-   <summary class="cl">
-    <span class="fl">{{ x.blend_rank }}</span>
-    <span class="n">{{ x.horse }}{% if x.verdict %} <span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}[x.verdict] }}" style="font-size:10px">{{ x.verdict }}</span>{% endif %}</span>
-    <span><span class="score">{{ x.blend if x.blend is not none else '-' }}</span><div class="meter"><i style="width:{{ x.blend or 0 }}%"></i></div></span>
-    <span>{{ x.blend_pct ~ '%' if x.blend_pct else '-' }}</span>
-    <span class="fl hide">{{ x.mkt ~ '%' if x.mkt else '-' }}</span>
-    <span class="hide">{{ x.price_txt or '-' }}</span>
-    <span class="fl hide">{{ x.score if x.score is not none else '-' }} / {{ x.review|round|int if x.review is not none else '-' }}</span>
-   </summary>
-   <div class="det">
-    <p class="fl">Blend {{ x.blend }} = {% if x.s_scaled is not none %}scorecard {{ x.s_scaled|round|int }} (raw {{ x.score }}, rank {{ x.score_rank }}){% endif %}{% if x.s_scaled is not none and x.r_scaled is not none %} + {% endif %}{% if x.r_scaled is not none %}review {{ x.r_scaled|round|int }} (index {{ x.h.score }}, {{ x.verdict }}, rank {{ x.review_rank }}){% endif %}{% if x.s_scaled is not none and x.r_scaled is not none %}, averaged{% endif %}. Both scaled 0-100 within this race.{% if x.fair %} Blend fair odds {{ '%.1f'|format(x.fair) }}.{% endif %}</p>
-    {% if x.h and x.h.positives %}<p><span class="tg">For:</span> {{ x.h.positives[:3]|join('; ') }}</p>{% endif %}
-    {% if x.h and x.h.negatives %}<p><span class="tr">Against:</span> {{ x.h.negatives[:2]|join('; ') }}</p>{% endif %}
-    {% if x.s and x.s.flags %}<p class="fl">Scorecard notes: {{ x.s.flags }}</p>{% endif %}
-    <p><a href="{{ '/handicaps?date=' ~ card_date ~ '#' ~ (r.race_id|replace('|','-')) if x.h else '/?date=' ~ card_date ~ '#' ~ (r.race_id|replace('|','-')) }}">Full {{ 'review' if x.h else 'scorecard' }} &rarr;</a></p>
-   </div>
-  </details>{% endfor %}
- </details>{% endfor %}
- </div></details>{% endfor %}
-<p class="fl hid" id="none">No races match these filters.</p>
 {% endif %}
-<details class="rec panel"><summary><b>How the blended score works</b> <span class="fl">(click)</span></summary>
-<div class="fl" style="line-height:1.6;margin-top:6px">
-<p><b>Blend (0-100)</b> - each input is rescaled 0-100 within the race (best horse = 100, worst = 0). Hurdle handicaps average the scorecard and the review; other hurdles use the scorecard only; flat and chase handicaps use the review only. The review input is its internal index plus the verdict (+10 Leading claims, +5 Each-way, 0 Needs to improve, -10 Opposable).</p>
-<p><b>Chance %</b> - the blend turned into a win chance that adds to 100% across the race. <b>Market %</b> - the morning price with the bookmaker margin removed. Where Chance is well above Market, the blend rates the horse more than the market does - that is not proven value.</p>
-<p><b>Agree</b> - the scorecard's top pick and the review's selection are the same horse (hurdle handicaps only).</p>
-<p><b>Untested.</b> In testing neither input beat the market at SP. This blend has never been backtested; the record box tracks it from today, overall and by race type.</p></div></details>
-</main>
 <nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/handicaps"><b>&#9878;</b>Handicaps</a><a href="/combined" class="on"><b>&#9775;</b>Combined</a><a href="/winners"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
 <script>
-(function(){var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
-function apply(){var c=$('#fCourse').value,cd=$('#fCode').value,ag=$('#fAgree').checked,q=($('#fHorse').value||'').trim().toLowerCase(),shown=0;
- $$('.meet').forEach(function(m){var any=0;if(c&&m.dataset.course!==c){m.classList.add('hid');return}
-  m.querySelectorAll('.race').forEach(function(r){var ok=(!cd||r.dataset.code===cd)&&(!ag||r.dataset.agree==='1')&&(!q||r.dataset.horses.indexOf(q)>=0);r.classList.toggle('hid',!ok);if(ok){any++;if(q)r.open=true}});
-  m.classList.toggle('hid',!any);shown+=any});var n=$('#none');if(n)n.classList.toggle('hid',shown>0)}
-function go(id){var r=document.getElementById(id);if(!r)return;var m=r.closest('.meet');m.classList.remove('hid');m.open=true;r.classList.remove('hid');r.open=true;r.scrollIntoView({block:'start'})}
-['#fCourse','#fCode','#fAgree'].forEach(function(s){var e=$(s);if(e)e.onchange=apply});var fh=$('#fHorse');if(fh)fh.oninput=apply;
-$$('[data-goto]').forEach(function(a){a.onclick=function(e){e.preventDefault();go(a.dataset.goto)}});
-if(location.hash)go(location.hash.slice(1));
+(function(){var $$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))},sel=document.getElementById('cSel');if(!sel)return;
+var R=$$('.race1');
+function show(id){R.forEach(function(r){r.classList.toggle('hid',r.id!==id)});var r=document.getElementById(id);if(!r)return;sel.value=r.dataset.course;times(r.dataset.course,id);try{history.replaceState(null,'','#'+id)}catch(e){}scrollTo(0,0)}
+function times(c,cur){var t=document.getElementById('times');t.innerHTML='';R.filter(function(r){return r.dataset.course===c}).sort(function(a,b){return a.dataset.time<b.dataset.time?-1:1}).forEach(function(r){
+ var b=document.createElement('span');b.className='tb'+(r.id===cur?' on':'')+(r.dataset.agree==='1'?' ag':'');b.textContent=r.dataset.time;b.onclick=function(){show(r.id)};t.appendChild(b)})}
+sel.onchange=function(){var now=new Date(),hm=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+ var rs=R.filter(function(r){return r.dataset.course===sel.value}).sort(function(a,b){return a.dataset.time<b.dataset.time?-1:1});var n=rs.filter(function(r){return r.dataset.time>=hm})[0]||rs[0];show(n.id)};
+$$('.vtabs').forEach(function(v){$$('span',v).forEach(function(s){s.onclick=function(){$$('span',v).forEach(function(x){x.classList.toggle('on',x===s)});$$('.vpane',v.parentNode).forEach(function(p){p.classList.toggle('hid',p.dataset.v!==s.dataset.v)})}})});
+$$('.rc').forEach(function(c){$$('.btns span',c).forEach(function(b){b.onclick=function(){$$('.btns span',c).forEach(function(x){x.classList.toggle('on',x===b)});$$('.pn',c).forEach(function(p){p.classList.toggle('hid',p.dataset.p!==b.dataset.p)})}})});
+var h=location.hash.slice(1);if(h&&document.getElementById(h))show(h);else{var now=new Date(),hm=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+ var all=R.slice().sort(function(a,b){return a.dataset.time<b.dataset.time?-1:1});var n=all.filter(function(r){return r.dataset.time>=hm})[0]||all[0];show(n.id)}
 try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}})();
 </script>
 </body>

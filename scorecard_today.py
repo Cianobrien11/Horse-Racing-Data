@@ -327,6 +327,11 @@ def main():
             if lone is not None: s[lone] += LONE_BONUS
             p = SC.probs(s, B)
             prices = extract_prices(txt, [x["horse"] for x in runners])
+            try:
+                import racecard_extras as _RCX
+                _card = _RCX.parse_card_runners(txt)
+            except Exception:
+                _card = {}
             rtv_pace = read_rtv_pace(page, [x["horse"] for x in runners], date, cp)
             mp = [prices.get(nkey(x["horse"])) for x in runners]
             got = [v for v in mp if v]
@@ -363,6 +368,7 @@ def main():
                                  runners=len(runners), rank=rk, horse=runners[i]["horse"], score=round(s[i], 1),
                                  win_pct=round(100 * p[i], 1), fair_odds=round(1 / p[i], 2), flags=", ".join(flags),
                                  rtv_pace=rtv_pace.get(nkey(runners[i]["horse"])),
+                                 card={k: v for k, v in (_card.get(_RCX.nkey(runners[i]["horse"])) or {}).items() if k != "name"} if _card else None,
                                  morning_price=mp[i], market_pct=round(100 / mp[i], 1) if mp[i] else None,
                                  adj_score=round(adj[i], 1), is_top=i == top_i, is_fav=bool(fav_p and mp[i] == fav_p),
                                  rule_skip4=bool(i == top_i and mp[i] and mp[i] <= 5.0),

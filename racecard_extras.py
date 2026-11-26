@@ -8,25 +8,38 @@ import re
 
 
 def parse_card_runners(txt):
+    """Works for flat cards (saddle / (draw) / form / NAME) AND jumps cards, which have NO draw line
+    (saddle / form / NAME / [(IRE)] / [days] / [C, D, CD, BF] / J:). Anchors on each 'J:' line and walks back
+    to the name. The later odds table repeats saddle / NAME / J: / T: with no age or weight - those blocks are
+    skipped by requiring an st-lb weight just after the trainer. First block per horse wins."""
     L = [l.strip() for l in (txt or "").split("\n") if l.strip()]
     out = {}
+    skip = re.compile(r"^\([A-Z]{2,3}\)$|^\d{1,4}$|^(?:C|D|CD|BF|C/D)$")
     for i, l in enumerate(L):
-        if l != "J:" or i < 3: continue
-        k = next((j for j in range(i - 1, max(-1, i - 7), -1) if re.fullmatch(r"\((\d{1,2})\)", L[j])), None)
-        if k is None: continue                      # odds-table block (no draw) - skip
-        draw = int(L[k][1:-1]); saddle = L[k - 1] if k >= 1 else None
-        name = next((L[j] for j in range(k + 1, i) if re.search(r"[A-Za-z]{2}", L[j]) and not re.fullmatch(r"\([A-Z]{2,3}\)", L[j])), None)
-        if not name: continue
-        jk = L[i + 1] if i + 1 < len(L) else ""
-        tr = L[i + 3] if i + 3 < len(L) and L[i + 2] == "T:" else None
-        cm = re.search(r"\s*(\d{1,2})\(lb\)", jk)
+        if l != "J:" or i < 2: continue
         rest = L[i + 4:i + 10]
         wt = next((s for s in rest if re.fullmatch(r"\d{1,2}-\d{1,2}", s)), None)
-        hg = next((s for s in rest if re.fullmatch(r"(?:[a-z]{1,2}\d?|ht|tt|cp|b|v|p|h|e/s)", s)), None)
+        if not wt: continue
+        j = i - 1
+        while j >= 0 and skip.match(L[j]): j -= 1
+        if j < 0 or not re.search(r"[A-Za-z]{2}", L[j]): continue
+        name = L[j]
+        draw = None; saddle = None
+        k = j - 1
+        if k >= 0 and re.fullmatch(r"[0-9PFURBDCO/\-]{1,8}", L[k]) and not re.fullmatch(r"\(\d{1,2}\)", L[k]): k -= 1   # form figures
+        if k >= 0 and re.fullmatch(r"\((\d{1,2})\)", L[k]): draw = int(L[k][1:-1]); k -= 1
+        if k >= 0 and re.fullmatch(r"\d{1,2}|NR", L[k]): saddle = L[k]
+        jk = L[i + 1] if i + 1 < len(L) else ""
+        tr = L[i + 3] if i + 3 < len(L) and L[i + 2] == "T:" else None
+        cm = re.search(r"\(?(\d{1,2})\s*\(?lb\)", jk)
+        hg = next((s for s in rest if re.fullmatch(r"(?:[a-z]{1,2}\d?|ht|tt|cp|tb|e/s)", s)), None)
         orv = next((int(s[3:]) for s in rest if re.fullmatch(r"OR \d{2,3}", s)), None)
-        out[nkey(name)] = dict(name=name, draw=draw, saddle=saddle, jockey=re.sub(r"\s*\d{1,2}\(lb\)", "", jk) if jk != "Non Runner" else None,
-                               claim=int(cm.group(1)) if cm else 0, trainer=tr, nr=(jk == "Non Runner" or saddle == "NR"),
-                               weight_lbs=(int(wt.split("-")[0]) * 14 + int(wt.split("-")[1])) if wt else None, headgear=hg, or_card=orv)
+        key = nkey(name)
+        if key in out: continue
+        out[key] = dict(name=name, draw=draw, saddle=saddle,
+                        jockey=None if jk == "Non Runner" else re.sub(r"\s*\(?\d{1,2}\s*\(?lb\)", "", jk).strip(),
+                        claim=int(cm.group(1)) if cm else 0, trainer=tr, nr=(jk == "Non Runner" or saddle == "NR"),
+                        weight_lbs=int(wt.split("-")[0]) * 14 + int(wt.split("-")[1]), headgear=hg, or_card=orv)
     return out
 
 
