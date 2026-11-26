@@ -446,6 +446,38 @@ def winners_page():
                                                           going=a_.get("going", ""), trip=a_.get("trip", "")))
 
 
+@app.route("/combined")
+def combined_page():
+    import blended as _BL
+    today = _uk_today(); tomorrow = (_dt.date.fromisoformat(today) + _dt.timedelta(days=1)).isoformat()
+    want = request.args.get("date") or (tomorrow if request.args.get("tab") == "tomorrow" else today)
+    def _ld(*names):
+        for nm in names:
+            p = os.path.join(_PRED_DIR, nm)
+            if os.path.exists(p): return _json.load(open(p, encoding="utf-8")), nm.startswith(("preview", "handicap_preview"))
+        return [], False
+    srows, sprev = _ld(f"scorecard_{want}.json", f"preview_{want}.json")
+    hraces, hprev = _ld(f"handicap_{want}.json", f"handicap_preview_{want}.json")
+    hraces = [r for r in hraces if not _HA.is_foreign(r)]
+    races = _BL.merge(srows, hraces)
+    for r in races:
+        for x in r["runners"]: x["price_txt"] = _frac(x.get("price"))
+    dates = sorted({re.search(r"_(\d{4}-\d{2}-\d{2})\.json$", p).group(1) for p in
+                    _glob.glob(os.path.join(_PRED_DIR, "scorecard_*.json")) + _glob.glob(os.path.join(_PRED_DIR, "handicap_2*.json"))}, reverse=True)[:14]
+    # forward record over every frozen day
+    hlp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
+    hlog = [_json.loads(l) for l in open(hlp, encoding="utf-8") if l.strip()] if os.path.exists(hlp) else []
+    fb = {}
+    for d in dates:
+        s_ = os.path.join(_PRED_DIR, f"scorecard_{d}.json"); h_ = os.path.join(_PRED_DIR, f"handicap_{d}.json")
+        fb[d] = _BL.merge(_json.load(open(s_, encoding="utf-8")) if os.path.exists(s_) else [],
+                          _json.load(open(h_, encoding="utf-8")) if os.path.exists(h_) else [])
+    rec = _BL.record(_forward_rows(), hlog, fb)
+    return render_template("combined.html", races=races, short=_BL.shortlist(races), rec=rec, version=_BL.VERSION,
+                           card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=(sprev or hprev),
+                           best=pick_best_bet(srows) if srows and not sprev else None)
+
+
 @app.route("/handicaps")
 def handicaps_page():
     dates = sorted({re.search(r"handicap_(\d{4}-\d{2}-\d{2})\.json$", p).group(1)

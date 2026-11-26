@@ -284,7 +284,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <header>
   <h1>Winners &mdash; why they won</h1>
   <div class="sub">Every settled handicap: what won, where it stood out before the race, and which patterns keep producing winners - by track, race type, going and trip.</div>
-  <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps">Handicaps</a><a href="/winners" class="on">Winners</a></nav>
+  <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps">Handicaps</a><a href="/combined">Combined</a><a href="/winners" class="on">Winners</a></nav>
 </header>
 <form class="bar" method="get" action="/winners"><div class="row">
   {% for key, lab in [('course','All tracks'),('code','All race types'),('going','All going'),('trip','All trips')] %}
@@ -339,6 +339,6 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 {% endif %}
 <div class="note">Built from the evening settle of every UK/IRE handicap on the Handicaps tab. Pre-race evidence only is used to describe each winner; nothing here changes the locked predictions. Treat as research, not betting advice.</div>
 </main>
-<nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow"><b>&#9654;</b>Tomorrow</a><a href="/handicaps"><b>&#9878;</b>Handicaps</a><a href="/winners" class="on"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow"><b>&#9654;</b>Tomorrow</a><a href="/handicaps"><b>&#9878;</b>Handicaps</a><a href="/combined"><b>&#9775;</b>Combined</a><a href="/winners" class="on"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
 </body>
 </html>

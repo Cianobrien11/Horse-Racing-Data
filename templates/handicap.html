@@ -284,7 +284,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <header>
   <h1>Handicap Reviews</h1>
   <div class="sub">{% if is_preview %}<b style="color:#fcd34d">PREVIEW for {{ card_date }}</b> - built the night before, not locked. Prices and going are not final; the locked reviews are built on race morning and may differ. &middot; {% endif %}{% if card_date %}{{ card_date }}{% if frozen_ts %} &middot; locked {{ frozen_ts|replace('T',' ') }} UK{% endif %} &middot; flat, hurdle and chase handicaps, UK &amp; Ireland{% else %}No handicap breakdowns yet - built each morning before racing.{% endif %}</div>
-  <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps" class="on">Handicaps</a><a href="/winners">Winners</a></nav>
+  <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps" class="on">Handicaps</a><a href="/combined">Combined</a><a href="/winners">Winners</a></nav>
 </header>
 
 <div class="bar"><div class="row">
@@ -554,7 +554,7 @@ document.getElementById('cmpGo').onclick=function(){var hs=sel().map(function(c)
  rows.forEach(function(r){h+='<tr><td class="fl">'+r[0]+'</td>'+hs.map(function(x){var v=x[r[1]];return '<td class="v">'+(v===null||v===undefined||v===''?'-':v)+'</td>'}).join('')+'</tr>'});
  document.getElementById('cmpT').innerHTML=h+'</table>';document.getElementById('cmpPanel').classList.remove('hid')};})();
 </script>
-<nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow"><b>&#9654;</b>Tomorrow</a><a href="/handicaps" class="on"><b>&#9878;</b>Handicaps</a><a href="/winners"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow"><b>&#9654;</b>Tomorrow</a><a href="/handicaps" class="on"><b>&#9878;</b>Handicaps</a><a href="/combined"><b>&#9775;</b>Combined</a><a href="/winners"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
 <script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}</script>
 </body>
 </html>

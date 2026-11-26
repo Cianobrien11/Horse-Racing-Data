@@ -270,7 +270,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <body>
 <header>
   <h1>Hurdle Scorecards</h1>
-  <nav class="tabs"><a href="/" class="{{ 'on' if tab == 'today' else '' }}">Today</a><a href="/?tab=tomorrow" class="{{ 'on' if tab == 'tomorrow' else '' }}">Tomorrow</a><a href="/handicaps">Handicaps</a><a href="/winners">Winners</a></nav>
+  <nav class="tabs"><a href="/" class="{{ 'on' if tab == 'today' else '' }}">Today</a><a href="/?tab=tomorrow" class="{{ 'on' if tab == 'tomorrow' else '' }}">Tomorrow</a><a href="/handicaps">Handicaps</a><a href="/combined">Combined</a><a href="/winners">Winners</a></nav>
   <div class="sub">
     {% if card_date %}{{ card_date }}
       {% if is_preview %} &middot; <b>PREVIEW</b> built {{ (frozen_ts or '')|replace('T',' ') }} UK - not locked. The forward-test picks lock on race morning with fresh prices and may differ.
@@ -392,7 +392,7 @@ if(location.hash)go(location.hash.slice(1));else{var now=new Date(),hm=('0'+now.
  var rs=$$('.race'),nx=rs.filter(function(r){return r.querySelector('.tm').textContent>=hm}).sort(function(a,b){return a.querySelector('.tm').textContent<b.querySelector('.tm').textContent?-1:1})[0];
  if(nx&&'{{ tab }}'==='today'&&'{{ card_date }}'===now.toISOString().slice(0,10))nx.open=true;else if(rs[0])rs[0].open=true}})();
 </script>
-<nav class="bnav"><a href="/" class="{{ 'on' if tab == 'today' else '' }}"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow" class="{{ 'on' if tab == 'tomorrow' else '' }}"><b>&#9654;</b>Tomorrow</a><a href="/handicaps"><b>&#9878;</b>Handicaps</a><a href="/winners"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<nav class="bnav"><a href="/" class="{{ 'on' if tab == 'today' else '' }}"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow" class="{{ 'on' if tab == 'tomorrow' else '' }}"><b>&#9654;</b>Tomorrow</a><a href="/handicaps"><b>&#9878;</b>Handicaps</a><a href="/combined"><b>&#9775;</b>Combined</a><a href="/winners"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
 <script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}</script>
 </body>
 </html>
