@@ -178,7 +178,10 @@ jobs:
           git add hurdle_data/raceiq_history.json || true
           if git diff --cached --quiet; then echo "Nothing new to commit"; exit 0; fi
           git commit -m "Scorecards ${{ steps.gate.outputs.date }} (auto)"
-          for i in 1 2 3; do
-            git pull --rebase origin main && git push origin main && break
-            sleep 7
+          ok=0
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push origin main && ok=1 && break
+            git rebase --abort 2>/dev/null || true
+            sleep 10
           done
+          if [ "$ok" != "1" ]; then echo "PUSH FAILED - results not saved"; exit 1; fi

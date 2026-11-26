@@ -546,17 +546,21 @@ def actual_pace(comments):
     return "even"
 
 
+def _nk(x):
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"\s*\([A-Z]{2,3}\)\s*$", "", x or "").lower())
+
+
 def post_race_review(race, result, comments):
     """race: frozen race already enriched; result: [{horse, fp, sp}] all finishers/non-finishers;
     comments: {horse: in-running comment}. Returns a dict stored in the log and shown on the page."""
     _mark_market(race)
-    by = {re.sub(r"[^a-z0-9]", "", h["horse"].lower()): h for h in race.get("runners") or []}
+    by = {_nk(h["horse"]): h for h in race.get("runners") or []}
     res = sorted([x for x in result if x.get("fp")], key=lambda x: x["fp"])
     if not res: return None
-    win = res[0]; wh = by.get(re.sub(r"[^a-z0-9]", "", win["horse"].lower())) or {}
+    win = res[0]; wh = by.get(_nk(win["horse"])) or {}
     pred = race.get("prediction") or {}; sel = pred.get("selection")
-    fp_of = {re.sub(r"[^a-z0-9]", "", x["horse"].lower()): x["fp"] for x in result}
-    selfp = fp_of.get(re.sub(r"[^a-z0-9]", "", (sel or "").lower()))
+    fp_of = {_nk(x["horse"]): x["fp"] for x in result}
+    selfp = fp_of.get(_nk(sel))
     stood = [lab for key, lab, f in FACTORS if wh and _safe(f, wh)]
     # areas where winner ranked best in the field (pre-race)
     rs = race.get("runners") or []
@@ -576,13 +580,14 @@ def post_race_review(race, result, comments):
         except Exception:
             rk = None
         if rk: best.append((lab, rk))
-    wc = comments.get(win["horse"]) or ""
+    cm = {_nk(k): v for k, v in (comments or {}).items()}
+    wc = cm.get(_nk(win["horse"])) or ""
     try:
         import handicap_review as _HR
         wstyle = _HR.style_from_comment(wc)
     except Exception:
         wstyle = None
-    ap = actual_pace([comments.get(x["horse"]) for x in res[:4]] + [wc])
+    ap = actual_pace([cm.get(_nk(x["horse"])) for x in res[:4]] + [wc])
     pp = (race.get("shape") or {}).get("pace")
     # written review
     P = []
@@ -605,9 +610,9 @@ def post_race_review(race, result, comments):
                  + (" - forecast right." if pp == ap else " - forecast wrong." if pp not in (None, 'unknown') and ap else "."))
     if sel:
         P.append(f"Our selection {sel} finished {_ord(selfp) if selfp else 'unplaced / did not finish'}"
-                 + (f"; comment: \u201c{comments.get(sel)}\u201d." if comments.get(sel) else "."))
+                 + (f"; comment: \u201c{cm.get(_nk(sel))}\u201d." if cm.get(_nk(sel)) else "."))
     if len(res) >= 2:
-        P.append("Placed: " + ", ".join(f"{_ord(x['fp'])} {x['horse']} ({_frac(x.get('sp')) or '?'}, {(by.get(re.sub(r'[^a-z0-9]', '', x['horse'].lower())) or {}).get('verdict', '-')})" for x in res[1:4]) + ".")
+        P.append("Placed: " + ", ".join(f"{_ord(x['fp'])} {x['horse']} ({_frac(x.get('sp')) or '?'}, {(by.get(_nk(x['horse'])) or {}).get('verdict', '-')})" for x in res[1:4]) + ".")
     missed = "review" if wh and (wh.get("rank") or 99) <= 3 else "missed"
     return dict(winner=win["horse"], winner_sp=win.get("sp"), winner_verdict=wh.get("verdict"), winner_rank=wh.get("rank"),
                 winner_hcap=_a(wh, "hcap", "cat"), winner_suit=_a(wh, "suit", "label"), winner_style=wstyle,

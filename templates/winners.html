@@ -275,6 +275,8 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
  .cmpbar{bottom:calc(76px + env(safe-area-inset-bottom))}#cmpPanel{inset:4% 2%}
  .note{font-size:12px}
 }
+.wt td,.wt th{white-space:nowrap}.wt td.pc,.wt th.pc{white-space:normal;text-align:left;min-width:260px;max-width:420px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 </style>
 <link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#16213a">
 <link rel="apple-touch-icon" href="/static/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -306,13 +308,14 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
   <div class="kpi"><b>{{ s.front if s.front is not none else '-' }}% / {{ s.held if s.held is not none else '-' }}%</b><span>winners up with the pace / held up</span></div>
 </div>
 
-<details class="rec panel" open><summary><b>Breakdowns</b> <span class="fl">(click a row's label to filter)</span></summary>
-<div class="opps" style="margin-top:8px">{% for g in d.groups %}<div class="box"><h5>{{ g.title }}</h5>
-<table class="ls"><tr><th>Group</th><th>Races</th><th>In top 3</th><th>Fav won</th><th>Median SP</th><th>Front / held</th><th>Most common winner patterns</th></tr>
-{% for r in g.rows %}<tr><td>{% if g.title == 'By track' %}<a href="/winners?course={{ r.label|urlencode }}">{{ r.label }}</a>{% elif g.title == 'By going' %}<a href="/winners?going={{ r.label|urlencode }}">{{ r.label }}</a>{% elif g.title == 'By race type' %}<a href="/winners?code={{ r.label|urlencode }}">{{ r.label|capitalize }}</a>{% elif g.title == 'By trip' %}<a href="/winners?trip={{ r.label|urlencode }}">{{ r.label }}</a>{% else %}{{ r.label }}{% endif %}</td>
-<td>{{ r.races }}</td><td>{{ r.found }}%</td><td>{{ r.fav }}%</td><td>{{ r.med_sp }}</td><td class="fl">{{ r.front if r.front is not none else '-' }} / {{ r.held if r.held is not none else '-' }}</td>
-<td class="fl" style="text-align:left">{% for p_, pc in r.top %}{{ p_ }} ({{ pc }}%){% if not loop.last %}; {% endif %}{% endfor %}</td></tr>{% endfor %}</table></div>{% endfor %}</div>
-<p class="fl">Small groups (under ~20 races) are anecdotes, not patterns.</p></details>
+<div class="rec"><b>Breakdowns</b>
+<div style="margin:8px 0">{% for g in d.groups %}<span class="chip bk {{ 'on' if loop.first else '' }}" data-bk="{{ loop.index0 }}">{{ g.title[3:]|capitalize if g.title.startswith('By ') else g.title }}</span>{% endfor %}</div>
+{% for g in d.groups %}<div class="bkt {{ '' if loop.first else 'hid' }}" data-bk="{{ loop.index0 }}"><div class="wrap">
+<table class="ls wt"><tr><th>{{ g.title[3:]|capitalize if g.title.startswith('By ') else 'Group' }}</th><th>Races</th><th title="Winner was in our review's top 3">Review top 3</th><th>Fav won</th><th>Median SP</th><th title="Winners that raced up with the pace / held up">Front / held</th><th class="pc">Most common winner pattern</th></tr>
+{% for r in g.rows %}<tr><td>{% set q = {'By track':'course','By going':'going','By race type':'code','By trip':'trip'}.get(g.title) %}{% if q %}<a href="/winners?{{ q }}={{ r.label|urlencode }}">{{ r.label|capitalize if q == 'code' else r.label }}</a>{% else %}{{ r.label }}{% endif %}{% if r.races < 20 %} <span class="fl">small</span>{% endif %}</td>
+<td>{{ r.races }}</td><td>{{ r.found }}%</td><td>{{ r.fav }}%</td><td>{{ r.med_sp }}</td><td class="fl">{{ r.front if r.front is not none else '-' }}% / {{ r.held if r.held is not none else '-' }}%</td>
+<td class="pc fl">{% if r.top %}{{ r.top[0][0] }} <b>({{ r.top[0][1] }}%)</b>{% else %}-{% endif %}</td></tr>{% endfor %}</table></div></div>{% endfor %}
+<p class="fl">"small" = under 20 races: an anecdote, not a pattern. Click a name to filter the whole page to it.</p></div>
 
 {% if t %}
 <details class="rec panel" open><summary><b>Patterns (combinations)</b> <span class="fl">for the races selected above</span></summary>
@@ -340,5 +343,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <div class="note">Built from the evening settle of every UK/IRE handicap on the Handicaps tab. Pre-race evidence only is used to describe each winner; nothing here changes the locked predictions. Treat as research, not betting advice.</div>
 </main>
 <nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow"><b>&#9654;</b>Tomorrow</a><a href="/handicaps"><b>&#9878;</b>Handicaps</a><a href="/combined"><b>&#9775;</b>Combined</a><a href="/winners" class="on"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<script>(function(){var b=[].slice.call(document.querySelectorAll('.chip.bk')),t=[].slice.call(document.querySelectorAll('.bkt'));
+b.forEach(function(c){c.onclick=function(){b.forEach(function(x){x.classList.toggle('on',x===c)});t.forEach(function(x){x.classList.toggle('hid',x.dataset.bk!==c.dataset.bk)})}})})();</script>
 </body>
 </html>
