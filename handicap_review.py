@@ -254,9 +254,13 @@ def lengths(b):
         v = float(b)
     except Exception:
         return {"nse": "a nose", "shd": "a short head", "sh": "a short head", "hd": "a head", "nk": "a neck", "dht": "a dead-heat"}.get(str(b).lower(), str(b))
-    w = int(v); f = round(v - w, 2)
-    s = (str(w) if w else "") + _FRAC.get(f, "" if f == 0 else f"{f:.2f}"[1:])
-    return f"{s or '0'} length{'s' if v > 1 else ''}"
+    if v < 0.1: return "a nose"
+    if v < 0.15: return "a short head"
+    if v < 0.25: return "a head"
+    if v < 0.4: return "a neck"
+    q4 = round(v * 4) / 4; w = int(q4); f = round(q4 - w, 2)
+    s = (str(w) if w else "") + _FRAC.get(f, "")
+    return f"{s} length{'s' if q4 > 1 else ''}"
 
 
 def frac_price(dec):
@@ -312,6 +316,7 @@ def write_review(h, race, amap=None):
         else:
             res = f"finished {_ordinal(lr['pos'])} of {lr.get('field') or '?'}" if str(lr.get("pos")).isdigit() else f"finished {lr.get('pos')}"
             if str(lr.get("pos")) != "1" and lr.get("beaten"): res += f", beaten {lengths(lr['beaten'])}"
+            elif str(lr.get("pos")) == "1" and (lr.get("won_by") or lr.get("beaten")): res = f"won by {lengths(lr.get('won_by') or lr.get('beaten'))}"
         s = f"Last time out, {lr.get('days')} days ago {where}, it {res}" + (f" off a mark of {lr['or']}" if lr.get("or") else "") + "."
         c = (lr.get("comment") or "").strip()
         if c:
@@ -400,7 +405,9 @@ def explain_stats(h, race, amap=None):
     if lr:
         rows.append(("Last run", f"{lr.get('pos')}/{lr.get('field') or '?'}, {course_name(lr.get('course'), amap)}, {lr.get('days')} days ago",
                      "Where it finished out of how many runners, the course, and how long ago. Beaten distance is how far behind the winner it was."))
-        if lr.get("beaten"): rows.append(("Beaten", lengths(lr["beaten"]), "Distance behind the winner last time. Under 3 lengths is a close finish."))
+        if str(lr.get("pos")) == "1" and (lr.get("won_by") or lr.get("beaten")):
+            rows.append(("Won by", lengths(lr.get("won_by") or lr.get("beaten")), "Winning margin last time."))
+        elif lr.get("beaten"): rows.append(("Beaten", lengths(lr["beaten"]), "Distance behind the winner last time. Under 3 lengths is a close finish."))
     if m.get("today"):
         rows.append(("Official rating (OR) today", m["today"], "The handicapper's rating of the horse. Higher rating = more weight carried. "
                      "1 point = 1 lb, so a horse 5 points lower than when it last won carries 5 lb less relative to its rivals."))
@@ -436,7 +443,7 @@ def explain_stats(h, race, amap=None):
     else:
         rows.append(("Running style", "not known", "No sectionals or in-running comments with a clear position for its recent runs."))
     rows.append(("Conditions", f"{h.get('conditions_right', 0)}/3", "How many of going, track and trip it has a decent record on."))
-    rows.append(("Evidence", f"{h.get('evidence', 0)}%", "How much of the review is based on real data for this horse. Low = lightly raced or new to the code, so treat the review with caution."))
+    rows.append(("Data completeness", f"{h.get('evidence', 0)}%", "How many of the review's data areas are filled in for this horse. Complete data is not the same as strong evidence - see Reliability."))
     rows.append(("Verdict", h.get("verdict"), VERDICT_MEANING.get(h.get("verdict"), "")))
     return rows
 

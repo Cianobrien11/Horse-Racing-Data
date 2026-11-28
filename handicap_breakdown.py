@@ -342,15 +342,21 @@ def freeze(date, preview=False):
                     except Exception:
                         res_ = []
                     oth = [r for r in res_ if r.get("profile_path") and r.get("profile_path") != pp and r.get("finish_pos") and r["finish_pos"] <= 4][:4]
-                    fw = fp_ = fr = 0; winners = []
+                    fw = fp_ = fr = 0; winners = []; det = []
                     for o in oth:
                         op = o["profile_path"]
                         if op not in prof: prof[op] = fetch(BASE + op)
-                        since = [r for r in parse_form(prof[op]) if r["date"] and r["date"] > row["date"] and r["date"] < date]
+                        allr = parse_form(prof[op])
+                        then = next((r for r in allr if r["date"] == row["date"]), None)
+                        since = [r for r in allr if r["date"] and r["date"] > row["date"] and r["date"] < date]
                         fr += len(since); w_ = sum(1 for r in since if r["finish_pos"] == 1); fw += w_
-                        fp_ += sum(1 for r in since if r["finish_pos"] and r["finish_pos"] <= 3)
+                        p_ = sum(1 for r in since if r["finish_pos"] and r["finish_pos"] <= 3); fp_ += p_
                         if w_: winners.append(o.get("horse") or SCT.slug_name(op))
-                    return dict(horses=len(oth), runs=fr, wins=fw, places=fp_, winners=winners, date=row["date"]), rt_
+                        or_then = (then or {}).get("or_"); or_now = next((r["or_"] for r in since if r.get("or_")), None)
+                        det.append(dict(horse=o.get("horse") or SCT.slug_name(op), pos=o.get("finish_pos"), runs=len(since), wins=w_, places=p_,
+                                        or_then=or_then, or_now=or_now, or_change=(or_now - or_then) if (or_now and or_then) else None))
+                    mine = dict(pos=row.get("finish_pos"), beaten=row.get("beaten"), field=row.get("field"))
+                    return dict(horses=len(oth), runs=fr, wins=fw, places=fp_, winners=winners, date=row["date"], details=det, mine=mine), rt_
                 if same:
                     frank, rtxt = _frank(same[0])
                     if rtxt: comment = last_run_comment(rtxt, name)

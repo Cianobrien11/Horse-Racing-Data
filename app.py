@@ -544,7 +544,8 @@ def handicaps_page():
     return render_template("handicap.html", card_date=want, dates=dates[:14], races=races, code=code, record=rec, frozen_ts=frozen,
                            lessons=lessons, conf=conf, show_lessons=request.args.get("view") == "lessons",
                            opps=_HA.opportunities(races), dash=_HA.dashboard(log), wt=_HA.winner_tracker(log),
-                           is_preview=is_preview, today=today, tomorrow=tomorrow)
+                           is_preview=is_preview, today=today, tomorrow=tomorrow,
+                           fresh=_HA.data_freshness(want, today, frozen, is_preview))
 
 
 @app.route("/api/scorecards")

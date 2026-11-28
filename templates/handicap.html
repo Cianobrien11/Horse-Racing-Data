@@ -303,6 +303,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 </div></div>
 
 <main>
+{% if fresh %}<div class="warn {{ 'sev' if fresh.level == 'sev' else '' }}" style="font-size:14px;margin:10px 0"><b>{{ 'Old data' if fresh.level == 'sev' else 'Note' }}:</b> {{ fresh.text }}</div>{% endif %}
 {% if races %}
 {% set strong = races|selectattr('prediction')|map(attribute='prediction')|selectattr('confidence','equalto','strong')|list|length %}
 {% set settled = races|selectattr('result')|list %}
@@ -331,6 +332,9 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <p><b>Draw, jockey, trainer, weight</b> - read from the Racing TV racecard at lock time. Weight carried = weight less the jockey's claim; "vs top weight" is how many lb below the top weight it carries after claims. Draw notes are flat only and descriptive (draw effects by course are not yet measured).</p>
 <p><b>RPR / Topspeed / 14-day form</b> - shown only when The Racing API Pro is connected; otherwise performance ratings are our own estimate.</p>
 <p><b>Patterns</b> - combinations tracked for every runner, e.g. "ran well last time" (won, placed, or beaten 3 lengths or less) AND "5+ lb below its last winning mark". Each horse card lists the patterns it matches today; after the race the tracker shows how often each pattern produced the winner.</p>
+<p><b>True ability vs official rating</b> - the level the horse has actually run to recently, compared with today's mark. Weighted average of its last 3 figures (50/30/20) minus today's OR = performance advantage. Also shows its best of the last 6 (heavy beatings excluded), best in similar trip/going, and whether its figures are improving or declining. Same-code runs only, so flat and jumps marks are never mixed.</p>
+<p><b>Form strength</b> - how good its last two races have turned out to be: winners and placed horses since, whether the winners finished ahead of or behind it, how much the rivals' marks have risen since, and the average mark of those rivals. The credit is scaled by how close it finished, so 2nd to a subsequent winner counts far more than 8th.</p>
+<p><b>Data completeness vs reliability</b> - completeness is how many data areas are filled in; reliability weighs how much evidence each rests on (e.g. a running style from 1 run is very low).</p>
 <p><b>Warnings</b> - 180+ and 365+ days off, missing or suspect race comments, missing OR history, very little form in the code.</p>
 <p><b>Verdict</b> - Leading claims (top 2 reviews in the race, no big negative), Each-way claims, Needs to improve, Opposable. The prediction is the best-reviewed horse, with up to two dangers.</p>
 <p><b>Evidence %</b> - how much real data the review rests on. Price % - the chance the morning odds imply (100 / decimal odds), still including the bookmaker's margin.</p>
@@ -427,7 +431,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
         <span><span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}[h.verdict] if h.verdict else 2 }}">{{ h.verdict or '-' }}</span></span>
         <span class="fl hide">{{ h.mark.get('today') if h.mark else '-' }}{% set ch = h.mark.get('change') if h.mark else none %}{% if ch is not none and ch != 0 %} <span style="color:{{ '#8ddb9b' if ch < 0 else '#ff9a8f' }}">({{ '%+d'|format(ch) }})</span>{% endif %}</span>
         <span class="hide">{{ h.price or '-' }}</span>
-        <span class="fl hide">{{ h.style_info.label if h.style_info else '-' }}</span>
+        <span class="fl hide">{% if h.style_info %}{{ h.style_info.label }} <b>({{ h.style_info.n }})</b>{% else %}-{% endif %}</span>
         <span class="fig hide">{% for t in (h.form_string or '').split('-') %}{% if t == '1' %}<i>1</i>{% else %}{{ t }}{% endif %}{% if not loop.last %}-{% endif %}{% endfor %}</span>
         <span class="fl hide">{% if h.positives %}<span style="color:#8ddb9b">+{{ h.positives|length }}</span>{% endif %} {% if h.negatives %}<span style="color:#ff9a8f">&minus;{{ h.negatives|length }}</span>{% endif %} &middot; {{ h.conditions_right }}/3 &middot; {{ h.evidence }}%</span>
       </summary>
@@ -446,13 +450,43 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
           <tr><td>Performance vs OR</td><td class="v {{ 'tg' if (A.hcap.perf_adv or 0) > 0 else 'tr' if (A.hcap.perf_adv or 0) < 0 else '' }}">{{ '%+.0f'|format(A.hcap.perf_adv) if A.hcap.perf_adv is not none else '-' }}</td></tr></table></div>
         <div class="box"><h5>2. Race suitability</h5><div class="big t{{ A.suit.cls }}">{{ A.suit.label }}</div>
           <table class="ls st">{% for pp in A.suit.parts %}<tr><td>{{ pp.lab|capitalize }}</td><td class="v">{{ pp.txt }}</td><td class="fl">{{ pp.rel }}</td></tr>{% endfor %}
-          <tr><td>Running style</td><td class="v">{{ h.style_info.label if h.style_info else 'unknown' }}</td><td class="fl">{{ A.evid.style_runs }} run{{ 's' if A.evid.style_runs != 1 }}</td></tr></table>
+          <tr><td>Running style</td><td class="v">{{ h.style_info.label if h.style_info else 'unknown' }}</td><td class="fl">{{ (A.style_rel or {}).note or (A.evid.style_runs ~ ' runs') }} &middot; {{ (A.style_rel or {}).level or '-' }}</td></tr></table>
           {% if A.suit.pace_fit %}<div class="fl">Pace: {{ A.suit.pace_fit }}</div>{% endif %}</div>
         <div class="box"><h5>3. Betting assessment</h5>{% if A.bet.price %}<div class="big">{{ A.bet.price }}</div>
           <table class="ls st"><tr><td>Market chance (margin removed)</td><td class="v">{{ A.bet.mkt }}%</td></tr><tr><td>Raw implied</td><td class="v">{{ A.bet.raw }}%</td></tr>
           <tr><td>Model chance</td><td class="v fl">not yet calibrated</td></tr></table>{% else %}<div class="fl">No morning price.</div>{% endif %}
           <h5 style="margin-top:8px">Evidence</h5><table class="ls st"><tr><td>Form / handicap / conditions / pace</td><td class="v">{{ A.evid.form }} / {{ A.evid.hcap }} / {{ A.evid.cond }} / {{ A.evid.style }}%</td></tr>
-          <tr><td>Overall reliability</td><td class="v">{{ A.evid.label }} ({{ A.evid.overall }}%)</td></tr></table></div>
+          <tr><td>Data completeness</td><td class="v">{{ A.evid.completeness }}%</td></tr>
+          <tr><td>Evidence reliability</td><td class="v">{{ A.evid.label }} ({{ A.evid.reliability or A.evid.overall }}%)</td></tr></table></div>
+       </div>
+       {% set TA = A.ability or {} %}
+       <div class="grid3" style="grid-template-columns:1.3fr 1fr">
+        <div class="box"><h5>True ability vs official rating <span class="fl">({{ TA.source or 'estimate' }})</span></h5>
+         {% if TA.wavg3 is defined %}<div class="big t{{ TA.cls }}">{{ TA.cat }}</div>
+         <table class="ls st">
+          <tr><td>Current OR</td><td class="v">{{ TA.today }}</td></tr>
+          <tr><td>Last 3 performance figures</td><td class="v">{{ TA.figs[:3]|map(attribute='perf')|map('round')|map('int')|join(', ') }}</td></tr>
+          <tr><td>Weighted average (50/30/20)</td><td class="v">{{ TA.wavg3|round|int }}</td></tr>
+          <tr><td>Performance advantage{% if TA.raw_adv is defined %} <span class="fl">vs field</span>{% endif %}</td><td class="v {{ 'tg' if TA.adv >= 1.5 else 'tr' if TA.adv <= -3 else '' }}">{{ '%+.0f'|format(TA.adv) }} lb{% if TA.raw_adv is defined %} <span class="fl">(raw {{ '%+.0f'|format(TA.raw_adv) }}, field median {{ '%+.0f'|format(TA.field_med) }})</span>{% endif %}</td></tr>
+          <tr><td>Best of last 6 (reliable runs)</td><td class="v">{{ TA.best6|round|int if TA.best6 is not none else '-' }}{% if TA.best_adv is not none %} <span class="fl">({{ '%+.0f'|format(TA.best_adv) }})</span>{% endif %}</td></tr>
+          <tr><td>Best in similar conditions</td><td class="v">{{ TA.best_similar|round|int if TA.best_similar is not none else '-' }}</td></tr>
+          <tr><td>Recent vs previous runs</td><td class="v">{{ TA.direction }}{% if TA.trend is not none %} <span class="fl">({{ '%+.0f'|format(TA.trend) }})</span>{% endif %}</td></tr>
+          <tr><td>Last winning mark</td><td class="v">{{ (h.mark or {}).get('last_win') or '-' }}</td></tr>
+         </table>
+         <div class="fl">Same code only. Beaten more than 10 lengths = not used for "best". {% if 'estimate' in (TA.source or '') %}Figures are our estimate (mark &plusmn; lengths x lb-per-length), not RPRs. Because every beaten horse scores below the mark it carried, the advantage is measured against the rest of today's field.{% endif %}</div>
+         {% else %}<div class="fl">{{ TA.cat or 'Not enough rated runs in this code.' }}</div>{% endif %}</div>
+        <div class="box"><h5>Form strength</h5>
+         {% for key, lab in [('fs1','Last race'),('fs2','Second-last race')] %}{% set F = A[key] %}
+          {% if F %}<div style="margin-bottom:6px"><b>{{ lab }}:</b> <span class="pill {{ {'Strong':'v0','Useful':'v1','Weak':'v3'}.get(F.label,'v2') }}">{{ F.label }}</span>
+           <span class="fl">finished {{ F.my_pos or '?' }}{% if F.my_beaten and F.my_pos != 1 %}, btn {{ F.my_beaten }}{% endif %} &middot; credit x{{ F.closeness }}</span>
+           <table class="ls st"><tr><td>Winners / placed since</td><td class="v">{{ F.winners }} / {{ F.placed }} from {{ F.runs }} runs</td></tr>
+           {% if F.has_details %}<tr><td>Winners that finished ahead / behind it</td><td class="v">{{ F.ahead_w }} / {{ F.behind_w }}</td></tr>
+           <tr><td>Rivals' marks since (avg change)</td><td class="v">{{ '%+.1f'|format(F.avg_or_rise) if F.avg_or_rise is not none else '-' }} <span class="fl">({{ F.n_rise }} horses)</span></td></tr>
+           <tr><td>Average rival mark that day</td><td class="v">{{ F.avg_or or '-' }}</td></tr>{% endif %}
+           <tr><td>Days since that race</td><td class="v">{{ F.days if F.days is not none else '-' }}</td></tr></table></div>{% endif %}
+         {% endfor %}
+         {% if not A.fs1 and not A.fs2 %}<div class="fl">No previous race to check.</div>{% endif %}
+         <div class="fl">Credit is scaled by how close it finished: 1.0 if within a length, 0.8 within 3 l, 0.5 within 6 l, 0.2 further back.</div></div>
        </div>
        {% if A.cx %}<div class="shape fl"><span>Draw <b>{{ A.cx.draw or '-' }}</b></span><span>Weight <b>{{ A.cx.weight_txt or '-' }}</b>{% if A.cx.vs_top is not none %} ({{ A.cx.vs_top }} lb vs top weight){% endif %}</span>
         <span>Jockey <b>{{ A.cx.jockey or '-' }}</b>{% if A.cx.claim %} (claims {{ A.cx.claim }} lb){% endif %}{% if A.cx.jockey_14 %} &middot; 14d {{ A.cx.jockey_14.wins }}/{{ A.cx.jockey_14.runs }}{% endif %}</span>

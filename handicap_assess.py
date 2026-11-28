@@ -951,3 +951,176 @@ PATTERNS3 = [
     ("q_franked2_drop", "Second-last race franked AND dropped in the weights", lambda h: ((h.get("franked2") or {}).get("wins") or 0) > 0 and (ch(h) or 0) < 0),
 ]
 PATTERNS.extend(PATTERNS3); FACTORS.extend(PATTERNS3); PATTERN_KEYS.update(k for k, _, _ in PATTERNS3)
+
+
+
+# =====================================================================================
+# v3 (28 Nov 2026): validation, reliability, True Ability vs OR, form-strength
+# =====================================================================================
+WIN_WORDS = ("won", "asserted", "cosily", "comfortably", "readily", "easily", "led final", "led last", "led inside final", "led close home",
+             "kept on to lead", "led towards finish", "made all", "made virtually all", "ran on to lead", "led near finish")
+LOSE_WORDS = ("weakened", "faded", "no extra", "headed", "one pace", "outpaced", "never dangerous", "tailed off", "behind")
+
+
+def validate(h):
+    """Cross-check last-run position, margin and comment. Returns (issues, fixes) - fixes are applied to h."""
+    lr = h.get("last_run") or {}; issues = []
+    if not lr: return issues
+    pos = str(lr.get("pos") or ""); c = (lr.get("comment") or "").lower()
+    if pos == "1" and lr.get("beaten") not in (None, "", "-"):
+        # Racing TV form shows the WINNING margin in the 'beaten' column for winners
+        lr["won_by"] = lr.pop("beaten")
+    says_won = any(w in c for w in WIN_WORDS) and not any(w in c for w in ("headed", "caught", "pipped", "beaten"))
+    if pos.isdigit() and pos != "1" and says_won and "won" in c:
+        issues.append(f"Last-run comment suggests it won but the form shows {pos}th - comment may belong to another race")
+    if pos == "1" and c and any(w in c for w in ("tailed off", "pulled up", "never dangerous", "always behind")):
+        issues.append("Form shows a win but the comment describes a poor run - check the result")
+    if pos.isdigit() and lr.get("field") and int(pos) > int(lr["field"]):
+        issues.append(f"Finishing position {pos} is greater than the field size {lr['field']}")
+    bl = beaten_lengths(lr.get("beaten"))
+    if pos.isdigit() and int(pos) > 1 and bl is not None and bl == 0:
+        issues.append("Placed behind the winner but recorded as beaten 0 lengths")
+    return issues
+
+
+def style_reliability(si):
+    if not si: return dict(level="None", note="no running-style evidence", use=False)
+    n = si.get("n", 0); cons = si.get("consistent", False)
+    lvl = "Very low" if n <= 1 else "Low" if n == 2 or not cons else "Moderate" if n == 3 else "Good"
+    return dict(level=lvl, use=n >= 2, note=f"{n} supporting run{'s' if n != 1 else ''}" + ("" if cons or n <= 1 else ", positions vary"))
+
+
+def true_ability(h, race):
+    """Demonstrated ability vs today's OR. Like-for-like: same code only. Uses RPRs when The Racing API is
+    connected, otherwise our performance estimate (mark +/- margin converted to lb). Heavy beatings (>10 l) are
+    treated as unreliable and excluded from 'best' figures; non-completions are ignored."""
+    code = race.get("code"); od = (h.get("mark") or {}).get("today")
+    rows = [r for r in (h.get("form_rows") or []) if r.get("code") == code][:6]
+    pro = h.get("pro") or {}; prpr = [x for x in (pro.get("prev_rprs") or []) if x]
+    src = "Racing Post Ratings" if len(prpr) >= 2 else "estimate (mark +/- lengths)"
+    figs = []
+    if len(prpr) >= 2:
+        figs = [dict(perf=float(x), rel=True, date=None, going=None, dist=None) for x in prpr[:6]]
+    else:
+        for r in rows:
+            o = r.get("or_"); fp = r.get("finish_pos")
+            if not o or not fp: continue
+            f = furlongs(r.get("dist")); lpl = lb_per_length(f, code)
+            bl = beaten_lengths(r.get("beaten"))
+            if fp == 1:
+                perf = o + min(bl or 0.0, 3.0) * lpl          # credit the winning margin, capped at 3 l
+                rel = True
+            else:
+                if bl is None: continue
+                perf = o - min(bl, 20.0) * lpl
+                rel = bl <= 10
+            figs.append(dict(perf=round(perf, 1), rel=rel, date=r.get("date"), going=r.get("going"), dist=r.get("dist"), f=f))
+    out = dict(source=src, today=od, figs=figs, n=len(figs))
+    if not od or len(figs) < 2:
+        out.update(cat="Not enough rated runs", cls="n"); return out
+    l3 = figs[:3]; w = [0.5, 0.3, 0.2][:len(l3)]
+    out["wavg3"] = round(sum(a * b["perf"] for a, b in zip(w, l3)) / sum(w), 1)
+    rel = [x["perf"] for x in figs if x["rel"]]
+    out["best6"] = max(rel) if rel else None
+    tf = furlongs(race.get("distance")); tg_ = going_group(race.get("going"))
+    sim = [x["perf"] for x in figs if x["rel"] and x.get("f") and tf and abs(x["f"] - tf) <= (1 if code == "flat" else 2)
+           and (not race.get("going") or going_group(x.get("going")) == tg_ or not x.get("going"))]
+    out["best_similar"] = max(sim) if sim else None
+    out["adv"] = round(out["wavg3"] - od, 1)
+    out["best_adv"] = round(out["best6"] - od, 1) if out["best6"] is not None else None
+    if len(figs) >= 4:
+        rec_ = sum(x["perf"] for x in figs[:2]) / 2; prev = sum(x["perf"] for x in figs[2:4]) / 2
+        out["trend"] = round(rec_ - prev, 1)
+        out["direction"] = "Improving" if out["trend"] >= 3 else "Declining" if out["trend"] <= -3 else "Maintaining"
+    else:
+        out["trend"], out["direction"] = None, "Not enough runs"
+    a = out["adv"]
+    out["cat"] = ("Potentially well handicapped" if a >= 3 else "Slightly well treated" if a >= 1 else
+                  "Fairly handicapped" if a > -3 else "Needs to improve on recent form")
+    out["cls"] = "g" if a >= 1 else "a" if a > -3 else "r"
+    if out["direction"] == "Declining" and a >= 1: out["cat"] += " (but form declining)"
+    return out
+
+
+def form_strength(fr, code):
+    """Quality-weighted franking for one previous race. Credit depends on how close OUR horse finished:
+    2nd behind a subsequent winner counts far more than 8th behind one."""
+    if not fr or not fr.get("horses"): return None
+    import datetime as dt
+    mine = fr.get("mine") or {}; det = fr.get("details") or []
+    pos = mine.get("pos"); bl = beaten_lengths(mine.get("beaten")) if pos and pos != 1 else 0.0
+    closeness = 1.0 if pos == 1 else (1.0 if (bl or 99) <= 1 else 0.8 if (bl or 99) <= 3 else 0.5 if (bl or 99) <= 6 else 0.2) if pos else 0.3
+    rise = [d["or_change"] for d in det if d.get("or_change") is not None]
+    ors = [d["or_then"] for d in det if d.get("or_then")]
+    ahead_w = sum(1 for d in det if d.get("wins") and pos and d.get("pos") and d["pos"] < pos)
+    behind_w = sum(1 for d in det if d.get("wins") and pos and d.get("pos") and d["pos"] > pos)
+    try: age = (dt.date.today() - dt.date.fromisoformat(fr["date"])).days
+    except Exception: age = None
+    raw = 1.0 * fr.get("wins", 0) + 0.35 * max(0, fr.get("places", 0) - fr.get("wins", 0))
+    raw += 0.08 * sum(max(0, x) for x in rise)           # rivals raised = they outran their marks
+    score = round(raw * closeness, 2)
+    lab = "Strong" if score >= 1.5 else "Useful" if score >= 0.7 else "Weak" if fr.get("runs", 0) >= 3 else "Unproven"
+    return dict(score=score, label=lab, closeness=closeness, my_pos=pos, my_beaten=mine.get("beaten"),
+                winners=fr.get("wins", 0), placed=fr.get("places", 0), runs=fr.get("runs", 0),
+                avg_or_rise=round(sum(rise) / len(rise), 1) if rise else None, n_rise=len(rise),
+                avg_or=round(sum(ors) / len(ors)) if ors else None, ahead_w=ahead_w, behind_w=behind_w,
+                days=age, details=det, has_details=bool(det))
+
+
+_enrich_prev3 = enrich_race
+def enrich_race(race, amap=None):
+    race = _enrich_prev3(race, amap)
+    # Our estimate puts every beaten horse below the mark it carried, so raw advantage is biased low for everyone.
+    # Compare each horse with the rest of TODAY's field instead (same bias cancels): adv_field = adv - median(adv).
+    tas = {}
+    for h in race.get("runners") or []: tas[h["horse"]] = true_ability(h, race)
+    advs = sorted(t["adv"] for t in tas.values() if t.get("adv") is not None)
+    med = advs[len(advs) // 2] if advs else None
+    for h in race.get("runners") or []:
+        t = tas[h["horse"]]
+        if t.get("adv") is not None and med is not None and "estimate" in t["source"]:
+            t["raw_adv"] = t["adv"]; t["field_med"] = med; t["adv"] = round(t["adv"] - med, 1)
+            if t.get("best_adv") is not None: t["best_adv"] = round(t["best_adv"] - med, 1)
+            a = t["adv"]
+            t["cat"] = ("Potentially well handicapped" if a >= 4 else "Slightly well treated" if a >= 1.5 else
+                        "Fairly handicapped" if a > -3 else "Needs to improve on recent form")
+            if t.get("direction") == "Declining" and a >= 1.5: t["cat"] += " (but form declining)"
+            t["cls"] = "g" if a >= 1.5 else "a" if a > -3 else "r"
+    for h in race.get("runners") or []:
+        A = h.get("assess") or {}
+        iss = validate(h)
+        for s_ in iss: A.setdefault("warn", []).insert(0, ("warn", "Data check: " + s_))
+        sr = style_reliability(h.get("style_info")); A["style_rel"] = sr
+        if h.get("style_info") and not sr["use"]:
+            A.setdefault("warn", []).append(("info", f"Running style ({h['style_info']['label'].lower()}) rests on {sr['note']} - low confidence"))
+        ta = tas[h["horse"]]; A["ability"] = ta
+        A["fs1"] = form_strength(h.get("franked"), race.get("code")); A["fs2"] = form_strength(h.get("franked2"), race.get("code"))
+        ev = A.get("evid") or {}
+        ev["completeness"] = h.get("evidence")
+        rel_parts = [ev.get("form", 0), ev.get("hcap", 0), ev.get("cond", 0), {"None": 0, "Very low": 15, "Low": 40, "Moderate": 70, "Good": 100}[sr["level"]]]
+        ev["reliability"] = round((max(rel_parts[0], 5) * max(rel_parts[1], 5) * max(rel_parts[2], 5) * max(rel_parts[3], 5)) ** 0.25)
+        ev["label"] = "High" if ev["reliability"] >= 70 else "Moderate" if ev["reliability"] >= 45 else "Low" if ev["reliability"] >= 25 else "Very low"
+        A["evid"] = ev
+        if ta.get("cls") == "g" and ta.get("adv") is not None:
+            A.setdefault("pos", []).insert(0, f"recent figures {ta['adv']:+.0f} lb better than the typical rival's relative to their marks")
+        for k, lab in (("fs1", "last race"), ("fs2", "second-last race")):
+            f = A.get(k)
+            if f and f["label"] == "Strong": A.setdefault("pos", []).append(f"{lab} form strongly franked (finished {f['my_pos']}, {f['winners']} winner(s) since)")
+        h["assess"] = A
+    # pace: ignore single-run styles
+    sh = race.get("shape") or {}
+    if sh:
+        sh["one_run"] = sum(1 for h in race.get("runners") or [] if h.get("style_info") and h["style_info"].get("n", 0) <= 1)
+    return race
+
+
+def data_freshness(card_date, today, frozen_ts, is_preview):
+    if not card_date: return None
+    if card_date < today:
+        return dict(level="sev", text=f"These reviews are for {card_date}, not today ({today}). Today's cards have not been published yet - "
+                                       "the morning job may still be running or its save failed (check GitHub Actions).")
+    if card_date > today:
+        return dict(level="warn", text=f"Preview for {card_date}: built the night before; prices and going are not final.") if is_preview else None
+    if frozen_ts and frozen_ts[:10] != today:
+        return dict(level="warn", text=f"Locked at {frozen_ts.replace('T', ' ')} - not this morning.")
+    return None
