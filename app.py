@@ -368,6 +368,13 @@ def _build_cards(rows, results):
 
 
 @app.route("/")
+def home():
+    from flask import redirect
+    q = request.query_string.decode()
+    return redirect("/racecards" + (("?" + q) if q else ""))
+
+
+@app.route("/scores")
 def index():
     tab = "tomorrow" if request.args.get("tab") == "tomorrow" else "today"
     today = _uk_today()
@@ -509,7 +516,23 @@ def combined_page():
     srows, sprev = _ld(f"scorecard_{want}.json", f"preview_{want}.json")
     hraces, hprev = _ld(f"handicap_{want}.json", f"handicap_preview_{want}.json")
     hraces = [r for r in hraces if not _HA.is_foreign(r)]
-    races = _BL.merge(srows, hraces)
+    for r_ in hraces:
+        for h in r_.get("runners", []):
+            h["price"] = _frac(h.get("morning_price"))
+            try:
+                h["style_info"] = _HR.running_style(h)
+                h["review_paras"] = _HR.write_review(h, r_, _AMAP)
+            except Exception:
+                h["review_paras"] = [h.get("review", "")] if h.get("review") else []
+        try: r_["overview"] = _HR.race_overview(r_, _AMAP)
+        except Exception: r_["overview"] = None
+        try: _HA.enrich_race(r_, _AMAP)
+        except Exception as e: print("racecard assess failed", r_.get("race_id"), e)
+    races = _BL.merge([], hraces)          # scorecard hidden (28 Nov 2026): handicaps + review only
+    _ov = {r_["race_id"]: r_.get("overview") for r_ in hraces}
+    for r in races:
+        paras = ((_ov.get(r["race_id"]) or {}).get("paras") or [])
+        r["overview_info"] = [p for p in paras if not p.startswith(("Selection", "Dangers"))]
     for r in races:
         for x in r["runners"]:
             x["price_txt"] = _frac(x.get("price")); x["spot"] = _BL.spotlight(x)
@@ -534,7 +557,7 @@ def combined_page():
     rec = None
     return render_template("combined.html", races=races, short=_BL.shortlist(races), rec=rec, version=_BL.VERSION,
                            card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=(sprev or hprev),
-                           best=pick_best_bet(srows) if srows and not sprev else None)
+                           best=None)
 
 
 @app.route("/handicaps")
