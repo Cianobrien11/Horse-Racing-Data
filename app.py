@@ -545,6 +545,9 @@ def combined_page():
     def _rec3(s_):
         m_ = re.match(r"(\d+) runs?, (\d+) wins?, (\d+) placed", s_ or "")
         return f"{m_.group(2)}/{m_.group(1)}" if m_ else "-"
+    def _rec3p(s_):
+        m_ = re.match(r"(\d+) runs?, (\d+) wins?, (\d+) placed", s_ or "")
+        return f"{m_.group(3)}/{m_.group(1)}" if m_ else "-"
     _pc = sorted(_glob.glob(os.path.join(_PRED_DIR, f"prices_handicap_{want}_*.json")))
     _last = {}
     if _pc:
@@ -567,6 +570,8 @@ def combined_page():
     for r in races:
         src = _hr.get(r["race_id"]) or {}
         r["shape"] = src.get("shape") or {}
+        r["summary"] = src.get("summary"); r["pace_story"] = src.get("pace_story") or {}; r["three"] = src.get("three") or {}
+        r["unconfirmed"] = src.get("unconfirmed") or []
         r["active"] = src.get("active") or r.get("n")
         r["ew_terms"] = src.get("ew_terms")
         for x in r["runners"]:
@@ -577,8 +582,12 @@ def combined_page():
                           days=(h.get("last_run") or {}).get("days"), figs=", ".join(str(f_) for f_ in figs) or "-",
                           hiwin=mk.get("highest_win"), bestpl=mk.get("best_placed_12m"), course=_rec3(h.get("course_record")),
                           trip=_rec3(h.get("trip_record")), going=_rec3(h.get("going_record")), price=x.get("price") or 999,
+                          course_p=_rec3p(h.get("course_record")), trip_p=_rec3p(h.get("trip_record")), going_p=_rec3p(h.get("going_record")),
+                          unconf=bool(h.get("_unconfirmed")), draw=cd.get("draw"), style=((h.get("style_info") or {}).get("label") or "-"),
+                          style_n=(h.get("style_info") or {}).get("n"), mark6=((A_.get("ability") or {}).get("trend") if False else (A_.get("hcap") or {}).get("trend6")),
+                          trend=(A_.get("ability") or {}).get("direction"),
                           vrank={"Leading claims": 0, "Each-way claims": 1, "Needs to improve": 2, "Opposable": 3}.get(x.get("verdict"), 4),
-                          nr=bool(cd.get("nr")), hidden=bool((A_.get("hidden") or {}).get("call")),
+                          nr=bool(cd.get("nr")) or bool(h.get("_unconfirmed")), hidden=bool((A_.get("hidden") or {}).get("call")),
                           limited=(A_.get("evid") or {}).get("label") in ("Low", "Very low"),
                           hconcern=(A_.get("hcap") or {}).get("cat_cls") == "r" or (A_.get("ability") or {}).get("cls") == "r")
         paras = ((_ov.get(r["race_id"]) or {}).get("paras") or [])
@@ -606,7 +615,7 @@ def combined_page():
                           _json.load(open(h_, encoding="utf-8")) if os.path.exists(h_) else [])
     rec = None
     card_lock = min((r_.get("frozen_ts") for r_ in hraces if r_.get("frozen_ts")), default=None)
-    return render_template("combined.html", card_lock=card_lock, races=races, short=_BL.shortlist(races), rec=rec, version=_BL.VERSION,
+    return render_template("combined.html", card_lock=card_lock, glossary=_HA.GLOSSARY, races=races, short=_BL.shortlist(races), rec=rec, version=_BL.VERSION,
                            card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=(sprev or hprev),
                            best=None)
 

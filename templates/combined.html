@@ -104,6 +104,21 @@ table.ct th{background:#2c3a4f;color:var(--mut);border-color:var(--line)}table.c
 .alert{background:var(--rb);color:#fecaca}
 .det>summary{color:#93c5fd}
 .bnav{background:#16213a;border-top-color:var(--line)}.bnav a.on{color:#7dd3fc}
+
+.i{display:inline-block;width:15px;height:15px;line-height:15px;text-align:center;border-radius:50%;background:var(--soft);color:var(--mut);font-size:10px;font-weight:700;cursor:pointer;margin-left:4px;vertical-align:1px;border:1px solid var(--line)}
+.tip{display:none;font-size:12.5px;line-height:1.5;color:var(--ink);background:#202a3a;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}
+.tip.on{display:block}
+.oneread{font-size:15px;line-height:1.6;margin:12px 0 0;padding:10px 12px;border-left:3px solid #7dd3fc;background:rgba(96,165,250,.08);border-radius:0 8px 8px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.three div{background:#202a3a;border-radius:8px;padding:8px 10px}.three h4{margin:0 0 2px}.three b{font-size:15px}.three small{display:block;color:var(--mut);font-size:12px}
+.why{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.why td{padding:4px 6px;border-bottom:1px solid var(--line)}.why td.s{font-weight:600;white-space:nowrap}
+.sP{color:var(--g)}.sN{color:var(--r)}.sU{color:var(--mut)}.s0{color:var(--a)}
+.unc{border:1px dashed #fcd34d}
+.lane .chipn{background:#263142;border-radius:6px;padding:4px 8px;margin-bottom:4px}
+.scn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font-size:13px}.scn div{background:#202a3a;border-radius:8px;padding:8px 10px}
+.trend{font-weight:700;margin-left:4px}.colpick{font-size:12px;color:var(--mut);margin:0 0 6px}.colpick label{margin-right:10px;white-space:nowrap}
+table.ct td:nth-child(2),table.ct th:nth-child(2){position:sticky;left:0;background:#263142;z-index:1}
+table.ct th:nth-child(2){background:#2c3a4f}
+@media(max-width:700px){.three,.scn{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -133,6 +148,12 @@ table.ct th{background:#2c3a4f;color:var(--mut);border-color:var(--line)}table.c
   {% if r.title %}<div class="ttl">{{ r.title }}</div>{% endif %}
   <div class="facts4"><div class="f4"><b>{{ 'Class ' ~ r.cls if r.cls else '-' }}</b><span>Class</span></div><div class="f4"><b>{{ r.distance or '-' }}</b><span>Distance</span></div>
    <div class="f4"><b>{{ act|length }}</b><span>Active runners{% if nrs %} ({{ nrs|length }} NR){% endif %}</span></div><div class="f4"><b>{{ r.going or '-' }}</b><span>Going</span></div></div>
+  {% if r.summary %}<div class="oneread">{{ r.summary }}</div>{% endif %}
+  {% set T3 = r.three or {} %}{% if T3.strongest %}<div class="three">
+   <div><h4>Strongest contender</h4><b>{{ T3.strongest.horse }}</b><small>best overall evidence on the review</small></div>
+   <div><h4>Most interesting handicap</h4>{% if T3.handicap %}<b>{{ T3.handicap.horse }}</b><small>{{ ((T3.handicap.assess or {}).ability or {}).cat or ((T3.handicap.assess or {}).hcap or {}).cat }}</small>{% else %}<b>-</b><small>no horse with a clear handicap edge</small>{% endif %}</div>
+   <div><h4>Best potential value</h4><b>-</b><small>not shown until the review is calibrated against results{% if T3.longshot %} &middot; biggest price with a positive review: {{ T3.longshot.horse }}{% endif %}</small></div></div>{% endif %}
+  {% if r.unconfirmed %}<div class="tip on" style="border-color:#fcd34d">Not matched to the racecard (left out of runner counts, pace and each-way terms): {{ r.unconfirmed|join(', ') }}</div>{% endif %}
   <div class="qa">
    <div><h4>Expected pace</h4>{% if S.pace and S.pace != 'unknown' %}<b>{{ S.pace|capitalize }}</b>{% if S.counts and S.counts['led'] %} <span class="fl" style="color:var(--mut)">&middot; {{ S.counts['led'] }} front-runner{{ 's' if S.counts['led'] != 1 }}</span>{% endif %}{% else %}<span style="color:var(--mut)">Not enough evidence</span>{% endif %}</div>
    <div><h4>Leading claims</h4>{{ lead|map(attribute='horse')|join(' &middot; ')|safe or '-' }}</div>
@@ -151,12 +172,12 @@ table.ct th{background:#2c3a4f;color:var(--mut);border-color:var(--line)}table.c
   </div>
   <div class="cards">
   {% for x in r.runners %}{% set h = x.h or {} %}{% set cd = h.card or {} %}{% set mk = h.mark or {} %}{% set lr = h.last_run or {} %}{% set A = h.assess or {} %}{% set C = x.c or {} %}
-  <article class="rc{{ ' nr hid' if C.nr else '' }}" data-v="{{ C.vrank }}" data-card="{{ loop.index }}" data-price="{{ C.price }}" data-or="{{ C.OR or 0 }}" data-nr="{{ 1 if C.nr else 0 }}" data-lim="{{ 1 if C.limited else 0 }}" data-hc="{{ 1 if C.hconcern else 0 }}" data-hid="{{ 1 if C.hidden else 0 }}">
+  <article class="rc{{ ' nr hid' if C.nr else '' }}{{ ' unc' if C.unconf else '' }}" data-v="{{ C.vrank }}" data-card="{{ loop.index }}" data-price="{{ C.price }}" data-or="{{ C.OR or 0 }}" data-nr="{{ 1 if C.nr else 0 }}" data-lim="{{ 1 if C.limited else 0 }}" data-hc="{{ 1 if C.hconcern else 0 }}" data-hid="{{ 1 if C.hidden else 0 }}">
    <div class="rh">
     <div class="num">{{ cd.saddle or '-' }}{% if cd.draw %}<small>({{ cd.draw }})</small>{% endif %}</div>
-    <div><div class="nm">{{ x.horse }}</div>
+    <div><div class="nm">{{ (x.h or {}).display_name or x.horse }}</div>
      <div class="who">{% if h.age %}{{ h.age }}yo{% endif %}{% if cd.trainer or h.trainer %} &middot; T: {{ cd.trainer or h.trainer }}{% endif %}{% if cd.jockey %} &middot; J: {{ cd.jockey }}{% if cd.claim %} ({{ cd.claim }}){% endif %}{% endif %}{% if cd.headgear %} &middot; {{ cd.headgear }}{% if cd.first_time %}<sup>1</sup>{% endif %}{% endif %}{% for b_ in cd.badges or [] %} <span class="v v2" style="margin:0;padding:0 6px">{{ b_ }}</span>{% endfor %}</div>
-     {% if C.nr %}<span class="v v3">Non-runner</span>{% elif x.verdict %}<span class="v v{{ vmap.get(x.verdict,2) }}">{{ x.verdict }}</span>{% endif %}</div>
+     {% if C.unconf %}<span class="v v1">Not on racecard - check</span>{% elif C.nr %}<span class="v v3">Non-runner</span>{% elif x.verdict %}<span class="v v{{ vmap.get(x.verdict,2) }}">{{ x.verdict }}</span>{% endif %}</div>
     <div class="px"><b>{{ x.price_txt or '-' }}</b><span>morning</span>{% if x.now_txt %}<span class="{{ 'dn' if x.move_lab == 'Shortened' else 'up' if x.move_lab == 'Drifted' else '' }}" style="font-weight:600">now {{ x.now_txt }}</span>{% endif %}</div>
    </div>
    <div class="kv"><div><span>Weight</span><b>{{ C.wt_txt }}</b></div><div><span>OR</span><b>{{ C.OR or '-' }}{% set ch = mk.get('change') %}{% if ch %} <small class="{{ 'dn' if ch < 0 else 'up' }}">{{ '%+d'|format(ch) }}</small>{% endif %}</b></div>
@@ -166,27 +187,30 @@ table.ct th{background:#2c3a4f;color:var(--mut);border-color:var(--line)}table.c
     <div class="con"><h4>Main concern</h4>{% if A.neg %}<ul><li>{{ A.neg[0][0]|upper ~ A.neg[0][1:] }}</li></ul>{% else %}<span style="color:var(--mut);font-size:14px">None flagged.</span>{% endif %}</div>
    </div>
    {% for t, s_ in (A.warn or []) %}{% if t == 'severe' and not C.nr %}<div class="alert">{{ s_ }}</div>{% endif %}{% endfor %}
-   <div class="foot">{% if h.style_info %}<span>Running style <b>{{ h.style_info.label }}</b> &middot; {{ h.style_info.n }} run{{ 's' if h.style_info.n != 1 }}</span>{% endif %}
-    {% if A.evid %}<span>Evidence <b>{{ A.evid.label }}</b></span>{% endif %}{% if (A.hidden or {}).call %}<span><b>Possible hidden ability</b></span>{% endif %}</div>
+   <div class="foot">{% if h.style_info %}<span>Running style <b>{{ h.style_info.label }}</b> &middot; {{ h.style_info.n }} run{{ 's' if h.style_info.n != 1 }}<span class="i" data-g="style">i</span></span>{% endif %}
+    {% if A.evid %}<span>Evidence <b>{{ A.evid.label }}</b><span class="i" data-g="evidence">i</span></span>{% endif %}{% if (A.hidden or {}).call %}<span><b>Possible hidden ability</b></span>{% endif %}</div>
    <details class="det"><summary>Full horse analysis &darr;</summary>
     {% set TA = A.ability or {} %}{% set HC = A.hcap or {} %}
+    {% if A.why %}<div class="area"><h4>Why it is rated where it is</h4>
+     <table class="why">{% for f_, v_, d_ in A.why %}<tr><td>{{ f_ }}</td><td class="s s{{ v_[0] if v_ in ('Positive','Negative','Unknown') else '0' }}">{{ v_ }}</td><td style="color:var(--mut)">{{ d_ }}</td></tr>{% endfor %}</table>
+     <p>{{ A.why_text }}</p></div>{% endif %}
     <div class="area"><h4>Recent form and performance</h4>
      {% if lr %}<p>Last time: {{ lr.pos }}{% if lr.field %}/{{ lr.field }}{% endif %} at {{ lr.course }} over {{ lr.dist }} ({{ lr.going }}){% if lr.won_by %}, won by {{ lr.won_by }} l{% elif lr.beaten %}, beaten {{ lr.beaten }} l{% endif %}, {{ lr.days }} days ago.</p>{% if lr.comment %}<p style="color:var(--mut)">&ldquo;{{ lr.comment }}&rdquo;</p>{% endif %}{% endif %}
-     {% if C.figs != '-' %}<p>Last 3 performance figures: <b>{{ C.figs }}</b> <span style="color:var(--mut)">({{ TA.source }})</span>{% if TA.direction %} &middot; {{ TA.direction|lower }}{% endif %}</p>{% endif %}</div>
-    <div class="area"><h4>Handicap assessment</h4>
+     {% if C.figs != '-' %}<p>Last 3 performance figures <span class="i" data-g="figures">i</span>: <b>{{ C.figs }}</b> <span style="color:var(--mut)">(newest first)</span> <span style="color:var(--mut)">({{ TA.source }})</span>{% if TA.direction %} &middot; {{ TA.direction|lower }}{% endif %}</p>{% endif %}</div>
+    <div class="area"><h4>Handicap assessment <span class="i" data-g="handicap">i</span></h4>
      <p><b>{{ HC.cat or '-' }}</b>{% if HC.why %} - {{ HC.why }}{% endif %}</p>
      <p>OR {{ C.OR or '-' }} &middot; last win off {{ mk.get('last_win') or '-' }} &middot; highest win {{ C.hiwin or '-' }} &middot; best placed (12m) {{ C.bestpl or '-' }}{% if TA.adv is defined %} &middot; vs field {{ '%+.0f'|format(TA.adv) }} lb{% endif %}</p></div>
-    <div class="area"><h4>Course, distance and going</h4>
-     {% if A.records %}<ul>{% for q in A.records %}<li>{{ q.lab }}: {% if q.runs %}{{ q.placed }} top-3 from {{ q.runs }} ({{ q.raw }}%, {{ '%+d'|format(q.adv) }} vs expected) <span style="color:var(--mut)">{{ q.rel }}</span>{% else %}<span style="color:var(--mut)">untried</span>{% endif %}</li>{% endfor %}</ul>{% endif %}</div>
-    <div class="area"><h4>Previous races and form franking</h4>
-     {% for k, lab in [('fs1','Last race'),('fs2','Second-last race')] %}{% set F = A[k] %}{% if F %}<p>{{ lab }}: <b>{{ F.label }}</b> - {{ F.winners }} winner{{ 's' if F.winners != 1 }} and {{ F.placed }} placed since from {{ F.runs }} runs; it finished {{ F.my_pos or '?' }}.</p>{% endif %}{% endfor %}
+    <div class="area"><h4>Course, distance and going <span class="i" data-g="records">i</span></h4>
+     {% if A.records %}<ul>{% for q in A.records %}<li>{{ q.lab }}: {% if q.runs %}W {{ q.wins }}/{{ q.runs }} &middot; top-3 {{ q.placed }}/{{ q.runs }} ({{ q.raw }}%, {{ '%+d'|format(q.adv) }} vs expected) <span style="color:var(--mut)">{{ q.rel }}</span>{% else %}<span style="color:var(--mut)">untried</span>{% endif %}</li>{% endfor %}</ul>{% endif %}</div>
+    <div class="area"><h4>Previous races and form franking <span class="i" data-g="franked">i</span></h4>
+     {% for k, lab in [('fs1','Last race'),('fs2','Second-last race')] %}{% set F = A[k] %}{% if F %}<p>{{ lab }}: <b>{{ F.label }}</b> - {{ F.winners }} winner{{ 's' if F.winners != 1 }} and {{ F.placed }} placed since from {{ F.runs }} runs; it finished {{ F.my_pos if F.my_pos else 'position not recorded' }}{% if F.my_beaten and F.my_pos not in (1,'1') %}, beaten {{ F.my_beaten }} l{% endif %}.</p>{% endif %}{% endfor %}
      {% if not A.fs1 and not A.fs2 %}<p style="color:var(--mut)">No previous race to check.</p>{% endif %}</div>
     {% set EX = A.extra or {} %}{% if EX.pros or EX.cons or EX.t14 or EX.j14 %}<div class="area"><h4>Connections, market and other evidence</h4>
      {% if EX.pros %}<ul>{% for p_ in EX.pros %}<li class="dn">{{ p_ }}</li>{% endfor %}</ul>{% endif %}
      {% if EX.cons %}<ul>{% for n_ in EX.cons %}<li class="up">{{ n_ }}</li>{% endfor %}</ul>{% endif %}
      {% if EX.t14 %}<p style="color:var(--mut);font-size:13px">Trainer last 14 days: {{ EX.t14.wins }} from {{ EX.t14.runs }} ({{ EX.t14.pct }}%)</p>{% endif %}
      {% if EX.j14 %}<p style="color:var(--mut);font-size:13px">Jockey last 14 days: {{ EX.j14.wins }} from {{ EX.j14.runs }} ({{ EX.j14.pct }}%)</p>{% endif %}</div>{% endif %}
-    <div class="area"><h4>Hidden ability and concerns</h4>
+    <div class="area"><h4>Hidden ability and concerns <span class="i" data-g="hidden">i</span></h4>
      {% if (A.hidden or {}).text %}<p>{{ A.hidden.text }}</p>{% endif %}
      {% if A.neg|length > 1 %}<ul>{% for n_ in A.neg[1:4] %}<li>{{ n_ }}</li>{% endfor %}</ul>{% endif %}
      {% for t, s_ in (A.warn or []) %}{% if t != 'severe' %}<p style="color:var(--mut);font-size:13px">{{ s_ }}</p>{% endif %}{% endfor %}
@@ -202,10 +226,12 @@ table.ct th{background:#2c3a4f;color:var(--mut);border-color:var(--line)}table.c
    {% for x in act if x.h and x.h.style_info and x.h.style_info.style == k %}<span class="chipn {{ 'weak' if x.h.style_info.n < 2 else '' }}">{{ x.horse }} <small>({{ x.h.style_info.n }})</small></span>{% endfor %}</div>{% endfor %}</div>
   {% set unk = act|rejectattr('h.style_info')|list %}{% if unk %}<p style="font-size:13px;color:var(--mut);margin:8px 0 0">No style evidence: {{ unk|map(attribute='horse')|join(', ') }}</p>{% endif %}
   <div class="pm">
-   <div><h4>Projected scenario</h4><b>{{ (S.pace|capitalize) if S.pace and S.pace != 'unknown' else 'Not forecast' }}</b>{% if S.collapse %}<div style="color:var(--mut)">Pace-collapse risk: {{ S.collapse|lower }}</div>{% endif %}</div>
+   <div><h4>Projected scenario <span class="i" data-g="collapse">i</span></h4><b>{{ (S.pace|capitalize) if S.pace and S.pace != 'unknown' else 'Not forecast' }}</b>{% if S.collapse %}<div style="color:var(--mut)">Pace-collapse risk: {{ S.collapse|lower }}</div>{% endif %}</div>
    <div><h4>Pace confidence</h4><b>{{ S.confidence or 'Low' }}</b><div style="color:var(--mut)">{{ S.solid or 0 }} of {{ act|length }} with 2+ runs of evidence</div></div>
-   <div><h4>Lead competition</h4><b>{{ (S.counts or {}).get('led', 0) }} front-runner{{ 's' if (S.counts or {}).get('led', 0) != 1 }}</b><div style="color:var(--mut)">{{ S.challengers or 0 }} prominent challenger{{ 's' if (S.challengers or 0) != 1 }}</div></div>
+   <div><h4>Lead competition</h4><b>{{ (S.counts or {}).get('led', 0) }} habitual front-runner{{ 's' if (S.counts or {}).get('led', 0) != 1 }}</b>
+    <div style="color:var(--mut)">{{ (S.counts or {}).get('prominent', 0) }} usually prominent &middot; {{ (r.pace_story.contest or [])|length }} likely to dispute the lead</div></div>
   </div>
+  {% set PS = r.pace_story or {} %}{% if PS.interp or PS.alt %}<div class="scn">{% if PS.interp %}<div><h4>Race interpretation</h4>{{ PS.interp }}</div>{% endif %}{% if PS.alt %}<div><h4>Alternative scenario</h4>{{ PS.alt }}</div>{% endif %}</div>{% endif %}
   {% set suit_ = act|selectattr('h')|selectattr('h.assess')|list %}{% set pf = [] %}{% for x in suit_ %}{% if x.h.assess.suit and x.h.assess.suit.pace_fit %}{% set _ = pf.append(x.horse ~ ': ' ~ x.h.assess.suit.pace_fit[2:]) %}{% endif %}{% endfor %}
   {% if pf %}<div style="margin-top:10px;font-size:13px"><h4>Pace suitability</h4>{% for t_ in pf %}<div>{{ t_ }}</div>{% endfor %}</div>{% endif %}
   <p style="font-size:12px;color:var(--mut);margin:10px 0 0">Italic names rest on one run of evidence. In our backtest a horse's usual position only loosely predicted where it raced next time, so treat the map as indicative.</p>
@@ -235,16 +261,19 @@ table.ct th{background:#2c3a4f;color:var(--mut);border-color:var(--line)}table.c
  </div></div>
 
  <div class="sec" id="{{ rid }}-compare"><h3>Compare runners</h3><div class="box">
-  <div class="ctw"><table class="ct" data-race="{{ rid }}"><thead><tr><th></th><th data-k="s">Horse</th><th data-k="n">OR</th><th data-k="n">Wt</th><th data-k="s">Form</th><th data-k="s">Last 3 figs</th><th data-k="n">Hi win</th><th data-k="n">Best pl</th><th data-k="s">Course</th><th data-k="s">Trip</th><th data-k="s">Going</th><th data-k="n">Price</th><th data-k="n">Verdict</th></tr></thead><tbody>
-  {% for x in act %}{% set C = x.c or {} %}<tr data-h="{{ x.horse }}"><td><input type="checkbox" class="ck3"></td><td><b>{{ x.horse }}</b></td><td data-n="{{ C.OR or 0 }}">{{ C.OR or '-' }}</td><td data-n="{{ C.wt or 0 }}">{{ C.wt_txt }}</td><td>{{ C.form }}</td><td>{{ C.figs }}</td>
-   <td data-n="{{ C.hiwin or 0 }}">{{ C.hiwin or '-' }}</td><td data-n="{{ C.bestpl or 0 }}">{{ C.bestpl or '-' }}</td><td>{{ C.course }}</td><td>{{ C.trip }}</td><td>{{ C.going }}</td><td data-n="{{ C.price }}">{{ x.price_txt or '-' }}</td>
+  <div class="colpick"><label><input type="checkbox" class="showx"> show more columns (highest win, best placed, days, draw, style)</label></div>
+  <div class="ctw"><table class="ct" data-race="{{ rid }}"><thead><tr><th></th><th data-k="s">Horse</th><th data-k="n">OR</th><th data-k="n">Wt</th><th data-k="s">Form</th><th data-k="s">Last 3 figs</th><th data-k="n" class="xc">Hi win</th><th data-k="n" class="xc">Best pl</th><th data-k="s">Course W / top-3</th><th data-k="s">Trip W / top-3</th><th data-k="s">Going W / top-3</th><th data-k="n" class="xc">Days</th><th data-k="n" class="xc">Draw</th><th data-k="s" class="xc">Style</th><th data-k="n">Price</th><th data-k="n">Verdict</th></tr></thead><tbody>
+  {% for x in act %}{% set C = x.c or {} %}<tr data-h="{{ x.horse }}"><td><input type="checkbox" class="ck3"></td><td><b>{{ x.horse }}</b></td><td data-n="{{ C.OR or 0 }}">{{ C.OR or '-' }}</td><td data-n="{{ C.wt or 0 }}">{{ C.wt_txt }}</td><td>{{ C.form }}</td><td>{{ C.figs }}{% if C.trend == 'Improving' %}<span class="trend dn" title="improving">&#8599;</span>{% elif C.trend == 'Declining' %}<span class="trend up" title="declining">&#8600;</span>{% elif C.trend == 'Maintaining' %}<span class="trend" style="color:var(--mut)">&#8594;</span>{% endif %}</td>
+   <td data-n="{{ C.hiwin or 0 }}" class="xc">{{ C.hiwin or '-' }}</td><td data-n="{{ C.bestpl or 0 }}" class="xc">{{ C.bestpl or '-' }}</td><td>{{ C.course }} &middot; {{ C.course_p }}</td><td>{{ C.trip }} &middot; {{ C.trip_p }}</td><td>{{ C.going }} &middot; {{ C.going_p }}</td>
+   <td data-n="{{ C.days if C.days is not none else 999 }}" class="xc">{{ C.days if C.days is not none else '-' }}</td><td data-n="{{ C.draw or 0 }}" class="xc">{{ C.draw or '-' }}</td><td class="xc">{{ C.style }}{% if C.style_n %} ({{ C.style_n }}){% endif %}</td><td data-n="{{ C.price }}">{{ x.price_txt or '-' }}</td>
    <td data-n="{{ C.vrank }}"><span class="v v{{ C.vrank if C.vrank < 4 else 2 }}" style="margin:0">{{ (x.verdict or '-').split(' ')[0] }}</span></td></tr>{% endfor %}</tbody></table></div>
-  <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Click a column to sort. Records are wins/runs. Tick up to three horses to see them side by side.</p>
+  <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Click a column to sort. Records show wins/runs &middot; top-three finishes/runs. Last 3 figures are newest first; the arrow shows the trend. Tick up to three horses to see them side by side.</p>
   <div class="cmpx" data-for="{{ rid }}"></div>
  </div></div>
 </section>{% endfor %}
 </main>
 {% endif %}
+<div id="gloss" class="hid">{% for k, v in (glossary or {}).items() %}<span data-k="{{ k }}">{{ v }}</span>{% endfor %}</div>
 <nav class="bnav"><a href="/racecards" class="on"><b>&#9775;</b>Racecards</a><a href="/reviews"><b>&#9878;</b>Reviews</a><a href="/results"><b>&#9733;</b>Results</a></nav>
 <script>
 (function(){var $$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};var R=$$('.race1');if(!R.length)return;
@@ -274,6 +303,13 @@ $$('table.ct').forEach(function(t){var dir={};$$('th',t).forEach(function(th,i){
   var h='<div class="ctw"><table class="ct"><tr><th></th>'+rows.map(function(r){return '<th>'+r.dataset.h+'</th>'}).join('')+'</tr>';
   for(var i=2;i<hdr.length;i++){h+='<tr><td style="color:var(--mut)">'+hdr[i]+'</td>'+rows.map(function(r){return '<td>'+r.children[i].innerHTML+'</td>'}).join('')+'</tr>'}
   out.innerHTML=h+'</table></div>'}})});
+// info icons
+var G={};$$('#gloss span').forEach(function(s){G[s.dataset.k]=s.textContent});
+document.addEventListener('click',function(e){var i=e.target.closest('.i');if(!i)return;e.preventDefault();e.stopPropagation();
+ var n=i.nextElementSibling;if(n&&n.classList.contains('tip')){n.classList.toggle('on');return}
+ var t=document.createElement('div');t.className='tip on';t.textContent=G[i.dataset.g]||'';(i.closest('h4,span,p')||i).insertAdjacentElement('afterend',t)},true);
+// compare: hide extra columns by default
+$$('table.ct').forEach(function(t){var box=t.closest('.box'),cb=box&&box.querySelector('.showx');function sx(){$$('.xc',t).forEach(function(c){c.style.display=cb&&cb.checked?'':'none'})}if(cb){cb.onchange=sx}sx()});
 var h=location.hash.slice(1).replace(/-(overview|runners|pace|market|compare)$/,'');if(h&&document.getElementById(h))show(h);else{var all=R.slice().sort(byT);show((all.filter(function(r){return r.dataset.time>=hm()})[0]||all[0]).id)}
 try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}})();
 </script>

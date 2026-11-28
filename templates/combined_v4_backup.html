@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racecards - {{ card_date }}</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#16202c;--mut:#667385;--line:#e3e8ef;--soft:#f7f9fb;--g:#15803d;--gb:#e7f6ec;--a:#b45309;--ab:#fdf3e3;--r:#b91c1c;--rb:#fdecec;--b:#1d4ed8;--bb:#e8effd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--b);text-decoration:none}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 16px 0}
+.top h1{margin:0;font-size:20px;letter-spacing:-.2px}.top h1 span{color:var(--mut);font-weight:400;font-size:14px;margin-left:6px}
+.tabs{display:flex;gap:4px;margin-top:8px}.tabs a{padding:8px 14px;color:var(--mut);border-bottom:2px solid transparent;font-weight:500}.tabs a.on{color:var(--ink);border-color:var(--ink)}
+.status{font-size:12px;color:var(--mut);padding:6px 0 8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.meets{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.meets .in{max-width:880px;margin:0 auto;padding:8px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.mt{flex:0 0 auto;padding:6px 12px;border-radius:16px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:13px;cursor:pointer;white-space:nowrap}
+.mt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.times{max-width:880px;margin:0 auto;padding:0 12px 8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tm{flex:0 0 auto;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer;font-variant-numeric:tabular-nums}.tm.on{background:var(--b);color:#fff;border-color:var(--b)}
+.day{max-width:880px;margin:0 auto;padding:0 12px 8px;display:flex;gap:6px}.day a{font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid var(--line);color:var(--mut)}.day a.on{background:var(--bb);color:var(--b);border-color:#c7d7fb}
+main{max-width:880px;margin:0 auto;padding:14px 12px 90px}
+.note{font-size:12px;color:var(--mut);margin:0 0 12px}
+.hid{display:none!important}
+/* race overview */
+.ov{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ov .when{font-size:12px;color:var(--mut)}.ov h2{margin:2px 0 0;font-size:24px;letter-spacing:-.3px}.ov h2 b{background:var(--ink);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px;font-size:20px}
+.ov .ttl{color:var(--mut);font-size:13px;margin-top:2px}
+.facts4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.f4{background:var(--soft);border-radius:8px;padding:8px 10px}.f4 b{display:block;font-size:18px}.f4 span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.qa h4,.sec h4{margin:0 0 4px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.qa div{font-size:14px}
+.subnav{position:sticky;top:84px;z-index:20;background:var(--bg);display:flex;gap:4px;padding:10px 0;overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:0 0 auto;font-size:13px;padding:5px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.sec{margin-top:18px}.sec>h3{font-size:16px;margin:0 0 8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+/* pace map */
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lane{background:var(--soft);border-radius:8px;padding:8px;min-height:72px}.lane h5{margin:0 0 6px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.chipn{display:block;font-size:13px;padding:3px 0}.chipn small{color:var(--mut)}.chipn.weak{color:var(--mut);font-style:italic}
+.pm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;font-size:13px}
+/* filter bar */
+.fbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.fb{padding:5px 12px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer}.fb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fbar select,.fbar input{padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:13px}
+.fbar .sp{flex:1}
+.more-f{font-size:12px;color:var(--mut)}.more-f label{margin-right:10px;white-space:nowrap}
+/* runner card */
+.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.rc.nr{opacity:.55}
+.rh{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:start}
+.num{font-size:20px;font-weight:700;line-height:1.1;text-align:center}.num small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
+.nm{font-size:19px;font-weight:700;letter-spacing:-.2px;line-height:1.2}.who{font-size:13px;color:var(--mut);margin-top:2px}
+.px{text-align:right}.px b{display:inline-block;min-width:64px;text-align:center;font-size:18px;background:var(--ink);color:#fff;border-radius:8px;padding:4px 8px}.px span{display:block;font-size:11px;color:var(--mut);margin-top:3px}
+.v{display:inline-block;font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;margin-top:6px}
+.v0{background:var(--gb);color:var(--g)}.v1{background:var(--ab);color:var(--a)}.v2{background:#eef1f5;color:#475569}.v3{background:var(--rb);color:var(--r)}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kv div span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.kv div b{font-size:15px;font-variant-numeric:tabular-nums}
+.up{color:var(--r)}.dn{color:var(--g)}
+.pc{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.pc ul{margin:0;padding-left:18px}.pc li{margin:2px 0;font-size:14px}
+.pc .like h4{color:var(--g)}.pc .con h4{color:var(--r)}
+.foot{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12px;color:var(--mut)}.foot b{color:var(--ink);font-weight:600}
+.alert{background:var(--rb);color:var(--r);border-radius:8px;padding:6px 10px;font-size:13px;margin-top:8px}
+.det{margin-top:10px}.det>summary{cursor:pointer;color:var(--b);font-size:14px;font-weight:500;list-style:none}.det>summary::-webkit-details-marker{display:none}
+.det[open]>summary{margin-bottom:6px}
+.area{border-top:1px solid var(--line);padding:10px 0}.area h4{margin:0 0 4px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.area p,.area li{font-size:14px;margin:3px 0}.area ul{margin:0;padding-left:18px}
+table.ct{width:100%;border-collapse:collapse;font-size:13px}table.ct th{position:sticky;top:0;background:var(--soft);font-size:11px;color:var(--mut);text-transform:uppercase;text-align:left;padding:6px;cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--line)}
+table.ct td{padding:6px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}.ctw{overflow-x:auto}
+.cmpx{display:grid;gap:10px;margin-top:10px}
+.mw{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mwi{background:var(--soft);border-radius:8px;padding:10px;font-size:13px}.mwi b{font-size:14px}
+.bnav{display:none}
+@media(max-width:700px){
+ .facts4,.kv{grid-template-columns:repeat(2,1fr)}.qa,.pc,.pm,.mw{grid-template-columns:1fr}.lanes{grid-template-columns:repeat(2,1fr)}
+ .subnav{top:84px}.nm{font-size:17px}body{padding-bottom:64px}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{flex:1;text-align:center;color:var(--mut);font-size:11px}.bnav a b{display:block;font-size:18px}.bnav a.on{color:var(--ink)}}
+
+/* ---- match Reviews: soft dark theme (28 Nov 2026) ---- */
+:root{--bg:#1c2533;--card:#263142;--ink:#e5ebf3;--mut:#a3b1c4;--line:#3a4a60;--soft:#2c3a4f;--g:#86efac;--gb:rgba(74,222,128,.18);--a:#fcd34d;--ab:rgba(251,191,36,.18);--r:#fca5a5;--rb:rgba(248,113,113,.16);--b:#93c5fd;--bb:rgba(96,165,250,.18)}
+body{background:#1c2533;color:var(--ink)}
+.top{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b);border-bottom:0}
+.top h1{color:#f1f5fb}.top h1 span{color:#c7d2e3}
+.tabs a{color:#c7d2e3}.tabs a.on{color:#7dd3fc;border-color:#7dd3fc}
+.status{color:#c7d2e3}
+.meets{background:rgba(28,37,51,.97);border-bottom:1px solid var(--line)}
+.mt{background:#263142;border-color:var(--line);color:var(--ink)}.mt.on{background:#3b5b8f;border-color:#3b5b8f;color:#fff}
+.tm{background:#263142;border-color:var(--line);color:#bcd3f5}.tm.on{background:#3b5b8f;border-color:#3b5b8f;color:#fff}
+.day a{border-color:var(--line);color:var(--mut)}.day a.on{background:var(--bb);color:#bfdbfe;border-color:#3f5a85}
+.ov{background:linear-gradient(160deg,#2b4166,#263142 60%);border-color:#3f5a85}
+.ov h2 b{background:#7dd3fc;color:#16213a}
+.f4{background:#202a3a}
+.subnav{background:#1c2533}.subnav a{background:#263142;border-color:var(--line);color:var(--ink)}
+.fb{background:#263142;border-color:var(--line);color:var(--ink)}.fb.on{background:#3b5b8f;border-color:#3b5b8f;color:#fff}
+.fbar select,.fbar input{background:#263142;color:var(--ink);border-color:var(--line)}
+.rc{border-color:var(--line)}
+.px b{background:#dc2626;color:#fff}
+.v2{background:#334257;color:#cbd5e1}
+.kv{border-color:var(--line)}
+.lane,.mwi{background:#202a3a}
+.box{border-color:var(--line)}
+table.ct th{background:#2c3a4f;color:var(--mut);border-color:var(--line)}table.ct td{border-color:#334257}
+.alert{background:var(--rb);color:#fecaca}
+.det>summary{color:#93c5fd}
+.bnav{background:#16213a;border-top-color:var(--line)}.bnav a.on{color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Find The Gap <span>Racecards</span></h1>
+  <nav class="tabs"><a href="/racecards" class="on">Racecards</a><a href="/reviews">Reviews</a><a href="/results">Results</a></nav>
+  <div class="status">{% set lk = (card_lock|replace('T',' '))[:16] if card_lock else None %}
+    <span class="dot" style="background:{{ '#16a34a' if lk and lk[:10] == today else '#dc2626' }}"></span>{% if is_preview %}Preview for {{ card_date }} - not locked yet{% elif lk %}Card locked {{ lk }} UK{% else %}Card not locked yet{% endif %}
+    {% if site_status and site_status.settle %} &middot; results settled {{ site_status.settle.at }}{% endif %}</div>
+</div>
+{% if not races %}<main><div class="box"><p>No handicap cards for {{ card_date }} yet. Today's are built from 6am; tomorrow's preview around midnight.</p>
+<p><a href="/racecards">Today</a> &middot; <a href="/racecards?tab=tomorrow">Tomorrow</a></p></div></main>{% else %}
+{% set courses = races|map(attribute='course')|unique|list %}
+<div class="meets"><div class="in">{% for c in courses %}<span class="mt" data-c="{{ c }}">{{ c }}</span>{% endfor %}</div>
+  <div class="times" id="times"></div>
+  <div class="day"><a class="{{ 'on' if card_date == today else '' }}" href="/racecards">Today</a><a class="{{ 'on' if card_date == tomorrow else '' }}" href="/racecards?tab=tomorrow">Tomorrow</a></div></div>
+<main>
+<p class="note">Reviews are for information only - nothing here is a tip or a score. Every verdict is logged against the result so the evidence can be scored once enough races have been settled.</p>
+{% set vmap = {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3} %}
+{% for r in races %}{% set rid = r.race_id|replace('|','-') %}{% set S = r.shape or {} %}
+{% set act = r.runners|rejectattr('c.nr')|list %}{% set nrs = r.runners|selectattr('c.nr')|list %}
+{% set lead = act|selectattr('verdict','equalto','Leading claims')|list %}{% set ew = act|selectattr('verdict','equalto','Each-way claims')|list %}
+<section class="race1 hid" id="{{ rid }}" data-course="{{ r.course }}" data-time="{{ r.time }}">
+ <div class="ov" id="{{ rid }}-overview">
+  <div class="when">{{ card_date }} &middot; {{ r.code|capitalize }} handicap</div>
+  <h2><b>{{ r.time }}</b>{{ r.course }}</h2>
+  {% if r.title %}<div class="ttl">{{ r.title }}</div>{% endif %}
+  <div class="facts4"><div class="f4"><b>{{ 'Class ' ~ r.cls if r.cls else '-' }}</b><span>Class</span></div><div class="f4"><b>{{ r.distance or '-' }}</b><span>Distance</span></div>
+   <div class="f4"><b>{{ act|length }}</b><span>Active runners{% if nrs %} ({{ nrs|length }} NR){% endif %}</span></div><div class="f4"><b>{{ r.going or '-' }}</b><span>Going</span></div></div>
+  <div class="qa">
+   <div><h4>Expected pace</h4>{% if S.pace and S.pace != 'unknown' %}<b>{{ S.pace|capitalize }}</b>{% if S.counts and S.counts['led'] %} <span class="fl" style="color:var(--mut)">&middot; {{ S.counts['led'] }} front-runner{{ 's' if S.counts['led'] != 1 }}</span>{% endif %}{% else %}<span style="color:var(--mut)">Not enough evidence</span>{% endif %}</div>
+   <div><h4>Leading claims</h4>{{ lead|map(attribute='horse')|join(' &middot; ')|safe or '-' }}</div>
+   <div><h4>Each-way claims</h4>{{ ew[:3]|map(attribute='horse')|join(' &middot; ')|safe or '-' }}</div>
+  </div>
+ </div>
+ <nav class="subnav"><a href="#{{ rid }}-overview">Overview</a><a href="#{{ rid }}-runners">Runners</a><a href="#{{ rid }}-pace">Pace</a><a href="#{{ rid }}-market">Market</a><a href="#{{ rid }}-compare">Compare</a><a href="/reviews?date={{ card_date }}#{{ rid }}">Full reviews &rarr;</a></nav>
+
+ <div class="sec" id="{{ rid }}-runners"><h3>Runners</h3>
+  <div class="fbar" data-race="{{ rid }}">
+   <span class="fb on" data-v="all">All</span><span class="fb" data-v="0">Leading</span><span class="fb" data-v="1">Each-way</span><span class="fb" data-v="3">Oppose</span>
+   <span class="sp"></span>
+   <select class="srt"><option value="card">Racecard order</option><option value="price">Price</option><option value="or">OR (high-low)</option><option value="v">Verdict</option></select>
+   <span class="fb" data-x="expand">Expand all</span><span class="fb" data-x="collapse">Collapse all</span>
+   <div class="more-f" style="width:100%"><label><input type="checkbox" class="f-nr"> show non-runners</label><label><input type="checkbox" class="f-lim"> limited evidence</label><label><input type="checkbox" class="f-hc"> handicap concerns</label><label><input type="checkbox" class="f-hid"> hidden ability</label></div>
+  </div>
+  <div class="cards">
+  {% for x in r.runners %}{% set h = x.h or {} %}{% set cd = h.card or {} %}{% set mk = h.mark or {} %}{% set lr = h.last_run or {} %}{% set A = h.assess or {} %}{% set C = x.c or {} %}
+  <article class="rc{{ ' nr hid' if C.nr else '' }}" data-v="{{ C.vrank }}" data-card="{{ loop.index }}" data-price="{{ C.price }}" data-or="{{ C.OR or 0 }}" data-nr="{{ 1 if C.nr else 0 }}" data-lim="{{ 1 if C.limited else 0 }}" data-hc="{{ 1 if C.hconcern else 0 }}" data-hid="{{ 1 if C.hidden else 0 }}">
+   <div class="rh">
+    <div class="num">{{ cd.saddle or '-' }}{% if cd.draw %}<small>({{ cd.draw }})</small>{% endif %}</div>
+    <div><div class="nm">{{ x.horse }}</div>
+     <div class="who">{% if h.age %}{{ h.age }}yo{% endif %}{% if cd.trainer or h.trainer %} &middot; T: {{ cd.trainer or h.trainer }}{% endif %}{% if cd.jockey %} &middot; J: {{ cd.jockey }}{% if cd.claim %} ({{ cd.claim }}){% endif %}{% endif %}{% if cd.headgear %} &middot; {{ cd.headgear }}{% if cd.first_time %}<sup>1</sup>{% endif %}{% endif %}{% for b_ in cd.badges or [] %} <span class="v v2" style="margin:0;padding:0 6px">{{ b_ }}</span>{% endfor %}</div>
+     {% if C.nr %}<span class="v v3">Non-runner</span>{% elif x.verdict %}<span class="v v{{ vmap.get(x.verdict,2) }}">{{ x.verdict }}</span>{% endif %}</div>
+    <div class="px"><b>{{ x.price_txt or '-' }}</b><span>morning</span>{% if x.now_txt %}<span class="{{ 'dn' if x.move_lab == 'Shortened' else 'up' if x.move_lab == 'Drifted' else '' }}" style="font-weight:600">now {{ x.now_txt }}</span>{% endif %}</div>
+   </div>
+   <div class="kv"><div><span>Weight</span><b>{{ C.wt_txt }}</b></div><div><span>OR</span><b>{{ C.OR or '-' }}{% set ch = mk.get('change') %}{% if ch %} <small class="{{ 'dn' if ch < 0 else 'up' }}">{{ '%+d'|format(ch) }}</small>{% endif %}</b></div>
+    <div><span>Form</span><b>{{ C.form }}</b></div><div><span>Last run</span><b>{{ (C.days ~ ' days') if C.days is not none else '-' }}</b></div></div>
+   <div class="pc">
+    <div class="like"><h4>What the evidence supports</h4>{% if A.pos %}<ul>{% for p_ in A.pos[:3] %}<li>{{ p_[0]|upper ~ p_[1:] }}</li>{% endfor %}</ul>{% else %}<span style="color:var(--mut);font-size:14px">Nothing stands out.</span>{% endif %}</div>
+    <div class="con"><h4>Main concern</h4>{% if A.neg %}<ul><li>{{ A.neg[0][0]|upper ~ A.neg[0][1:] }}</li></ul>{% else %}<span style="color:var(--mut);font-size:14px">None flagged.</span>{% endif %}</div>
+   </div>
+   {% for t, s_ in (A.warn or []) %}{% if t == 'severe' and not C.nr %}<div class="alert">{{ s_ }}</div>{% endif %}{% endfor %}
+   <div class="foot">{% if h.style_info %}<span>Running style <b>{{ h.style_info.label }}</b> &middot; {{ h.style_info.n }} run{{ 's' if h.style_info.n != 1 }}</span>{% endif %}
+    {% if A.evid %}<span>Evidence <b>{{ A.evid.label }}</b></span>{% endif %}{% if (A.hidden or {}).call %}<span><b>Possible hidden ability</b></span>{% endif %}</div>
+   <details class="det"><summary>Full horse analysis &darr;</summary>
+    {% set TA = A.ability or {} %}{% set HC = A.hcap or {} %}
+    <div class="area"><h4>Recent form and performance</h4>
+     {% if lr %}<p>Last time: {{ lr.pos }}{% if lr.field %}/{{ lr.field }}{% endif %} at {{ lr.course }} over {{ lr.dist }} ({{ lr.going }}){% if lr.won_by %}, won by {{ lr.won_by }} l{% elif lr.beaten %}, beaten {{ lr.beaten }} l{% endif %}, {{ lr.days }} days ago.</p>{% if lr.comment %}<p style="color:var(--mut)">&ldquo;{{ lr.comment }}&rdquo;</p>{% endif %}{% endif %}
+     {% if C.figs != '-' %}<p>Last 3 performance figures: <b>{{ C.figs }}</b> <span style="color:var(--mut)">({{ TA.source }})</span>{% if TA.direction %} &middot; {{ TA.direction|lower }}{% endif %}</p>{% endif %}</div>
+    <div class="area"><h4>Handicap assessment</h4>
+     <p><b>{{ HC.cat or '-' }}</b>{% if HC.why %} - {{ HC.why }}{% endif %}</p>
+     <p>OR {{ C.OR or '-' }} &middot; last win off {{ mk.get('last_win') or '-' }} &middot; highest win {{ C.hiwin or '-' }} &middot; best placed (12m) {{ C.bestpl or '-' }}{% if TA.adv is defined %} &middot; vs field {{ '%+.0f'|format(TA.adv) }} lb{% endif %}</p></div>
+    <div class="area"><h4>Course, distance and going</h4>
+     {% if A.records %}<ul>{% for q in A.records %}<li>{{ q.lab }}: {% if q.runs %}{{ q.placed }} top-3 from {{ q.runs }} ({{ q.raw }}%, {{ '%+d'|format(q.adv) }} vs expected) <span style="color:var(--mut)">{{ q.rel }}</span>{% else %}<span style="color:var(--mut)">untried</span>{% endif %}</li>{% endfor %}</ul>{% endif %}</div>
+    <div class="area"><h4>Previous races and form franking</h4>
+     {% for k, lab in [('fs1','Last race'),('fs2','Second-last race')] %}{% set F = A[k] %}{% if F %}<p>{{ lab }}: <b>{{ F.label }}</b> - {{ F.winners }} winner{{ 's' if F.winners != 1 }} and {{ F.placed }} placed since from {{ F.runs }} runs; it finished {{ F.my_pos or '?' }}.</p>{% endif %}{% endfor %}
+     {% if not A.fs1 and not A.fs2 %}<p style="color:var(--mut)">No previous race to check.</p>{% endif %}</div>
+    {% set EX = A.extra or {} %}{% if EX.pros or EX.cons or EX.t14 or EX.j14 %}<div class="area"><h4>Connections, market and other evidence</h4>
+     {% if EX.pros %}<ul>{% for p_ in EX.pros %}<li class="dn">{{ p_ }}</li>{% endfor %}</ul>{% endif %}
+     {% if EX.cons %}<ul>{% for n_ in EX.cons %}<li class="up">{{ n_ }}</li>{% endfor %}</ul>{% endif %}
+     {% if EX.t14 %}<p style="color:var(--mut);font-size:13px">Trainer last 14 days: {{ EX.t14.wins }} from {{ EX.t14.runs }} ({{ EX.t14.pct }}%)</p>{% endif %}
+     {% if EX.j14 %}<p style="color:var(--mut);font-size:13px">Jockey last 14 days: {{ EX.j14.wins }} from {{ EX.j14.runs }} ({{ EX.j14.pct }}%)</p>{% endif %}</div>{% endif %}
+    <div class="area"><h4>Hidden ability and concerns</h4>
+     {% if (A.hidden or {}).text %}<p>{{ A.hidden.text }}</p>{% endif %}
+     {% if A.neg|length > 1 %}<ul>{% for n_ in A.neg[1:4] %}<li>{{ n_ }}</li>{% endfor %}</ul>{% endif %}
+     {% for t, s_ in (A.warn or []) %}{% if t != 'severe' %}<p style="color:var(--mut);font-size:13px">{{ s_ }}</p>{% endif %}{% endfor %}
+     <p><a href="/reviews?date={{ card_date }}#{{ rid }}">Every stat for this horse on Reviews &rarr;</a></p></div>
+   </details>
+  </article>{% endfor %}
+  </div>
+ </div>
+
+ <div class="sec" id="{{ rid }}-pace"><h3>Pace map</h3><div class="box">
+  {% set lanes = [('led','Front'),('prominent','Prominent'),('mid-division','Midfield'),('held up','Held up')] %}
+  <div class="lanes">{% for k, lab in lanes %}<div class="lane"><h5>{{ lab }}</h5>
+   {% for x in act if x.h and x.h.style_info and x.h.style_info.style == k %}<span class="chipn {{ 'weak' if x.h.style_info.n < 2 else '' }}">{{ x.horse }} <small>({{ x.h.style_info.n }})</small></span>{% endfor %}</div>{% endfor %}</div>
+  {% set unk = act|rejectattr('h.style_info')|list %}{% if unk %}<p style="font-size:13px;color:var(--mut);margin:8px 0 0">No style evidence: {{ unk|map(attribute='horse')|join(', ') }}</p>{% endif %}
+  <div class="pm">
+   <div><h4>Projected scenario</h4><b>{{ (S.pace|capitalize) if S.pace and S.pace != 'unknown' else 'Not forecast' }}</b>{% if S.collapse %}<div style="color:var(--mut)">Pace-collapse risk: {{ S.collapse|lower }}</div>{% endif %}</div>
+   <div><h4>Pace confidence</h4><b>{{ S.confidence or 'Low' }}</b><div style="color:var(--mut)">{{ S.solid or 0 }} of {{ act|length }} with 2+ runs of evidence</div></div>
+   <div><h4>Lead competition</h4><b>{{ (S.counts or {}).get('led', 0) }} front-runner{{ 's' if (S.counts or {}).get('led', 0) != 1 }}</b><div style="color:var(--mut)">{{ S.challengers or 0 }} prominent challenger{{ 's' if (S.challengers or 0) != 1 }}</div></div>
+  </div>
+  {% set suit_ = act|selectattr('h')|selectattr('h.assess')|list %}{% set pf = [] %}{% for x in suit_ %}{% if x.h.assess.suit and x.h.assess.suit.pace_fit %}{% set _ = pf.append(x.horse ~ ': ' ~ x.h.assess.suit.pace_fit[2:]) %}{% endif %}{% endfor %}
+  {% if pf %}<div style="margin-top:10px;font-size:13px"><h4>Pace suitability</h4>{% for t_ in pf %}<div>{{ t_ }}</div>{% endfor %}</div>{% endif %}
+  <p style="font-size:12px;color:var(--mut);margin:10px 0 0">Italic names rest on one run of evidence. In our backtest a horse's usual position only loosely predicted where it raced next time, so treat the map as indicative.</p>
+ </div></div>
+
+ <div class="sec" id="{{ rid }}-market"><h3>Market watch</h3><div class="box">
+  {% set short_neg = [] %}{% set big_pos = [] %}
+  {% for x in act %}{% set A = (x.h or {}).assess or {} %}{% set pr_ = x.price or 0 %}
+   {% if pr_ and pr_ <= 4.0 and (A.neg|length >= 2 or x.verdict == 'Opposable') %}{% set _ = short_neg.append(x) %}{% endif %}
+   {% if pr_ and pr_ >= 11 and x.verdict in ('Leading claims','Each-way claims') %}{% set _ = big_pos.append(x) %}{% endif %}{% endfor %}
+  <div class="mw">
+   <div class="mwi"><h4>Short prices with clear negatives</h4>{% for x in short_neg %}<div><b>{{ x.horse }}</b> {{ x.price_txt }} &middot; <span style="color:var(--r)">{{ ((x.h.assess.neg or ['verdict Opposable'])[0]) }}</span></div>{% else %}<span style="color:var(--mut)">None in this race.</span>{% endfor %}</div>
+   <div class="mwi"><h4>Bigger prices with a positive review</h4>{% for x in big_pos %}<div><b>{{ x.horse }}</b> {{ x.price_txt }} &middot; {{ x.verdict }}</div>{% else %}<span style="color:var(--mut)">None in this race.</span>{% endfor %}</div>
+  </div>
+  {% set mv = act|selectattr('move_lab')|list %}
+  {% if mv %}<h4 style="margin-top:12px">Price movement since the morning</h4>
+  <div class="ctw"><table class="ct"><thead><tr><th>Horse</th><th>Morning</th><th>Latest</th><th>Move</th><th>Review</th><th>Read</th></tr></thead><tbody>
+  {% for x in mv|sort(attribute='move', reverse=True) %}{% set A = (x.h or {}).assess or {} %}
+   <tr><td><b>{{ x.horse }}</b></td><td>{{ x.price_txt }}</td><td>{{ x.now_txt }}</td>
+   <td class="{{ 'dn' if x.move_lab == 'Shortened' else 'up' if x.move_lab == 'Drifted' else '' }}"><b>{{ x.move_lab }}</b> ({{ '%+.1f'|format(x.move) }} pts)</td>
+   <td>{{ (x.verdict or '-').split(' ')[0] }}</td>
+   <td style="white-space:normal;color:var(--mut)">{% if x.move_lab == 'Shortened' and x.verdict in ('Needs to improve','Opposable') %}Market support despite a weak review{% elif x.move_lab == 'Shortened' and x.verdict in ('Leading claims','Each-way claims') %}Market agrees with the review{% elif x.move_lab == 'Drifted' and x.verdict in ('Leading claims','Each-way claims') %}Drifting despite a positive review - check for news{% elif x.move_lab == 'Drifted' %}Market cooling{% else %}-{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+  <p style="font-size:12px;color:var(--mut);margin:6px 0 0">Latest check {{ r.price_meta.checked }} UK &middot; {{ r.price_meta.source }}. "Move" is the change in implied chance (100 / decimal odds); shortened = 2+ points more likely in the market's view. A move is market sentiment, not proof of value.</p>
+  {% else %}<p style="font-size:13px;color:var(--mut);margin:10px 0 0">No later price check yet for this race (checks run around 11:30 and 13:30 UK; races already off are skipped).</p>{% endif %}
+  {% if r.ew_terms %}<p style="font-size:13px;margin:10px 0 0">Standard each-way terms for {{ act|length }} runners: <b>{{ r.ew_terms.label }}</b> (bookmakers may offer extra places).</p>{% endif %}
+  <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Prices are morning prices at lock time{% if card_lock %} ({{ (card_lock|replace('T',' '))[:16] }} UK){% endif %}. Morning prices are shown on each card; the latest check appears as "now".</p>
+ </div></div>
+
+ <div class="sec" id="{{ rid }}-compare"><h3>Compare runners</h3><div class="box">
+  <div class="ctw"><table class="ct" data-race="{{ rid }}"><thead><tr><th></th><th data-k="s">Horse</th><th data-k="n">OR</th><th data-k="n">Wt</th><th data-k="s">Form</th><th data-k="s">Last 3 figs</th><th data-k="n">Hi win</th><th data-k="n">Best pl</th><th data-k="s">Course</th><th data-k="s">Trip</th><th data-k="s">Going</th><th data-k="n">Price</th><th data-k="n">Verdict</th></tr></thead><tbody>
+  {% for x in act %}{% set C = x.c or {} %}<tr data-h="{{ x.horse }}"><td><input type="checkbox" class="ck3"></td><td><b>{{ x.horse }}</b></td><td data-n="{{ C.OR or 0 }}">{{ C.OR or '-' }}</td><td data-n="{{ C.wt or 0 }}">{{ C.wt_txt }}</td><td>{{ C.form }}</td><td>{{ C.figs }}</td>
+   <td data-n="{{ C.hiwin or 0 }}">{{ C.hiwin or '-' }}</td><td data-n="{{ C.bestpl or 0 }}">{{ C.bestpl or '-' }}</td><td>{{ C.course }}</td><td>{{ C.trip }}</td><td>{{ C.going }}</td><td data-n="{{ C.price }}">{{ x.price_txt or '-' }}</td>
+   <td data-n="{{ C.vrank }}"><span class="v v{{ C.vrank if C.vrank < 4 else 2 }}" style="margin:0">{{ (x.verdict or '-').split(' ')[0] }}</span></td></tr>{% endfor %}</tbody></table></div>
+  <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Click a column to sort. Records are wins/runs. Tick up to three horses to see them side by side.</p>
+  <div class="cmpx" data-for="{{ rid }}"></div>
+ </div></div>
+</section>{% endfor %}
+</main>
+{% endif %}
+<nav class="bnav"><a href="/racecards" class="on"><b>&#9775;</b>Racecards</a><a href="/reviews"><b>&#9878;</b>Reviews</a><a href="/results"><b>&#9733;</b>Results</a></nav>
+<script>
+(function(){var $$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};var R=$$('.race1');if(!R.length)return;
+function hm(){var n=new Date();return ('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)}
+function byT(a,b){return a.dataset.time<b.dataset.time?-1:1}
+function times(c,cur){var t=document.getElementById('times');t.innerHTML='';R.filter(function(r){return r.dataset.course===c}).sort(byT).forEach(function(r){var b=document.createElement('span');b.className='tm'+(r.id===cur?' on':'');b.textContent=r.dataset.time;b.onclick=function(){show(r.id)};t.appendChild(b)})}
+function show(id){R.forEach(function(r){r.classList.toggle('hid',r.id!==id)});var r=document.getElementById(id);if(!r)return;$$('.mt').forEach(function(m){m.classList.toggle('on',m.dataset.c===r.dataset.course)});times(r.dataset.course,id);try{history.replaceState(null,'','#'+id)}catch(e){}scrollTo(0,0)}
+$$('.mt').forEach(function(m){m.onclick=function(){var rs=R.filter(function(r){return r.dataset.course===m.dataset.c}).sort(byT);show((rs.filter(function(r){return r.dataset.time>=hm()})[0]||rs[0]).id)}});
+$$('.subnav a').forEach(function(a){var h=a.getAttribute('href');if(h.charAt(0)==='#')a.onclick=function(e){e.preventDefault();var t=document.getElementById(h.slice(1));if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-130,behavior:'smooth'})}});
+// filters
+$$('.fbar').forEach(function(fb){var sec=fb.closest('.sec'),cards=function(){return $$('.rc',sec)},v='all';
+ function apply(){var nr=fb.querySelector('.f-nr').checked,lim=fb.querySelector('.f-lim').checked,hc=fb.querySelector('.f-hc').checked,hid=fb.querySelector('.f-hid').checked;
+  cards().forEach(function(c){var ok=(v==='all'||c.dataset.v===v)&&(nr||c.dataset.nr==='0')&&(!lim||c.dataset.lim==='1')&&(!hc||c.dataset.hc==='1')&&(!hid||c.dataset.hid==='1');c.classList.toggle('hid',!ok)})}
+ $$('.fb[data-v]',fb).forEach(function(b){b.onclick=function(){v=b.dataset.v;$$('.fb[data-v]',fb).forEach(function(x){x.classList.toggle('on',x===b)});apply()}});
+ $$('input',fb).forEach(function(i){i.onchange=apply});
+ fb.querySelector('[data-x=expand]').onclick=function(){$$('.det',sec).forEach(function(d){d.open=true})};
+ fb.querySelector('[data-x=collapse]').onclick=function(){$$('.det',sec).forEach(function(d){d.open=false})};
+ fb.querySelector('.srt').onchange=function(){var k=this.value,box=sec.querySelector('.cards'),cs=cards();
+  var key={card:function(c){return +c.dataset.card},price:function(c){return +c.dataset.price},or:function(c){return -c.dataset.or},v:function(c){return +c.dataset.v*100+ +c.dataset.card}}[k];
+  cs.sort(function(a,b){return key(a)-key(b)}).forEach(function(c){box.appendChild(c)})};apply()});
+// compare table
+$$('table.ct').forEach(function(t){var dir={};$$('th',t).forEach(function(th,i){if(!th.dataset.k)return;th.onclick=function(){var rows=$$('tbody tr',t),d=dir[i]=-(dir[i]||-1);
+  rows.sort(function(a,b){var x=a.children[i],y=b.children[i];if(th.dataset.k==='n'){return d*((+x.dataset.n||0)-(+y.dataset.n||0))}return d*x.textContent.localeCompare(y.textContent)}).forEach(function(r){t.tBodies[0].appendChild(r)})}});
+ var out=t.closest('.box').querySelector('.cmpx'),hdr=$$('thead th',t).map(function(h){return h.textContent});
+ $$('.ck3',t).forEach(function(c){c.onchange=function(){var on=$$('.ck3:checked',t);if(on.length>3){c.checked=false;return}
+  if(on.length<2){out.innerHTML='';return}var rows=on.map(function(x){return x.closest('tr')});
+  var h='<div class="ctw"><table class="ct"><tr><th></th>'+rows.map(function(r){return '<th>'+r.dataset.h+'</th>'}).join('')+'</tr>';
+  for(var i=2;i<hdr.length;i++){h+='<tr><td style="color:var(--mut)">'+hdr[i]+'</td>'+rows.map(function(r){return '<td>'+r.children[i].innerHTML+'</td>'}).join('')+'</tr>'}
+  out.innerHTML=h+'</table></div>'}})});
+var h=location.hash.slice(1).replace(/-(overview|runners|pace|market|compare)$/,'');if(h&&document.getElementById(h))show(h);else{var all=R.slice().sort(byT);show((all.filter(function(r){return r.dataset.time>=hm()})[0]||all[0]).id)}
+try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}})();
+</script>
+</body>
+</html>

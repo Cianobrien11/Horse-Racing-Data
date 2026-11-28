@@ -214,8 +214,11 @@ def furlongs(d):
 
 def slug_name(pp):
     s = pp.rstrip("/").split("/")[-1]
-    s = re.sub(r"-(united-kingdom|ireland|france|germany|usa|great-britain)$", "", s)
-    return " ".join(w.capitalize() for w in s.split("-"))
+    s = re.sub(r"-(united-kingdom|united-states|ireland|france|germany|usa|great-britain|australia|new-zealand|south-africa|"
+               r"japan|italy|argentina|brazil|chile|canada|spain|uae|qatar|saudi-arabia|hong-kong|belgium|czech-republic)$", "", s)
+    parts = s.split("-")
+    if len(parts) >= 3 and len(parts[-1]) == 1: parts = parts[:-1]      # duplicate-name suffix, e.g. electric-avenue-b
+    return " ".join(w.capitalize() for w in parts)
 
 def load_history():
     """Race IQ history per horse. Uses the full local dataset when present (laptop),

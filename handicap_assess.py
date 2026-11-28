@@ -1500,3 +1500,177 @@ def enrich_race(race, amap=None):
 _learn_prev5 = learn_tags
 def learn_tags(h, race):
     return _learn_prev5(h, race) + [("extra: " + t) for t in ((h.get("assess") or {}).get("extra") or {}).get("tags", [])]
+
+
+
+# =====================================================================================
+# v6 (28 Nov 2026): runner validation, form-strength positions, "why rated highest",
+# three-way contenders, race summary, pace scenarios, glossary
+# =====================================================================================
+NAME_SUFFIX = re.compile(r"\s+(United States|United Kingdom|Great Britain|New Zealand|South Africa|Ireland|France|Germany|Usa|Australia|Japan|Italy)$")
+LETTER_SUFFIX = re.compile(r"\s+[A-Z]$")      # e.g. "Electric Avenue B" - but "Patricia R" is a real name, so only when unmatched
+
+
+def clean_name(n, unmatched=False):
+    n2 = NAME_SUFFIX.sub("", n or "")
+    if unmatched: n2 = LETTER_SUFFIX.sub("", n2)
+    return n2 or n
+
+
+def validate_runner(h):
+    """Publishing checks. Returns (issues, unconfirmed)."""
+    iss = []; cd = h.get("card") or {}
+    unmatched = not cd or (not cd.get("saddle") and not cd.get("jockey"))
+    if NAME_SUFFIX.search(h.get("horse") or "") or (unmatched and LETTER_SUFFIX.search(h.get("horse") or "")):
+        iss.append("name carries an appended country / duplicate identifier")
+    if unmatched: iss.append("not matched to the racecard - no number, jockey or weight")
+    else:
+        if not cd.get("saddle"): iss.append("no racecard number")
+        if not cd.get("jockey") and not cd.get("nr"): iss.append("no jockey")
+        if not cd.get("weight_lbs"): iss.append("no weight")
+    if not h.get("morning_price") and not cd.get("nr"): iss.append("no morning price")
+    return iss, (not cd) or (not cd.get("saddle") and not cd.get("jockey"))
+
+
+def _f(x, k): return ((x.get("assess") or {}).get(k) or {})
+
+
+def why_factors(h, race):
+    """Six-factor reasoning table for a runner: (factor, 'Positive'|'Neutral'|'Negative'|'Unknown', detail)."""
+    t = set(h.get("tags") or []); A = h.get("assess") or {}; out = []
+    if "good_recent_form" in t or "consistent" in t: out.append(("Recent form", "Positive", "consistent" if "consistent" in t else "good recent form"))
+    elif "poor_recent_form" in t: out.append(("Recent form", "Negative", "poor recent form"))
+    else: out.append(("Recent form", "Neutral", "mixed"))
+    for lab, key in (("Course", "track"), ("Distance", "trip"), ("Going", "going")):
+        if f"proven_{key}" in t: out.append((lab, "Positive", "proven"))
+        elif f"poor_{key}" in t: out.append((lab, "Negative", "poor record"))
+        elif f"untried_{key}" in t: out.append((lab, "Unknown", "untried"))
+        else: out.append((lab, "Neutral", "no clear pattern"))
+    hc = A.get("hcap") or {}
+    out.append(("Handicap position", {"g": "Positive", "a": "Neutral", "r": "Negative"}.get(hc.get("cat_cls"), "Unknown"), (hc.get("cat") or "-").lower()))
+    ta = A.get("ability") or {}
+    d = ta.get("direction")
+    out.append(("Recent performance trend", "Positive" if d == "Improving" else "Negative" if d == "Declining" else "Neutral" if d == "Maintaining" else "Unknown",
+                (d or "not enough runs").lower() + (f" ({', '.join(str(round(f['perf'])) for f in (ta.get('figs') or [])[:3][::-1])}, oldest to newest)" if ta.get("figs") else "")))
+    pf = (A.get("suit") or {}).get("pace_fit")
+    out.append(("Pace suitability", "Positive" if pf and pf.startswith("+") else "Negative" if pf and pf.startswith("-") else "Unknown", pf[2:] if pf else "no forecast"))
+    return out
+
+
+def why_text(h, factors):
+    pos = [f for f, v, _ in factors if v == "Positive"]; neg = [f for f, v, _ in factors if v == "Negative"]
+    unk = [f for f, v, _ in factors if v == "Unknown"]
+    if not pos and not neg: return f"{h['horse']} is rated on limited evidence - most factors are neutral or unknown."
+    s = f"{h['horse']} is rated highest because of {', '.join(p.lower() for p in pos[:4]) or 'no clear strengths'}."
+    if neg:
+        s += f" Against that, {', '.join(n.lower() for n in neg)} {'is' if len(neg) == 1 else 'are'} negative"
+        s += (" - the positives clearly outweigh it." if len(pos) >= len(neg) + 2 else
+              " - the case is finely balanced, so treat it with caution." if len(pos) >= len(neg) else
+              " - the negatives match or outweigh the positives, so it leads a weak field rather than holding strong claims.")
+    if len(unk) >= 2: s += f" {len(unk)} factors are unknown ({', '.join(u.lower() for u in unk)})."
+    return s
+
+
+def pace_story(race):
+    S = race.get("shape") or {}; rs = [h for h in race.get("runners") or [] if not (h.get("card") or {}).get("nr")]
+    sty = lambda h: (h.get("style_info") or {})
+    leaders = [h["horse"] for h in rs if sty(h).get("style") == "led"]
+    prom = [h for h in rs if sty(h).get("style") == "prominent"]
+    contest = leaders + [h["horse"] for h in prom if (sty(h).get("avg") or 9) <= 1.2]
+    held = [h["horse"] for h in rs if sty(h).get("style") == "held up"]
+    pace = S.get("pace")
+    interp, alt = None, None
+    if pace == "slow":
+        interp = ("No obvious natural leader. The most likely scenario is a steady early pace, which gives the prominent runners a tactical edge"
+                  + (f" ({', '.join(h['horse'] for h in prom[:3])})." if prom else "."))
+        if prom: alt = f"If {prom[0]['horse']} goes on, it may get an easy, uncontested lead - the pace would stay steady and hold-up horses would have more to do."
+    elif pace == "strong":
+        interp = f"Several likely pace-setters ({', '.join(contest[:4])}) - a contested lead could tire the front-runners and help those held up" + (f" ({', '.join(held[:3])})." if held else ".")
+        if contest: alt = f"If {contest[0]} is allowed to lead alone instead, the pace may settle and favour the prominent runners."
+    elif pace == "even":
+        interp = "An even gallop is expected with no strong pace bias" + (f"; {', '.join(contest[:2])} likely to set it." if contest else ".")
+        if prom: alt = f"If {prom[0]['horse']} kicks on early, the race could become more strongly run than forecast."
+    return dict(leaders=leaders, contest=contest, n_prom=len(prom), held=held, interp=interp, alt=alt)
+
+
+def race_summary(race):
+    """Max three sentences: shape, strongest contender, who the shape may hurt."""
+    S = race.get("shape") or {}; ps = race.get("pace_story") or pace_story(race)
+    rs = [h for h in race.get("runners") or [] if not (h.get("card") or {}).get("nr") and not h.get("_unconfirmed")]
+    sel = next((h for h in sorted(rs, key=lambda h: h.get("rank") or 99) if h.get("verdict") in ("Leading claims", "Each-way claims")), None)
+    out = []
+    pace = S.get("pace")
+    if pace == "slow": out.append("This looks likely to be steadily run, with no obvious natural leader.")
+    elif pace == "strong": out.append("This could be strongly run, with several horses likely to want the lead.")
+    elif pace == "even": out.append("An even gallop looks likely.")
+    else: out.append("There is not enough running-style evidence to call the pace.")
+    if sel:
+        pos = [p.split(": ", 1)[-1] for p in ((sel.get("assess") or {}).get("pos") or [])][:2]
+        out.append(f"{sel['horse']} has the strongest overall claims on the review" + (f", based on {pos[0]}" + (f" and {pos[1]}" if len(pos) > 1 else "") if pos else "") + ".")
+    vul = []
+    if pace == "slow": vul = ps["held"][:2]
+    elif pace == "strong": vul = ps["contest"][:2]
+    if vul: out.append(f"{' and '.join(vul)} could be inconvenienced by the pace" + (" if ridden too far back." if pace == "slow" else " if they take each other on."))
+    return " ".join(out[:3])
+
+
+def three_way(race):
+    rs = [h for h in race.get("runners") or [] if not (h.get("card") or {}).get("nr") and not h.get("_unconfirmed")]
+    if not rs: return {}
+    strongest = min(rs, key=lambda h: h.get("rank") or 99)
+    hc = [h for h in rs if (_f(h, "ability").get("adv") is not None and _f(h, "ability").get("cls") == "g") or _f(h, "hcap").get("cat_cls") == "g"]
+    hc.sort(key=lambda h: -(_f(h, "ability").get("adv") or 0))
+    longest = [h for h in rs if h.get("verdict") in ("Leading claims", "Each-way claims") and h.get("morning_price")]
+    longest.sort(key=lambda h: -h["morning_price"])
+    return dict(strongest=strongest, handicap=hc[0] if hc else None, longshot=longest[0] if longest and longest[0] is not strongest else None)
+
+
+_enrich_prev6 = enrich_race
+def enrich_race(race, amap=None):
+    # validation first so unconfirmed runners stay out of counts, pace and each-way terms
+    for h in race.get("runners") or []:
+        iss, unc = validate_runner(h)
+        h["data_issues"] = iss; h["_unconfirmed"] = bool(unc)
+        if unc: (h.setdefault("card", {}) if h.get("card") is not None else h.__setitem__("card", {}))
+        if unc: h["card"]["nr"] = h["card"].get("nr", False)
+    race = _enrich_prev6(race, amap)
+    act = [h for h in race.get("runners") or [] if not (h.get("card") or {}).get("nr") and not h.get("_unconfirmed")]
+    race["active"] = len(act); race["ew_terms"] = standard_ew_terms(len(act), True)
+    race["unconfirmed"] = [h["horse"] for h in race.get("runners") or [] if h.get("_unconfirmed")]
+    for h in race.get("runners") or []:
+        A = h.get("assess") or {}
+        # form-strength position: fall back to the horse's own form row for that race
+        for k, src in (("fs1", "franked"), ("fs2", "franked2")):
+            F = A.get(k); fr = h.get(src) or {}
+            if F and not F.get("my_pos"):
+                row = next((r for r in (h.get("form_rows") or []) if r.get("date") == fr.get("date")), None)
+                if row: F["my_pos"] = row.get("finish_pos") or row.get("pos_token"); F["my_beaten"] = F.get("my_beaten") or row.get("beaten")
+                elif k == "fs1" and (h.get("last_run") or {}).get("pos"): F["my_pos"] = h["last_run"]["pos"]
+        # declining figures become a stated concern
+        ta = A.get("ability") or {}
+        if ta.get("direction") == "Declining":
+            figs = ", ".join(str(round(f["perf"])) for f in (ta.get("figs") or [])[:3][::-1])
+            msg = f"recent performance figures declining ({figs}, oldest to newest)"
+            if msg not in (A.get("neg") or []): A["neg"] = [msg] + (A.get("neg") or [])
+        for s_ in h.get("data_issues") or []:
+            A.setdefault("warn", []).insert(0, ("warn", "Data check: " + s_))
+        A["why"] = why_factors(h, race); A["why_text"] = why_text(h, A["why"])
+        h["display_name"] = clean_name(h["horse"], bool(h.get("_unconfirmed")))
+        h["assess"] = A
+    race["pace_story"] = pace_story(race)
+    race["summary"] = race_summary(race)
+    race["three"] = three_way(race)
+    return race
+
+
+GLOSSARY = {
+    "evidence": "Evidence reliability weighs how much data each part of the review rests on (form, handicap history, conditions, running style). One thin area pulls it down. It is not a confidence score in the horse.",
+    "style": "Running style is where the horse usually races early, read from Racing TV sectionals and in-running comments. The number in brackets is how many runs it rests on; one run is very weak evidence.",
+    "figures": "Performance figures are our OR-adjusted finishing-margin index: the mark the horse carried, plus or minus its winning or beaten margin converted to pounds by trip. It is an estimate, not an official RPR or a verified rating.",
+    "anchored": "The race-anchored figure sets the winner's level from the marks and margins of the rivals around it, then subtracts each horse's margin. Still an estimate; in testing it added little beyond simply having handicap form.",
+    "franked": "Form franked means horses that finished near this one in a previous race have won or placed since. Credit is scaled by how close this horse finished in that race.",
+    "handicap": "Handicap assessment compares the horse's recent level with today's official rating (OR). 'Mark may understate ability' means recent runs suggest it is better than its mark.",
+    "hidden": "Hidden ability is only called when at least two independent pieces of evidence agree (e.g. trouble in running plus subsequent winners from that race).",
+    "collapse": "Pace-collapse risk is the chance the early leaders go too fast and tire. It rises with the number of likely front-runners; it is an indication, not a prediction.",
+    "records": "Course, distance and going records: W = wins/runs; top-3 = top-three finishes/runs (including wins). 'vs expected' compares its top-3 rate with what its usual field sizes would give an average horse.",
+}
