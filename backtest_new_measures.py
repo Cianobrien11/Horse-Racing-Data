@@ -157,9 +157,96 @@ def report(rows):
     return out
 
 
+
+# ---------------------------------------------------------------- race-anchored figures (28 Nov 2026)
+def anchored_figures(races, runners, gaps):
+    """Per (race_id, horse): a race-anchored performance figure.
+    1. assume the typical finisher ran to its mark: anchor = median over finishers (beaten <= 10 l) of
+       (OR + beaten lengths x lb/length)  -> the winner's figure
+    2. each runner = anchor - its beaten lengths x lb/length
+    3. weight adjustment: lb carried vs what its OR implied (top weight - (top OR - OR)); carrying less than
+       its mark implied (claim / long handicap) means it ran to LESS than the raw margin suggests, and vice versa."""
+    out = {}
+    for rid, rs in runners.items():
+        r = races.get(rid) or {}
+        f = furl(r.get("distance")); L = lpl(f); rows = []
+        for h in rs:
+            fr_ = h.get("form_rows") or []
+            orv = next((x.get("or") for x in fr_ if iso(x.get("date")) == h["date"] and x.get("or")), None)
+            bl = 0.0 if h.get("finish_pos") == 1 else gaps.get((rid, nk(h["horse"])))
+            rows.append(dict(k=nk(h["horse"]), or_=orv, bl=bl, fp=h.get("finish_pos"), w=h.get("weight_lbs")))
+        known = [x for x in rows if x["or_"] and x["fp"] and x["bl"] is not None and x["bl"] <= 10]
+        if len(known) < 3: continue
+        rated = [x for x in rows if x["or_"] and x["w"]]
+        top = max(rated, key=lambda x: x["or_"]) if rated else None
+        def wadj(x):
+            if not top or not x["w"] or not x["or_"]: return 0.0
+            implied = top["w"] - (top["or_"] - x["or_"])
+            return x["w"] - implied          # carried more than implied -> ran better than margin says
+        vals = sorted(x["or_"] + x["bl"] * L - wadj(x) for x in known)
+        anchor = vals[len(vals) // 2]
+        for x in rows:
+            if x["fp"] and x["bl"] is not None:
+                out[(rid, x["k"])] = round(anchor - min(x["bl"], 20) * L + wadj(x), 1)
+    return out
+
+
+def build_anchored():
+    """Same tests as build(), but performance figures come from anchored_figures()."""
+    races, runners, gaps = load()
+    anc = anchored_figures(races, runners, gaps)
+    hist = defaultdict(list)
+    for rid, rs in runners.items():
+        for h in rs:
+            hist[nk(h["horse"])].append(dict(date=h["date"], rid=rid, fig=anc.get((rid, nk(h["horse"]))), fp=h.get("finish_pos")))
+    for k in hist: hist[k].sort(key=lambda x: x["date"], reverse=True)
+    rows = []
+    for rid, rs in runners.items():
+        r = races.get(rid)
+        if not r or r.get("bucket") != "handicap" or r.get("country") not in ("ENG", "IRE"): continue
+        priced = [h for h in rs if isinstance(h.get("sp_dec"), (int, float)) and h["sp_dec"] > 1]
+        if len(priced) < 4 or not any(h.get("finish_pos") == 1 for h in rs): continue
+        book = sum(1 / h["sp_dec"] for h in priced); date = r["date"]; recs = []
+        for h in priced:
+            od = next((fr.get("or") for fr in (h.get("form_rows") or []) if iso(fr.get("date")) == date and fr.get("or")), None)
+            figs = [x["fig"] for x in hist[nk(h["horse"])] if x["date"] < date and x["fig"] is not None][:3]
+            adv = None
+            if od and len(figs) >= 2:
+                w = [0.5, 0.3, 0.2][:len(figs)]; adv = sum(a * b for a, b in zip(w, figs)) / sum(w) - od
+            recs.append(dict(h=h, adv=adv, p=(1 / h["sp_dec"]) / book, won=h.get("finish_pos") == 1))
+        advs = sorted(x["adv"] for x in recs if x["adv"] is not None); med = advs[len(advs) // 2] if advs else None
+        for x in recs:
+            raw = x["adv"]; fa = (raw - med) if (raw is not None and med is not None) else None
+            lab = None if raw is None else ("Potentially well handicapped" if raw >= 4 else "Slightly well treated" if raw >= 1.5 else
+                                             "Fairly handicapped" if raw > -3 else "Needs to improve on recent form")
+            rows.append(dict(date=date, rid=rid, sp=x["h"]["sp_dec"], p=x["p"], won=x["won"], raw=raw, fa=fa, lab=lab))
+    return rows, len(anc)
+
+
+def report_anchored(rows):
+    rows.sort(key=lambda x: x["date"]); half = rows[len(rows) // 2]["date"] if rows else None
+    out = []
+    tests = [("Anchored: all with figures", lambda x: x["raw"] is not None)]
+    for lab in ("Potentially well handicapped", "Slightly well treated", "Fairly handicapped", "Needs to improve on recent form"):
+        tests.append((f"Anchored (vs own mark): {lab}", lambda x, l=lab: x["lab"] == l))
+    tests += [("Anchored: +4 lb or more vs own mark", lambda x: x["raw"] is not None and x["raw"] >= 4),
+              ("Anchored: +8 lb or more vs own mark", lambda x: x["raw"] is not None and x["raw"] >= 8),
+              ("Anchored: -6 lb or worse vs own mark", lambda x: x["raw"] is not None and x["raw"] <= -6),
+              ("Anchored: best in field (field-relative +4)", lambda x: x["fa"] is not None and x["fa"] >= 4)]
+    for name, f in tests:
+        xs = [x for x in rows if f(x)]
+        a, b = [x for x in xs if x["date"] < half], [x for x in xs if x["date"] >= half]
+        s, s1, s2 = summ(xs), summ(a), summ(b)
+        if s: out.append(dict(test=name, all=s, early=s1, late=s2,
+                              holds=bool(s1 and s2 and (s1["ae"] or 0) > 1.05 and (s2["ae"] or 0) > 1.05 and s1["n"] >= 100 and s2["n"] >= 100)))
+    return out
+
+
 if __name__ == "__main__":
     rows = build(); rep = report(rows)
+    arows, n_anc = build_anchored(); rep["anchored"] = report_anchored(arows); rep["n_anchored_figs"] = n_anc
     json.dump(rep, open(os.path.join(HERE, "hurdle_data", "_new_measures_backtest.json"), "w"), indent=1)
+    json.dump(rep, open(os.path.join(HERE, "backtest_new_measures.json"), "w"), indent=1)
     print(f"{rep['n_races']} handicap hurdles, {rep['n_runners']} runners, split at {rep['split']}")
     for g in rep["groups"]:
         a, e, l = g["all"], g["early"] or {}, g["late"] or {}

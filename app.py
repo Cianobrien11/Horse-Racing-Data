@@ -468,6 +468,19 @@ def _inject_status():
     except Exception: return dict(site_status=None)
 
 
+def _fwd_compare(log):
+    morning = {}
+    for f in _glob.glob(os.path.join(_PRED_DIR, "handicap_2*.json")):
+        try:
+            for r in _json.load(open(f, encoding="utf-8")):
+                morning[r["race_id"]] = {re.sub(r"[^a-z0-9]", "", re.sub(r"\([A-Z]{2,3}\)", "", h["horse"]).lower()): h.get("morning_price")
+                                         for h in r.get("runners", [])}
+        except Exception:
+            pass
+    try: return _HA.forward_compare(log, morning)
+    except Exception: return None
+
+
 @app.route("/racecards")
 def racecards_page():
     return combined_page()
@@ -582,7 +595,8 @@ def handicaps_page():
                            lessons=lessons, conf=conf, show_lessons=request.args.get("view") == "lessons",
                            opps=_HA.opportunities(races), dash=_HA.dashboard(log), wt=_HA.winner_tracker(log),
                            is_preview=is_preview, today=today, tomorrow=tomorrow,
-                           fresh=_HA.data_freshness(want, today, frozen, is_preview))
+                           fresh=_HA.data_freshness(want, today, frozen, is_preview),
+                           fwd=_fwd_compare(log))
 
 
 @app.route("/api/scorecards")

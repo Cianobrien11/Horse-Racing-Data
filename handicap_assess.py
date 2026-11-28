@@ -1124,3 +1124,243 @@ def data_freshness(card_date, today, frozen_ts, is_preview):
     if frozen_ts and frozen_ts[:10] != today:
         return dict(level="warn", text=f"Locked at {frozen_ts.replace('T', ' ')} - not this morning.")
     return None
+
+
+
+# =====================================================================================
+# v4 (28 Nov 2026): race-anchored figures, field-size-aware smoothing, hidden ability,
+# each-way terms, protected tracker, forward-test comparisons
+# =====================================================================================
+def anchored_from_race(fr, code):
+    """Race-anchored figure for OUR horse in one previous race, from the first 4 home's marks and margins.
+    Anchor (winner's figure) = median over rivals of (their OR that day + their beaten lengths x lb/length),
+    i.e. assume the typical rival ran to its mark; ours = anchor - our margin x lb/length. Weight carried vs
+    what each OR implied is adjusted when weights are known. Needs 2+ rivals with a mark and a margin."""
+    if not fr: return None
+    mine = fr.get("mine") or {}; det = fr.get("details") or []
+    f = furlongs(mine.get("dist")); L = lb_per_length(f, code)
+    pts = []
+    for d in det:
+        if not d.get("or_then") or not d.get("pos"): continue
+        bl = 0.0 if d["pos"] == 1 else beaten_lengths(d.get("beaten"))
+        if bl is None or bl > 10: continue
+        pts.append(d["or_then"] + bl * L)
+    if len(pts) < 2 or not mine.get("pos"): return None
+    pts.sort(); anchor = pts[len(pts) // 2] if len(pts) % 2 else (pts[len(pts) // 2 - 1] + pts[len(pts) // 2]) / 2
+    my_bl = 0.0 if mine["pos"] == 1 else beaten_lengths(mine.get("beaten"))
+    if my_bl is None: return None
+    fig = anchor - min(my_bl, 20) * L
+    return dict(fig=round(fig, 1), anchor=round(anchor, 1), rivals=len(pts), my_or=mine.get("or_"), date=fr.get("date"),
+                vs_own_mark=round(fig - mine["or_"], 1) if mine.get("or_") else None)
+
+
+def expected_place_rate(h):
+    """Average share of a field that finishes in the first three, over the horse's own past runs
+    (3 / field, capped at 1). Replaces the universal 30% prior."""
+    fs = [r.get("field") for r in (h.get("form_rows") or []) if r.get("field")]
+    if not fs: return PRIOR_PLACE, False
+    return round(sum(min(3, n) / n for n in fs) / len(fs), 3), True
+
+
+def smoothed2(s, prior, k=K_SMOOTH):
+    rc = _rec(s)
+    if not rc: return None
+    runs, w, p = rc
+    sm = (p + k * prior) / (runs + k)
+    return dict(runs=runs, wins=w, placed=p, raw=round(100 * p / runs) if runs else None, smooth=round(100 * sm),
+                expected=round(100 * prior), adv=round(100 * (sm - prior)), rel=reliability(runs))
+
+
+def standard_ew_terms(n, is_hcap=True):
+    """UK/IRE standard each-way terms by field size (bookmakers may offer extra places)."""
+    if n <= 4: return None
+    if n <= 7: return dict(places=2, frac=0.25, label="1/4 odds, 2 places")
+    if n <= 11 or not is_hcap: return dict(places=3, frac=0.2, label="1/5 odds, 3 places")
+    if n <= 15: return dict(places=3, frac=0.25, label="1/4 odds, 3 places")
+    return dict(places=4, frac=0.25, label="1/4 odds, 4 places")
+
+
+HIDDEN_ROOM = ("short of room", "not clear run", "no clear run", "hampered", "denied", "checked", "squeezed", "blocked", "interfered")
+HIDDEN_FINISH = ("stayed on", "kept on well", "ran on", "finished well", "nearest finish", "closing", "running on")
+HIDDEN_START = ("slowly away", "missed break", "dwelt", "awkward start", "too much to do")
+
+
+def hidden_ability(h, race, A):
+    """Evidence-led: each indicator must be backed by data. Needs 2+ indicators to call it."""
+    lr = h.get("last_run") or {}; c = (lr.get("comment") or "").lower() if comment_ok(h) else ""
+    pos = str(lr.get("pos") or ""); bl = beaten_lengths(lr.get("beaten")) if pos != "1" else 0.0
+    found = []
+    if pos.isdigit() and int(pos) >= 5 and bl is not None and bl <= 3:
+        found.append(("Beaten close despite a poor finishing position", f"{pos}th but only {lengths_txt(bl)} behind"))
+    if any(w in c for w in HIDDEN_ROOM): found.append(("Trouble in running", f"comment: \u201c{lr.get('comment')}\u201d"))
+    if any(w in c for w in HIDDEN_START): found.append(("Lost ground at the start or was left with too much to do", "from the race comment"))
+    if any(w in c for w in HIDDEN_FINISH) and pos.isdigit() and int(pos) > 1:
+        found.append(("Finished its race strongly", "from the race comment (finishing-speed figures are not available for every code)"))
+    f1 = A.get("fs1") or {}
+    if f1.get("ahead_w"): found.append(("Horses that beat it have won since", f"{f1['ahead_w']} of those ahead of it have won"))
+    ta = A.get("ability") or {}; hc = A.get("hcap") or {}
+    if hc.get("cat") == "Dropping despite running well": found.append(("Dropping in the weights while running close", hc.get("why")))
+    an = A.get("anchored1") or {}
+    if an.get("vs_own_mark") is not None and an["vs_own_mark"] >= 3:
+        found.append(("Ran above its own mark on the race-anchored figure", f"{an['vs_own_mark']:+.0f} lb in its last race (anchored on {an['rivals']} rivals)"))
+    tf = furlongs(race.get("distance")); lf = furlongs(lr.get("dist")); code = race.get("code")
+    gap = 1.0 if code == "flat" else 2.0
+    if tf and lf and abs(tf - lf) >= gap and pos.isdigit() and int(pos) > 3:
+        tr = _rec(h.get("trip_record"))
+        if tr and tr[0] >= 2 and tr[2] / tr[0] >= 0.4:
+            found.append(("Last run was at an unsuitable trip", f"{lr.get('dist')} last time; {tr[2]} top-3s from {tr[0]} at today's trip"))
+    if "class_drop" in (h.get("tags") or []): found.append(("Dropping in class", "easier opposition on paper"))
+    if len(found) < 2: return dict(found=found, call=False, text=None)
+    bits = [x[0].lower() for x in found[:4]]
+    txt = (f"{h['horse']} finished {pos if pos else '?'}{'th' if pos.isdigit() and pos not in ('1', '2', '3') else ''} last time, but "
+           + ", ".join(bits[:-1]) + (" and " if len(bits) > 1 else "") + bits[-1] + ". "
+           + ("Today's conditions may offer a better opportunity." if (A.get("suit") or {}).get("label") in ("Well suited", "Suited")
+              else "Whether today's conditions suit is less clear."))
+    return dict(found=found, call=True, text=txt)
+
+
+def lengths_txt(v):
+    try: return HR.lengths(v) if HR else f"{v} l"
+    except Exception: return f"{v} l"
+
+
+_enrich_prev4 = enrich_race
+def enrich_race(race, amap=None):
+    race = _enrich_prev4(race, amap)
+    n = race.get("n") or len(race.get("runners") or [])
+    terms = standard_ew_terms(n, True); race["ew_terms"] = terms
+    for h in race.get("runners") or []:
+        A = h.get("assess") or {}
+        A["anchored1"] = anchored_from_race(h.get("franked"), race.get("code"))
+        A["anchored2"] = anchored_from_race(h.get("franked2"), race.get("code"))
+        # rename the old estimate
+        ta = A.get("ability") or {}
+        if "estimate" in (ta.get("source") or ""): ta["source"] = "OR-adjusted finishing-margin index"
+        # field-size-aware smoothing
+        prior, own = expected_place_rate(h)
+        A["records"] = []
+        for key, lab in (("going_record", "Going"), ("course_record", "Track"), ("trip_record", "Trip")):
+            s = smoothed2(h.get(key), prior)
+            A["records"].append(dict(lab=lab, **s) if s else dict(lab=lab, runs=0))
+        A["prior_note"] = (f"expected {round(100 * prior)}% top-3 from the field sizes it usually meets" if own
+                           else "expected 30% top-3 (field sizes unknown)")
+        A["hidden"] = hidden_ability(h, race, A)
+        # each-way maths
+        p = h.get("morning_price")
+        if terms and p and p > 1:
+            po = 1 + (p - 1) * terms["frac"]
+            A["ew"] = dict(terms=terms["label"], place_odds=round(po, 2), breakeven=round(100 / po, 1), places=terms["places"])
+        h["assess"] = A
+    return race
+
+
+_opps_prev = opportunities
+def opportunities(races):
+    out = _opps_prev(races)
+    allh = [(r, h) for r in races for h in r.get("runners") or [] if h.get("assess")]
+    def item(r, h, why, ok):
+        return dict(horse=h["horse"], race=f"{r.get('time')} {r.get('course')}", rid=(r.get("race_id") or "").replace("|", "-"),
+                    price=h["assess"]["bet"]["price"], why=why, ok=ok)
+    # each-way: competitive place chance + terms, explained consistently
+    ew = []
+    for r, h in allh:
+        A = h["assess"]; e = A.get("ew")
+        if not e or A.get("severe") or A["evid"]["label"] == "Very low" or (h.get("morning_price") or 0) < 6: continue
+        pl = [x for x in A.get("records", []) if x.get("runs")]
+        place_adv = max((x["adv"] for x in pl), default=None)
+        form_ok = "consistent" in (h.get("tags") or []) or "good_recent_form" in (h.get("tags") or [])
+        if not (form_ok or (place_adv or 0) >= 10): continue
+        why = (f"{e['terms']}: needs a {e['breakeven']}% place chance to break even on the place part. "
+               f"Evidence: {'consistent recent form' if form_ok else 'no consistent form'}; "
+               f"best conditions record {place_adv:+d} pts vs expected." if place_adv is not None else
+               f"{e['terms']}: needs a {e['breakeven']}% place chance. Evidence: consistent recent form; conditions untried.")
+        ew.append((r, h, why, (place_adv or 0)))
+    ew.sort(key=lambda x: -x[3])
+    out["Each-way candidates (6/1+)"] = [item(r, h, w, True) for r, h, w, _ in ew[:6]]
+    # hidden ability list
+    hid = [(r, h) for r, h in allh if (h["assess"].get("hidden") or {}).get("call") and not h["assess"].get("severe")]
+    out["Hidden ability"] = [item(r, h, h["assess"]["hidden"]["text"], True) for r, h in hid[:6]]
+    # oppose: poor bet vs potential lay
+    op = []
+    for r, h in allh:
+        A = h["assess"]; p = h.get("morning_price") or 99
+        if p > 4.0: continue
+        reasons = [x for x in [("verdict Opposable" if h.get("verdict") == "Opposable" else ""),
+                               (A["hcap"]["cat"].lower() if A["hcap"].get("cat_cls") == "r" else ""),
+                               ("questionable conditions" if A["suit"]["label"] == "Questionable" else ""),
+                               ("365+ days off" if A.get("severe") else ""),
+                               (f"figures {A['ability']['adv']:+.0f} lb vs field" if (A.get("ability") or {}).get("adv") is not None and A["ability"]["adv"] <= -3 else "")] if x]
+        if not reasons: continue
+        kind = "Potential lay" if len(reasons) >= 2 and p <= 3.0 else "Poor bet at the price"
+        op.append((r, h, f"{kind}: " + "; ".join(reasons), p))
+    op.sort(key=lambda x: x[3])
+    out["Short-priced horses to oppose"] = [item(r, h, w, False) for r, h, w, _ in op[:6]]
+    return out
+
+
+# ---------------------------------------------------------------- protected tracker
+K_SHRINK = 30
+
+
+def _protect(rows, base):
+    for r in rows:
+        n, w = r["runners"], r["winners"]
+        r["shrunk"] = round(100 * (w + K_SHRINK * base / 100) / (n + K_SHRINK), 1)
+        r["shrunk_lift"] = round(r["shrunk"] / base, 2) if base else None
+        if n < 30 or w < 3: r["status"] = "Too few"
+        elif n >= 200 and w >= 20 and r.get("holds"): r["status"] = "Established"
+        else: r["status"] = "Exploratory"
+    rows.sort(key=lambda r: (-(r["shrunk_lift"] or 0)))
+    return rows
+
+
+_wt_prev2 = winner_tracker
+def winner_tracker(log):
+    t = _wt_prev2(log)
+    if not t: return t
+    _protect(t["rows"], t["base"]); _protect(t.get("patterns", []), t["base"])
+    by = {}
+    for r in log:
+        v = r.get("review")
+        if not v: continue
+        k = r.get("code") or v.get("code") or "?"
+        b = by.setdefault(k, dict(races=0, found=0, sel=0)); b["races"] += 1; b["found"] += v.get("found") == "review"; b["sel"] += v.get("sel_fp") == 1
+    t["by_code"] = by
+    revs = sorted([r for r in log if r.get("review")], key=lambda r: r.get("date") or "")
+    t["discovery_until"] = revs[len(revs) // 2]["date"] if revs else None
+    return t
+
+
+# ---------------------------------------------------------------- forward test: vs favourite / market top 3 / place / price move
+def forward_compare(log, morning=None):
+    """morning: {race_id: {horse_key: decimal morning price}} from the frozen files."""
+    rows = [r for r in log if isinstance(r.get("top_sp"), (int, float)) and r.get("runners")]
+    if not rows: return None
+    m = dict(sel=dict(n=0, w=0, p=0, pl=0.0, ew=0.0), fav=dict(n=0, w=0, p=0, pl=0.0, ew=0.0), top3=dict(n=0, w=0), beat_fav=0, both=0, mv=[])
+    for r in rows:
+        rs = [q for q in r["runners"] if isinstance(q.get("sp"), (int, float)) and q["sp"] > 1]
+        if len(rs) < 4: continue
+        n = r.get("ran") or len(rs); terms = standard_ew_terms(n) or dict(places=1, frac=0)
+        sel = next((q for q in rs if q["horse"] == r.get("top")), None)
+        fav = min(rs, key=lambda q: q["sp"]); top3 = sorted(rs, key=lambda q: q["sp"])[:3]
+        if not sel: continue
+        for key, q in (("sel", sel), ("fav", fav)):
+            won = q.get("fp") == 1; placed = bool(q.get("fp")) and q["fp"] <= terms["places"]
+            m[key]["n"] += 1; m[key]["w"] += won; m[key]["p"] += placed
+            m[key]["pl"] += 10 * (q["sp"] - 1) if won else -10
+            m[key]["ew"] += ((5 * (q["sp"] - 1)) if won else -5) + ((5 * (q["sp"] - 1) * terms["frac"]) if placed else -5)
+        m["top3"]["n"] += 1; m["top3"]["w"] += any(q.get("fp") == 1 for q in top3)
+        if sel.get("fp") and fav.get("fp") and sel["fp"] < fav["fp"]: m["beat_fav"] += 1
+        if sel["horse"] == fav["horse"]: m["both"] += 1
+        mk = (morning or {}).get(r["race_id"]) or {}
+        mp = mk.get(re.sub(r"[^a-z0-9]", "", re.sub(r"\([A-Z]{2,3}\)", "", sel["horse"]).lower())) or mk.get(re.sub(r"[^a-z0-9]", "", sel["horse"].lower()))
+        if mp and mp > 1: m["mv"].append((mp, sel["sp"]))
+    S = m["sel"]["n"] or 1
+    f = lambda d: dict(n=d["n"], win=round(100 * d["w"] / max(1, d["n"]), 1), place=round(100 * d["p"] / max(1, d["n"]), 1),
+                       roi_win=round(100 * d["pl"] / (10 * max(1, d["n"])), 1), roi_ew=round(100 * d["ew"] / (10 * max(1, d["n"])), 1))
+    mv = m["mv"]
+    shortened = sum(1 for a, b in mv if b < a)
+    return dict(sel=f(m["sel"]), fav=f(m["fav"]), top3_win=round(100 * m["top3"]["w"] / max(1, m["top3"]["n"]), 1),
+                beat_fav=round(100 * m["beat_fav"] / S, 1), same_as_fav=round(100 * m["both"] / S, 1),
+                clv_n=len(mv), shortened=round(100 * shortened / len(mv), 1) if mv else None,
+                avg_move=round(100 * sum((1 / b) - (1 / a) for a, b in mv) / len(mv), 1) if mv else None)

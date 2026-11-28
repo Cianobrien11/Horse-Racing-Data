@@ -354,8 +354,11 @@ def freeze(date, preview=False):
                         if w_: winners.append(o.get("horse") or SCT.slug_name(op))
                         or_then = (then or {}).get("or_"); or_now = next((r["or_"] for r in since if r.get("or_")), None)
                         det.append(dict(horse=o.get("horse") or SCT.slug_name(op), pos=o.get("finish_pos"), runs=len(since), wins=w_, places=p_,
-                                        or_then=or_then, or_now=or_now, or_change=(or_now - or_then) if (or_now and or_then) else None))
-                    mine = dict(pos=row.get("finish_pos"), beaten=row.get("beaten"), field=row.get("field"))
+                                        or_then=or_then, or_now=or_now, or_change=(or_now - or_then) if (or_now and or_then) else None,
+                                        beaten=(then or {}).get("beaten"), weight=o.get("weight_lbs")))
+                    me_res = next((r for r in res_ if r.get("profile_path") == pp), {}) or {}
+                    mine = dict(pos=row.get("finish_pos"), beaten=row.get("beaten"), field=row.get("field"), or_=row.get("or_"),
+                                dist=row.get("dist"), weight=me_res.get("weight_lbs"))
                     return dict(horses=len(oth), runs=fr, wins=fw, places=fp_, winners=winners, date=row["date"], details=det, mine=mine), rt_
                 if same:
                     frank, rtxt = _frank(same[0])
