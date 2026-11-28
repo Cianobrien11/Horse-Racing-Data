@@ -1,3 +1,5 @@
+import os
+import json
 """handicap_assess.py - three separate assessments per handicap runner, built at page time from the
 frozen pre-race evidence (never changes the locked prediction):
 
@@ -1365,3 +1367,136 @@ def forward_compare(log, morning=None):
                 beat_fav=round(100 * m["beat_fav"] / S, 1), same_as_fav=round(100 * m["both"] / S, 1),
                 clv_n=len(mv), shortened=round(100 * shortened / len(mv), 1) if mv else None,
                 avg_move=round(100 * sum((1 / b) - (1 / a) for a, b in mv) / len(mv), 1) if mv else None)
+
+
+
+# =====================================================================================
+# v5 (28 Nov 2026): extra free evidence -> pros / cons, all logged as tags for tracking
+# =====================================================================================
+_CONN = None
+
+
+def _conn_log():
+    """Our own 14-day trainer / jockey form, built from every settled result (connections_log.jsonl)."""
+    global _CONN
+    if _CONN is None:
+        _CONN = []
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "connections_log.jsonl")
+        if os.path.exists(p):
+            for l in open(p, encoding="utf-8"):
+                try: _CONN.append(json.loads(l))
+                except Exception: pass
+    return _CONN
+
+
+def _nm(s): return re.sub(r"[^a-z]", "", re.sub(r"\s*\(.*?\)", "", (s or "").lower()))
+
+
+def form14(name, kind, date):
+    import datetime as dt
+    if not name or not date: return None
+    try: lo = (dt.date.fromisoformat(date) - dt.timedelta(days=14)).isoformat()
+    except Exception: return None
+    k = _nm(name); rows = [r for r in _conn_log() if lo <= r.get("date", "") < date and _nm(r.get(kind)) == k]
+    if not rows: return None
+    w = sum(1 for r in rows if r.get("fp") == 1)
+    return dict(runs=len(rows), wins=w, pct=round(100 * w / len(rows)))
+
+
+def _jump_profile(h):
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hurdle_data", "raceiq_history.json")
+    global _RIQ
+    try: _RIQ
+    except NameError: _RIQ = None
+    if _RIQ is None:
+        try: _RIQ = json.load(open(p, encoding="utf-8")).get("horses", {}) if os.path.exists(p) else {}
+        except Exception: _RIQ = {}
+    k = re.sub(r"\s*\([A-Z]{2,3}\)\s*$", "", h["horse"]).lower().strip()
+    runs = _RIQ.get(k) or _RIQ.get(h["horse"].lower()) or []
+    lg = [x[1].get("lgj_lengths") for x in runs[-4:] if isinstance(x, (list, tuple)) and len(x) > 1 and x[1].get("lgj_lengths") is not None]
+    return (round(sum(lg) / len(lg), 1), len(lg)) if lg else (None, 0)
+
+
+def extra_evidence(h, race):
+    """-> (pros, cons, tags). Every point names its evidence."""
+    pros, cons, tags = [], [], []
+    cd = h.get("card") or {}; rows = h.get("form_rows") or []; code = race.get("code"); lr = h.get("last_run") or {}
+    same = [r for r in rows if r.get("code") == code]
+    b = cd.get("badges") or []
+    if "CD" in b: pros.append("course-and-distance winner (racecard CD)"); tags.append("x_cd_winner")
+    elif "C" in b: pros.append("course winner (racecard C)"); tags.append("x_c_winner")
+    elif "D" in b: pros.append("distance winner (racecard D)"); tags.append("x_d_winner")
+    if "BF" in b: cons.append("beaten favourite last time (racecard BF)"); tags.append("x_beaten_fav")
+    if cd.get("wind_op"): pros.append("first run after a wind operation"); tags.append("x_wind_op")
+    elif cd.get("first_time") and cd.get("headgear"): pros.append(f"first time in headgear ({cd['headgear']})"); tags.append("x_first_headgear")
+    # market last time (from the form table SP)
+    if same and same[0].get("sp_dec"):
+        s0 = same[0]; fp = s0.get("finish_pos")
+        if s0.get("fav") and fp and fp > 3: cons.append(f"was favourite last time and finished {fp}"); tags.append("x_fav_beaten_last")
+        elif s0["sp_dec"] >= 15 and fp and fp <= 3: pros.append(f"ran well at {s0['sp_dec'] - 1:.0f}/1 last time (finished {fp})"); tags.append("x_unfancied_ran_well")
+        elif s0["sp_dec"] <= 3.5 and fp == 1: tags.append("x_won_as_fancied")
+    # jockey / trainer change since last run
+    lc = h.get("last_conn") or {}
+    if lc.get("trainer") and cd.get("trainer") and _nm(lc["trainer"])[:6] != _nm(cd["trainer"])[:6]:
+        pros.append(f"first run for a new trainer ({cd['trainer']}, was {lc['trainer']})"); tags.append("x_new_trainer")
+    if lc.get("jockey") and cd.get("jockey") and _nm(lc["jockey"]) != _nm(cd["jockey"]):
+        tags.append("x_jockey_change")
+        if cd.get("claim"): cons.append(f"claiming rider replaces last time's jockey ({lc['jockey']})"); tags.append("x_claimer_replaces")
+    # going and trip change
+    tg = going_group(race.get("going")); tf = furlongs(race.get("distance"))
+    if same and tg and tg != "Unknown":
+        lg = going_group(same[0].get("going"))
+        gw = [r for r in same if going_group(r.get("going")) == tg and r.get("finish_pos") == 1]
+        if lg != tg and gw: pros.append(f"back on {tg.lower()} ground, where it has won {len(gw)} time{'s' if len(gw) != 1 else ''}"); tags.append("x_back_on_winning_going")
+    if same and tf:
+        lf = furlongs(same[0].get("dist"))
+        if lf:
+            dlt = tf - lf; step = 1.0 if code == "flat" else 3.0
+            if dlt >= step: tags.append("x_up_in_trip"); (pros if "stayed on" in (lr.get("comment") or "").lower() or "kept on" in (lr.get("comment") or "").lower() else cons).append(
+                f"up {dlt:.0f}f in trip" + (" after staying on last time" if "stayed on" in (lr.get("comment") or "").lower() or "kept on" in (lr.get("comment") or "").lower() else " - stamina untested at this trip"))
+            elif dlt <= -step: tags.append("x_down_in_trip")
+    # class of past wins
+    try: tc = int(race.get("cls")) if race.get("cls") else None
+    except Exception: tc = None
+    wcl = []
+    for r in same:
+        if r.get("finish_pos") == 1:
+            try: wcl.append(int(re.search(r"\d", str(r.get("cl"))).group()))
+            except Exception: pass
+    if tc and wcl:
+        if min(wcl) <= tc: pros.append(f"has won at Class {min(wcl)}, {'the same as' if min(wcl) == tc else 'higher than'} today"); tags.append("x_won_at_class")
+        else: cons.append(f"wins have come at Class {min(wcl)} or lower - today is Class {tc}"); tags.append("x_up_in_class_vs_wins")
+    # trainer / jockey 14-day form (our own)
+    date = race.get("date") or (race.get("race_id") or "").split("|")[0]
+    t14 = form14(cd.get("trainer") or h.get("trainer"), "trainer", date); j14 = form14(cd.get("jockey"), "jockey", date)
+    if t14 and t14["runs"] >= 8:
+        if t14["pct"] >= 20: pros.append(f"trainer in form: {t14['wins']} from {t14['runs']} in 14 days"); tags.append("x_trainer_hot")
+        elif t14["wins"] == 0 and t14["runs"] >= 15: cons.append(f"trainer out of form: 0 from {t14['runs']} in 14 days"); tags.append("x_trainer_cold")
+    if j14 and j14["runs"] >= 10 and j14["pct"] >= 20: pros.append(f"jockey in form: {j14['wins']} from {j14['runs']} in 14 days"); tags.append("x_jockey_hot")
+    # jumping (hurdles / chases, Race IQ lengths gained or lost jumping)
+    if code in ("hurdle", "chase"):
+        lg, n = _jump_profile(h)
+        if lg is not None and n >= 2:
+            if lg >= 2: pros.append(f"jumps well: gains about {lg:.1f} lengths at its obstacles (last {n} runs)"); tags.append("x_good_jumper")
+            elif lg <= -2: cons.append(f"loses about {-lg:.1f} lengths jumping (last {n} runs)"); tags.append("x_poor_jumper")
+    return pros, cons, dict(t14=t14, j14=j14, tags=tags)
+
+
+_enrich_prev5 = enrich_race
+def enrich_race(race, amap=None):
+    race = _enrich_prev5(race, amap)
+    for h in race.get("runners") or []:
+        A = h.get("assess") or {}
+        try: pr, cn, ex = extra_evidence(h, race)
+        except Exception: pr, cn, ex = [], [], dict(tags=[])
+        A["extra"] = dict(pros=pr, cons=cn, **ex)
+        # merge: keep the strongest existing points first, then the new ones
+        A["pos"] = (A.get("pos") or [])[:3] + [p for p in pr if p not in (A.get("pos") or [])]
+        A["neg"] = (A.get("neg") or [])[:2] + [c for c in cn if c not in (A.get("neg") or [])]
+        h["assess"] = A
+    return race
+
+
+_learn_prev5 = learn_tags
+def learn_tags(h, race):
+    return _learn_prev5(h, race) + [("extra: " + t) for t in ((h.get("assess") or {}).get("extra") or {}).get("tags", [])]

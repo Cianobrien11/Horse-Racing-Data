@@ -34,12 +34,17 @@ def parse_card_runners(txt):
         cm = re.search(r"\(?(\d{1,2})\s*\(?lb\)", jk)
         hg = next((s for s in rest if re.fullmatch(r"(?:[a-z]{1,2}\d?|ht|tt|cp|tb|e/s)", s)), None)
         orv = next((int(s[3:]) for s in rest if re.fullmatch(r"OR \d{2,3}", s)), None)
+        badges = [L[q] for q in range(j + 1, i) if re.fullmatch(r"C|D|CD|BF|C/D", L[q])]
+        if "C" in badges and "D" in badges: badges = ["CD"] + [b for b in badges if b not in ("C", "D")]
+        hi = next((q for q in range(i + 4, min(i + 10, len(L))) if re.fullmatch(r"(?:[a-z]{1,2}\d?|ht|tt|cp|tb|e/s)", L[q])), None)
+        first_time = bool(hi is not None and hi + 1 < len(L) and L[hi + 1] == "1")
         key = nkey(name)
         if key in out: continue
         out[key] = dict(name=name, draw=draw, saddle=saddle,
                         jockey=None if jk == "Non Runner" else re.sub(r"\s*\(?\d{1,2}\s*\(?lb\)", "", jk).strip(),
                         claim=int(cm.group(1)) if cm else 0, trainer=tr, nr=(jk == "Non Runner" or saddle == "NR"),
-                        weight_lbs=int(wt.split("-")[0]) * 14 + int(wt.split("-")[1]), headgear=hg, or_card=orv)
+                        weight_lbs=int(wt.split("-")[0]) * 14 + int(wt.split("-")[1]), headgear=hg, or_card=orv,
+                        badges=badges, first_time=first_time, wind_op=bool(hg and "w" in hg and first_time))
     return out
 
 
@@ -52,7 +57,7 @@ def attach(runners, card):
     for h in runners:
         c = card.get(nkey(h["horse"]))
         if not c: continue
-        h["card"] = {k: c[k] for k in ("draw", "saddle", "jockey", "claim", "trainer", "weight_lbs", "headgear", "nr")}
+        h["card"] = {k: c.get(k) for k in ("draw", "saddle", "jockey", "claim", "trainer", "weight_lbs", "headgear", "nr", "badges", "first_time", "wind_op")}
         if not h.get("trainer") and c.get("trainer"): h["trainer"] = c["trainer"]
     ws = [h["card"]["weight_lbs"] - (h["card"].get("claim") or 0) for h in runners if (h.get("card") or {}).get("weight_lbs")]
     top = max(ws) if ws else None

@@ -119,11 +119,18 @@ def parse_form(text):
         if after and re.fullmatch(r"[\d\u00bc\u00bd\u00be\.]+|nse|hd|shd|nk|sh|dht|dist|-", after[0], re.I):
             beaten = after[0]
         orv = next((int(c) for c in reversed(after) if re.fullmatch(r"\d{2,3}", c)), None)
+        spt = next((c for c in after if re.fullmatch(r"\d{1,3}/\d{1,3}[FfJjCc]?|Evs?[Ff]?|Evens[Ff]?", c)), None)
+        sp_dec = None
+        if spt:
+            m_ = re.match(r"(\d+)/(\d+)", spt)
+            sp_dec = round(int(m_.group(1)) / int(m_.group(2)) + 1, 2) if m_ else 2.0
+        jk = next((c for c in after if re.search(r"[A-Za-z]{2}", c) and " " in c and not re.search(r"replay|watch", c, re.I)), None)
         rows.append(dict(date=d, course=cells[1] if ti >= 2 else None, dist=cells[2] if ti >= 3 else None,
                          going=cells[3] if ti >= 4 else None, cl=cells[4] if ti >= 5 else None,
                          type=cells[ti], code=row_code(cells[ti]), pos_token=tok,
                          finish_pos=int(tok) if tok.isdigit() else None, field=int(pm.group(2)) if pm.group(2) else None,
-                         completed=tok.isdigit(), beaten=beaten, or_=orv, result_path=by_date.get(d)))
+                         completed=tok.isdigit(), beaten=beaten, or_=orv, result_path=by_date.get(d), sp_dec=sp_dec,
+                         fav=bool(spt and spt[-1:] in "FfJjCc" and "/" in spt or (spt or "").lower().endswith("f")), jockey=jk))
     return rows
 
 
@@ -138,6 +145,44 @@ def last_run_comment(result_text, horse):
                 if re.match(r"^\d+(st|nd|rd|th)$", l2): break
                 return l2
     return None
+
+
+def result_connections(result_text, horse):
+    """Jockey and trainer for `horse` on a Racing TV result page (J: / T: lines in its block)."""
+    lines = [l.strip() for l in (result_text or "").split("\n") if l.strip()]
+    key = nk(horse); out = {}
+    for i, l in enumerate(lines):
+        if nk(l) == key or (len(key) > 6 and nk(l).startswith(key)):
+            for k_ in range(i + 1, min(i + 14, len(lines))):
+                l2 = lines[k_]
+                if re.match(r"^\d+(st|nd|rd|th)$", l2): break
+                for tag, nm in (("J:", "jockey"), ("T:", "trainer")):
+                    if l2.startswith(tag) and nm not in out:
+                        v = l2[2:].strip() or (lines[k_ + 1] if k_ + 1 < len(lines) else "")
+                        out[nm] = re.sub(r"\s*\(?\d{1,2}\s*\(?lb\)", "", v).strip()
+            if out: return out
+    return out
+
+
+CONN_LOG = os.path.join(HERE, "connections_log.jsonl")
+
+
+def log_connections(race_id, date, code, result_text, res):
+    """Append every runner's jockey / trainer / finish from a settled result (builds 14-day form)."""
+    done = set()
+    if os.path.exists(CONN_LOG):
+        for l in open(CONN_LOG, encoding="utf-8"):
+            try: done.add(json.loads(l)["race_id"])
+            except Exception: pass
+    if race_id in done: return 0
+    n = 0
+    with open(CONN_LOG, "a", encoding="utf-8") as f:
+        for x in res:
+            c = result_connections(result_text, x["horse"])
+            if not c: continue
+            f.write(json.dumps(dict(race_id=race_id, date=date, code=code, horse=x["horse"], fp=x.get("finish_pos"), sp=x.get("sp_dec"),
+                                    jockey=c.get("jockey"), trainer=c.get("trainer"))) + "\n"); n += 1
+    return n
 
 
 def cues(comment):
@@ -360,9 +405,12 @@ def freeze(date, preview=False):
                     mine = dict(pos=row.get("finish_pos"), beaten=row.get("beaten"), field=row.get("field"), or_=row.get("or_"),
                                 dist=row.get("dist"), weight=me_res.get("weight_lbs"))
                     return dict(horses=len(oth), runs=fr, wins=fw, places=fp_, winners=winners, date=row["date"], details=det, mine=mine), rt_
+                last_conn = {}
                 if same:
                     frank, rtxt = _frank(same[0])
-                    if rtxt: comment = last_run_comment(rtxt, name)
+                    if rtxt:
+                        comment = last_run_comment(rtxt, name)
+                        last_conn = result_connections(rtxt, name)
                 frank2 = _frank(same[1])[0] if len(same) >= 2 else None
                 style_comments = [dict(date=same[0]["date"], comment=comment)] if same and comment else []
                 for r2 in same[1:3]:
@@ -373,10 +421,11 @@ def freeze(date, preview=False):
                     if c2: style_comments.append(dict(date=r2["date"], comment=c2))
                 a = analyse(dict(name=name, or_today=hdr.get("or_today"), age=hdr.get("age")), rows, today, frank, comment)
                 a["style_comments"] = style_comments
+                a["last_conn"] = last_conn
                 if frank2 and frank2.get("horses"):
                     a["franked2"] = frank2
                     if frank2["wins"]: a["positives"].append(f"second-last run form franked: {frank2['wins']} winner(s) since from {frank2['horses']} horses around it")
-                a["form_rows"] = [{k: r_.get(k) for k in ("date", "course", "dist", "going", "cl", "code", "pos_token", "finish_pos", "field", "beaten", "or_")}
+                a["form_rows"] = [{k: r_.get(k) for k in ("date", "course", "dist", "going", "cl", "code", "pos_token", "finish_pos", "field", "beaten", "or_", "sp_dec", "fav", "jockey")}
                                   for r_ in rows[:12]]
                 HR.annotate(a, name, code, amap)
                 runners.append(dict(horse=name, profile=pp, age=hdr.get("age"), trainer=hdr.get("trainer"),
@@ -447,6 +496,10 @@ def settle(date):
             d, c, t = r["race_id"].split("|")
             rtxt = fetch(f"{BASE}/results/{d}/{c}/{t}")
             res = H.extract_runners(rtxt)
+            try:
+                if res and any(x.get("finish_pos") == 1 for x in res): log_connections(r["race_id"], d, r.get("code"), rtxt, res)
+            except Exception as e:
+                print("  (connections log failed:", e, ")")
             if not res or not any(x.get("finish_pos") == 1 for x in res): print("  not settled yet:", r["race_id"]); continue
             R = {nk(x["horse"]): x for x in res}
             rows = []

@@ -23,7 +23,7 @@ os.makedirs("predictions", exist_ok=True); json.dump(s, open(p, "w"), indent=1)
 PY
 git config user.name "scorecard-bot"
 git config user.email "actions@users.noreply.github.com"
-git add predictions/ handicap_forward_log.jsonl scorecard_forward_log.jsonl handicap_lessons.json style_history_live.json 2>/dev/null
+git add predictions/ handicap_forward_log.jsonl scorecard_forward_log.jsonl handicap_lessons.json style_history_live.json connections_log.jsonl 2>/dev/null
 git add hurdle_data/raceiq_history.json hurdle_data/style_history.json 2>/dev/null
 if git diff --cached --quiet; then echo "[save] nothing new ($label)"; exit 0; fi
 git commit -q -m "auto: $label $(date -u +%Y-%m-%dT%H:%MZ)"

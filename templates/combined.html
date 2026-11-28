@@ -127,7 +127,7 @@ table.ct td{padding:6px;border-bottom:1px solid var(--line);white-space:nowrap;f
    <div class="rh">
     <div class="num">{{ cd.saddle or '-' }}{% if cd.draw %}<small>({{ cd.draw }})</small>{% endif %}</div>
     <div><div class="nm">{{ x.horse }}</div>
-     <div class="who">{% if h.age %}{{ h.age }}yo{% endif %}{% if cd.trainer or h.trainer %} &middot; T: {{ cd.trainer or h.trainer }}{% endif %}{% if cd.jockey %} &middot; J: {{ cd.jockey }}{% if cd.claim %} ({{ cd.claim }}){% endif %}{% endif %}{% if cd.headgear %} &middot; {{ cd.headgear }}{% endif %}</div>
+     <div class="who">{% if h.age %}{{ h.age }}yo{% endif %}{% if cd.trainer or h.trainer %} &middot; T: {{ cd.trainer or h.trainer }}{% endif %}{% if cd.jockey %} &middot; J: {{ cd.jockey }}{% if cd.claim %} ({{ cd.claim }}){% endif %}{% endif %}{% if cd.headgear %} &middot; {{ cd.headgear }}{% if cd.first_time %}<sup>1</sup>{% endif %}{% endif %}{% for b_ in cd.badges or [] %} <span class="v v2" style="margin:0;padding:0 6px">{{ b_ }}</span>{% endfor %}</div>
      {% if C.nr %}<span class="v v3">Non-runner</span>{% elif x.verdict %}<span class="v v{{ vmap.get(x.verdict,2) }}">{{ x.verdict }}</span>{% endif %}</div>
     <div class="px"><b>{{ x.price_txt or '-' }}</b><span>morning</span>{% if x.now_txt %}<span class="{{ 'dn' if x.move_lab == 'Shortened' else 'up' if x.move_lab == 'Drifted' else '' }}" style="font-weight:600">now {{ x.now_txt }}</span>{% endif %}</div>
    </div>
@@ -153,6 +153,11 @@ table.ct td{padding:6px;border-bottom:1px solid var(--line);white-space:nowrap;f
     <div class="area"><h4>Previous races and form franking</h4>
      {% for k, lab in [('fs1','Last race'),('fs2','Second-last race')] %}{% set F = A[k] %}{% if F %}<p>{{ lab }}: <b>{{ F.label }}</b> - {{ F.winners }} winner{{ 's' if F.winners != 1 }} and {{ F.placed }} placed since from {{ F.runs }} runs; it finished {{ F.my_pos or '?' }}.</p>{% endif %}{% endfor %}
      {% if not A.fs1 and not A.fs2 %}<p style="color:var(--mut)">No previous race to check.</p>{% endif %}</div>
+    {% set EX = A.extra or {} %}{% if EX.pros or EX.cons or EX.t14 or EX.j14 %}<div class="area"><h4>Connections, market and other evidence</h4>
+     {% if EX.pros %}<ul>{% for p_ in EX.pros %}<li class="dn">{{ p_ }}</li>{% endfor %}</ul>{% endif %}
+     {% if EX.cons %}<ul>{% for n_ in EX.cons %}<li class="up">{{ n_ }}</li>{% endfor %}</ul>{% endif %}
+     {% if EX.t14 %}<p style="color:var(--mut);font-size:13px">Trainer last 14 days: {{ EX.t14.wins }} from {{ EX.t14.runs }} ({{ EX.t14.pct }}%)</p>{% endif %}
+     {% if EX.j14 %}<p style="color:var(--mut);font-size:13px">Jockey last 14 days: {{ EX.j14.wins }} from {{ EX.j14.runs }} ({{ EX.j14.pct }}%)</p>{% endif %}</div>{% endif %}
     <div class="area"><h4>Hidden ability and concerns</h4>
      {% if (A.hidden or {}).text %}<p>{{ A.hidden.text }}</p>{% endif %}
      {% if A.neg|length > 1 %}<ul>{% for n_ in A.neg[1:4] %}<li>{{ n_ }}</li>{% endfor %}</ul>{% endif %}

@@ -53,6 +53,11 @@ def settle(date):
             rtxt = fetch(f"{BASE}/results/{d}/{course}/{t}")
             res = H.extract_runners(rtxt)
             try:
+                import handicap_breakdown as _HB
+                if res and any(x.get("finish_pos") == 1 for x in res): _HB.log_connections(rid, d, "hurdle", rtxt, res)
+            except Exception as e:
+                print("  (connections log failed:", e, ")")
+            try:
                 add_history(d, H.parse_raceiq_jumps_block(rtxt))
             except Exception as e:
                 print("  (history not updated:", e, ")")
