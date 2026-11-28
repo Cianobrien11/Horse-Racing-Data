@@ -324,7 +324,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <body>
 <header style="padding-bottom:0">
   <h1>Racecards</h1>
-  <div class="sub">{% if is_preview %}<b style="color:#fcd34d">PREVIEW</b> - not locked &middot; {% endif %}{{ card_date }} &middot; blended scorecard + handicap review &middot; <span class="untested">{{ version }}</span></div>
+  <div class="sub">{% if is_preview %}<b style="color:#fcd34d">PREVIEW</b> - not locked &middot; {% endif %}{{ card_date }} &middot; hurdle scorecard and handicap review side by side</div>
   <nav class="tabs"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}">Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}">Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}">Results</a><a href="/" class="{{ 'on' if request.path == '/' else '' }}" style="opacity:.7">Hurdle scores</a></nav>
 {% if site_status %}<div class="fl" style="padding:2px 0 8px">{% set L = site_status.lock %}{% set S = site_status.settle %}{% set P = site_status.preview %}
 <span style="color:{{ '#86efac' if L and L.at[:10] == site_status.today else '#fca5a5' }}">&#9679;</span> Today locked: {{ L.at if L else 'not yet' }}{% if L and L.races %} ({{ L.races }} races){% endif %}
@@ -349,29 +349,31 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
   <div class="cond">
     <div class="r1"><span><b>{{ r.code|capitalize }}</b>, {{ 'Handicap' if r.type == 'handicap' or r.code != 'hurdle' else {'other':'Novice / maiden','graded':(r.grade or 'Graded')}.get(r.type, r.type) }}{% if r.cls %}, Class {{ r.cls }}{% endif %}</span>
       <span>Runners: <b>{{ r.n }}</b> &middot; Going: <b>{{ r.going or 'n/a' }}</b>{% if r.book %} &middot; Book <b>{{ r.book }}%</b>{% endif %}</span></div>
-    <div class="vtabs"><span class="on" data-v="v">Verdict</span><span data-v="s">Blend</span><span data-v="i">How it works</span></div>
-    <div class="vpane" data-v="v">{% if p %}
-      <div><b>FIND THE GAP</b> <span class="fl">verdict</span>{% if r.agree %} <span class="src agree">score and review agree</span>{% endif %}</div>
-      <p style="margin:4px 0">{{ p.spot }}</p>
-      <div class="nap"><b style="font-size:16px">{{ p.horse }}</b><span class="fl">blend {{ p.blend }} &middot; chance {{ p.blend_pct }}%{% if r.gap is not none %} &middot; {{ r.gap }} clear{% endif %}</span><span class="odds {{ '' if p.price_txt else 'np' }}" style="width:auto;padding:4px 12px;font-size:15px">{{ p.price_txt or 'n/p' }}</span></div>
-      {% if pr.dangers %}<p class="fl" style="margin:6px 0 0">Review dangers: {{ pr.dangers|join(', ') }} &middot; review confidence: {{ pr.confidence }}</p>{% endif %}
-    {% endif %}</div>
-    <div class="vpane hid" data-v="s"><table class="ls"><tr><th>Horse</th><th>Blend</th><th>Chance</th><th>Market</th><th>Score</th><th>Review</th></tr>
-      {% for x in r.runners %}<tr><td>{{ x.horse }}</td><td><span class="bl">{{ x.blend if x.blend is not none else '-' }}</span></td><td>{{ x.blend_pct ~ '%' if x.blend_pct else '-' }}</td><td>{{ x.mkt ~ '%' if x.mkt else '-' }}</td><td>{{ x.score if x.score is not none else '-' }}</td><td>{{ x.verdict or '-' }}</td></tr>{% endfor %}</table></div>
-    <div class="vpane hid fl" data-v="i">Blend 0-100: scorecard and review each rescaled within the race (best = 100); hurdle handicaps average both, other hurdles use the scorecard, flat/chase handicaps the review (index + verdict). Chance % sums to 100 per race; Market % is the morning price with the margin removed. {{ version }} - untested, tracked forward only.</div>
+    <div class="vtabs"><span class="on" data-v="v">Verdict</span><span data-v="s">Compare</span><span data-v="i">How it works</span></div>
+    <div class="vpane" data-v="v">
+      {% set sp = r.score_pick %}{% set rp = r.review_pick %}
+      {% if rp %}<div style="margin-bottom:6px"><b>Handicap review:</b> <b>{{ rp.horse }}</b> <span class="fl">{{ rp.verdict }}{% if pr.confidence %} &middot; {{ pr.confidence }}{% endif %}</span> <span class="odds {{ '' if rp.price_txt else 'np' }}" style="width:auto;padding:3px 10px;font-size:14px">{{ rp.price_txt or 'n/p' }}</span>
+        <div class="fl" style="margin-top:3px">{{ rp.spot }}</div>{% if pr.dangers %}<div class="fl">Dangers: {{ pr.dangers|join(', ') }}</div>{% endif %}</div>{% endif %}
+      {% if sp %}<div><b>Hurdle scorecard:</b> <b>{{ sp.horse }}</b> <span class="fl">score {{ sp.score }}{% if sp.win_pct %} &middot; win {{ sp.win_pct }}%{% endif %}</span> <span class="odds {{ '' if sp.price_txt else 'np' }}" style="width:auto;padding:3px 10px;font-size:14px">{{ sp.price_txt or 'n/p' }}</span></div>{% endif %}
+      {% if sp and rp %}<p class="fl" style="margin:6px 0 0">{% if r.agree %}<span class="src agree">Both pick {{ rp.horse }}</span>{% else %}The two systems disagree.{% endif %}</p>{% endif %}
+      {% if not sp and not rp %}<p class="fl">No pick for this race.</p>{% endif %}
+    </div>
+    <div class="vpane hid" data-v="s"><table class="ls"><tr><th>Horse</th><th>Review verdict</th><th>Review rank</th><th>Score</th><th>Score rank</th><th>Price</th><th>Market</th></tr>
+      {% for x in r.runners %}<tr><td>{{ x.horse }}</td><td>{{ x.verdict or '-' }}</td><td>{{ x.review_rank or '-' }}</td><td>{{ x.score if x.score is not none else '-' }}</td><td>{{ x.score_rank or '-' }}</td><td>{{ x.price_txt or '-' }}</td><td>{{ x.mkt ~ '%' if x.mkt else '-' }}</td></tr>{% endfor %}</table></div>
+    <div class="vpane hid fl" data-v="i">Two separate systems, shown side by side. The <b>hurdle scorecard</b> scores every hurdle runner 0-100 (form, jumping, completion, Top Speed, ground). The <b>handicap review</b> covers every handicap (flat, hurdle and chase) with a written verdict. Runners are in racecard order. Neither has beaten the market at SP in testing; the blended score that used to sit here was retired on 28 Nov 2026 because its forward record was poor.</div>
   </div>
   <div class="hdr"><span>No / draw</span><span>Horse</span><span class="agew">Age / weight</span><span>Jockey / trainer</span><span style="text-align:right">Odds</span></div>
   {% for x in r.runners %}{% set h = x.h or {} %}{% set cd = h.card or (x.s or {}).card or {} %}{% set mk = h.mark or {} %}{% set lr = h.last_run or {} %}
-  <div class="rc {{ 'top' if loop.first else '' }}">
+  <div class="rc {{ 'top' if (r.review_pick and x.horse == r.review_pick.horse) or (r.score_pick and x.horse == r.score_pick.horse) else '' }}">
     <div class="m">
-      <div class="no">{{ cd.saddle or x.blend_rank }}{% if cd.draw %}<small>({{ cd.draw }})</small>{% endif %}</div>
+      <div class="no">{{ cd.saddle or '-' }}{% if cd.draw %}<small>({{ cd.draw }})</small>{% endif %}</div>
       <div><div class="hn">{{ x.horse }}{% if lr.days %}<sup>{{ lr.days }}</sup>{% endif %}{% if cd.headgear %}<sup>{{ cd.headgear }}</sup>{% endif %}</div>
-        <div class="sub2">{% if h.form_string %}Form <b>{{ h.form_string }}</b> &middot; {% endif %}OR:<b>{{ mk.get('today') or '-' }}</b>{% if mk.get('change') %} ({{ '%+d'|format(mk.get('change')) }}){% endif %} &middot; Blend:<span class="bl">{{ x.blend if x.blend is not none else '-' }}</span>{% if x.score is not none %} &middot; Score:<b>{{ x.score }}</b>{% endif %}</div></div>
+        <div class="sub2">{% if h.form_string %}Form <b>{{ h.form_string }}</b> &middot; {% endif %}OR:<b>{{ mk.get('today') or '-' }}</b>{% if mk.get('change') %} ({{ '%+d'|format(mk.get('change')) }}){% endif %}{% if x.score is not none %} &middot; Score:<b>{{ x.score }}</b>{% endif %}</div></div>
       <div class="jt agew">{{ (h.age or (x.s or {}).get('age') or '-') }}yo{% if cd.weight_lbs %}<br>{{ cd.weight_lbs // 14 }}st {{ cd.weight_lbs % 14 }}lb{% endif %}</div>
       <div class="jt jtc"><b>J:</b> {{ cd.jockey or '-' }}{% if cd.claim %} ({{ cd.claim }}){% endif %}<br><b>T:</b> {{ cd.trainer or h.trainer or '-' }}</div>
-      <div style="text-align:right"><span class="odds {{ '' if x.price_txt else 'np' }}">{{ x.price_txt or 'n/p' }}</span>{% if x.blend_pct %}<div class="fl" style="margin-top:3px">{{ x.blend_pct }}% vs mkt {{ x.mkt ~ '%' if x.mkt else '-' }}</div>{% endif %}</div>
+      <div style="text-align:right"><span class="odds {{ '' if x.price_txt else 'np' }}">{{ x.price_txt or 'n/p' }}</span>{% if x.mkt %}<div class="fl" style="margin-top:3px">market {{ x.mkt }}%</div>{% endif %}</div>
     </div>
-    <div class="strow"><span>{% if x.verdict %}<span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}[x.verdict] }}">{{ x.verdict }}</span>{% endif %}{% if loop.first %} <span class="src agree">blend pick</span>{% endif %}</span>
+    <div class="strow"><span>{% if x.verdict %}<span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}[x.verdict] }}">{{ x.verdict }}</span>{% endif %}{% if r.review_pick and x.horse == r.review_pick.horse %} <span class="src agree">review pick</span>{% endif %}{% if r.score_pick and x.horse == r.score_pick.horse %} <span class="src both">score pick</span>{% endif %}</span>
       <span class="btns"><span class="on" data-p="spot">Spotlight</span>{% if h.review_paras or h.review %}<span data-p="rev">Review</span>{% endif %}{% if h.form_rows %}<span data-p="form">Form</span>{% endif %}</span></div>
     <div class="spot pn" data-p="spot"><h4>SPOTLIGHT</h4><div class="box2">{{ x.spot }}</div></div>
     {% if h.review_paras or h.review %}<div class="xpane pn hid" data-p="rev">{% for para in (h.review_paras or [h.review]) %}<p>{{ para }}</p>{% endfor %}
@@ -380,8 +382,6 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
       {% for f_ in h.form_rows[:6] %}<tr><td>{{ f_.date }}</td><td>{{ f_.course }}</td><td>{{ f_.dist }}</td><td>{{ f_.going }}</td><td>{{ f_.finish_pos or f_.pos_token }}{% if f_.field %}/{{ f_.field }}{% endif %}</td><td>{{ f_.beaten or '' }}</td><td>{{ f_.or_ or '' }}</td></tr>{% endfor %}</table></div>{% endif %}
   </div>{% endfor %}
 </section>{% endfor %}
-<div class="rec" style="margin-top:16px"><b>Blend record (forward test)</b>{% if rec %} <span class="fl">{{ rec.all.n }} bets, won {{ rec.all.win }}% (expected {{ rec.all.exp }}%), ROI {{ '%+.1f'|format(rec.all.roi) }}% at SP</span>
- {% for g in rec.groups %}<div class="fl">{{ g.label }}: {{ g.n }} bets, won {{ g.win }}%, ROI {{ '%+.1f'|format(g.roi) }}%</div>{% endfor %}{% else %} <span class="fl">no settled races yet</span>{% endif %}</div>
 </div>
 {% endif %}
 <nav class="bnav"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}"><b>&#9775;</b>Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}"><b>&#9878;</b>Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}"><b>&#9733;</b>Results</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>

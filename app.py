@@ -513,6 +513,14 @@ def combined_page():
     for r in races:
         for x in r["runners"]:
             x["price_txt"] = _frac(x.get("price")); x["spot"] = _BL.spotlight(x)
+        # blend retired (28 Nov 2026): racecard order, picks shown separately from each system
+        def _sc(x):
+            c = ((x.get("h") or {}).get("card") or ((x.get("s") or {}).get("card")) or {})
+            v = str(c.get("saddle") or "")
+            return (1, 0) if v == "NR" else (0, int(v)) if v.isdigit() else (0, 99)
+        r["runners"].sort(key=_sc)
+        r["score_pick"] = next((x for x in r["runners"] if x.get("score_rank") == 1), None)
+        r["review_pick"] = next((x for x in r["runners"] if x.get("review_rank") == 1), None)
     dates = sorted({re.search(r"_(\d{4}-\d{2}-\d{2})\.json$", p).group(1) for p in
                     _glob.glob(os.path.join(_PRED_DIR, "scorecard_*.json")) + _glob.glob(os.path.join(_PRED_DIR, "handicap_2*.json"))}, reverse=True)[:14]
     # forward record over every frozen day
@@ -523,7 +531,7 @@ def combined_page():
         s_ = os.path.join(_PRED_DIR, f"scorecard_{d}.json"); h_ = os.path.join(_PRED_DIR, f"handicap_{d}.json")
         fb[d] = _BL.merge(_json.load(open(s_, encoding="utf-8")) if os.path.exists(s_) else [],
                           _json.load(open(h_, encoding="utf-8")) if os.path.exists(h_) else [])
-    rec = _BL.record(_forward_rows(), hlog, fb)
+    rec = None
     return render_template("combined.html", races=races, short=_BL.shortlist(races), rec=rec, version=_BL.VERSION,
                            card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=(sprev or hprev),
                            best=pick_best_bet(srows) if srows and not sprev else None)
