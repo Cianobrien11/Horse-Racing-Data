@@ -284,18 +284,35 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 </head>
 <body>
 <header>
-  <h1>Winners &mdash; why they won</h1>
+  <h1>Results &mdash; what won and why</h1>
   <div class="sub">Every settled handicap: what won, where it stood out before the race, and which patterns keep producing winners - by track, race type, going and trip.</div>
-  <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps">Handicaps</a><a href="/combined">Combined</a><a href="/winners" class="on">Winners</a></nav>
+  <nav class="tabs"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}">Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}">Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}">Results</a><a href="/" class="{{ 'on' if request.path == '/' else '' }}" style="opacity:.7">Hurdle scores</a></nav>
+{% if site_status %}<div class="fl" style="padding:2px 0 8px">{% set L = site_status.lock %}{% set S = site_status.settle %}{% set P = site_status.preview %}
+<span style="color:{{ '#86efac' if L and L.at[:10] == site_status.today else '#fca5a5' }}">&#9679;</span> Today locked: {{ L.at if L else 'not yet' }}{% if L and L.races %} ({{ L.races }} races){% endif %}
+&nbsp;&middot;&nbsp; Results settled: {{ S.at if S else 'not yet' }}{% if S and S.settled_total %} ({{ S.settled_total }} total){% endif %}
+&nbsp;&middot;&nbsp; Tomorrow preview: {{ P.at if P else 'not yet' }}</div>{% endif %}
 </header>
-<form class="bar" method="get" action="/winners"><div class="row">
+<form class="bar" method="get" action="/results"><div class="row">
   {% for key, lab in [('course','All tracks'),('code','All race types'),('going','All going'),('trip','All trips')] %}
   <select name="{{ key }}" onchange="this.form.submit()"><option value="">{{ lab }}</option>{% for o in d.opts[key] %}<option value="{{ o }}" {{ 'selected' if f[key] == o else '' }}>{{ o|capitalize if key == 'code' else o }}</option>{% endfor %}</select>
   {% endfor %}
-  {% if f.course or f.code or f.going or f.trip %}<a class="chip" href="/winners">Clear filters</a>{% endif %}
+  {% if f.course or f.code or f.going or f.trip %}<a class="chip" href="/results">Clear filters</a>{% endif %}
   <span class="sp"></span><span class="fl">{{ d.shown }} of {{ d.total }} settled races</span>
 </div></form>
 <main>
+
+<details class="rec panel" open><summary><b>Do the new measures work? Backtest on 2025-26 hurdles</b> <span class="fl">{% if bt %}({{ bt.n_races }} handicap hurdles, {{ bt.n_runners }} runners, split {{ bt.split }}){% endif %}</span></summary>
+{% if bt %}<div class="wrap"><table class="ls wt" style="margin-top:8px"><tr><th>Measure</th><th>Runners</th><th>Win %</th><th>SP said</th><th>A/E</th><th>ROI at SP</th><th>Earlier half A/E</th><th>Later half A/E</th></tr>
+{% for g in bt.groups %}<tr><td>{{ g.test }}{% if g.holds %} <span class="pill won">holds both halves</span>{% endif %}</td><td>{{ g.all.n }}</td><td>{{ g.all.win }}</td><td class="fl">{{ g.all.exp }}</td>
+<td class="{{ 'tg' if (g.all.ae or 0) > 1.05 else 'tr' if (g.all.ae or 0) < 0.95 else '' }}"><b>{{ g.all.ae }}</b></td><td class="{{ 'tg' if g.all.roi >= 0 else 'tr' }}">{{ '%+.1f'|format(g.all.roi) }}%</td>
+<td class="fl">{{ (g.early or {}).ae }}</td><td class="fl">{{ (g.late or {}).ae }}</td></tr>{% endfor %}</table></div>
+<p class="fl">A/E = actual winners / winners the SP expected (book margin removed). Above 1 = the measure finds horses the market underrates. ROI is after the bookmaker margin, which costs about 24% on all handicap runners here. Our performance figures use sectional gaps for beaten distance and race-day OR from Racing TV form; RPRs are not available.</p>
+{% else %}<p class="fl">Backtest not run yet.</p>{% endif %}</details>
+<details class="rec panel" {{ 'open' if pace else '' }}><summary><b>Pace forecast accuracy</b> <span class="fl">{% if pace %}({{ pace.n }} races){% else %}(fills in from the evening settle){% endif %}</span></summary>
+{% if pace %}<p>Forecast pace matched the race comments in <b>{{ pace.right }} of {{ pace.n }}</b> races ({{ pace.pct }}%). Random would be about 33%.</p>
+<table class="ls"><tr><th>Forecast</th><th>Races</th><th>Right</th></tr>{% for k, v in pace.by.items() %}<tr><td>{{ k }}</td><td>{{ v.n }}</td><td>{{ v.pct }}%</td></tr>{% endfor %}</table>
+<p class="fl">Only races with a forecast are counted (low-evidence races get none). "Actual" pace is read from the in-running comments of the first four home, so it is approximate.</p>{% endif %}</details>
+
 {% if not d.total %}<div class="rec"><p>No settled races with a review yet. Reviews are written each evening when the day's handicaps are settled.</p></div>
 {% elif not d.shown %}<div class="rec"><p>No settled races match these filters.</p></div>
 {% else %}{% set s = d.summary %}{% set t = d.tracker %}
@@ -312,7 +329,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <div style="margin:8px 0">{% for g in d.groups %}<span class="chip bk {{ 'on' if loop.first else '' }}" data-bk="{{ loop.index0 }}">{{ g.title[3:]|capitalize if g.title.startswith('By ') else g.title }}</span>{% endfor %}</div>
 {% for g in d.groups %}<div class="bkt {{ '' if loop.first else 'hid' }}" data-bk="{{ loop.index0 }}"><div class="wrap">
 <table class="ls wt"><tr><th>{{ g.title[3:]|capitalize if g.title.startswith('By ') else 'Group' }}</th><th>Races</th><th title="Winner was in our review's top 3">Review top 3</th><th>Fav won</th><th>Median SP</th><th title="Winners that raced up with the pace / held up">Front / held</th><th class="pc">Most common winner pattern</th></tr>
-{% for r in g.rows %}<tr><td>{% set q = {'By track':'course','By going':'going','By race type':'code','By trip':'trip'}.get(g.title) %}{% if q %}<a href="/winners?{{ q }}={{ r.label|urlencode }}">{{ r.label|capitalize if q == 'code' else r.label }}</a>{% else %}{{ r.label }}{% endif %}{% if r.races < 20 %} <span class="fl">small</span>{% endif %}</td>
+{% for r in g.rows %}<tr><td>{% set q = {'By track':'course','By going':'going','By race type':'code','By trip':'trip'}.get(g.title) %}{% if q %}<a href="/results?{{ q }}={{ r.label|urlencode }}">{{ r.label|capitalize if q == 'code' else r.label }}</a>{% else %}{{ r.label }}{% endif %}{% if r.races < 20 %} <span class="fl">small</span>{% endif %}</td>
 <td>{{ r.races }}</td><td>{{ r.found }}%</td><td>{{ r.fav }}%</td><td>{{ r.med_sp }}</td><td class="fl">{{ r.front if r.front is not none else '-' }}% / {{ r.held if r.held is not none else '-' }}%</td>
 <td class="pc fl">{% if r.top %}{{ r.top[0][0] }} <b>({{ r.top[0][1] }}%)</b>{% else %}-{% endif %}</td></tr>{% endfor %}</table></div></div>{% endfor %}
 <p class="fl">"small" = under 20 races: an anecdote, not a pattern. Click a name to filter the whole page to it.</p></div>
@@ -342,7 +359,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 {% endif %}
 <div class="note">Built from the evening settle of every UK/IRE handicap on the Handicaps tab. Pre-race evidence only is used to describe each winner; nothing here changes the locked predictions. Treat as research, not betting advice.</div>
 </main>
-<nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow"><b>&#9654;</b>Tomorrow</a><a href="/handicaps"><b>&#9878;</b>Handicaps</a><a href="/combined"><b>&#9775;</b>Combined</a><a href="/winners" class="on"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<nav class="bnav"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}"><b>&#9775;</b>Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}"><b>&#9878;</b>Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}"><b>&#9733;</b>Results</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
 <script>(function(){var b=[].slice.call(document.querySelectorAll('.chip.bk')),t=[].slice.call(document.querySelectorAll('.bkt'));
 b.forEach(function(c){c.onclick=function(){b.forEach(function(x){x.classList.toggle('on',x===c)});t.forEach(function(x){x.classList.toggle('hid',x.dataset.bk!==c.dataset.bk)})}})})();</script>
 </body>

@@ -1,0 +1,63 @@
+name: 3 Midnight preview
+
+# Builds TOMORROW's (not locked) scorecard and handicap previews. Runs around UK midnight.
+on:
+  schedule:
+    - cron: "7 23 * * *"
+    - cron: "9 0 * * *"
+    - cron: "47 0 * * *"
+  workflow_dispatch:
+    inputs:
+      date: { description: "Date to preview (YYYY-MM-DD), blank = tomorrow", required: false, default: "" }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data          # all three workflows share one queue, so they never push at the same time
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          pip install -q playwright openpyxl
+          python -m playwright install --with-deps chromium
+      - name: Gate
+        id: g
+        env: { INPUT_DATE: "${{ github.event.inputs.date }}" }
+        run: |
+          python3 - <<'PY'
+          import os, datetime as dt, zoneinfo
+          now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
+          # 23:xx UK -> the day after tomorrow becomes "tomorrow" at midnight; 00:00-11:59 -> today + 1
+          d = (os.environ.get("INPUT_DATE") or "").strip() or (now.date() + dt.timedelta(days=2 if now.hour >= 12 else 1)).isoformat()
+          sc = not os.path.exists(f"predictions/preview_{d}.json") and not os.path.exists(f"predictions/scorecard_{d}.json")
+          hc = not os.path.exists(f"predictions/handicap_preview_{d}.json") and not os.path.exists(f"predictions/handicap_{d}.json")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"date={d}\nscore={'true' if sc else 'false'}\nhcap={'true' if hc else 'false'}\n")
+          print(now, "preview", d, sc, hc)
+          PY
+      - name: Scorecard preview
+        if: steps.g.outputs.score == 'true'
+        continue-on-error: true
+        env: { PLAYWRIGHT_PROXY: "${{ secrets.PLAYWRIGHT_PROXY }}" }
+        run: python scorecard_today.py "${{ steps.g.outputs.date }}" --preview
+      - name: Save scorecard preview
+        if: always()
+        run: bash ci_save.sh preview-scorecards
+      - name: Handicap preview
+        if: steps.g.outputs.hcap == 'true'
+        continue-on-error: true
+        timeout-minutes: 200
+        env: { PLAYWRIGHT_PROXY: "${{ secrets.PLAYWRIGHT_PROXY }}" }
+        run: python handicap_breakdown.py --preview "${{ steps.g.outputs.date }}"
+      - name: Save handicap preview
+        if: always()
+        run: bash ci_save.sh preview-handicaps

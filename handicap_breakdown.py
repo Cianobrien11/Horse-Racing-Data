@@ -405,6 +405,29 @@ def settled_ids():
     return {json.loads(l)["race_id"] for l in open(LOG, encoding="utf-8") if l.strip()}
 
 
+# ------------------------------------------------------------------ live running-style history (every runner, every code)
+STYLE_LIVE = os.path.join(HERE, "style_history_live.json")
+
+
+def save_styles(race_id, date, code, comments, pace_forecast=None, pace_actual=None):
+    """Store each runner's early position read from its result comment. Builds a style history for flat
+    and chase horses too (sectionals only cover hurdles)."""
+    import handicap_review as _HR
+    d = json.load(open(STYLE_LIVE, encoding="utf-8")) if os.path.exists(STYLE_LIVE) else {"horses": {}, "pace": []}
+    H_ = d.setdefault("horses", {})
+    for horse, c in (comments or {}).items():
+        s = _HR.style_from_comment(c)
+        if not s: continue
+        k = nk(horse); runs = H_.setdefault(k, [])
+        if any(r[0] == date and r[2] == code for r in runs): continue
+        runs.append([date, s, code]); runs.sort(); H_[k] = runs[-10:]
+    if pace_forecast and pace_forecast != "unknown" and pace_actual:
+        d.setdefault("pace", [])
+        if not any(p["race_id"] == race_id for p in d["pace"]):
+            d["pace"].append(dict(race_id=race_id, date=date, code=code, forecast=pace_forecast, actual=pace_actual))
+    json.dump(d, open(STYLE_LIVE, "w", encoding="utf-8"))
+
+
 def settle(date):
     p = os.path.join(PRED, f"handicap_{date}.json")
     if not os.path.exists(p): print("no frozen handicap file for", date); return
@@ -439,6 +462,10 @@ def settle(date):
                 import handicap_assess as HA2
                 cms = {x["horse"]: last_run_comment(rtxt, x["horse"]) for x in res}
                 review = HA2.post_race_review(r, [dict(horse=x["horse"], fp=x.get("finish_pos"), sp=x.get("sp_dec")) for x in res], cms)
+                try:
+                    save_styles(r["race_id"], d, r.get("code"), cms, (review or {}).get("pace_forecast"), (review or {}).get("pace_actual"))
+                except Exception as e:
+                    print("  (style save failed:", e, ")")
             except Exception as e:
                 print("  (review failed:", e, ")"); review = None
             ran = len(res)

@@ -442,8 +442,45 @@ def winners_page():
                  trip=_HA.trip_band(rc.get("distance"), rc.get("code") or r.get("code")), time=rc.get("time"), date=d, race_id=r["race_id"])
     a_ = request.args
     data = _HA.winners_page_data(log, a_.get("course", ""), a_.get("code", ""), a_.get("going", ""), a_.get("trip", ""))
-    return render_template("winners.html", d=data, f=dict(course=a_.get("course", ""), code=a_.get("code", ""),
+    bt_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backtest_new_measures.json")
+    bt = _json.load(open(bt_p, encoding="utf-8")) if os.path.exists(bt_p) else None
+    return render_template("winners.html", d=data, pace=_HR.pace_record(), bt=bt, f=dict(course=a_.get("course", ""), code=a_.get("code", ""),
                                                           going=a_.get("going", ""), trip=a_.get("trip", "")))
+
+
+def _site_status():
+    p = os.path.join(_PRED_DIR, "status.json")
+    try: s = _json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    except Exception: s = {}
+    def g(*ks):
+        best = None
+        for k in ks:
+            v = s.get(k)
+            if v and (best is None or v.get("at", "") > best.get("at", "")): best = v
+        return best
+    return dict(lock=g("lock-handicaps", "lock-scorecards"), settle=g("settle-handicaps", "settle-scorecards"),
+                preview=g("preview-handicaps", "preview-scorecards"), today=_uk_today())
+
+
+@app.context_processor
+def _inject_status():
+    try: return dict(site_status=_site_status())
+    except Exception: return dict(site_status=None)
+
+
+@app.route("/racecards")
+def racecards_page():
+    return combined_page()
+
+
+@app.route("/reviews")
+def reviews_page():
+    return handicaps_page()
+
+
+@app.route("/results")
+def results_tab():
+    return winners_page()
 
 
 @app.route("/combined")

@@ -1,0 +1,607 @@
+{
+ "n_runners": 16328,
+ "n_races": 1629,
+ "split": "2026-03-27",
+ "groups": [
+  {
+   "test": "All handicap runners",
+   "all": {
+    "n": 16328,
+    "wins": 1631,
+    "win": 10.0,
+    "exp": 10.0,
+    "ae": 1.0,
+    "roi": -23.9,
+    "ci": [
+     9.5,
+     10.5
+    ]
+   },
+   "early": {
+    "n": 8122,
+    "wins": 818,
+    "win": 10.1,
+    "exp": 10.1,
+    "ae": 1.0,
+    "roi": -26.9,
+    "ci": [
+     9.4,
+     10.7
+    ]
+   },
+   "late": {
+    "n": 8206,
+    "wins": 813,
+    "win": 9.9,
+    "exp": 9.9,
+    "ae": 1.0,
+    "roi": -20.9,
+    "ci": [
+     9.3,
+     10.6
+    ]
+   },
+   "holds": false
+  },
+  {
+   "test": "True ability: Potentially well handicapped",
+   "all": {
+    "n": 1024,
+    "wins": 166,
+    "win": 16.2,
+    "exp": 14.5,
+    "ae": 1.12,
+    "roi": -7.5,
+    "ci": [
+     14.1,
+     18.6
+    ]
+   },
+   "early": {
+    "n": 282,
+    "wins": 52,
+    "win": 18.4,
+    "exp": 15.5,
+    "ae": 1.19,
+    "roi": 4.8,
+    "ci": [
+     14.3,
+     23.4
+    ]
+   },
+   "late": {
+    "n": 742,
+    "wins": 114,
+    "win": 15.4,
+    "exp": 14.1,
+    "ae": 1.09,
+    "roi": -12.2,
+    "ci": [
+     12.9,
+     18.1
+    ]
+   },
+   "holds": true
+  },
+  {
+   "test": "True ability: Slightly well treated",
+   "all": {
+    "n": 474,
+    "wins": 69,
+    "win": 14.6,
+    "exp": 13.2,
+    "ae": 1.11,
+    "roi": -13.4,
+    "ci": [
+     11.7,
+     18.0
+    ]
+   },
+   "early": {
+    "n": 127,
+    "wins": 18,
+    "win": 14.2,
+    "exp": 14.0,
+    "ae": 1.02,
+    "roi": -13.2,
+    "ci": [
+     9.2,
+     21.3
+    ]
+   },
+   "late": {
+    "n": 347,
+    "wins": 51,
+    "win": 14.7,
+    "exp": 12.9,
+    "ae": 1.14,
+    "roi": -13.5,
+    "ci": [
+     11.4,
+     18.8
+    ]
+   },
+   "holds": false
+  },
+  {
+   "test": "True ability: Fairly handicapped",
+   "all": {
+    "n": 2322,
+    "wins": 329,
+    "win": 14.2,
+    "exp": 13.2,
+    "ae": 1.07,
+    "roi": -13.6,
+    "ci": [
+     12.8,
+     15.6
+    ]
+   },
+   "early": {
+    "n": 826,
+    "wins": 126,
+    "win": 15.3,
+    "exp": 13.9,
+    "ae": 1.1,
+    "roi": -10.6,
+    "ci": [
+     13.0,
+     17.9
+    ]
+   },
+   "late": {
+    "n": 1496,
+    "wins": 203,
+    "win": 13.6,
+    "exp": 12.9,
+    "ae": 1.05,
+    "roi": -15.3,
+    "ci": [
+     11.9,
+     15.4
+    ]
+   },
+   "holds": false
+  },
+  {
+   "test": "True ability: Needs to improve on recent form",
+   "all": {
+    "n": 1750,
+    "wins": 171,
+    "win": 9.8,
+    "exp": 8.8,
+    "ae": 1.1,
+    "roi": -10.8,
+    "ci": [
+     8.5,
+     11.3
+    ]
+   },
+   "early": {
+    "n": 532,
+    "wins": 41,
+    "win": 7.7,
+    "exp": 8.8,
+    "ae": 0.88,
+    "roi": -22.7,
+    "ci": [
+     5.7,
+     10.3
+    ]
+   },
+   "late": {
+    "n": 1218,
+    "wins": 130,
+    "win": 10.7,
+    "exp": 8.9,
+    "ae": 1.2,
+    "roi": -5.6,
+    "ci": [
+     9.1,
+     12.5
+    ]
+   },
+   "holds": false
+  },
+  {
+   "test": "True ability: not enough rated runs",
+   "all": {
+    "n": 10758,
+    "wins": 896,
+    "win": 8.3,
+    "exp": 8.9,
+    "ae": 0.94,
+    "roi": -30.3,
+    "ci": [
+     7.8,
+     8.9
+    ]
+   },
+   "early": {
+    "n": 6355,
+    "wins": 581,
+    "win": 9.1,
+    "exp": 9.3,
+    "ae": 0.98,
+    "roi": -31.1,
+    "ci": [
+     8.5,
+     9.9
+    ]
+   },
+   "late": {
+    "n": 4403,
+    "wins": 315,
+    "win": 7.2,
+    "exp": 8.2,
+    "ae": 0.87,
+    "roi": -29.1,
+    "ci": [
+     6.4,
+     8.0
+    ]
+   },
+   "holds": false
+  },
+  {
+   "test": "Field-relative advantage +6 lb or more",
+   "all": {
+    "n": 717,
+    "wins": 117,
+    "win": 16.3,
+    "exp": 14.7,
+    "ae": 1.11,
+    "roi": -3.4,
+    "ci": [
+     13.8,
+     19.2
+    ]
+   },
+   "early": {
+    "n": 197,
+    "wins": 41,
+    "win": 20.8,
+    "exp": 16.3,
+    "ae": 1.27,
+    "roi": 18.2,
+    "ci": [
+     15.7,
+     27.0
+    ]
+   },
+   "late": {
+    "n": 520,
+    "wins": 76,
+    "win": 14.6,
+    "exp": 14.1,
+    "ae": 1.04,
+    "roi": -11.5,
+    "ci": [
+     11.8,
+     17.9
+    ]
+   },
+   "holds": false
+  },
+  {
+   "test": "Field-relative advantage +4 and SP 8/1 or shorter",
+   "all": {
+    "n": 686,
+    "wins": 142,
+    "win": 20.7,
+    "exp": 19.0,
+    "ae": 1.09,
+    "roi": -7.2,
+    "ci": [
+     17.8,
+     23.9
+    ]
+   },
+   "early": {
+    "n": 193,
+    "wins": 45,
+    "win": 23.3,
+    "exp": 20.1,
+    "ae": 1.16,
+    "roi": 3.3,
+    "ci": [
+     17.9,
+     29.8
+    ]
+   },
+   "late": {
+    "n": 493,
+    "wins": 97,
+    "win": 19.7,
+    "exp": 18.5,
+    "ae": 1.06,
+    "roi": -11.3,
+    "ci": [
+     16.4,
+     23.4
+    ]
+   },
+   "holds": true
+  },
+  {
+   "test": "Form strength (last race): Strong",
+   "all": {
+    "n": 2860,
+    "wins": 343,
+    "win": 12.0,
+    "exp": 10.8,
+    "ae": 1.12,
+    "roi": -15.9,
+    "ci": [
+     10.9,
+     13.2
+    ]
+   },
+   "early": {
+    "n": 1146,
+    "wins": 135,
+    "win": 11.8,
+    "exp": 10.8,
+    "ae": 1.09,
+    "roi": -16.4,
+    "ci": [
+     10.0,
+     13.8
+    ]
+   },
+   "late": {
+    "n": 1714,
+    "wins": 208,
+    "win": 12.1,
+    "exp": 10.7,
+    "ae": 1.13,
+    "roi": -15.5,
+    "ci": [
+     10.7,
+     13.8
+    ]
+   },
+   "holds": true
+  },
+  {
+   "test": "Form strength (last race): Useful",
+   "all": {
+    "n": 1080,
+    "wins": 130,
+    "win": 12.0,
+    "exp": 11.0,
+    "ae": 1.09,
+    "roi": -9.6,
+    "ci": [
+     10.2,
+     14.1
+    ]
+   },
+   "early": {
+    "n": 403,
+    "wins": 63,
+    "win": 15.6,
+    "exp": 11.3,
+    "ae": 1.38,
+    "roi": 16.9,
+    "ci": [
+     12.4,
+     19.5
+    ]
+   },
+   "late": {
+    "n": 677,
+    "wins": 67,
+    "win": 9.9,
+    "exp": 10.8,
+    "ae": 0.91,
+    "roi": -25.3,
+    "ci": [
+     7.9,
+     12.4
+    ]
+   },
+   "holds": false
+  },
+  {
+   "test": "Form strength (last race): Weak",
+   "all": {
+    "n": 2706,
+    "wins": 257,
+    "win": 9.5,
+    "exp": 8.9,
+    "ae": 1.07,
+    "roi": -11.4,
+    "ci": [
+     8.4,
+     10.7
+    ]
+   },
+   "early": {
+    "n": 945,
+    "wins": 97,
+    "win": 10.3,
+    "exp": 9.7,
+    "ae": 1.06,
+    "roi": -27.6,
+    "ci": [
+     8.5,
+     12.4
+    ]
+   },
+   "late": {
+    "n": 1761,
+    "wins": 160,
+    "win": 9.1,
+    "exp": 8.5,
+    "ae": 1.07,
+    "roi": -2.7,
+    "ci": [
+     7.8,
+     10.5
+    ]
+   },
+   "holds": true
+  },
+  {
+   "test": "Form strength (last race): Unproven",
+   "all": {
+    "n": 6378,
+    "wins": 624,
+    "win": 9.8,
+    "exp": 10.8,
+    "ae": 0.91,
+    "roi": -33.9,
+    "ci": [
+     9.1,
+     10.5
+    ]
+   },
+   "early": {
+    "n": 3058,
+    "wins": 288,
+    "win": 9.4,
+    "exp": 10.8,
+    "ae": 0.87,
+    "roi": -39.7,
+    "ci": [
+     8.4,
+     10.5
+    ]
+   },
+   "late": {
+    "n": 3320,
+    "wins": 336,
+    "win": 10.1,
+    "exp": 10.8,
+    "ae": 0.94,
+    "roi": -28.5,
+    "ci": [
+     9.1,
+     11.2
+    ]
+   },
+   "holds": false
+  },
+  {
+   "test": "Last race franked (any winner since)",
+   "all": {
+    "n": 3173,
+    "wins": 370,
+    "win": 11.7,
+    "exp": 10.1,
+    "ae": 1.16,
+    "roi": -9.3,
+    "ci": [
+     10.6,
+     12.8
+    ]
+   },
+   "early": {
+    "n": 1212,
+    "wins": 152,
+    "win": 12.5,
+    "exp": 10.5,
+    "ae": 1.19,
+    "roi": -8.1,
+    "ci": [
+     10.8,
+     14.5
+    ]
+   },
+   "late": {
+    "n": 1961,
+    "wins": 218,
+    "win": 11.1,
+    "exp": 9.8,
+    "ae": 1.14,
+    "roi": -10.1,
+    "ci": [
+     9.8,
+     12.6
+    ]
+   },
+   "holds": true
+  },
+  {
+   "test": "Last race franked AND finished within 3 l",
+   "all": {
+    "n": 462,
+    "wins": 79,
+    "win": 17.1,
+    "exp": 15.4,
+    "ae": 1.11,
+    "roi": -3.9,
+    "ci": [
+     13.9,
+     20.8
+    ]
+   },
+   "early": {
+    "n": 186,
+    "wins": 42,
+    "win": 22.6,
+    "exp": 15.4,
+    "ae": 1.46,
+    "roi": 41.4,
+    "ci": [
+     17.2,
+     29.1
+    ]
+   },
+   "late": {
+    "n": 276,
+    "wins": 37,
+    "win": 13.4,
+    "exp": 15.4,
+    "ae": 0.87,
+    "roi": -34.4,
+    "ci": [
+     9.9,
+     17.9
+    ]
+   },
+   "holds": false
+  },
+  {
+   "test": "Potentially well handicapped AND form Strong/Useful",
+   "all": {
+    "n": 437,
+    "wins": 63,
+    "win": 14.4,
+    "exp": 13.5,
+    "ae": 1.06,
+    "roi": -16.3,
+    "ci": [
+     11.4,
+     18.0
+    ]
+   },
+   "early": {
+    "n": 109,
+    "wins": 17,
+    "win": 15.6,
+    "exp": 13.7,
+    "ae": 1.14,
+    "roi": -25.7,
+    "ci": [
+     10.0,
+     23.6
+    ]
+   },
+   "late": {
+    "n": 328,
+    "wins": 46,
+    "win": 14.0,
+    "exp": 13.5,
+    "ae": 1.04,
+    "roi": -13.1,
+    "ci": [
+     10.7,
+     18.2
+    ]
+   },
+   "holds": false
+  }
+ ]
+}

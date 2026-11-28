@@ -270,7 +270,11 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <body>
 <header>
   <h1>Hurdle Scorecards</h1>
-  <nav class="tabs"><a href="/" class="{{ 'on' if tab == 'today' else '' }}">Today</a><a href="/?tab=tomorrow" class="{{ 'on' if tab == 'tomorrow' else '' }}">Tomorrow</a><a href="/handicaps">Handicaps</a><a href="/combined">Combined</a><a href="/winners">Winners</a></nav>
+  <nav class="tabs"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}">Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}">Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}">Results</a><a href="/" class="{{ 'on' if request.path == '/' else '' }}" style="opacity:.7">Hurdle scores</a></nav>
+{% if site_status %}<div class="fl" style="padding:2px 0 8px">{% set L = site_status.lock %}{% set S = site_status.settle %}{% set P = site_status.preview %}
+<span style="color:{{ '#86efac' if L and L.at[:10] == site_status.today else '#fca5a5' }}">&#9679;</span> Today locked: {{ L.at if L else 'not yet' }}{% if L and L.races %} ({{ L.races }} races){% endif %}
+&nbsp;&middot;&nbsp; Results settled: {{ S.at if S else 'not yet' }}{% if S and S.settled_total %} ({{ S.settled_total }} total){% endif %}
+&nbsp;&middot;&nbsp; Tomorrow preview: {{ P.at if P else 'not yet' }}</div>{% endif %}
   <div class="sub">
     {% if card_date %}{{ card_date }}
       {% if is_preview %} &middot; <b>PREVIEW</b> built {{ (frozen_ts or '')|replace('T',' ') }} UK - not locked. The forward-test picks lock on race morning with fresh prices and may differ.
@@ -392,7 +396,7 @@ if(location.hash)go(location.hash.slice(1));else{var now=new Date(),hm=('0'+now.
  var rs=$$('.race'),nx=rs.filter(function(r){return r.querySelector('.tm').textContent>=hm}).sort(function(a,b){return a.querySelector('.tm').textContent<b.querySelector('.tm').textContent?-1:1})[0];
  if(nx&&'{{ tab }}'==='today'&&'{{ card_date }}'===now.toISOString().slice(0,10))nx.open=true;else if(rs[0])rs[0].open=true}})();
 </script>
-<nav class="bnav"><a href="/" class="{{ 'on' if tab == 'today' else '' }}"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow" class="{{ 'on' if tab == 'tomorrow' else '' }}"><b>&#9654;</b>Tomorrow</a><a href="/handicaps"><b>&#9878;</b>Handicaps</a><a href="/combined"><b>&#9775;</b>Combined</a><a href="/winners"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<nav class="bnav"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}"><b>&#9775;</b>Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}"><b>&#9878;</b>Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}"><b>&#9733;</b>Results</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
 <script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}</script>
 </body>
 </html>

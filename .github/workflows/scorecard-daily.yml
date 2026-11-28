@@ -10,17 +10,7 @@ name: Daily Hurdle Scorecards
 # works; optional date input to freeze a specific day.
 
 on:
-  schedule:
-    - cron: "17 6 * * *"    # 07:17 BST / 06:17 GMT
-    - cron: "43 7 * * *"    # 08:43 BST / 07:43 GMT
-    - cron: "29 8 * * *"    # 09:29 BST / 08:29 GMT
-    - cron: "51 9 * * *"    # 10:51 BST / 09:51 GMT
-    - cron: "37 10 * * *"   # 11:37 BST / 10:37 GMT
-    - cron: "23 19 * * *"   # evening settle
-    - cron: "47 21 * * *"   # late settle
-    - cron: "3 23 * * *"    # 00:03 BST / 23:03 GMT - tomorrow preview
-    - cron: "7 0 * * *"     # 01:07 BST / 00:07 GMT - tomorrow preview (GMT midnight)
-    - cron: "41 0 * * *"    # 01:41 BST / 00:41 GMT - preview retry
+  # schedules moved to 1-morning-lock / 2-evening-settle / 3-midnight-preview (28 Nov 2026)
   workflow_dispatch:
     inputs:
       date:
@@ -36,7 +26,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: scorecard-daily
+  group: site-data
   cancel-in-progress: false
 
 jobs:

@@ -323,18 +323,22 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 </head>
 <body>
 <header style="padding-bottom:0">
-  <h1>Combined</h1>
+  <h1>Racecards</h1>
   <div class="sub">{% if is_preview %}<b style="color:#fcd34d">PREVIEW</b> - not locked &middot; {% endif %}{{ card_date }} &middot; blended scorecard + handicap review &middot; <span class="untested">{{ version }}</span></div>
-  <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps">Handicaps</a><a href="/combined" class="on">Combined</a><a href="/winners">Winners</a></nav>
+  <nav class="tabs"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}">Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}">Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}">Results</a><a href="/" class="{{ 'on' if request.path == '/' else '' }}" style="opacity:.7">Hurdle scores</a></nav>
+{% if site_status %}<div class="fl" style="padding:2px 0 8px">{% set L = site_status.lock %}{% set S = site_status.settle %}{% set P = site_status.preview %}
+<span style="color:{{ '#86efac' if L and L.at[:10] == site_status.today else '#fca5a5' }}">&#9679;</span> Today locked: {{ L.at if L else 'not yet' }}{% if L and L.races %} ({{ L.races }} races){% endif %}
+&nbsp;&middot;&nbsp; Results settled: {{ S.at if S else 'not yet' }}{% if S and S.settled_total %} ({{ S.settled_total }} total){% endif %}
+&nbsp;&middot;&nbsp; Tomorrow preview: {{ P.at if P else 'not yet' }}</div>{% endif %}
 </header>
 {% if not races %}<div class="wrap9"><div class="rec"><p>No cards for {{ card_date }} yet. Today's are built from 6am; tomorrow's preview around midnight.</p>
-<p><a class="chip" href="/combined">Today</a> <a class="chip" href="/combined?tab=tomorrow">Tomorrow</a></p></div></div>{% else %}
+<p><a class="chip" href="/racecards">Today</a> <a class="chip" href="/racecards?tab=tomorrow">Tomorrow</a></p></div></div>{% else %}
 {% set courses = races|map(attribute='course')|unique|list %}
 <div class="strip"><div class="row">
   <select id="cSel">{% for c in courses %}<option>{{ c }}</option>{% endfor %}</select>
   <span id="times"></span>
   <span style="flex:1"></span>
-  <a class="tb {{ 'on' if card_date == today else '' }}" href="/combined" style="text-decoration:none">Today</a><a class="tb {{ 'on' if card_date == tomorrow else '' }}" href="/combined?tab=tomorrow" style="text-decoration:none">Tomorrow</a>
+  <a class="tb {{ 'on' if card_date == today else '' }}" href="/racecards" style="text-decoration:none">Today</a><a class="tb {{ 'on' if card_date == tomorrow else '' }}" href="/racecards?tab=tomorrow" style="text-decoration:none">Tomorrow</a>
 </div></div>
 <div class="wrap9">
 {% for r in races %}{% set p = r.pick %}{% set pr = r.prediction or {} %}
@@ -371,7 +375,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
       <span class="btns"><span class="on" data-p="spot">Spotlight</span>{% if h.review_paras or h.review %}<span data-p="rev">Review</span>{% endif %}{% if h.form_rows %}<span data-p="form">Form</span>{% endif %}</span></div>
     <div class="spot pn" data-p="spot"><h4>SPOTLIGHT</h4><div class="box2">{{ x.spot }}</div></div>
     {% if h.review_paras or h.review %}<div class="xpane pn hid" data-p="rev">{% for para in (h.review_paras or [h.review]) %}<p>{{ para }}</p>{% endfor %}
-      <p><a href="/handicaps?date={{ card_date }}#{{ r.race_id|replace('|','-') }}">Full assessment on Handicaps &rarr;</a></p></div>{% endif %}
+      <p><a href="/reviews?date={{ card_date }}#{{ r.race_id|replace('|','-') }}">Full assessment on Handicaps &rarr;</a></p></div>{% endif %}
     {% if h.form_rows %}<div class="xpane pn hid" data-p="form"><table class="ls"><tr><th>Date</th><th>Course</th><th>Dist</th><th>Going</th><th>Pos</th><th>Btn</th><th>OR</th></tr>
       {% for f_ in h.form_rows[:6] %}<tr><td>{{ f_.date }}</td><td>{{ f_.course }}</td><td>{{ f_.dist }}</td><td>{{ f_.going }}</td><td>{{ f_.finish_pos or f_.pos_token }}{% if f_.field %}/{{ f_.field }}{% endif %}</td><td>{{ f_.beaten or '' }}</td><td>{{ f_.or_ or '' }}</td></tr>{% endfor %}</table></div>{% endif %}
   </div>{% endfor %}
@@ -380,7 +384,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
  {% for g in rec.groups %}<div class="fl">{{ g.label }}: {{ g.n }} bets, won {{ g.win }}%, ROI {{ '%+.1f'|format(g.roi) }}%</div>{% endfor %}{% else %} <span class="fl">no settled races yet</span>{% endif %}</div>
 </div>
 {% endif %}
-<nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/handicaps"><b>&#9878;</b>Handicaps</a><a href="/combined" class="on"><b>&#9775;</b>Combined</a><a href="/winners"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<nav class="bnav"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}"><b>&#9775;</b>Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}"><b>&#9878;</b>Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}"><b>&#9733;</b>Results</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
 <script>
 (function(){var $$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))},sel=document.getElementById('cSel');if(!sel)return;
 var R=$$('.race1');

@@ -1,0 +1,63 @@
+name: 1 Morning lock
+
+# Locks TODAY's hurdle scorecards and handicap reviews. Several tries; each is a no-op once today is locked.
+on:
+  schedule:
+    - cron: "11 6 * * *"
+    - cron: "37 7 * * *"
+    - cron: "23 9 * * *"
+    - cron: "49 10 * * *"
+  workflow_dispatch:
+    inputs:
+      date: { description: "Date (YYYY-MM-DD), blank = today", required: false, default: "" }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data          # all three workflows share one queue, so they never push at the same time
+  cancel-in-progress: false
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          pip install -q playwright openpyxl
+          python -m playwright install --with-deps chromium
+      - name: Gate
+        id: g
+        env: { INPUT_DATE: "${{ github.event.inputs.date }}" }
+        run: |
+          python3 - <<'PY'
+          import os, datetime as dt, zoneinfo
+          now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London")); d = (os.environ.get("INPUT_DATE") or "").strip() or now.date().isoformat()
+          manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+          sc = not os.path.exists(f"predictions/scorecard_{d}.json"); hc = not os.path.exists(f"predictions/handicap_{d}.json")
+          ok = manual or 6 <= now.hour <= 14
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"date={d}\nscore={'true' if sc and ok else 'false'}\nhcap={'true' if hc and ok else 'false'}\n")
+          print(now, d, "score", sc, "hcap", hc, "window", ok)
+          PY
+      - name: Lock hurdle scorecards
+        if: steps.g.outputs.score == 'true'
+        continue-on-error: true
+        env: { PLAYWRIGHT_PROXY: "${{ secrets.PLAYWRIGHT_PROXY }}" }
+        run: python scorecard_today.py "${{ steps.g.outputs.date }}"
+      - name: Save scorecards
+        if: always()
+        run: bash ci_save.sh lock-scorecards
+      - name: Lock handicap reviews
+        if: steps.g.outputs.hcap == 'true'
+        continue-on-error: true
+        timeout-minutes: 170
+        env: { PLAYWRIGHT_PROXY: "${{ secrets.PLAYWRIGHT_PROXY }}" }
+        run: python handicap_breakdown.py --freeze "${{ steps.g.outputs.date }}"
+      - name: Save handicap reviews
+        if: always()
+        run: bash ci_save.sh lock-handicaps

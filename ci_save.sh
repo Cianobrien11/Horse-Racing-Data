@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# ci_save.sh "<label>" - commit whatever the job has produced so far and push it. Safe to call after every step.
+set +e
+label="$1"
+python - "$label" <<'PY'
+import json, os, sys, glob, datetime as dt, zoneinfo
+now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
+p = "predictions/status.json"
+s = json.load(open(p)) if os.path.exists(p) else {}
+lab = sys.argv[1]
+def n_races(pat):
+    fs = sorted(glob.glob(pat)); 
+    if not fs: return None, None
+    try: d = json.load(open(fs[-1], encoding="utf-8")); return os.path.basename(fs[-1]), len({r["race_id"] for r in d}) if isinstance(d, list) else None
+    except Exception: return os.path.basename(fs[-1]), None
+info = {"at": now.strftime("%Y-%m-%d %H:%M"), "run": os.environ.get("GITHUB_RUN_NUMBER")}
+if lab.startswith("lock"): info["file"], info["races"] = n_races(f"predictions/handicap_{now.date().isoformat()}.json")
+if lab.startswith("preview"): info["file"], info["races"] = n_races("predictions/handicap_preview_*.json")
+if lab.startswith("settle") and os.path.exists("handicap_forward_log.jsonl"):
+    info["settled_total"] = sum(1 for l in open("handicap_forward_log.jsonl", encoding="utf-8") if l.strip())
+s[lab] = info
+os.makedirs("predictions", exist_ok=True); json.dump(s, open(p, "w"), indent=1)
+PY
+git config user.name "scorecard-bot"
+git config user.email "actions@users.noreply.github.com"
+git add predictions/ handicap_forward_log.jsonl scorecard_forward_log.jsonl handicap_lessons.json style_history_live.json 2>/dev/null
+git add hurdle_data/raceiq_history.json hurdle_data/style_history.json 2>/dev/null
+if git diff --cached --quiet; then echo "[save] nothing new ($label)"; exit 0; fi
+git commit -q -m "auto: $label $(date -u +%Y-%m-%dT%H:%MZ)"
+git stash -u -q 2>/dev/null
+for i in 1 2 3 4 5 6; do
+  if git pull -q --rebase -X theirs origin main && git push -q origin main; then echo "[save] Saved to GitHub ($label)"; git stash pop -q 2>/dev/null; exit 0; fi
+  git rebase --abort 2>/dev/null; sleep 15
+done
+echo "PUSH FAILED ($label) - results not saved"; exit 1

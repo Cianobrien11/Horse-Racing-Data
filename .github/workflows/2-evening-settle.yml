@@ -1,0 +1,51 @@
+name: 2 Evening settle
+
+# Settles the last few days (scorecards + handicaps), writes race reviews, saves running styles.
+on:
+  schedule:
+    - cron: "17 19 * * *"
+    - cron: "43 21 * * *"
+    - cron: "29 7 * * *"     # morning catch-up for anything missed overnight
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data          # all three workflows share one queue, so they never push at the same time
+  cancel-in-progress: false
+
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          pip install -q playwright openpyxl
+          python -m playwright install --with-deps chromium
+      - name: Settle hurdle scorecards
+        continue-on-error: true
+        env: { PLAYWRIGHT_PROXY: "${{ secrets.PLAYWRIGHT_PROXY }}" }
+        run: |
+          python3 - <<'PY' > dates.txt
+          import datetime as dt, zoneinfo, os
+          now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
+          print(" ".join(d for d in ((now.date() - dt.timedelta(days=k)).isoformat() for k in range(4))
+                         if os.path.exists(f"predictions/scorecard_{d}.json")))
+          PY
+          for d in $(cat dates.txt); do python scorecard_settle.py "$d" || true; done
+      - name: Save scorecard results
+        if: always()
+        run: bash ci_save.sh settle-scorecards
+      - name: Settle handicaps + race reviews + running styles
+        continue-on-error: true
+        env: { PLAYWRIGHT_PROXY: "${{ secrets.PLAYWRIGHT_PROXY }}" }
+        run: python handicap_breakdown.py --settle-recent
+      - name: Save handicap results
+        if: always()
+        run: bash ci_save.sh settle-handicaps

@@ -475,6 +475,31 @@ def _style_hist():
     return _STYLE_HIST
 
 
+_STYLE_LIVE = None
+
+
+def _style_live():
+    global _STYLE_LIVE
+    if _STYLE_LIVE is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "style_history_live.json")
+        try: _STYLE_LIVE = json.load(open(p, encoding="utf-8")).get("horses", {}) if os.path.exists(p) else {}
+        except Exception: _STYLE_LIVE = {}
+    return _STYLE_LIVE
+
+
+def pace_record():
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "style_history_live.json")
+    try: rows = json.load(open(p, encoding="utf-8")).get("pace", []) if os.path.exists(p) else []
+    except Exception: rows = []
+    if not rows: return None
+    norm = lambda x: {"lone leader": "slow", "fair": "even"}.get(x, x)
+    n = len(rows); right = sum(1 for r in rows if norm(r["forecast"]) == norm(r["actual"]))
+    by = {}
+    for r in rows:
+        k = norm(r["forecast"]); b = by.setdefault(k, [0, 0]); b[0] += 1; b[1] += norm(r["forecast"]) == norm(r["actual"])
+    return dict(n=n, right=right, pct=round(100 * right / n), by={k: dict(n=v[0], pct=round(100 * v[1] / v[0])) for k, v in by.items()})
+
+
 def style_from_comment(c):
     c = (c or "").lower()
     if not c: return None
@@ -497,8 +522,11 @@ def running_style(h):
     """{'style', 'label', 'runs': [(date, style, source)], 'n', 'consistent'} from (a) Racing TV sectional
     early positions (a third into the race) and (b) in-running comments of recent runs."""
     runs = []
-    for d, rel in (_style_hist().get(re.sub(r"[^a-z0-9]", "", h["horse"].lower())) or [])[-4:]:
+    key = re.sub(r"[^a-z0-9]", "", re.sub(r"\([A-Z]{2,3}\)", "", h["horse"]).lower())
+    for d, rel in (_style_hist().get(key) or [])[-4:]:
         runs.append((d, _style_from_rel(rel), "sectionals"))
+    for d, st, _code in (_style_live().get(key) or [])[-6:]:
+        if d not in {r[0] for r in runs}: runs.append((d, st, "result comment"))
     seen = {r[0] for r in runs}
     for rc in (h.get("style_comments") or []) or ([{"date": (h.get("last_run") or {}).get("date"), "comment": (h.get("last_run") or {}).get("comment")}]):
         s = style_from_comment(rc.get("comment"))

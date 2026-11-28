@@ -282,14 +282,18 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 </head>
 <body>
 <header>
-  <h1>Handicap Reviews</h1>
+  <h1>Reviews</h1>
   <div class="sub">{% if is_preview %}<b style="color:#fcd34d">PREVIEW for {{ card_date }}</b> - built the night before, not locked. Prices and going are not final; the locked reviews are built on race morning and may differ. &middot; {% endif %}{% if card_date %}{{ card_date }}{% if frozen_ts %} &middot; locked {{ frozen_ts|replace('T',' ') }} UK{% endif %} &middot; flat, hurdle and chase handicaps, UK &amp; Ireland{% else %}No handicap breakdowns yet - built each morning before racing.{% endif %}</div>
-  <nav class="tabs"><a href="/">Today</a><a href="/?tab=tomorrow">Tomorrow</a><a href="/handicaps" class="on">Handicaps</a><a href="/combined">Combined</a><a href="/winners">Winners</a></nav>
+  <nav class="tabs"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}">Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}">Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}">Results</a><a href="/" class="{{ 'on' if request.path == '/' else '' }}" style="opacity:.7">Hurdle scores</a></nav>
+{% if site_status %}<div class="fl" style="padding:2px 0 8px">{% set L = site_status.lock %}{% set S = site_status.settle %}{% set P = site_status.preview %}
+<span style="color:{{ '#86efac' if L and L.at[:10] == site_status.today else '#fca5a5' }}">&#9679;</span> Today locked: {{ L.at if L else 'not yet' }}{% if L and L.races %} ({{ L.races }} races){% endif %}
+&nbsp;&middot;&nbsp; Results settled: {{ S.at if S else 'not yet' }}{% if S and S.settled_total %} ({{ S.settled_total }} total){% endif %}
+&nbsp;&middot;&nbsp; Tomorrow preview: {{ P.at if P else 'not yet' }}</div>{% endif %}
 </header>
 
 <div class="bar"><div class="row">
-  <a class="chip {{ 'on' if card_date == today else '' }}" href="/handicaps?date={{ today }}">Today</a><a class="chip {{ 'on' if card_date == tomorrow else '' }}" href="/handicaps?tab=tomorrow">Tomorrow</a>
-  {% if dates %}<select id="fDate" title="Date" onchange="location='/handicaps?date='+this.value">{% for d in dates %}<option value="{{ d }}" {{ 'selected' if d == card_date else '' }}>{{ d }}</option>{% endfor %}</select>{% endif %}
+  <a class="chip {{ 'on' if card_date == today else '' }}" href="/reviews?date={{ today }}">Today</a><a class="chip {{ 'on' if card_date == tomorrow else '' }}" href="/reviews?tab=tomorrow">Tomorrow</a>
+  {% if dates %}<select id="fDate" title="Date" onchange="location='/reviews?date='+this.value">{% for d in dates %}<option value="{{ d }}" {{ 'selected' if d == card_date else '' }}>{{ d }}</option>{% endfor %}</select>{% endif %}
   {% set courses = races|map(attribute='course')|unique|list %}
   <select id="fCourse" title="Course"><option value="">All courses ({{ courses|length }})</option>{% for c in courses|sort %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select>
   <select id="fRace" title="Jump to race"><option value="">Jump to race...</option>
@@ -299,7 +303,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
   <input type="search" id="fHorse" placeholder="Find a horse...">
   <span class="sp"></span>
   <button class="btn" id="bOpen">Expand all</button><button class="btn" id="bClose">Collapse all</button>
-  <a class="chip {{ 'on' if show_lessons else '' }}" href="/handicaps?view=lessons">What's working</a>
+  <a class="chip {{ 'on' if show_lessons else '' }}" href="/reviews?view=lessons">What's working</a>
 </div></div>
 
 <main>
@@ -588,7 +592,7 @@ document.getElementById('cmpGo').onclick=function(){var hs=sel().map(function(c)
  rows.forEach(function(r){h+='<tr><td class="fl">'+r[0]+'</td>'+hs.map(function(x){var v=x[r[1]];return '<td class="v">'+(v===null||v===undefined||v===''?'-':v)+'</td>'}).join('')+'</tr>'});
  document.getElementById('cmpT').innerHTML=h+'</table>';document.getElementById('cmpPanel').classList.remove('hid')};})();
 </script>
-<nav class="bnav"><a href="/"><b>&#9737;</b>Today</a><a href="/?tab=tomorrow"><b>&#9654;</b>Tomorrow</a><a href="/handicaps" class="on"><b>&#9878;</b>Handicaps</a><a href="/combined"><b>&#9775;</b>Combined</a><a href="/winners"><b>&#9733;</b>Winners</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<nav class="bnav"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}"><b>&#9775;</b>Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}"><b>&#9878;</b>Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}"><b>&#9733;</b>Results</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
 <script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}</script>
 </body>
 </html>
