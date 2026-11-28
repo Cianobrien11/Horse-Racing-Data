@@ -455,6 +455,17 @@ def winners_page():
                                                           going=a_.get("going", ""), trip=a_.get("trip", "")))
 
 
+_STD = [1.2, 1.25, 1.33, 1.4, 1.44, 1.5, 1.57, 1.62, 1.67, 1.73, 1.8, 1.83, 1.91, 2.0, 2.1, 2.2, 2.25, 2.38, 2.5, 2.62, 2.75, 2.88, 3.0,
+        3.25, 3.5, 3.75, 4.0, 4.33, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 11.0, 12.0, 13.0, 15.0, 17.0, 19.0,
+        21.0, 23.0, 26.0, 29.0, 34.0, 41.0, 51.0, 67.0, 81.0, 101.0, 126.0, 151.0, 201.0]
+
+
+def _snap(dec):
+    """Nearest standard bookmaker price, shown as a fraction (the checker reads decimals)."""
+    try: return _frac(min(_STD, key=lambda p: abs(p - dec)))
+    except Exception: return _frac(dec)
+
+
 def _site_status():
     p = os.path.join(_PRED_DIR, "status.json")
     try: s = _json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
@@ -534,6 +545,25 @@ def combined_page():
     def _rec3(s_):
         m_ = re.match(r"(\d+) runs?, (\d+) wins?, (\d+) placed", s_ or "")
         return f"{m_.group(2)}/{m_.group(1)}" if m_ else "-"
+    _pc = sorted(_glob.glob(os.path.join(_PRED_DIR, f"prices_handicap_{want}_*.json")))
+    _last = {}
+    if _pc:
+        try: _last = _json.load(open(_pc[-1], encoding="utf-8"))
+        except Exception: _last = {}
+    _pmeta = _last.get("_meta") or {}
+    _pk = lambda s_: re.sub(r"[^a-z0-9]", "", re.sub(r"\((?:ire|gb|fr|ger|usa|uk|aus|nz|saf|ity|jpn)\)", "", str(s_).lower()))
+    for r in races:
+        lp = _last.get(r["race_id"]) or {}
+        for x in r["runners"]:
+            now_p = lp.get(_pk(x["horse"])); mp = x.get("price")
+            x["now_price"] = now_p; x["now_txt"] = _snap(now_p) if now_p else ""
+            if now_p and mp and mp > 1 and now_p > 1:
+                d_ = 100 / now_p - 100 / mp       # change in implied chance, points
+                x["move"] = round(d_, 1)
+                x["move_lab"] = "Shortened" if d_ >= 2 else "Drifted" if d_ <= -2 else "Steady"
+            else:
+                x["move"], x["move_lab"] = None, None
+        r["price_meta"] = _pmeta
     for r in races:
         src = _hr.get(r["race_id"]) or {}
         r["shape"] = src.get("shape") or {}

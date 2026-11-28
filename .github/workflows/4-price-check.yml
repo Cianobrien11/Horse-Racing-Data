@@ -1,0 +1,36 @@
+name: 4 Price check
+
+# Re-reads today's handicap racecards for current prices (Market Watch). Two checks before most racing.
+on:
+  schedule:
+    - cron: "31 11 * * *"
+    - cron: "29 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          pip install -q playwright openpyxl
+          python -m playwright install --with-deps chromium
+      - name: Check prices
+        continue-on-error: true
+        env: { PLAYWRIGHT_PROXY: "${{ secrets.PLAYWRIGHT_PROXY }}" }
+        run: python price_check.py
+      - name: Save prices
+        if: always()
+        run: bash ci_save.sh price-check

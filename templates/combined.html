@@ -129,7 +129,7 @@ table.ct td{padding:6px;border-bottom:1px solid var(--line);white-space:nowrap;f
     <div><div class="nm">{{ x.horse }}</div>
      <div class="who">{% if h.age %}{{ h.age }}yo{% endif %}{% if cd.trainer or h.trainer %} &middot; T: {{ cd.trainer or h.trainer }}{% endif %}{% if cd.jockey %} &middot; J: {{ cd.jockey }}{% if cd.claim %} ({{ cd.claim }}){% endif %}{% endif %}{% if cd.headgear %} &middot; {{ cd.headgear }}{% endif %}</div>
      {% if C.nr %}<span class="v v3">Non-runner</span>{% elif x.verdict %}<span class="v v{{ vmap.get(x.verdict,2) }}">{{ x.verdict }}</span>{% endif %}</div>
-    <div class="px"><b>{{ x.price_txt or '-' }}</b><span>morning</span></div>
+    <div class="px"><b>{{ x.price_txt or '-' }}</b><span>morning</span>{% if x.now_txt %}<span class="{{ 'dn' if x.move_lab == 'Shortened' else 'up' if x.move_lab == 'Drifted' else '' }}" style="font-weight:600">now {{ x.now_txt }}</span>{% endif %}</div>
    </div>
    <div class="kv"><div><span>Weight</span><b>{{ C.wt_txt }}</b></div><div><span>OR</span><b>{{ C.OR or '-' }}{% set ch = mk.get('change') %}{% if ch %} <small class="{{ 'dn' if ch < 0 else 'up' }}">{{ '%+d'|format(ch) }}</small>{% endif %}</b></div>
     <div><span>Form</span><b>{{ C.form }}</b></div><div><span>Last run</span><b>{{ (C.days ~ ' days') if C.days is not none else '-' }}</b></div></div>
@@ -187,8 +187,18 @@ table.ct td{padding:6px;border-bottom:1px solid var(--line);white-space:nowrap;f
    <div class="mwi"><h4>Short prices with clear negatives</h4>{% for x in short_neg %}<div><b>{{ x.horse }}</b> {{ x.price_txt }} &middot; <span style="color:var(--r)">{{ ((x.h.assess.neg or ['verdict Opposable'])[0]) }}</span></div>{% else %}<span style="color:var(--mut)">None in this race.</span>{% endfor %}</div>
    <div class="mwi"><h4>Bigger prices with a positive review</h4>{% for x in big_pos %}<div><b>{{ x.horse }}</b> {{ x.price_txt }} &middot; {{ x.verdict }}</div>{% else %}<span style="color:var(--mut)">None in this race.</span>{% endfor %}</div>
   </div>
+  {% set mv = act|selectattr('move_lab')|list %}
+  {% if mv %}<h4 style="margin-top:12px">Price movement since the morning</h4>
+  <div class="ctw"><table class="ct"><thead><tr><th>Horse</th><th>Morning</th><th>Latest</th><th>Move</th><th>Review</th><th>Read</th></tr></thead><tbody>
+  {% for x in mv|sort(attribute='move', reverse=True) %}{% set A = (x.h or {}).assess or {} %}
+   <tr><td><b>{{ x.horse }}</b></td><td>{{ x.price_txt }}</td><td>{{ x.now_txt }}</td>
+   <td class="{{ 'dn' if x.move_lab == 'Shortened' else 'up' if x.move_lab == 'Drifted' else '' }}"><b>{{ x.move_lab }}</b> ({{ '%+.1f'|format(x.move) }} pts)</td>
+   <td>{{ (x.verdict or '-').split(' ')[0] }}</td>
+   <td style="white-space:normal;color:var(--mut)">{% if x.move_lab == 'Shortened' and x.verdict in ('Needs to improve','Opposable') %}Market support despite a weak review{% elif x.move_lab == 'Shortened' and x.verdict in ('Leading claims','Each-way claims') %}Market agrees with the review{% elif x.move_lab == 'Drifted' and x.verdict in ('Leading claims','Each-way claims') %}Drifting despite a positive review - check for news{% elif x.move_lab == 'Drifted' %}Market cooling{% else %}-{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+  <p style="font-size:12px;color:var(--mut);margin:6px 0 0">Latest check {{ r.price_meta.checked }} UK &middot; {{ r.price_meta.source }}. "Move" is the change in implied chance (100 / decimal odds); shortened = 2+ points more likely in the market's view. A move is market sentiment, not proof of value.</p>
+  {% else %}<p style="font-size:13px;color:var(--mut);margin:10px 0 0">No later price check yet for this race (checks run around 11:30 and 13:30 UK; races already off are skipped).</p>{% endif %}
   {% if r.ew_terms %}<p style="font-size:13px;margin:10px 0 0">Standard each-way terms for {{ act|length }} runners: <b>{{ r.ew_terms.label }}</b> (bookmakers may offer extra places).</p>{% endif %}
-  <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Prices are morning prices at lock time{% if card_lock %} ({{ (card_lock|replace('T',' '))[:16] }} UK){% endif %}. Price movement is not collected yet - it needs a second price check closer to the off. A price is the market's view, not proof of value either way.</p>
+  <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Prices are morning prices at lock time{% if card_lock %} ({{ (card_lock|replace('T',' '))[:16] }} UK){% endif %}. Morning prices are shown on each card; the latest check appears as "now".</p>
  </div></div>
 
  <div class="sec" id="{{ rid }}-compare"><h3>Compare runners</h3><div class="box">
