@@ -2,406 +2,236 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Combined - {{ card_date }}</title>
+<title>Racecards - {{ card_date }}</title>
 <style>
-:root{--bg:#0f1720;--card:#16212d;--card2:#1b2836;--line:#243446;--txt:#e6edf3;--mut:#8aa0b4;--acc:#3fb950;--warn:#f0a020;--top:#1f6feb;--bad:#f85149}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
-header{padding:14px 18px 0;border-bottom:1px solid var(--line)}h1{margin:0;font-size:20px}.sub{color:var(--mut);margin:4px 0 10px}
-.tabs a{display:inline-block;padding:6px 14px;margin-right:6px;border-radius:8px 8px 0 0;color:var(--mut);text-decoration:none;border:1px solid transparent;border-bottom:0}
-.tabs a.on{background:var(--card);color:var(--txt);border-color:var(--line)}
-.bar{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 14px}
-.bar .row{max-width:1150px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-select,input[type=search]{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px}
-input[type=search]{min-width:170px}
-.chip{display:inline-block;padding:5px 11px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;font-size:12px;text-decoration:none;user-select:none}
-.chip.on{background:var(--top);border-color:var(--top);color:#fff}
-.btn{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;font-size:12px}
-.sp{flex:1}
-main{max-width:1150px;margin:0 auto;padding:12px 14px 40px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:4px 0 12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.kpi b{display:block;font-size:20px}.kpi span{color:var(--mut);font-size:12px}
-.rec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
-details.panel>summary{cursor:pointer;list-style:none}details.panel>summary::-webkit-details-marker{display:none}
-.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;background:#243446;margin-right:4px;white-space:nowrap}
-.res{background:#30363d}.won{background:#1f5f33;color:#c9f5d3}
-.v0{background:#1f5f33;color:#c9f5d3}.v1{background:#4a4210;color:#f5e9a8}.v2{background:#2a3340;color:#c7d1db}.v3{background:#5c1f1f;color:#ffc9c3}
-.cs{background:#123a6b;color:#cfe3ff}.co{background:#2a3340;color:#c7d1db}.cn{background:#3a2a10;color:#f5d9a8}
-/* meetings */
-.meet{margin:14px 0}.meet>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card2);border:1px solid var(--line);border-radius:10px}
-.meet>summary::-webkit-details-marker{display:none}.meet[open]>summary{border-radius:10px 10px 0 0}
-.meet>summary .cn2{font-size:17px;font-weight:700}.caret{transition:transform .15s;color:var(--mut)}details[open]>summary .caret{transform:rotate(90deg)}
-.mbody{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:6px 8px 8px;background:#121c27}
-.times{display:flex;gap:6px;flex-wrap:wrap;padding:4px 6px 8px}.times a{font-size:12px;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:2px 7px}.times a:hover{color:var(--txt)}
-/* races */
-.race{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden;scroll-margin-top:64px}
-.race>summary{list-style:none;cursor:pointer;padding:10px 14px;display:grid;grid-template-columns:18px 62px 1fr auto;gap:10px;align-items:center}
-.race>summary::-webkit-details-marker{display:none}.race[open]>summary{border-bottom:1px solid var(--line)}
-.race .tm{font-weight:700;font-size:16px}.race .ttl{color:var(--mut);font-size:12px;margin-top:2px}.race .pk{font-size:13px}
-.sec{padding:8px 14px;border-bottom:1px solid var(--line)}
-.pred{background:rgba(63,185,80,.07)}.ov{background:rgba(31,111,235,.06);line-height:1.55}.ov p{margin:4px 0;max-width:960px}
-.thead,.runner>summary{display:grid;grid-template-columns:26px minmax(150px,1.5fr) 128px 86px 56px 140px 104px 1fr;gap:8px;align-items:center}
-.thead{padding:6px 14px;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line)}
-.runner{border-bottom:1px solid var(--line)}.runner:last-child{border-bottom:0}
-.runner>summary{list-style:none;cursor:pointer;padding:8px 14px}.runner>summary::-webkit-details-marker{display:none}
-.runner>summary:hover{background:rgba(255,255,255,.03)}.runner[open]{background:rgba(31,111,235,.05)}.runner.sel>summary{box-shadow:inset 3px 0 0 var(--acc)}
-.n{font-weight:600}.fl{color:var(--mut);font-size:12px}
-.fig{font-family:Consolas,monospace;font-size:12px;letter-spacing:.5px}.fig i{font-style:normal;color:#8ddb9b;font-weight:700}
-.body{padding:4px 14px 12px 48px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
-.body h4{margin:6px 0 2px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.pos li{color:#8ddb9b}.neg li{color:#ff9a8f}.nts li{color:var(--mut)}ul{margin:2px 0;padding-left:18px}
-.review{grid-column:1/-1;line-height:1.6;margin:4px 0 6px;max-width:900px}.review p{margin:0 0 8px}
-table.ls{border-collapse:collapse;width:100%}table.ls td,table.ls th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}table.ls td:first-child,table.ls th:first-child{text-align:left}
-table.st td{text-align:left;vertical-align:top}table.st td.v{white-space:nowrap;font-weight:600}table.st th{text-align:left}
-.post{padding:8px 14px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
-.note{color:var(--mut);font-size:12px;margin:20px 0;line-height:1.5}
-.hid{display:none!important}.empty{color:var(--mut);padding:20px;text-align:center}
-.totop{position:fixed;right:16px;bottom:16px;z-index:30}
-@media(max-width:820px){.thead{display:none}.runner>summary{grid-template-columns:22px 1fr 110px}.runner>summary .hide{display:none}
- .race>summary{grid-template-columns:14px 52px 1fr}.race>summary .pk{grid-column:2/-1}.body{grid-template-columns:1fr;padding-left:14px}}
-
-.sec h3{margin:2px 0 6px;font-size:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
-.box{background:#121c27;border:1px solid var(--line);border-radius:8px;padding:8px 10px}.box h5{margin:0 0 4px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.big{font-size:18px;font-weight:700}.tg{color:#8ddb9b}.tr{color:#ff9a8f}.ta{color:#f5d98a}.tn{color:var(--mut)}
-.wl li{margin:2px 0}.warn{background:rgba(240,160,32,.1);border:1px solid rgba(240,160,32,.35);border-radius:8px;padding:6px 10px;margin:6px 0;font-size:12px}
-.warn.sev{background:rgba(248,81,73,.12);border-color:rgba(248,81,73,.45)}
-.opps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px}.opps ol{margin:4px 0;padding-left:18px}.opps li{margin:3px 0}
-.opps a{color:var(--txt)}.shape{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}.shape span{background:#121c27;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
-.cmpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;background:#1f6feb;color:#fff;border-radius:20px;padding:7px 14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.cmpbar button{margin-left:8px}#cmpPanel{position:fixed;inset:6% 4%;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-#cmpPanel table td{text-align:left;vertical-align:top}.sortby{font-size:12px;color:var(--mut)}.sortby select{padding:3px 6px}
-.ck{margin-right:4px;vertical-align:middle}
-@media(max-width:820px){.grid3{grid-template-columns:1fr}}
-
-/* ---- colour theme v3 ---- */
-body{background:radial-gradient(1200px 600px at 10% -10%,rgba(31,111,235,.18),transparent 60%),radial-gradient(900px 500px at 110% 0%,rgba(163,113,247,.14),transparent 60%),#0d141c}
-header{background:linear-gradient(90deg,#0f2a4a,#1a1f4a 55%,#2a1a45);border-bottom:2px solid #3b82f6}
-header h1{background:linear-gradient(90deg,#7dd3fc,#a78bfa,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:22px}
-.tabs a.on{background:linear-gradient(180deg,#1f6feb,#1a4fb0);color:#fff;border-color:#3b82f6}
-.bar,.bar2{background:rgba(13,20,28,.94);border-bottom:1px solid #2b3f5c;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-.chip.on{background:linear-gradient(90deg,#1f6feb,#7c3aed);border-color:transparent}
-.kpi{border-left:4px solid #3b82f6;background:linear-gradient(135deg,#16212d,#1a2740)}
-.kpi:nth-child(2){border-left-color:#22c55e}.kpi:nth-child(3){border-left-color:#f59e0b}.kpi:nth-child(4){border-left-color:#a855f7}.kpi:nth-child(5){border-left-color:#ef4444}
-.kpi b{color:#e8f1ff}
-.meet>summary{background:linear-gradient(90deg,#173252,#1b2836 70%);border-color:#2b4a72}
-.meet>summary .cn2{color:#93c5fd}
-.meet[data-course] .times a{background:#132033;border-color:#2b4a72;color:#bcd7ff}.times a:hover{background:#1f6feb;color:#fff}
-.race{border-color:#2b3f5c}
-.race[data-code="flat"]{border-left:4px solid #22c55e}.race[data-code="hurdle"]{border-left:4px solid #3b82f6}.race[data-code="chase"]{border-left:4px solid #f97316}
-.race[data-type="handicap"]{border-left:4px solid #f59e0b}.race[data-type="other"]{border-left:4px solid #22c55e}.race[data-type="graded"]{border-left:4px solid #a855f7}
-.race[open]>summary{background:linear-gradient(90deg,rgba(59,130,246,.12),transparent)}
-.race .tm{color:#7dd3fc}
-.pred{background:linear-gradient(90deg,rgba(34,197,94,.16),rgba(34,197,94,.03));border-left:3px solid #22c55e}
-.ov{background:linear-gradient(90deg,rgba(59,130,246,.14),rgba(59,130,246,.02));border-left:3px solid #3b82f6}
-.thead{background:#132033;color:#9fb8d6}
-.runner:nth-of-type(even)>summary{background:rgba(255,255,255,.015)}
-.runner.sel>summary{background:linear-gradient(90deg,rgba(34,197,94,.18),transparent 60%);box-shadow:inset 4px 0 0 #22c55e}
-.runner[open]{background:rgba(59,130,246,.07)}
-.v0{background:linear-gradient(90deg,#15803d,#16a34a);color:#fff}.v1{background:linear-gradient(90deg,#a16207,#ca8a04);color:#fff}
-.v2{background:#334155;color:#e2e8f0}.v3{background:linear-gradient(90deg,#991b1b,#dc2626);color:#fff}
-.cs{background:linear-gradient(90deg,#1d4ed8,#7c3aed);color:#fff}.co{background:#334155;color:#e2e8f0}.cn{background:#78350f;color:#fde68a}
-.won{background:linear-gradient(90deg,#15803d,#22c55e);color:#fff}.res{background:#3f3f46}
-.pill.rule{background:linear-gradient(90deg,#0ea5e9,#22c55e);color:#fff}.pill.warn{background:#b45309;color:#fff}
-.box{background:linear-gradient(160deg,#122033,#101a26);border-color:#2b3f5c}
-.grid3 .box:nth-child(1){border-top:3px solid #3b82f6}.grid3 .box:nth-child(2){border-top:3px solid #22c55e}.grid3 .box:nth-child(3){border-top:3px solid #f59e0b}
-.box h5{color:#9fb8d6}
-.tg{color:#4ade80}.tr{color:#f87171}.ta{color:#fbbf24}
-.shape span{background:#132033;border-color:#2b4a72}
-.warn{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.5)}.warn.sev{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.6)}
-.fig i{color:#4ade80}
-table.ls th{color:#9fb8d6;background:#132033}
-.best{background:linear-gradient(120deg,#14532d,#1e3a8a);border:1px solid #22c55e;box-shadow:0 0 18px rgba(34,197,94,.25)}
-.best.none{background:linear-gradient(120deg,#1f2937,#1e293b);border-color:#334155;box-shadow:none}
-.bar,.bar2 select,.bar input{border-color:#2b4a72}
-tr.top td{background:rgba(34,197,94,.12)}
-.cmpbar{background:linear-gradient(90deg,#1f6feb,#7c3aed)}
-
-/* ---- bright theme v4 ---- */
-:root{--bg:#f5f8fc;--card:#ffffff;--card2:#eef4ff;--line:#dbe4f0;--txt:#1e293b;--mut:#5b6b80;--top:#2563eb}
-body{background:linear-gradient(180deg,#eaf2ff 0%,#f7f9fc 280px,#fbfcfe 100%);color:#1e293b}
-header{background:linear-gradient(100deg,#2563eb,#7c3aed 55%,#db2777);border-bottom:0;color:#fff;box-shadow:0 4px 18px rgba(37,99,235,.25)}
-header h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;font-size:24px;letter-spacing:.2px}
-header .sub{color:rgba(255,255,255,.88)}
-.tabs a{color:rgba(255,255,255,.85)}.tabs a.on{background:#fff;color:#2563eb;border-color:#fff}
-.bar,.bar2{background:rgba(255,255,255,.95);border-bottom:1px solid #dbe4f0;box-shadow:0 2px 10px rgba(30,41,59,.06)}
-select,input[type=search],.bar2 select,.bar2 input{background:#fff;color:#1e293b;border:1px solid #cbd5e1}
-.chip,.btn{background:#fff;color:#334155;border-color:#cbd5e1}.chip:hover,.btn:hover{background:#eef4ff}
-.chip.on{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
-.fl,.sub,.note{color:#5b6b80}
-.kpi{background:#fff;border:1px solid #dbe4f0;border-left:5px solid #2563eb;box-shadow:0 2px 8px rgba(30,41,59,.05)}
-.kpi:nth-child(2){border-left-color:#16a34a}.kpi:nth-child(3){border-left-color:#f59e0b}.kpi:nth-child(4){border-left-color:#9333ea}.kpi:nth-child(5){border-left-color:#ef4444}
-.kpi b{color:#0f172a}.kpi span{color:#5b6b80}
-.rec{background:#fff;border-color:#dbe4f0;box-shadow:0 2px 8px rgba(30,41,59,.04)}
-.meet>summary{background:linear-gradient(90deg,#dbeafe,#f5f3ff);border-color:#c7d7f5;color:#1e293b}
-.meet>summary .cn2{color:#1d4ed8}.caret{color:#64748b}
-.mbody{background:#f8fbff;border-color:#c7d7f5}
-.times a,.meet[data-course] .times a{background:#fff;border-color:#c7d7f5;color:#1d4ed8}.times a:hover{background:#2563eb;color:#fff}
-.race{background:#fff;border-color:#dbe4f0;box-shadow:0 1px 6px rgba(30,41,59,.05)}
-.race[open]>summary{background:linear-gradient(90deg,#eff6ff,#fff);border-bottom-color:#dbe4f0}
-.race .tm{color:#2563eb}.race .ttl{color:#64748b}
-.pred{background:linear-gradient(90deg,#dcfce7,#f7fef9);border-left:4px solid #16a34a;color:#14532d}
-.ov{background:linear-gradient(90deg,#e0ecff,#f8fbff);border-left:4px solid #2563eb;color:#1e293b}
-.thead{background:#f1f5fb;color:#475569;border-color:#dbe4f0}
-.runner{border-color:#eef2f7}.runner>summary:hover{background:#f5f9ff}
-.runner:nth-of-type(even)>summary{background:#fafcff}
-.runner.sel>summary{background:linear-gradient(90deg,#dcfce7,#fff 65%);box-shadow:inset 4px 0 0 #16a34a}
-.runner[open]{background:#f7faff}
-.n{color:#0f172a}
-.pill{background:#e2e8f0;color:#334155}
-.v0{background:#16a34a;color:#fff}.v1{background:#f59e0b;color:#fff}.v2{background:#cbd5e1;color:#1e293b}.v3{background:#ef4444;color:#fff}
-.cs{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff}.co{background:#e2e8f0;color:#334155}.cn{background:#fef3c7;color:#92400e}
-.won{background:#16a34a;color:#fff}.res{background:#e2e8f0;color:#334155}
-.pill.rule{background:linear-gradient(90deg,#0ea5e9,#16a34a);color:#fff}.pill.warn{background:#f59e0b;color:#fff}
-.box{background:#fff;border:1px solid #dbe4f0;box-shadow:0 1px 6px rgba(30,41,59,.05)}
-.grid3 .box:nth-child(1){border-top:4px solid #2563eb}.grid3 .box:nth-child(2){border-top:4px solid #16a34a}.grid3 .box:nth-child(3){border-top:4px solid #f59e0b}
-.box h5,.body h4{color:#475569}
-.tg{color:#15803d}.tr{color:#dc2626}.ta{color:#b45309}.tn{color:#64748b}
-.pos li{color:#15803d}.neg li{color:#dc2626}.nts li{color:#64748b}
-.shape span{background:#f1f5fb;border-color:#dbe4f0;color:#334155}
-.warn{background:#fff7e6;border-color:#fcd34d;color:#78350f}.warn.sev{background:#fee2e2;border-color:#fca5a5;color:#7f1d1d}
-.fig{color:#334155}.fig i{color:#16a34a}
-table.ls td,table.ls th{border-color:#eef2f7}table.ls th{background:#f1f5fb;color:#475569}
-.best{background:linear-gradient(120deg,#dcfce7,#dbeafe);border:1px solid #86efac;box-shadow:0 4px 16px rgba(22,163,74,.15);color:#14532d}
-.best .bh{color:#0f172a}.best.none{background:linear-gradient(120deg,#f1f5f9,#eef2ff);border-color:#cbd5e1;box-shadow:none;color:#334155}
-tr.top td{background:#dcfce7}
-table.h th{background:#f1f5fb;color:#475569}table.h td{border-color:#eef2f7}
-.post{color:#475569;border-color:#eef2f7}
-#cmpPanel{background:#fff;color:#1e293b;border-color:#dbe4f0}.cmpbar{background:linear-gradient(90deg,#2563eb,#7c3aed)}
-.totop{background:#2563eb;color:#fff;border:0}
-a{color:#1d4ed8}
-
-/* ---- calm theme v5 ---- */
-body{background:#f6f8fb}
-header{background:#1e3a8a;box-shadow:0 2px 8px rgba(30,58,138,.18)}
-.tabs a.on{background:#fff;color:#1e3a8a}
-.chip.on{background:#1e40af;color:#fff}
-.kpi,.kpi:nth-child(n){border-left:4px solid #93c5fd;box-shadow:none}
-.meet>summary{background:#eef3fb;border-color:#d6e0ef}.meet>summary .cn2{color:#1e3a8a}
-.race[data-code],.race[data-type]{border-left-width:3px}
-.race[data-code="flat"]{border-left-color:#86efac}.race[data-code="hurdle"]{border-left-color:#93c5fd}.race[data-code="chase"]{border-left-color:#fdba74}
-.race[data-type="handicap"]{border-left-color:#fcd34d}.race[data-type="other"]{border-left-color:#86efac}.race[data-type="graded"]{border-left-color:#c4b5fd}
-.race[open]>summary{background:#f8fafd}
-.race .tm{color:#1e3a8a}
-.pred{background:#f0fdf4;border-left:3px solid #86efac}
-.ov{background:#f5f8fd;border-left:3px solid #93c5fd}
-.runner.sel>summary{background:#f0fdf4;box-shadow:inset 3px 0 0 #4ade80}
-.v0{background:#dcfce7;color:#166534}.v1{background:#fef3c7;color:#92400e}.v2{background:#f1f5f9;color:#475569}.v3{background:#fee2e2;color:#991b1b}
-.cs{background:#dbeafe;color:#1e40af}.co{background:#f1f5f9;color:#475569}.cn{background:#fef3c7;color:#92400e}
-.won{background:#dcfce7;color:#166534}.pill.rule{background:#e0f2fe;color:#075985}.pill.warn{background:#fef3c7;color:#92400e}
-.grid3 .box:nth-child(n){border-top:3px solid #cbd5e1}
-.best{background:#f0fdf4;border:1px solid #bbf7d0;box-shadow:none}
-.cmpbar,.totop{background:#1e40af}
-
-/* ---- soft dark theme v6 ---- */
-:root{--bg:#1c2533;--card:#263142;--card2:#2c3a4f;--line:#3a4a60;--txt:#e5ebf3;--mut:#a3b1c4;--top:#60a5fa}
-body{background:#1c2533;color:#e5ebf3}
-header{background:#16213a;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.tabs a{color:#c7d2e3}.tabs a.on{background:#263142;color:#93c5fd;border-color:#3a4a60}
-.bar,.bar2{background:rgba(28,37,51,.96);border-bottom:1px solid #3a4a60;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-select,input[type=search],.bar2 select,.bar2 input{background:#263142;color:#e5ebf3;border:1px solid #3a4a60}
-.chip,.btn{background:#263142;color:#c7d2e3;border-color:#3a4a60}.chip:hover,.btn:hover{background:#2c3a4f}
-.chip.on{background:#3b5b8f;color:#fff;border-color:#3b5b8f}
-.fl,.sub,.note,.kpi span,.race .ttl{color:#a3b1c4}
-.kpi,.kpi:nth-child(n){background:#263142;border:1px solid #3a4a60;border-left:4px solid #5b8bd0}.kpi b{color:#f1f5fb}
-.rec,.race,.box,#cmpPanel{background:#263142;border-color:#3a4a60;color:#e5ebf3;box-shadow:none}
-.meet>summary{background:#2c3a4f;border-color:#3a4a60}.meet>summary .cn2{color:#93c5fd}
-.mbody{background:#202a3a;border-color:#3a4a60}
-.times a,.meet[data-course] .times a{background:#263142;border-color:#3a4a60;color:#bcd3f5}.times a:hover{background:#3b5b8f;color:#fff}
-.race[open]>summary{background:#2a3648}.race .tm{color:#93c5fd}
-.pred{background:rgba(74,222,128,.08);border-left:3px solid #4ade80;color:#d1fae5}
-.ov{background:rgba(96,165,250,.08);border-left:3px solid #60a5fa;color:#e5ebf3}
-.thead,table.ls th,table.h th{background:#2c3a4f;color:#a3b1c4}
-.runner,table.ls td,table.ls th,table.h td{border-color:#334257}
-.runner>summary:hover,.runner:nth-of-type(even)>summary{background:#2a3648}
-.runner.sel>summary{background:rgba(74,222,128,.10);box-shadow:inset 3px 0 0 #4ade80}
-.runner[open]{background:#2a3648}.n,.best .bh{color:#f1f5fb}
-.pill{background:#334257;color:#d6deea}
-.v0{background:rgba(74,222,128,.18);color:#86efac}.v1{background:rgba(251,191,36,.18);color:#fcd34d}.v2{background:#334257;color:#cbd5e1}.v3{background:rgba(248,113,113,.18);color:#fca5a5}
-.cs{background:rgba(96,165,250,.2);color:#93c5fd}.co{background:#334257;color:#cbd5e1}.cn{background:rgba(251,191,36,.18);color:#fcd34d}
-.won{background:rgba(74,222,128,.2);color:#86efac}.res{background:#334257;color:#cbd5e1}
-.pill.rule{background:rgba(56,189,248,.18);color:#7dd3fc}.pill.warn{background:rgba(251,191,36,.18);color:#fcd34d}
-.grid3 .box:nth-child(n){border-top:3px solid #4b5d78}.box h5,.body h4{color:#a3b1c4}
-.tg,.pos li{color:#86efac}.tr,.neg li{color:#fca5a5}.ta{color:#fcd34d}.tn,.nts li{color:#a3b1c4}
-.shape span{background:#2c3a4f;border-color:#3a4a60;color:#d6deea}
-.warn{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.4);color:#fde68a}.warn.sev{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.45);color:#fecaca}
-.fig{color:#d6deea}.fig i{color:#86efac}
-.best{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.35);color:#d1fae5}.best.none{background:#263142;border-color:#3a4a60;color:#c7d2e3}
-tr.top td{background:rgba(74,222,128,.10)}.post{color:#a3b1c4;border-color:#334257}
-a{color:#93c5fd}.cmpbar,.totop{background:#3b5b8f;color:#fff}
-
-/* ---- soft dark + colour v7 ---- */
-header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
-.tabs a.on{color:#7dd3fc}
-.chip.on{background:linear-gradient(90deg,#2563eb,#4f46e5);border-color:transparent}
-.kpi:nth-child(1){border-left-color:#60a5fa}.kpi:nth-child(2){border-left-color:#4ade80}.kpi:nth-child(3){border-left-color:#fbbf24}.kpi:nth-child(4){border-left-color:#c084fc}.kpi:nth-child(5){border-left-color:#f87171}
-.meet>summary{background:linear-gradient(90deg,#2b4166,#2c3a4f 70%);border-color:#3f5a85}
-.race[data-code="flat"]{border-left:4px solid #4ade80}.race[data-code="hurdle"]{border-left:4px solid #60a5fa}.race[data-code="chase"]{border-left:4px solid #fb923c}
-.race[data-type="handicap"]{border-left:4px solid #fbbf24}.race[data-type="other"]{border-left:4px solid #4ade80}.race[data-type="graded"]{border-left:4px solid #c084fc}
-.race .tm{color:#7dd3fc}
-.pred{background:rgba(74,222,128,.13)}.ov{background:rgba(96,165,250,.13)}
-.runner.sel>summary{background:linear-gradient(90deg,rgba(74,222,128,.18),transparent 70%)}
-.v0{background:rgba(74,222,128,.28);color:#bbf7d0}.v1{background:rgba(251,191,36,.28);color:#fde68a}.v3{background:rgba(248,113,113,.28);color:#fecaca}
-.cs{background:rgba(96,165,250,.32);color:#bfdbfe}.won{background:rgba(74,222,128,.32);color:#bbf7d0}
-.grid3 .box:nth-child(1){border-top:3px solid #60a5fa}.grid3 .box:nth-child(2){border-top:3px solid #4ade80}.grid3 .box:nth-child(3){border-top:3px solid #fbbf24}
-.best{background:linear-gradient(120deg,rgba(74,222,128,.14),rgba(96,165,250,.12));border-color:rgba(74,222,128,.45)}
-
-/* ---- phone layout v8 ---- */
+:root{--bg:#f4f6f9;--card:#fff;--ink:#16202c;--mut:#667385;--line:#e3e8ef;--soft:#f7f9fb;--g:#15803d;--gb:#e7f6ec;--a:#b45309;--ab:#fdf3e3;--r:#b91c1c;--rb:#fdecec;--b:#1d4ed8;--bb:#e8effd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--b);text-decoration:none}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 16px 0}
+.top h1{margin:0;font-size:20px;letter-spacing:-.2px}.top h1 span{color:var(--mut);font-weight:400;font-size:14px;margin-left:6px}
+.tabs{display:flex;gap:4px;margin-top:8px}.tabs a{padding:8px 14px;color:var(--mut);border-bottom:2px solid transparent;font-weight:500}.tabs a.on{color:var(--ink);border-color:var(--ink)}
+.status{font-size:12px;color:var(--mut);padding:6px 0 8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.meets{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.meets .in{max-width:880px;margin:0 auto;padding:8px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.mt{flex:0 0 auto;padding:6px 12px;border-radius:16px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:13px;cursor:pointer;white-space:nowrap}
+.mt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.times{max-width:880px;margin:0 auto;padding:0 12px 8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tm{flex:0 0 auto;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer;font-variant-numeric:tabular-nums}.tm.on{background:var(--b);color:#fff;border-color:var(--b)}
+.day{max-width:880px;margin:0 auto;padding:0 12px 8px;display:flex;gap:6px}.day a{font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid var(--line);color:var(--mut)}.day a.on{background:var(--bb);color:var(--b);border-color:#c7d7fb}
+main{max-width:880px;margin:0 auto;padding:14px 12px 90px}
+.note{font-size:12px;color:var(--mut);margin:0 0 12px}
+.hid{display:none!important}
+/* race overview */
+.ov{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ov .when{font-size:12px;color:var(--mut)}.ov h2{margin:2px 0 0;font-size:24px;letter-spacing:-.3px}.ov h2 b{background:var(--ink);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px;font-size:20px}
+.ov .ttl{color:var(--mut);font-size:13px;margin-top:2px}
+.facts4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.f4{background:var(--soft);border-radius:8px;padding:8px 10px}.f4 b{display:block;font-size:18px}.f4 span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.qa h4,.sec h4{margin:0 0 4px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.qa div{font-size:14px}
+.subnav{position:sticky;top:84px;z-index:20;background:var(--bg);display:flex;gap:4px;padding:10px 0;overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:0 0 auto;font-size:13px;padding:5px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.sec{margin-top:18px}.sec>h3{font-size:16px;margin:0 0 8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+/* pace map */
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lane{background:var(--soft);border-radius:8px;padding:8px;min-height:72px}.lane h5{margin:0 0 6px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.chipn{display:block;font-size:13px;padding:3px 0}.chipn small{color:var(--mut)}.chipn.weak{color:var(--mut);font-style:italic}
+.pm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;font-size:13px}
+/* filter bar */
+.fbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.fb{padding:5px 12px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer}.fb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fbar select,.fbar input{padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:13px}
+.fbar .sp{flex:1}
+.more-f{font-size:12px;color:var(--mut)}.more-f label{margin-right:10px;white-space:nowrap}
+/* runner card */
+.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.rc.nr{opacity:.55}
+.rh{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:start}
+.num{font-size:20px;font-weight:700;line-height:1.1;text-align:center}.num small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
+.nm{font-size:19px;font-weight:700;letter-spacing:-.2px;line-height:1.2}.who{font-size:13px;color:var(--mut);margin-top:2px}
+.px{text-align:right}.px b{display:inline-block;min-width:64px;text-align:center;font-size:18px;background:var(--ink);color:#fff;border-radius:8px;padding:4px 8px}.px span{display:block;font-size:11px;color:var(--mut);margin-top:3px}
+.v{display:inline-block;font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;margin-top:6px}
+.v0{background:var(--gb);color:var(--g)}.v1{background:var(--ab);color:var(--a)}.v2{background:#eef1f5;color:#475569}.v3{background:var(--rb);color:var(--r)}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kv div span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.kv div b{font-size:15px;font-variant-numeric:tabular-nums}
+.up{color:var(--r)}.dn{color:var(--g)}
+.pc{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.pc ul{margin:0;padding-left:18px}.pc li{margin:2px 0;font-size:14px}
+.pc .like h4{color:var(--g)}.pc .con h4{color:var(--r)}
+.foot{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12px;color:var(--mut)}.foot b{color:var(--ink);font-weight:600}
+.alert{background:var(--rb);color:var(--r);border-radius:8px;padding:6px 10px;font-size:13px;margin-top:8px}
+.det{margin-top:10px}.det>summary{cursor:pointer;color:var(--b);font-size:14px;font-weight:500;list-style:none}.det>summary::-webkit-details-marker{display:none}
+.det[open]>summary{margin-bottom:6px}
+.area{border-top:1px solid var(--line);padding:10px 0}.area h4{margin:0 0 4px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.area p,.area li{font-size:14px;margin:3px 0}.area ul{margin:0;padding-left:18px}
+table.ct{width:100%;border-collapse:collapse;font-size:13px}table.ct th{position:sticky;top:0;background:var(--soft);font-size:11px;color:var(--mut);text-transform:uppercase;text-align:left;padding:6px;cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--line)}
+table.ct td{padding:6px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}.ctw{overflow-x:auto}
+.cmpx{display:grid;gap:10px;margin-top:10px}
+.mw{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mwi{background:var(--soft);border-radius:8px;padding:10px;font-size:13px}.mwi b{font-size:14px}
 .bnav{display:none}
-@media(max-width:820px){
- body{font-size:15px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
- header{padding:calc(10px + env(safe-area-inset-top)) 14px 8px}header h1{font-size:19px}header .sub{font-size:12px;margin:2px 0 4px}
- header .tabs{display:none}
- .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#16213a;border-top:1px solid #3a4a60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
- .bnav a{flex:1;text-align:center;color:#a3b1c4;text-decoration:none;font-size:11px;padding:4px 0;border-radius:10px}
- .bnav a b{display:block;font-size:19px;line-height:1.1}.bnav a.on{color:#7dd3fc;background:rgba(96,165,250,.12)}
- .bar .row,.bar2 .row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px}.bar .row::-webkit-scrollbar,.bar2 .row::-webkit-scrollbar{display:none}
- .bar select,.bar2 select,.bar input,.bar2 input,.chip,.btn{flex:0 0 auto;min-height:38px;font-size:14px}
- .bar .sp,.bar2 .sp,#bOpen,#bClose{display:none}
- main{padding:8px 8px 20px}.kpis{grid-template-columns:repeat(2,1fr);gap:6px}.kpi b{font-size:17px}
- .meet>summary{padding:12px;min-height:48px}.meet>summary .pill{display:none}
- .times{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.times a{flex:0 0 auto;padding:7px 12px;font-size:14px}
- .race>summary{grid-template-columns:14px 50px 1fr;padding:12px 10px;min-height:56px}
- .race>summary .pk{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
- .thead{display:none}
- .runner>summary{grid-template-columns:30px 1fr auto;padding:11px 10px;min-height:52px;row-gap:2px}
- .runner>summary>span:nth-child(3){grid-column:3;grid-row:1}
- .runner>summary>span:nth-child(5){display:block!important;grid-column:3;grid-row:2;text-align:right;font-weight:600}
- .runner>summary>span:nth-child(4){display:block!important;grid-column:2;grid-row:2;font-size:12px}
- .body{padding:6px 10px 12px;grid-template-columns:1fr}.grid3,.grid3[style]{grid-template-columns:1fr!important}
- .box{padding:10px}.big{font-size:17px}table.st td.v{white-space:normal}
- .shape{gap:6px}.shape span{font-size:12px;padding:4px 8px}
- .opps{grid-template-columns:1fr}.ck{width:20px;height:20px}
- .wrap{overflow-x:auto}table.h{font-size:13px}table.h th:nth-child(n+8),table.h td:nth-child(n+8){display:none}
- .totop{bottom:calc(76px + env(safe-area-inset-bottom));right:12px;border-radius:20px}
- .cmpbar{bottom:calc(76px + env(safe-area-inset-bottom))}#cmpPanel{inset:4% 2%}
- .note{font-size:12px}
-}
-</style>
-<link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#16213a">
-<link rel="apple-touch-icon" href="/static/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Find The Gap">
-
-<style>
-.cl{display:grid;grid-template-columns:24px minmax(130px,1.6fr) 58px 64px 64px 72px 118px;gap:8px;align-items:center}
-.score{font-weight:700;font-size:15px}.meter{height:5px;border-radius:3px;background:#334257;overflow:hidden;margin-top:3px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#60a5fa,#4ade80)}
-.src{font-size:11px;padding:1px 7px;border-radius:8px;background:#334257;color:#cbd5e1}.src.both{background:rgba(192,132,252,.25);color:#e9d5ff}
-.agree{background:rgba(74,222,128,.25);color:#bbf7d0}.untested{background:rgba(251,191,36,.18);color:#fde68a;font-size:11px;padding:2px 8px;border-radius:8px}
-.short li{margin:5px 0}.short a{color:var(--txt);text-decoration:none}.mini{font-size:11px;color:var(--mut)}
-.det{padding:8px 14px 12px 46px;line-height:1.55}.det p{margin:4px 0}
-@media(max-width:820px){.cl{grid-template-columns:24px 1fr 58px 64px}.cl .hide{display:none}.det{padding-left:12px}}
-</style>
-<style>
-.strip{position:sticky;top:0;z-index:20;background:#16213a;border-bottom:1px solid #3a4a60;padding:8px 14px}
-.strip .row{max-width:900px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.cs_{font-weight:700;text-transform:uppercase;font-size:13px;text-decoration:underline;color:#e5ebf3;margin-right:6px}
-.tb{border:1px solid #4b5d78;background:#263142;color:#e5ebf3;border-radius:4px;padding:4px 9px;font-size:13px;cursor:pointer}
-.tb.on{background:#e5ebf3;color:#16213a;font-weight:700}.tb.ag{box-shadow:inset 0 -3px 0 #4ade80}
-.wrap9{max-width:900px;margin:0 auto;padding:12px 14px 80px}
-.dt{display:inline-block;background:#1e3a8a;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px}
-.rt{display:flex;align-items:center;gap:10px;margin:8px 0 2px}.rt .t{background:#e5ebf3;color:#16213a;font-weight:800;padding:2px 8px;border-radius:4px;font-size:20px}.rt .c{font-size:24px;font-weight:700}
-.rtitle{color:#c7d2e3;font-size:13px}
-.cond{background:#263142;border:1px solid #3a4a60;border-radius:6px;padding:10px 12px;margin:10px 0}
-.cond .r1{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px}.cond b{color:#f1f5fb}
-.vtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 6px}.vtabs span{text-align:center;padding:7px;border-radius:5px;background:#2c3a4f;font-size:13px;cursor:pointer}.vtabs span.on{background:#0f172a;color:#fff;font-weight:700}
-.vpane{font-size:14px;line-height:1.5}.vpane .nap{display:inline-flex;align-items:center;gap:10px;border:1px solid #3a4a60;border-radius:6px;padding:8px 10px;margin-top:6px}
-.odds{background:#dc2626;color:#fff;font-weight:800;border-radius:5px;padding:7px 0;width:88px;text-align:center;font-size:17px;display:inline-block}
-.odds.np{background:#475569}
-.hdr{display:grid;grid-template-columns:60px 1fr 140px 190px 96px;gap:8px;padding:8px 12px;color:#93a4bb;font-size:11px;text-transform:uppercase;background:#202a3a;border-radius:6px;margin-top:10px}
-.rc{background:#263142;border:1px solid #3a4a60;border-radius:8px;margin:8px 0;overflow:hidden}.rc.top{border-color:#4ade80;box-shadow:0 0 0 1px rgba(74,222,128,.35)}
-.rc .m{display:grid;grid-template-columns:60px 1fr 140px 190px 96px;gap:8px;padding:10px 12px;align-items:center}
-.no{font-size:22px;font-weight:800;line-height:1}.no small{display:block;font-size:11px;color:#a3b1c4;font-weight:400}
-.hn{font-size:19px;font-weight:700;color:#f1f5fb}.hn sup{font-size:11px;color:#a3b1c4;font-weight:400;margin-left:3px}
-.sub2{font-size:12px;color:#a3b1c4;margin-top:2px}.sub2 b{color:#e5ebf3}
-.jt{font-size:12px;color:#c7d2e3;line-height:1.5}.jt b{color:#a3b1c4;font-weight:400}
-.strow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 12px 8px;font-size:12px;color:#a3b1c4;flex-wrap:wrap}
-.strow .btns span{border:1px solid #4b5d78;border-radius:4px;padding:2px 8px;margin-left:4px;cursor:pointer;color:#e5ebf3;font-size:11px}.strow .btns span.on{background:#e5ebf3;color:#16213a}
-.spot{padding:2px 12px 12px}.spot h4{margin:4px 0;font-size:14px;letter-spacing:.03em;color:#f1f5fb}
-.spot .box2{background:#1f2938;border-radius:6px;padding:9px 11px;font-size:14px;line-height:1.5}
-.xpane{padding:0 12px 12px;font-size:13px;line-height:1.55;color:#d6deea}.xpane p{margin:5px 0}
-.bl{display:inline-block;min-width:34px;text-align:center;font-weight:800;border-radius:4px;padding:1px 5px;background:rgba(96,165,250,.22);color:#bfdbfe}
-@media(max-width:700px){.hdr{display:none}.rc .m{grid-template-columns:44px 1fr 92px}.rc .m .jtc{grid-column:2/3}.rc .m .agew{display:none}.odds{width:78px;font-size:15px}.hn{font-size:17px}}
-</style>
-<style>
-.rc .m{grid-template-columns:52px 1fr 96px}
-.hn{font-size:18px}
-.facts{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 12px 6px;font-size:13px;color:#c7d2e3}.facts b{color:#f1f5fb}.facts i{font-style:normal;font-weight:700}
-.sum{padding:2px 12px 8px;font-size:14px;line-height:1.55}.sum div{margin:2px 0}
-.more{padding:0 12px 10px}.more>summary{cursor:pointer;color:#93c5fd;font-size:13px;list-style:none}.more>summary::-webkit-details-marker{display:none}
-.more p{font-size:13.5px;line-height:1.6;color:#d6deea;margin:6px 0}
-.ovw{margin-top:8px}.ovw p{margin:6px 0 0;font-size:14px;line-height:1.55}
-.rc.nr{opacity:.45}.rc .warn{margin:0 12px 6px}
-.info{font-size:12px;color:#a3b1c4;margin:8px 0}
+@media(max-width:700px){
+ .facts4,.kv{grid-template-columns:repeat(2,1fr)}.qa,.pc,.pm,.mw{grid-template-columns:1fr}.lanes{grid-template-columns:repeat(2,1fr)}
+ .subnav{top:84px}.nm{font-size:17px}body{padding-bottom:64px}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{flex:1;text-align:center;color:var(--mut);font-size:11px}.bnav a b{display:block;font-size:18px}.bnav a.on{color:var(--ink)}}
 </style>
 </head>
 <body>
-<header style="padding-bottom:0">
-  <h1>Racecards</h1>
-  <div class="sub">{% if is_preview %}<b style="color:#fcd34d">PREVIEW</b> - not locked &middot; {% endif %}{{ card_date }} &middot; UK &amp; Irish handicaps (flat, hurdle, chase) with the handicap review</div>
-  <nav class="tabs"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}">Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}">Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}">Results</a></nav>
-{% if site_status %}<div class="fl" style="padding:2px 0 8px">{% set L = site_status.lock %}{% set S = site_status.settle %}{% set P = site_status.preview %}
-<span style="color:{{ '#86efac' if L and L.at[:10] == site_status.today else '#fca5a5' }}">&#9679;</span> Today locked: {{ L.at if L else 'not yet' }}{% if L and L.races %} ({{ L.races }} races){% endif %}
-&nbsp;&middot;&nbsp; Results settled: {{ S.at if S else 'not yet' }}{% if S and S.settled_total %} ({{ S.settled_total }} total){% endif %}
-&nbsp;&middot;&nbsp; Tomorrow preview: {{ P.at if P else 'not yet' }}</div>{% endif %}
-</header>
-{% if not races %}<div class="wrap9"><div class="rec"><p>No handicap cards for {{ card_date }} yet. Today's are built from 6am; tomorrow's preview around midnight.</p>
-<p><a class="chip" href="/racecards">Today</a> <a class="chip" href="/racecards?tab=tomorrow">Tomorrow</a></p></div></div>{% else %}
-{% set courses = races|map(attribute='course')|unique|list %}
-<div class="strip"><div class="row">
-  <select id="cSel">{% for c in courses %}<option>{{ c }}</option>{% endfor %}</select>
-  <span id="times"></span><span style="flex:1"></span>
-  <a class="tb {{ 'on' if card_date == today else '' }}" href="/racecards" style="text-decoration:none">Today</a><a class="tb {{ 'on' if card_date == tomorrow else '' }}" href="/racecards?tab=tomorrow" style="text-decoration:none">Tomorrow</a>
-</div></div>
-<div class="wrap9">
-<div class="info">Reviews are for information only. Every verdict is being logged and checked against results; they will only be turned into a score once enough races have been settled.</div>
-{% set vmap = {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3} %}
-{% for r in races %}
-<section class="race1 hid" id="{{ r.race_id|replace('|','-') }}" data-course="{{ r.course }}" data-time="{{ r.time }}">
-  <span class="dt">{{ card_date }}</span>
-  <div class="rt"><span class="t">{{ r.time }}</span><span class="c">{{ r.course }}</span></div>
-  {% if r.title %}<div class="rtitle">{{ r.title }}</div>{% endif %}
-  <div class="cond">
-    <div class="r1"><span><b>{{ r.code|capitalize }} handicap</b>{% if r.cls %}, Class {{ r.cls }}{% endif %}{% if r.distance %} &middot; {{ r.distance }}{% endif %}</span>
-      <span>Runners <b>{{ r.n }}</b> &middot; Going <b>{{ r.going or 'n/a' }}</b></span></div>
-    {% if r.overview_info %}<div class="ovw">{% for p_ in r.overview_info %}<p>{{ p_ }}</p>{% endfor %}</div>{% endif %}
-  </div>
-  {% for x in r.runners %}{% set h = x.h or {} %}{% set cd = h.card or {} %}{% set mk = h.mark or {} %}{% set lr = h.last_run or {} %}{% set A = h.assess or {} %}
-  <div class="rc{{ ' nr' if cd.nr else '' }}">
-    <div class="m">
-      <div class="no">{{ cd.saddle or '-' }}{% if cd.draw %}<small>({{ cd.draw }})</small>{% endif %}</div>
-      <div><div class="hn">{{ x.horse }}</div>
-        <div class="sub2">{% if h.age %}{{ h.age }}yo{% endif %}{% if cd.weight_lbs %} &middot; {{ cd.weight_lbs // 14 }}-{{ cd.weight_lbs % 14 }}{% endif %}{% if cd.headgear %} &middot; {{ cd.headgear }}{% endif %}{% if cd.nr %} &middot; <b>NON-RUNNER</b>{% endif %}</div>
-        <div class="jt"><b>J</b> {{ cd.jockey or '-' }}{% if cd.claim %} ({{ cd.claim }}){% endif %} &nbsp; <b>T</b> {{ cd.trainer or h.trainer or '-' }}</div></div>
-      <div style="text-align:right"><span class="odds {{ '' if x.price_txt else 'np' }}">{{ x.price_txt or '-' }}</span></div>
-    </div>
-    <div class="facts">
-      <span>Form <b>{{ h.form_string or '-' }}</b></span>
-      <span>OR <b>{{ mk.get('today') or '-' }}</b>{% set ch = mk.get('change') %}{% if ch %} <i class="{{ 'tg' if ch < 0 else 'tr' }}">{{ '%+d'|format(ch) }}</i>{% endif %}</span>
-      {% if lr %}<span>Last run <b>{{ lr.pos }}{% if lr.field %}/{{ lr.field }}{% endif %}</b>{% if lr.days is not none %}, {{ lr.days }} days ago{% endif %}</span>{% endif %}
-      {% if h.style_info %}<span>{{ h.style_info.label }} <span class="fl">({{ h.style_info.n }} run{{ 's' if h.style_info.n != 1 }})</span></span>{% endif %}
-      {% if x.verdict %}<span class="pill v{{ vmap.get(x.verdict, 2) }}">{{ x.verdict }}</span>{% endif %}
-    </div>
-    {% for t, s in (A.warn or []) %}{% if t == 'severe' %}<div class="warn sev">{{ s }}</div>{% endif %}{% endfor %}
-    <div class="sum">
-      {% if A.pos %}<div><b class="tg">For:</b> {{ A.pos[:3]|join('; ') }}</div>{% endif %}
-      {% if A.neg %}<div><b class="tr">Against:</b> {{ A.neg[:2]|join('; ') }}</div>{% endif %}
-      {% if not A.pos and not A.neg %}<div class="fl">{{ x.spot }}</div>{% endif %}
-    </div>
-    {% if h.review_paras %}<details class="more"><summary>&#9656; Read the full review</summary>
-      {% for p_ in h.review_paras %}<p>{{ p_ }}</p>{% endfor %}
-      <p><a href="/reviews?date={{ card_date }}#{{ r.race_id|replace('|','-') }}">All stats and assessments &rarr;</a></p></details>{% endif %}
-  </div>{% endfor %}
-</section>{% endfor %}
+<div class="top">
+  <h1>Find The Gap <span>Racecards</span></h1>
+  <nav class="tabs"><a href="/racecards" class="on">Racecards</a><a href="/reviews">Reviews</a><a href="/results">Results</a></nav>
+  <div class="status">{% set lk = (card_lock|replace('T',' '))[:16] if card_lock else None %}
+    <span class="dot" style="background:{{ '#16a34a' if lk and lk[:10] == today else '#dc2626' }}"></span>{% if is_preview %}Preview for {{ card_date }} - not locked yet{% elif lk %}Card locked {{ lk }} UK{% else %}Card not locked yet{% endif %}
+    {% if site_status and site_status.settle %} &middot; results settled {{ site_status.settle.at }}{% endif %}</div>
 </div>
+{% if not races %}<main><div class="box"><p>No handicap cards for {{ card_date }} yet. Today's are built from 6am; tomorrow's preview around midnight.</p>
+<p><a href="/racecards">Today</a> &middot; <a href="/racecards?tab=tomorrow">Tomorrow</a></p></div></main>{% else %}
+{% set courses = races|map(attribute='course')|unique|list %}
+<div class="meets"><div class="in">{% for c in courses %}<span class="mt" data-c="{{ c }}">{{ c }}</span>{% endfor %}</div>
+  <div class="times" id="times"></div>
+  <div class="day"><a class="{{ 'on' if card_date == today else '' }}" href="/racecards">Today</a><a class="{{ 'on' if card_date == tomorrow else '' }}" href="/racecards?tab=tomorrow">Tomorrow</a></div></div>
+<main>
+<p class="note">Reviews are for information only - nothing here is a tip or a score. Every verdict is logged against the result so the evidence can be scored once enough races have been settled.</p>
+{% set vmap = {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3} %}
+{% for r in races %}{% set rid = r.race_id|replace('|','-') %}{% set S = r.shape or {} %}
+{% set act = r.runners|rejectattr('c.nr')|list %}{% set nrs = r.runners|selectattr('c.nr')|list %}
+{% set lead = act|selectattr('verdict','equalto','Leading claims')|list %}{% set ew = act|selectattr('verdict','equalto','Each-way claims')|list %}
+<section class="race1 hid" id="{{ rid }}" data-course="{{ r.course }}" data-time="{{ r.time }}">
+ <div class="ov" id="{{ rid }}-overview">
+  <div class="when">{{ card_date }} &middot; {{ r.code|capitalize }} handicap</div>
+  <h2><b>{{ r.time }}</b>{{ r.course }}</h2>
+  {% if r.title %}<div class="ttl">{{ r.title }}</div>{% endif %}
+  <div class="facts4"><div class="f4"><b>{{ 'Class ' ~ r.cls if r.cls else '-' }}</b><span>Class</span></div><div class="f4"><b>{{ r.distance or '-' }}</b><span>Distance</span></div>
+   <div class="f4"><b>{{ act|length }}</b><span>Active runners{% if nrs %} ({{ nrs|length }} NR){% endif %}</span></div><div class="f4"><b>{{ r.going or '-' }}</b><span>Going</span></div></div>
+  <div class="qa">
+   <div><h4>Expected pace</h4>{% if S.pace and S.pace != 'unknown' %}<b>{{ S.pace|capitalize }}</b>{% if S.counts and S.counts['led'] %} <span class="fl" style="color:var(--mut)">&middot; {{ S.counts['led'] }} front-runner{{ 's' if S.counts['led'] != 1 }}</span>{% endif %}{% else %}<span style="color:var(--mut)">Not enough evidence</span>{% endif %}</div>
+   <div><h4>Leading claims</h4>{{ lead|map(attribute='horse')|join(' &middot; ')|safe or '-' }}</div>
+   <div><h4>Each-way claims</h4>{{ ew[:3]|map(attribute='horse')|join(' &middot; ')|safe or '-' }}</div>
+  </div>
+ </div>
+ <nav class="subnav"><a href="#{{ rid }}-overview">Overview</a><a href="#{{ rid }}-runners">Runners</a><a href="#{{ rid }}-pace">Pace</a><a href="#{{ rid }}-market">Market</a><a href="#{{ rid }}-compare">Compare</a><a href="/reviews?date={{ card_date }}#{{ rid }}">Full reviews &rarr;</a></nav>
+
+ <div class="sec" id="{{ rid }}-runners"><h3>Runners</h3>
+  <div class="fbar" data-race="{{ rid }}">
+   <span class="fb on" data-v="all">All</span><span class="fb" data-v="0">Leading</span><span class="fb" data-v="1">Each-way</span><span class="fb" data-v="3">Oppose</span>
+   <span class="sp"></span>
+   <select class="srt"><option value="card">Racecard order</option><option value="price">Price</option><option value="or">OR (high-low)</option><option value="v">Verdict</option></select>
+   <span class="fb" data-x="expand">Expand all</span><span class="fb" data-x="collapse">Collapse all</span>
+   <div class="more-f" style="width:100%"><label><input type="checkbox" class="f-nr"> show non-runners</label><label><input type="checkbox" class="f-lim"> limited evidence</label><label><input type="checkbox" class="f-hc"> handicap concerns</label><label><input type="checkbox" class="f-hid"> hidden ability</label></div>
+  </div>
+  <div class="cards">
+  {% for x in r.runners %}{% set h = x.h or {} %}{% set cd = h.card or {} %}{% set mk = h.mark or {} %}{% set lr = h.last_run or {} %}{% set A = h.assess or {} %}{% set C = x.c or {} %}
+  <article class="rc{{ ' nr hid' if C.nr else '' }}" data-v="{{ C.vrank }}" data-card="{{ loop.index }}" data-price="{{ C.price }}" data-or="{{ C.OR or 0 }}" data-nr="{{ 1 if C.nr else 0 }}" data-lim="{{ 1 if C.limited else 0 }}" data-hc="{{ 1 if C.hconcern else 0 }}" data-hid="{{ 1 if C.hidden else 0 }}">
+   <div class="rh">
+    <div class="num">{{ cd.saddle or '-' }}{% if cd.draw %}<small>({{ cd.draw }})</small>{% endif %}</div>
+    <div><div class="nm">{{ x.horse }}</div>
+     <div class="who">{% if h.age %}{{ h.age }}yo{% endif %}{% if cd.trainer or h.trainer %} &middot; T: {{ cd.trainer or h.trainer }}{% endif %}{% if cd.jockey %} &middot; J: {{ cd.jockey }}{% if cd.claim %} ({{ cd.claim }}){% endif %}{% endif %}{% if cd.headgear %} &middot; {{ cd.headgear }}{% endif %}</div>
+     {% if C.nr %}<span class="v v3">Non-runner</span>{% elif x.verdict %}<span class="v v{{ vmap.get(x.verdict,2) }}">{{ x.verdict }}</span>{% endif %}</div>
+    <div class="px"><b>{{ x.price_txt or '-' }}</b><span>morning</span></div>
+   </div>
+   <div class="kv"><div><span>Weight</span><b>{{ C.wt_txt }}</b></div><div><span>OR</span><b>{{ C.OR or '-' }}{% set ch = mk.get('change') %}{% if ch %} <small class="{{ 'dn' if ch < 0 else 'up' }}">{{ '%+d'|format(ch) }}</small>{% endif %}</b></div>
+    <div><span>Form</span><b>{{ C.form }}</b></div><div><span>Last run</span><b>{{ (C.days ~ ' days') if C.days is not none else '-' }}</b></div></div>
+   <div class="pc">
+    <div class="like"><h4>What the evidence supports</h4>{% if A.pos %}<ul>{% for p_ in A.pos[:3] %}<li>{{ p_[0]|upper ~ p_[1:] }}</li>{% endfor %}</ul>{% else %}<span style="color:var(--mut);font-size:14px">Nothing stands out.</span>{% endif %}</div>
+    <div class="con"><h4>Main concern</h4>{% if A.neg %}<ul><li>{{ A.neg[0][0]|upper ~ A.neg[0][1:] }}</li></ul>{% else %}<span style="color:var(--mut);font-size:14px">None flagged.</span>{% endif %}</div>
+   </div>
+   {% for t, s_ in (A.warn or []) %}{% if t == 'severe' and not C.nr %}<div class="alert">{{ s_ }}</div>{% endif %}{% endfor %}
+   <div class="foot">{% if h.style_info %}<span>Running style <b>{{ h.style_info.label }}</b> &middot; {{ h.style_info.n }} run{{ 's' if h.style_info.n != 1 }}</span>{% endif %}
+    {% if A.evid %}<span>Evidence <b>{{ A.evid.label }}</b></span>{% endif %}{% if (A.hidden or {}).call %}<span><b>Possible hidden ability</b></span>{% endif %}</div>
+   <details class="det"><summary>Full horse analysis &darr;</summary>
+    {% set TA = A.ability or {} %}{% set HC = A.hcap or {} %}
+    <div class="area"><h4>Recent form and performance</h4>
+     {% if lr %}<p>Last time: {{ lr.pos }}{% if lr.field %}/{{ lr.field }}{% endif %} at {{ lr.course }} over {{ lr.dist }} ({{ lr.going }}){% if lr.won_by %}, won by {{ lr.won_by }} l{% elif lr.beaten %}, beaten {{ lr.beaten }} l{% endif %}, {{ lr.days }} days ago.</p>{% if lr.comment %}<p style="color:var(--mut)">&ldquo;{{ lr.comment }}&rdquo;</p>{% endif %}{% endif %}
+     {% if C.figs != '-' %}<p>Last 3 performance figures: <b>{{ C.figs }}</b> <span style="color:var(--mut)">({{ TA.source }})</span>{% if TA.direction %} &middot; {{ TA.direction|lower }}{% endif %}</p>{% endif %}</div>
+    <div class="area"><h4>Handicap assessment</h4>
+     <p><b>{{ HC.cat or '-' }}</b>{% if HC.why %} - {{ HC.why }}{% endif %}</p>
+     <p>OR {{ C.OR or '-' }} &middot; last win off {{ mk.get('last_win') or '-' }} &middot; highest win {{ C.hiwin or '-' }} &middot; best placed (12m) {{ C.bestpl or '-' }}{% if TA.adv is defined %} &middot; vs field {{ '%+.0f'|format(TA.adv) }} lb{% endif %}</p></div>
+    <div class="area"><h4>Course, distance and going</h4>
+     {% if A.records %}<ul>{% for q in A.records %}<li>{{ q.lab }}: {% if q.runs %}{{ q.placed }} top-3 from {{ q.runs }} ({{ q.raw }}%, {{ '%+d'|format(q.adv) }} vs expected) <span style="color:var(--mut)">{{ q.rel }}</span>{% else %}<span style="color:var(--mut)">untried</span>{% endif %}</li>{% endfor %}</ul>{% endif %}</div>
+    <div class="area"><h4>Previous races and form franking</h4>
+     {% for k, lab in [('fs1','Last race'),('fs2','Second-last race')] %}{% set F = A[k] %}{% if F %}<p>{{ lab }}: <b>{{ F.label }}</b> - {{ F.winners }} winner{{ 's' if F.winners != 1 }} and {{ F.placed }} placed since from {{ F.runs }} runs; it finished {{ F.my_pos or '?' }}.</p>{% endif %}{% endfor %}
+     {% if not A.fs1 and not A.fs2 %}<p style="color:var(--mut)">No previous race to check.</p>{% endif %}</div>
+    <div class="area"><h4>Hidden ability and concerns</h4>
+     {% if (A.hidden or {}).text %}<p>{{ A.hidden.text }}</p>{% endif %}
+     {% if A.neg|length > 1 %}<ul>{% for n_ in A.neg[1:4] %}<li>{{ n_ }}</li>{% endfor %}</ul>{% endif %}
+     {% for t, s_ in (A.warn or []) %}{% if t != 'severe' %}<p style="color:var(--mut);font-size:13px">{{ s_ }}</p>{% endif %}{% endfor %}
+     <p><a href="/reviews?date={{ card_date }}#{{ rid }}">Every stat for this horse on Reviews &rarr;</a></p></div>
+   </details>
+  </article>{% endfor %}
+  </div>
+ </div>
+
+ <div class="sec" id="{{ rid }}-pace"><h3>Pace map</h3><div class="box">
+  {% set lanes = [('led','Front'),('prominent','Prominent'),('mid-division','Midfield'),('held up','Held up')] %}
+  <div class="lanes">{% for k, lab in lanes %}<div class="lane"><h5>{{ lab }}</h5>
+   {% for x in act if x.h and x.h.style_info and x.h.style_info.style == k %}<span class="chipn {{ 'weak' if x.h.style_info.n < 2 else '' }}">{{ x.horse }} <small>({{ x.h.style_info.n }})</small></span>{% endfor %}</div>{% endfor %}</div>
+  {% set unk = act|rejectattr('h.style_info')|list %}{% if unk %}<p style="font-size:13px;color:var(--mut);margin:8px 0 0">No style evidence: {{ unk|map(attribute='horse')|join(', ') }}</p>{% endif %}
+  <div class="pm">
+   <div><h4>Projected scenario</h4><b>{{ (S.pace|capitalize) if S.pace and S.pace != 'unknown' else 'Not forecast' }}</b>{% if S.collapse %}<div style="color:var(--mut)">Pace-collapse risk: {{ S.collapse|lower }}</div>{% endif %}</div>
+   <div><h4>Pace confidence</h4><b>{{ S.confidence or 'Low' }}</b><div style="color:var(--mut)">{{ S.solid or 0 }} of {{ act|length }} with 2+ runs of evidence</div></div>
+   <div><h4>Lead competition</h4><b>{{ (S.counts or {}).get('led', 0) }} front-runner{{ 's' if (S.counts or {}).get('led', 0) != 1 }}</b><div style="color:var(--mut)">{{ S.challengers or 0 }} prominent challenger{{ 's' if (S.challengers or 0) != 1 }}</div></div>
+  </div>
+  {% set suit_ = act|selectattr('h')|selectattr('h.assess')|list %}{% set pf = [] %}{% for x in suit_ %}{% if x.h.assess.suit and x.h.assess.suit.pace_fit %}{% set _ = pf.append(x.horse ~ ': ' ~ x.h.assess.suit.pace_fit[2:]) %}{% endif %}{% endfor %}
+  {% if pf %}<div style="margin-top:10px;font-size:13px"><h4>Pace suitability</h4>{% for t_ in pf %}<div>{{ t_ }}</div>{% endfor %}</div>{% endif %}
+  <p style="font-size:12px;color:var(--mut);margin:10px 0 0">Italic names rest on one run of evidence. In our backtest a horse's usual position only loosely predicted where it raced next time, so treat the map as indicative.</p>
+ </div></div>
+
+ <div class="sec" id="{{ rid }}-market"><h3>Market watch</h3><div class="box">
+  {% set short_neg = [] %}{% set big_pos = [] %}
+  {% for x in act %}{% set A = (x.h or {}).assess or {} %}{% set pr_ = x.price or 0 %}
+   {% if pr_ and pr_ <= 4.0 and (A.neg|length >= 2 or x.verdict == 'Opposable') %}{% set _ = short_neg.append(x) %}{% endif %}
+   {% if pr_ and pr_ >= 11 and x.verdict in ('Leading claims','Each-way claims') %}{% set _ = big_pos.append(x) %}{% endif %}{% endfor %}
+  <div class="mw">
+   <div class="mwi"><h4>Short prices with clear negatives</h4>{% for x in short_neg %}<div><b>{{ x.horse }}</b> {{ x.price_txt }} &middot; <span style="color:var(--r)">{{ ((x.h.assess.neg or ['verdict Opposable'])[0]) }}</span></div>{% else %}<span style="color:var(--mut)">None in this race.</span>{% endfor %}</div>
+   <div class="mwi"><h4>Bigger prices with a positive review</h4>{% for x in big_pos %}<div><b>{{ x.horse }}</b> {{ x.price_txt }} &middot; {{ x.verdict }}</div>{% else %}<span style="color:var(--mut)">None in this race.</span>{% endfor %}</div>
+  </div>
+  {% if r.ew_terms %}<p style="font-size:13px;margin:10px 0 0">Standard each-way terms for {{ act|length }} runners: <b>{{ r.ew_terms.label }}</b> (bookmakers may offer extra places).</p>{% endif %}
+  <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Prices are morning prices at lock time{% if card_lock %} ({{ (card_lock|replace('T',' '))[:16] }} UK){% endif %}. Price movement is not collected yet - it needs a second price check closer to the off. A price is the market's view, not proof of value either way.</p>
+ </div></div>
+
+ <div class="sec" id="{{ rid }}-compare"><h3>Compare runners</h3><div class="box">
+  <div class="ctw"><table class="ct" data-race="{{ rid }}"><thead><tr><th></th><th data-k="s">Horse</th><th data-k="n">OR</th><th data-k="n">Wt</th><th data-k="s">Form</th><th data-k="s">Last 3 figs</th><th data-k="n">Hi win</th><th data-k="n">Best pl</th><th data-k="s">Course</th><th data-k="s">Trip</th><th data-k="s">Going</th><th data-k="n">Price</th><th data-k="n">Verdict</th></tr></thead><tbody>
+  {% for x in act %}{% set C = x.c or {} %}<tr data-h="{{ x.horse }}"><td><input type="checkbox" class="ck3"></td><td><b>{{ x.horse }}</b></td><td data-n="{{ C.OR or 0 }}">{{ C.OR or '-' }}</td><td data-n="{{ C.wt or 0 }}">{{ C.wt_txt }}</td><td>{{ C.form }}</td><td>{{ C.figs }}</td>
+   <td data-n="{{ C.hiwin or 0 }}">{{ C.hiwin or '-' }}</td><td data-n="{{ C.bestpl or 0 }}">{{ C.bestpl or '-' }}</td><td>{{ C.course }}</td><td>{{ C.trip }}</td><td>{{ C.going }}</td><td data-n="{{ C.price }}">{{ x.price_txt or '-' }}</td>
+   <td data-n="{{ C.vrank }}"><span class="v v{{ C.vrank if C.vrank < 4 else 2 }}" style="margin:0">{{ (x.verdict or '-').split(' ')[0] }}</span></td></tr>{% endfor %}</tbody></table></div>
+  <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Click a column to sort. Records are wins/runs. Tick up to three horses to see them side by side.</p>
+  <div class="cmpx" data-for="{{ rid }}"></div>
+ </div></div>
+</section>{% endfor %}
+</main>
 {% endif %}
-<nav class="bnav"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}"><b>&#9775;</b>Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}"><b>&#9878;</b>Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}"><b>&#9733;</b>Results</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
+<nav class="bnav"><a href="/racecards" class="on"><b>&#9775;</b>Racecards</a><a href="/reviews"><b>&#9878;</b>Reviews</a><a href="/results"><b>&#9733;</b>Results</a></nav>
 <script>
-(function(){var $$=function(s){return [].slice.call(document.querySelectorAll(s))},sel=document.getElementById('cSel');if(!sel)return;
-var R=$$('.race1');
+(function(){var $$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};var R=$$('.race1');if(!R.length)return;
 function hm(){var n=new Date();return ('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)}
-function times(c,cur){var t=document.getElementById('times');t.innerHTML='';R.filter(function(r){return r.dataset.course===c}).sort(function(a,b){return a.dataset.time<b.dataset.time?-1:1}).forEach(function(r){
- var b=document.createElement('span');b.className='tb'+(r.id===cur?' on':'');b.textContent=r.dataset.time;b.onclick=function(){show(r.id)};t.appendChild(b)})}
-function show(id){R.forEach(function(r){r.classList.toggle('hid',r.id!==id)});var r=document.getElementById(id);if(!r)return;sel.value=r.dataset.course;times(r.dataset.course,id);try{history.replaceState(null,'','#'+id)}catch(e){}scrollTo(0,0)}
-sel.onchange=function(){var rs=R.filter(function(r){return r.dataset.course===sel.value}).sort(function(a,b){return a.dataset.time<b.dataset.time?-1:1});var n=rs.filter(function(r){return r.dataset.time>=hm()})[0]||rs[0];show(n.id)};
-var h=location.hash.slice(1);if(h&&document.getElementById(h))show(h);else{var all=R.slice().sort(function(a,b){return a.dataset.time<b.dataset.time?-1:1});var n=all.filter(function(r){return r.dataset.time>=hm()})[0]||all[0];if(n)show(n.id)}
+function byT(a,b){return a.dataset.time<b.dataset.time?-1:1}
+function times(c,cur){var t=document.getElementById('times');t.innerHTML='';R.filter(function(r){return r.dataset.course===c}).sort(byT).forEach(function(r){var b=document.createElement('span');b.className='tm'+(r.id===cur?' on':'');b.textContent=r.dataset.time;b.onclick=function(){show(r.id)};t.appendChild(b)})}
+function show(id){R.forEach(function(r){r.classList.toggle('hid',r.id!==id)});var r=document.getElementById(id);if(!r)return;$$('.mt').forEach(function(m){m.classList.toggle('on',m.dataset.c===r.dataset.course)});times(r.dataset.course,id);try{history.replaceState(null,'','#'+id)}catch(e){}scrollTo(0,0)}
+$$('.mt').forEach(function(m){m.onclick=function(){var rs=R.filter(function(r){return r.dataset.course===m.dataset.c}).sort(byT);show((rs.filter(function(r){return r.dataset.time>=hm()})[0]||rs[0]).id)}});
+$$('.subnav a').forEach(function(a){var h=a.getAttribute('href');if(h.charAt(0)==='#')a.onclick=function(e){e.preventDefault();var t=document.getElementById(h.slice(1));if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-130,behavior:'smooth'})}});
+// filters
+$$('.fbar').forEach(function(fb){var sec=fb.closest('.sec'),cards=function(){return $$('.rc',sec)},v='all';
+ function apply(){var nr=fb.querySelector('.f-nr').checked,lim=fb.querySelector('.f-lim').checked,hc=fb.querySelector('.f-hc').checked,hid=fb.querySelector('.f-hid').checked;
+  cards().forEach(function(c){var ok=(v==='all'||c.dataset.v===v)&&(nr||c.dataset.nr==='0')&&(!lim||c.dataset.lim==='1')&&(!hc||c.dataset.hc==='1')&&(!hid||c.dataset.hid==='1');c.classList.toggle('hid',!ok)})}
+ $$('.fb[data-v]',fb).forEach(function(b){b.onclick=function(){v=b.dataset.v;$$('.fb[data-v]',fb).forEach(function(x){x.classList.toggle('on',x===b)});apply()}});
+ $$('input',fb).forEach(function(i){i.onchange=apply});
+ fb.querySelector('[data-x=expand]').onclick=function(){$$('.det',sec).forEach(function(d){d.open=true})};
+ fb.querySelector('[data-x=collapse]').onclick=function(){$$('.det',sec).forEach(function(d){d.open=false})};
+ fb.querySelector('.srt').onchange=function(){var k=this.value,box=sec.querySelector('.cards'),cs=cards();
+  var key={card:function(c){return +c.dataset.card},price:function(c){return +c.dataset.price},or:function(c){return -c.dataset.or},v:function(c){return +c.dataset.v*100+ +c.dataset.card}}[k];
+  cs.sort(function(a,b){return key(a)-key(b)}).forEach(function(c){box.appendChild(c)})};apply()});
+// compare table
+$$('table.ct').forEach(function(t){var dir={};$$('th',t).forEach(function(th,i){if(!th.dataset.k)return;th.onclick=function(){var rows=$$('tbody tr',t),d=dir[i]=-(dir[i]||-1);
+  rows.sort(function(a,b){var x=a.children[i],y=b.children[i];if(th.dataset.k==='n'){return d*((+x.dataset.n||0)-(+y.dataset.n||0))}return d*x.textContent.localeCompare(y.textContent)}).forEach(function(r){t.tBodies[0].appendChild(r)})}});
+ var out=t.closest('.box').querySelector('.cmpx'),hdr=$$('thead th',t).map(function(h){return h.textContent});
+ $$('.ck3',t).forEach(function(c){c.onchange=function(){var on=$$('.ck3:checked',t);if(on.length>3){c.checked=false;return}
+  if(on.length<2){out.innerHTML='';return}var rows=on.map(function(x){return x.closest('tr')});
+  var h='<div class="ctw"><table class="ct"><tr><th></th>'+rows.map(function(r){return '<th>'+r.dataset.h+'</th>'}).join('')+'</tr>';
+  for(var i=2;i<hdr.length;i++){h+='<tr><td style="color:var(--mut)">'+hdr[i]+'</td>'+rows.map(function(r){return '<td>'+r.children[i].innerHTML+'</td>'}).join('')+'</tr>'}
+  out.innerHTML=h+'</table></div>'}})});
+var h=location.hash.slice(1).replace(/-(overview|runners|pace|market|compare)$/,'');if(h&&document.getElementById(h))show(h);else{var all=R.slice().sort(byT);show((all.filter(function(r){return r.dataset.time>=hm()})[0]||all[0]).id)}
 try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}})();
 </script>
 </body>

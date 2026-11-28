@@ -530,7 +530,27 @@ def combined_page():
         except Exception as e: print("racecard assess failed", r_.get("race_id"), e)
     races = _BL.merge([], hraces)          # scorecard hidden (28 Nov 2026): handicaps + review only
     _ov = {r_["race_id"]: r_.get("overview") for r_ in hraces}
+    _hr = {r_["race_id"]: r_ for r_ in hraces}
+    def _rec3(s_):
+        m_ = re.match(r"(\d+) runs?, (\d+) wins?, (\d+) placed", s_ or "")
+        return f"{m_.group(2)}/{m_.group(1)}" if m_ else "-"
     for r in races:
+        src = _hr.get(r["race_id"]) or {}
+        r["shape"] = src.get("shape") or {}
+        r["active"] = src.get("active") or r.get("n")
+        r["ew_terms"] = src.get("ew_terms")
+        for x in r["runners"]:
+            h = x.get("h") or {}; cd = h.get("card") or {}; A_ = h.get("assess") or {}; mk = h.get("mark") or {}
+            figs = [round(f_["perf"]) for f_ in ((A_.get("ability") or {}).get("figs") or [])[:3]]
+            wc = cd.get("weight_carried") or ((cd.get("weight_lbs") - (cd.get("claim") or 0)) if cd.get("weight_lbs") else None)
+            x["c"] = dict(OR=mk.get("today"), wt=wc, wt_txt=(f"{wc // 14}-{wc % 14}" if wc else "-"), form=h.get("form_string") or "-",
+                          days=(h.get("last_run") or {}).get("days"), figs=", ".join(str(f_) for f_ in figs) or "-",
+                          hiwin=mk.get("highest_win"), bestpl=mk.get("best_placed_12m"), course=_rec3(h.get("course_record")),
+                          trip=_rec3(h.get("trip_record")), going=_rec3(h.get("going_record")), price=x.get("price") or 999,
+                          vrank={"Leading claims": 0, "Each-way claims": 1, "Needs to improve": 2, "Opposable": 3}.get(x.get("verdict"), 4),
+                          nr=bool(cd.get("nr")), hidden=bool((A_.get("hidden") or {}).get("call")),
+                          limited=(A_.get("evid") or {}).get("label") in ("Low", "Very low"),
+                          hconcern=(A_.get("hcap") or {}).get("cat_cls") == "r" or (A_.get("ability") or {}).get("cls") == "r")
         paras = ((_ov.get(r["race_id"]) or {}).get("paras") or [])
         r["overview_info"] = [p for p in paras if not p.startswith(("Selection", "Dangers"))]
     for r in races:
@@ -555,7 +575,8 @@ def combined_page():
         fb[d] = _BL.merge(_json.load(open(s_, encoding="utf-8")) if os.path.exists(s_) else [],
                           _json.load(open(h_, encoding="utf-8")) if os.path.exists(h_) else [])
     rec = None
-    return render_template("combined.html", races=races, short=_BL.shortlist(races), rec=rec, version=_BL.VERSION,
+    card_lock = min((r_.get("frozen_ts") for r_ in hraces if r_.get("frozen_ts")), default=None)
+    return render_template("combined.html", card_lock=card_lock, races=races, short=_BL.shortlist(races), rec=rec, version=_BL.VERSION,
                            card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=(sprev or hprev),
                            best=None)
 
@@ -626,7 +647,7 @@ def handicaps_page():
                            lessons=lessons, conf=conf, show_lessons=request.args.get("view") == "lessons",
                            opps=_HA.opportunities(races), dash=_HA.dashboard(log), wt=_HA.winner_tracker(log),
                            is_preview=is_preview, today=today, tomorrow=tomorrow,
-                           fresh=_HA.data_freshness(want, today, frozen, is_preview),
+                           fresh=_HA.data_freshness(want, today, frozen, is_preview), card_lock=frozen,
                            fwd=_fwd_compare(log))
 
 

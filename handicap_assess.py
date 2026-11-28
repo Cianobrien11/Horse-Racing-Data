@@ -273,7 +273,7 @@ def evidence(h, race, hc):
 
 # ------------------------------------------------------------------ race shape (pre-race only)
 def race_shape(race):
-    rs = race.get("runners") or []; n = len(rs)
+    rs = [h for h in race.get("runners") or [] if not (h.get("card") or {}).get("nr")]; n = len(rs)
     st = [h.get("style_info") for h in rs]
     cnt = {"led": 0, "prominent": 0, "mid-division": 0, "held up": 0}
     for s in st:
@@ -1227,7 +1227,8 @@ def lengths_txt(v):
 _enrich_prev4 = enrich_race
 def enrich_race(race, amap=None):
     race = _enrich_prev4(race, amap)
-    n = race.get("n") or len(race.get("runners") or [])
+    n = sum(1 for h in race.get("runners") or [] if not (h.get("card") or {}).get("nr")) or race.get("n") or 0
+    race["active"] = n
     terms = standard_ew_terms(n, True); race["ew_terms"] = terms
     for h in race.get("runners") or []:
         A = h.get("assess") or {}
