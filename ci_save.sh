@@ -27,9 +27,8 @@ git add predictions/ handicap_forward_log.jsonl scorecard_forward_log.jsonl hand
 git add hurdle_data/raceiq_history.json hurdle_data/style_history.json 2>/dev/null
 if git diff --cached --quiet; then echo "[save] nothing new ($label)"; exit 0; fi
 git commit -q -m "auto: $label $(date -u +%Y-%m-%dT%H:%MZ)"
-git stash -u -q 2>/dev/null
 for i in 1 2 3 4 5 6; do
-  if git pull -q --rebase -X theirs origin main && git push -q origin main; then echo "[save] Saved to GitHub ($label)"; git stash pop -q 2>/dev/null; exit 0; fi
+  if git pull -q --rebase --autostash -X theirs origin main && git push -q origin main; then echo "[save] Saved to GitHub ($label)"; exit 0; fi
   git rebase --abort 2>/dev/null; sleep 15
 done
 echo "PUSH FAILED ($label) - results not saved"; exit 1

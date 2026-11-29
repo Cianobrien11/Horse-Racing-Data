@@ -156,23 +156,4 @@ jobs:
 
       - name: Commit scorecards and results
         if: always() && (steps.gate.outputs.freeze == 'true' || steps.gate.outputs.settle == 'true' || steps.gate.outputs.preview == 'true')
-        run: |
-          git config user.name "scorecard-bot"
-          git config user.email "actions@users.noreply.github.com"
-          # save every output file the job writes
-          git add predictions/ || true
-          git add handicap_forward_log.jsonl scorecard_forward_log.jsonl handicap_lessons.json || true
-          git add hurdle_data/raceiq_history.json hurdle_data/style_history.json || true
-          if git diff --cached --quiet; then echo "Nothing new to commit"; exit 0; fi
-          git commit -m "Scorecards ${{ steps.gate.outputs.date }} (auto)"
-          # throw away any other scratch changes so the pull can't be blocked
-          git reset --hard HEAD
-          git clean -fd -e predictions/ || true
-          ok=0
-          for i in 1 2 3 4 5 6; do
-            if git pull --rebase -X theirs origin main && git push origin main; then ok=1; break; fi
-            git rebase --abort 2>/dev/null || true
-            sleep 15
-          done
-          if [ "$ok" != "1" ]; then echo "PUSH FAILED - results not saved"; exit 1; fi
-          echo "Saved to GitHub"
+        run: bash ci_save.sh daily-legacy
