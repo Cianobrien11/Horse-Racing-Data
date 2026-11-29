@@ -300,7 +300,11 @@ def freeze(date, preview=False):
     if preview and os.path.exists(os.path.join(PRED, f"handicap_{date}.json")):
         print(f"[preview] {date} already locked - no preview needed"); return
     if os.path.exists(out_p):
-        print(f"[freeze] {out_p} exists - immutable, not overwriting"); return
+        try: _n = len(json.load(open(out_p, encoding="utf-8")))
+        except Exception: _n = 0
+        if _n:
+            print(f"[freeze] {out_p} exists - immutable, not overwriting"); return
+        print(f"[freeze] {out_p} is empty - rebuilding")
     import raceiq_hurdle_fields as H
     import scorecard_today as SCT
     from crawl_hurdles_runner import make_playwright_fetcher
@@ -447,6 +451,8 @@ def freeze(date, preview=False):
             print(f"  ok {meta.get('course')} {meta.get('off_time')} {code} handicap, {len(runners)} runners, selection {pred['selection']} "
                   f"({pred['selection_verdict']}, {pred['confidence']}) | {len(prof)} profiles, {(time.time() - t0) / 60:.0f} min", flush=True)
         br.close()
+    if not races:
+        print(f"[freeze] {date}: 0 handicaps (all off or no cards) - nothing saved, a later run can retry"); return
     json.dump(races, open(out_p, "w", encoding="utf-8"), indent=1)
     print(f"[freeze] {date}: {len(races)} handicaps -> {out_p}")
 

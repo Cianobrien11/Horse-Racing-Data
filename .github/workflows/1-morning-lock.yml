@@ -39,7 +39,10 @@ jobs:
           import os, datetime as dt, zoneinfo
           now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London")); d = (os.environ.get("INPUT_DATE") or "").strip() or now.date().isoformat()
           manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-          sc = not os.path.exists(f"predictions/scorecard_{d}.json"); hc = not os.path.exists(f"predictions/handicap_{d}.json")
+          def empty(p):
+              try: return not os.path.exists(p) or len(__import__("json").load(open(p))) == 0
+              except Exception: return True
+          sc = empty(f"predictions/scorecard_{d}.json"); hc = empty(f"predictions/handicap_{d}.json")
           ok = manual or 6 <= now.hour <= 14
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"date={d}\nscore={'true' if sc and ok else 'false'}\nhcap={'true' if hc and ok else 'false'}\n")
           print(now, d, "score", sc, "hcap", hc, "window", ok)
