@@ -23,12 +23,19 @@ os.makedirs("predictions", exist_ok=True); json.dump(s, open(p, "w"), indent=1)
 PY
 git config user.name "scorecard-bot"
 git config user.email "actions@users.noreply.github.com"
-git add predictions/ handicap_forward_log.jsonl scorecard_forward_log.jsonl handicap_lessons.json style_history_live.json connections_log.jsonl 2>/dev/null
-git add hurdle_data/raceiq_history.json hurdle_data/style_history.json 2>/dev/null
-if git diff --cached --quiet; then echo "[save] nothing new ($label)"; exit 0; fi
-git commit -q -m "auto: $label $(date -u +%Y-%m-%dT%H:%MZ)"
+# Save = copy this job's output files aside, reset to the latest GitHub version, copy them back, commit, push.
+# Never pulls into a dirty tree, so phantom line-ending changes or stray files can't block it.
+OUT="predictions handicap_forward_log.jsonl scorecard_forward_log.jsonl handicap_lessons.json style_history_live.json connections_log.jsonl hurdle_data/raceiq_history.json hurdle_data/style_history.json"
+TMP=$(mktemp -d)
+for f in $OUT; do [ -e "$f" ] && mkdir -p "$TMP/$(dirname "$f")" && cp -r "$f" "$TMP/$f"; done
 for i in 1 2 3 4 5 6; do
-  if git pull -q --rebase --autostash -X theirs origin main && git push -q origin main; then echo "[save] Saved to GitHub ($label)"; exit 0; fi
-  git rebase --abort 2>/dev/null; sleep 15
+  git fetch -q origin main || { sleep 15; continue; }
+  git reset -q --hard origin/main
+  for f in $OUT; do [ -e "$TMP/$f" ] && mkdir -p "$(dirname "$f")" && rm -rf "$f" && cp -r "$TMP/$f" "$f"; done
+  git add $OUT 2>/dev/null
+  if git diff --cached --quiet; then echo "[save] nothing new ($label)"; exit 0; fi
+  git commit -q -m "auto: $label $(date -u +%Y-%m-%dT%H:%MZ)"
+  if git push -q origin HEAD:main; then echo "[save] Saved to GitHub ($label)"; exit 0; fi
+  echo "[save] push attempt $i rejected - retrying"; sleep 15
 done
-echo "PUSH FAILED ($label) - results not saved"; exit 1
+echo "PUSH FAILED ($label) - results not saved"; git status --short | head -20; exit 1
