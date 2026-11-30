@@ -4,8 +4,8 @@
   "run": "310"
  },
  "lock-scorecards": {
-  "at": "2026-11-30 19:00",
-  "run": "8",
+  "at": "2026-11-30 20:32",
+  "run": "9",
   "file": "handicap_2026-11-30.json",
   "races": 17
  },
@@ -14,15 +14,5 @@
   "run": "8",
   "file": "handicap_2026-11-30.json",
   "races": 17
- },
- "settle-scorecards": {
-  "at": "2026-11-30 20:30",
-  "run": "8",
-  "settled_total": 59
- },
- "settle-handicaps": {
-  "at": "2026-11-30 20:31",
-  "run": "8",
-  "settled_total": 59
  }
 }

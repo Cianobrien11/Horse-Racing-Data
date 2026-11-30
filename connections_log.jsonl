@@ -827,31 +827,3 @@
 {"race_id": "2026-11-25|newcastle|1830", "date": "2026-11-25", "code": "flat", "horse": "(8)", "fp": 10, "sp": 6.0, "jockey": "Lexie Clarkson", "trainer": "L Russell & M Scudamore"}
 {"race_id": "2026-11-25|newcastle|1830", "date": "2026-11-25", "code": "flat", "horse": "3/4 l", "fp": 11, "sp": 8.0, "jockey": "Lexie Clarkson", "trainer": "L Russell & M Scudamore"}
 {"race_id": "2026-11-25|newcastle|1830", "date": "2026-11-25", "code": "flat", "horse": "1/2 l", "fp": 12, "sp": 67.0, "jockey": "Christian Howarth", "trainer": "S Dixon"}
-{"race_id": "2026-11-30|plumpton|1315", "date": "2026-11-30", "code": "hurdle", "horse": "L'aurige (FR)", "fp": 1, "sp": 2.88, "jockey": "Freddie Gordon", "trainer": "C Gordon"}
-{"race_id": "2026-11-30|plumpton|1315", "date": "2026-11-30", "code": "hurdle", "horse": "The Lightmaker (IRE)", "fp": 2, "sp": 3.25, "jockey": "Paul O'Brien", "trainer": "Dan Horsford"}
-{"race_id": "2026-11-30|plumpton|1315", "date": "2026-11-30", "code": "hurdle", "horse": "Masked Mistress (FR)", "fp": 3, "sp": 19.0, "jockey": "Adam Wedge", "trainer": "J & S Best"}
-{"race_id": "2026-11-30|plumpton|1315", "date": "2026-11-30", "code": "hurdle", "horse": "The Green Mile (IRE)", "fp": 4, "sp": 13.0, "jockey": "C O'Farrell", "trainer": "N P Mulholland"}
-{"race_id": "2026-11-30|plumpton|1315", "date": "2026-11-30", "code": "hurdle", "horse": "So Alex (IRE)", "fp": 5, "sp": 4.0, "jockey": "J J Burke", "trainer": "James Owen"}
-{"race_id": "2026-11-30|plumpton|1315", "date": "2026-11-30", "code": "hurdle", "horse": "Raulin (IRE)", "fp": 6, "sp": 13.0, "jockey": "Caoilin Quinn", "trainer": "Jamie & Josh Moore"}
-{"race_id": "2026-11-30|plumpton|1315", "date": "2026-11-30", "code": "hurdle", "horse": "3/4 l", "fp": 7, "sp": 51.0, "jockey": "Sam Twiston-Davies", "trainer": "W Greatrex"}
-{"race_id": "2026-11-30|plumpton|1315", "date": "2026-11-30", "code": "hurdle", "horse": "Look Back Smiling (IRE)", "fp": 8, "sp": 26.0, "jockey": "R P McLernon", "trainer": "N P Mulholland"}
-{"race_id": "2026-11-30|plumpton|1315", "date": "2026-11-30", "code": "hurdle", "horse": "Monrocco Moonlight", "fp": 9, "sp": 126.0, "jockey": "David Bass", "trainer": "Mrs L Hill"}
-{"race_id": "2026-11-30|plumpton|1345", "date": "2026-11-30", "code": "hurdle", "horse": "Geissler (IRE)", "fp": 1, "sp": 9.5, "jockey": "N de Boinville", "trainer": "N J Henderson"}
-{"race_id": "2026-11-30|plumpton|1345", "date": "2026-11-30", "code": "hurdle", "horse": "1/2 l", "fp": 2, "sp": 4.0, "jockey": "G Sheehan", "trainer": "Jamie Snowden"}
-{"race_id": "2026-11-30|plumpton|1345", "date": "2026-11-30", "code": "hurdle", "horse": "Scotto (IRE)", "fp": 3, "sp": 8.5, "jockey": "J J Burke", "trainer": "James Owen"}
-{"race_id": "2026-11-30|plumpton|1345", "date": "2026-11-30", "code": "hurdle", "horse": "3/4 l", "fp": 4, "sp": 3.75, "jockey": "Rex Dingle", "trainer": "A J Honeyball"}
-{"race_id": "2026-11-30|plumpton|1345", "date": "2026-11-30", "code": "hurdle", "horse": "Mint Approved (FR)", "fp": 5, "sp": 5.0, "jockey": "Caoilin Quinn", "trainer": "Jamie & Josh Moore"}
-{"race_id": "2026-11-30|plumpton|1345", "date": "2026-11-30", "code": "hurdle", "horse": "Le Cold Grey (FR)", "fp": 6, "sp": 6.0, "jockey": "Sam Twiston-Davies", "trainer": "P F Nicholls"}
-{"race_id": "2026-11-30|plumpton|1345", "date": "2026-11-30", "code": "hurdle", "horse": "Ben Cruachan (IRE)", "fp": null, "sp": 13.0, "jockey": "Sean Houlihan", "trainer": "P Hobbs & J White"}
-{"race_id": "2026-11-30|plumpton|1345", "date": "2026-11-30", "code": "hurdle", "horse": "Tommy Tipa", "fp": null, "sp": 67.0, "jockey": "Charlie Hammond", "trainer": "S Bradstock"}
-{"race_id": "2026-11-30|plumpton|1345", "date": "2026-11-30", "code": "hurdle", "horse": "Horethorne (IRE)", "fp": null, "sp": 251.0, "jockey": "Freddie Gingell", "trainer": "J Tizzard"}
-{"race_id": "2026-11-30|plumpton|1345", "date": "2026-11-30", "code": "hurdle", "horse": "Squib", "fp": null, "sp": 301.0, "jockey": "William Featherstone", "trainer": "J Tizzard"}
-{"race_id": "2026-11-30|plumpton|1420", "date": "2026-11-30", "code": "hurdle", "horse": "Zarakerjack (FR)", "fp": 1, "sp": 4.0, "jockey": "Freddie Mitchell", "trainer": "Jamie & Josh Moore"}
-{"race_id": "2026-11-30|plumpton|1420", "date": "2026-11-30", "code": "hurdle", "horse": "Moab (IRE)", "fp": 2, "sp": 6.5, "jockey": "Paul O'Brien", "trainer": "Miss H C Knight"}
-{"race_id": "2026-11-30|plumpton|1420", "date": "2026-11-30", "code": "hurdle", "horse": "Mr Jukebox (IRE)", "fp": 3, "sp": 6.0, "jockey": "Caoilin Quinn", "trainer": "W Greatrex"}
-{"race_id": "2026-11-30|plumpton|1420", "date": "2026-11-30", "code": "hurdle", "horse": "Moon Over America (IRE)", "fp": 4, "sp": 5.5, "jockey": "Sam Twiston-Davies", "trainer": "N & W Twiston-Davies"}
-{"race_id": "2026-11-30|plumpton|1420", "date": "2026-11-30", "code": "hurdle", "horse": "Aj's Diamond (IRE)", "fp": 5, "sp": 12.0, "jockey": "Freddie Gordon", "trainer": "C Gordon"}
-{"race_id": "2026-11-30|plumpton|1420", "date": "2026-11-30", "code": "hurdle", "horse": "Tankardstown Diva (IRE)", "fp": 6, "sp": 34.0, "jockey": "Jack Andrews", "trainer": "T Ellis"}
-{"race_id": "2026-11-30|plumpton|1420", "date": "2026-11-30", "code": "hurdle", "horse": "Goodwin (IRE)", "fp": 7, "sp": 15.0, "jockey": "Tom Cannon", "trainer": "C Gordon"}
-{"race_id": "2026-11-30|plumpton|1420", "date": "2026-11-30", "code": "hurdle", "horse": "Caspari", "fp": null, "sp": 13.0, "jockey": "Bryan Carver", "trainer": "H Fry"}
-{"race_id": "2026-11-30|plumpton|1420", "date": "2026-11-30", "code": "hurdle", "horse": "Talakan (FR)", "fp": null, "sp": 5.5, "jockey": "K Brogan", "trainer": "T Lawes"}
