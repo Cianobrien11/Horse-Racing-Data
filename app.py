@@ -572,6 +572,7 @@ def combined_page():
         r["shape"] = src.get("shape") or {}
         r["summary"] = src.get("summary"); r["pace_story"] = src.get("pace_story") or {}; r["three"] = src.get("three") or {}
         r["unconfirmed"] = src.get("unconfirmed") or []
+        r["sect_cov"] = src.get("sect_cov") or 0
         r["active"] = src.get("active") or r.get("n")
         r["ew_terms"] = src.get("ew_terms")
         for x in r["runners"]:
@@ -586,6 +587,7 @@ def combined_page():
                           unconf=bool(h.get("_unconfirmed")), draw=cd.get("draw"), style=((h.get("style_info") or {}).get("label") or "-"),
                           style_n=(h.get("style_info") or {}).get("n"), mark6=((A_.get("ability") or {}).get("trend") if False else (A_.get("hcap") or {}).get("trend6")),
                           trend=(A_.get("ability") or {}).get("direction"),
+                          s1=((A_.get("sect") or {}).get("runs") or [{}])[0],
                           vrank={"Leading claims": 0, "Each-way claims": 1, "Needs to improve": 2, "Opposable": 3}.get(x.get("verdict"), 4),
                           nr=bool(cd.get("nr")) or bool(h.get("_unconfirmed")), hidden=bool((A_.get("hidden") or {}).get("call")),
                           limited=(A_.get("evid") or {}).get("label") in ("Low", "Very low"),

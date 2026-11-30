@@ -159,6 +159,8 @@ def result_connections(result_text, horse):
                 for tag, nm in (("J:", "jockey"), ("T:", "trainer")):
                     if l2.startswith(tag) and nm not in out:
                         v = l2[2:].strip() or (lines[k_ + 1] if k_ + 1 < len(lines) else "")
+                        if nm == "jockey":
+                            cm_ = re.search(r"(\d{1,2})\s*\(?lb\)", v); out["claim"] = int(cm_.group(1)) if cm_ else 0
                         out[nm] = re.sub(r"\s*\(?\d{1,2}\s*\(?lb\)", "", v).strip()
             if out: return out
     return out
@@ -342,6 +344,36 @@ def freeze(date, preview=False):
         except Exception as e:
             pro_cards = {}; print("[racing-api] failed:", e)
         t0 = time.time()
+        import race_sectionals as RSX
+        sec_cache = {}; _ck = {"done": False}
+        def _sectionals_for(rp):
+            """Racing TV result page -> SECTIONALS tab -> parsed table (cached per race)."""
+            if rp in sec_cache: return sec_cache[rp]
+            out = None
+            try:
+                page.goto(BASE + rp, wait_until="domcontentloaded", timeout=30000)
+                try: page.get_by_text(re.compile(r"\d+\s*ran\.")).first.wait_for(timeout=12000)
+                except Exception: pass
+                if not _ck["done"]:
+                    for sel in ("text=Accept", "button:has-text('Accept')"):
+                        try: page.locator(sel).first.click(timeout=1500); break
+                        except Exception: pass
+                    _ck["done"] = True
+                clicked = False
+                for sel in ("text=SECTIONALS", "text=Sectionals"):
+                    try: page.locator(sel).first.click(timeout=4000); clicked = True; break
+                    except Exception: pass
+                if clicked:
+                    txt_ = ""
+                    for _ in range(5):
+                        page.wait_for_timeout(1000)
+                        txt_ = page.evaluate("() => document.body.innerText") or ""
+                        if "Total Time" in txt_ or "NO SECTIONALS" in txt_.upper(): break
+                    out = RSX.parse_sectionals(txt_) if (RSX.parse_sectionals and "Total Time" in txt_) else None
+            except Exception:
+                out = None
+            sec_cache[rp] = out
+            return out
         for cp in links:
             hhmm = cp.split("/")[-1]
             if date == now.date().isoformat() and len(hhmm) in (3, 4):
@@ -426,6 +458,23 @@ def freeze(date, preview=False):
                 a = analyse(dict(name=name, or_today=hdr.get("or_today"), age=hdr.get("age")), rows, today, frank, comment)
                 a["style_comments"] = style_comments
                 a["last_conn"] = last_conn
+                # sectionals for up to the last 3 same-code runs (time-boxed so the lock always finishes)
+                a["sectionals"] = []
+                for k_, r2 in enumerate(same[:3]):
+                    if not r2.get("result_path"): continue
+                    if k_ > 0 and time.time() - t0 > 80 * 60: break
+                    hs = RSX.horse_sectionals(_sectionals_for(r2["result_path"]), name)
+                    if hs:
+                        a["sectionals"].append(dict(date=r2["date"], course=r2.get("course"), dist=r2.get("dist"), going=r2.get("going"),
+                                                    or_=r2.get("or_"), labels=RSX.classify(hs), **hs))
+                # weight carried last time (result page) for the handicap & weight context
+                try:
+                    if same and same[0].get("result_path") in res_cache:
+                        me_ = next((x for x in H.extract_runners(res_cache[same[0]["result_path"]]) if nk(x.get("horse")) == nk(name)), None)
+                        if me_ and me_.get("weight_lbs"):
+                            a["last_weight"] = dict(lbs=me_["weight_lbs"], claim=(last_conn or {}).get("claim") or 0, or_=same[0].get("or_"))
+                except Exception:
+                    pass
                 if frank2 and frank2.get("horses"):
                     a["franked2"] = frank2
                     if frank2["wins"]: a["positives"].append(f"second-last run form franked: {frank2['wins']} winner(s) since from {frank2['horses']} horses around it")

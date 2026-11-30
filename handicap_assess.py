@@ -1674,3 +1674,76 @@ GLOSSARY = {
     "collapse": "Pace-collapse risk is the chance the early leaders go too fast and tire. It rises with the number of likely front-runners; it is an indication, not a prediction.",
     "records": "Course, distance and going records: W = wins/runs; top-3 = top-three finishes/runs (including wins). 'vs expected' compares its top-3 rate with what its usual field sizes would give an average horse.",
 }
+
+
+
+# =====================================================================================
+# v7 (30 Nov 2026): Handicap & weight context, sectional evidence
+# =====================================================================================
+def weight_context(h):
+    """OR movement vs actual weight-carried movement since the last run (one handicap move, not two positives)."""
+    m = h.get("mark") or {}; cd = h.get("card") or {}; lw = h.get("last_weight") or {}
+    od, op = m.get("today"), (lw.get("or_") or m.get("last_run"))
+    wt = (cd.get("weight_lbs") - (cd.get("claim") or 0)) if cd.get("weight_lbs") else None
+    pw = (lw["lbs"] - (lw.get("claim") or 0)) if lw.get("lbs") else None
+    if od is None or op is None: return None
+    dor = od - op; dw = (wt - pw) if (wt is not None and pw is not None) else None
+    if dw is None: scen, txt = None, "Weight carried last time not available."
+    elif dor < 0 and dw < 0: scen, txt = "A", "Lower mark and less weight - the same handicap move seen twice; count it once."
+    elif dor > 0 and dw > 0: scen, txt = "B", "Raised in the weights and carrying more - needs to show it can cope."
+    elif dor < 0 and dw > 0: scen, txt = "C", "Mark down but carrying more weight - check claims, penalties or a different race weight range."
+    elif dor > 0 and dw < 0: scen, txt = "D", "Mark up but carrying less - likely a jockey claim or a higher-rated field."
+    else: scen, txt = "-", "Mark and weight broadly unchanged."
+    fmt = lambda x: f"{x // 14}-{x % 14}" if x else "-"
+    return dict(or_now=od, or_prev=op, d_or=dor, w_now=wt, w_prev=pw, d_w=dw, w_now_txt=fmt(wt), w_prev_txt=fmt(pw), scenario=scen, text=txt,
+                claim_now=cd.get("claim") or 0, claim_prev=lw.get("claim") or 0)
+
+
+def sectional_evidence(h):
+    secs = h.get("sectionals") or []
+    if not secs: return None
+    lab = [l for s in secs for l in (s.get("labels") or [])]
+    fast = sum(1 for s in secs if s.get("last1_med_diff", 0) >= 0.2)
+    slow = sum(1 for s in secs if s.get("last1_med_diff", 0) <= -0.4)
+    hidden = any("poor position" in l or "gained" in l for l in (secs[0].get("labels") or []))
+    types = []
+    if fast >= 2: types.append("Fast finisher")
+    if hidden: types.append("Hidden performer (last run)")
+    if any("slow early pace" in l for l in lab): types.append("Early pace exploiter")
+    if slow >= 2: types.append("Late weakener")
+    s0 = secs[0]
+    txt = None
+    if s0.get("pos_fin") and s0["pos_fin"] >= 4 and s0["last1_rank"] <= max(2, s0["n"] // 4):
+        txt = (f"Finished {s0['pos_fin']} of {s0['n']} last time but ran the {_ord_(s0['last1_rank'])} fastest final furlong "
+               f"({s0['last1']}s, {s0['last1_med_diff']:+.2f}s vs the field median)"
+               + (f" and gained {s0['gained']} places from two out" if (s0.get("gained") or 0) >= 2 else "")
+               + (" in a strongly run race" if s0.get("early_pace") == "strong" else "") + ".")
+    return dict(runs=secs, n=len(secs), types=types, text=txt, one_off=(len(secs) == 1 or (fast == 1 and not hidden)))
+
+
+def _ord_(n): return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+_enrich_prev7 = enrich_race
+def enrich_race(race, amap=None):
+    race = _enrich_prev7(race, amap)
+    for h in race.get("runners") or []:
+        A = h.get("assess") or {}
+        A["wctx"] = weight_context(h); A["sect"] = sectional_evidence(h)
+        se = A["sect"]
+        if se and se.get("text") and not se.get("one_off"): A.setdefault("pos", []).append("sectionals: " + se["text"][0].lower() + se["text"][1:])
+        if se and "Late weakener" in se["types"]: A.setdefault("neg", []).append("slowed more than its field late on in 2+ recent runs")
+        if se:
+            A.setdefault("extra", {}).setdefault("tags", [])
+            A["extra"]["tags"] += ["sect_" + t.split(" (")[0].lower().replace(" ", "_") for t in se["types"]]
+        if A.get("wctx") and A["wctx"].get("scenario") in ("A", "B", "C", "D"):
+            A.setdefault("extra", {}).setdefault("tags", []).append("wt_scenario_" + A["wctx"]["scenario"])
+        h["assess"] = A
+    race["sect_cov"] = sum(1 for h in race.get("runners") or [] if (h.get("assess") or {}).get("sect"))
+    return race
+
+
+GLOSSARY.update({
+    "sectionals": "Sectionals are each horse's time for every furlong, from Racing TV's sectionals tab. 'vs field' is the field median final-furlong time minus the horse's (positive = faster than the field). FSP is Racing TV's finishing speed %. Times are raw - not yet adjusted for course par, going or weight.",
+    "weight": "OR movement and weight-carried movement usually come from the same handicap change (1 rating point = 1 lb), so they are shown together and should not be counted as two separate positives. Claims, penalties and weight-for-age can make them differ.",
+})

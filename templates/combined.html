@@ -160,7 +160,7 @@ table.ct th:nth-child(2){background:#2c3a4f}
    <div><h4>Each-way claims</h4>{{ ew[:3]|map(attribute='horse')|join(' &middot; ')|safe or '-' }}</div>
   </div>
  </div>
- <nav class="subnav"><a href="#{{ rid }}-overview">Overview</a><a href="#{{ rid }}-runners">Runners</a><a href="#{{ rid }}-pace">Pace</a><a href="#{{ rid }}-market">Market</a><a href="#{{ rid }}-compare">Compare</a><a href="/reviews?date={{ card_date }}#{{ rid }}">Full reviews &rarr;</a></nav>
+ <nav class="subnav"><a href="#{{ rid }}-overview">Overview</a><a href="#{{ rid }}-runners">Runners</a><a href="#{{ rid }}-pace">Pace</a><a href="#{{ rid }}-sect">Sectionals</a><a href="#{{ rid }}-market">Market</a><a href="#{{ rid }}-compare">Compare</a><a href="/reviews?date={{ card_date }}#{{ rid }}">Full reviews &rarr;</a></nav>
 
  <div class="sec" id="{{ rid }}-runners"><h3>Runners</h3>
   <div class="fbar" data-race="{{ rid }}">
@@ -194,6 +194,17 @@ table.ct th:nth-child(2){background:#2c3a4f}
     {% if A.why %}<div class="area"><h4>Why it is rated where it is</h4>
      <table class="why">{% for f_, v_, d_ in A.why %}<tr><td>{{ f_ }}</td><td class="s s{{ v_[0] if v_ in ('Positive','Negative','Unknown') else '0' }}">{{ v_ }}</td><td style="color:var(--mut)">{{ d_ }}</td></tr>{% endfor %}</table>
      <p>{{ A.why_text }}</p></div>{% endif %}
+    {% set W = A.wctx %}{% if W %}<div class="area"><h4>Handicap &amp; weight context <span class="i" data-g="weight">i</span></h4>
+     <table class="why"><tr><td>Official rating</td><td class="s">{{ W.or_prev }} &rarr; {{ W.or_now }}</td><td class="{{ 'dn' if W.d_or < 0 else 'up' if W.d_or > 0 else '' }}">{{ '%+d'|format(W.d_or) }} lb</td></tr>
+     <tr><td>Weight carried{% if W.claim_now or W.claim_prev %} (after claims){% endif %}</td><td class="s">{{ W.w_prev_txt }} &rarr; {{ W.w_now_txt }}</td><td class="{{ 'dn' if (W.d_w or 0) < 0 else 'up' if (W.d_w or 0) > 0 else '' }}">{{ ('%+d'|format(W.d_w) ~ ' lb') if W.d_w is not none else '-' }}</td></tr></table>
+     <p>{{ W.text }}</p></div>{% endif %}
+    {% set SE = A.sect %}{% if SE %}<div class="area"><h4>Sectional evidence <span class="i" data-g="sectionals">i</span></h4>
+     {% if SE.types %}<p>{% for t_ in SE.types %}<span class="v v1" style="margin:0 4px 0 0">{{ t_ }}</span>{% endfor %}{% if SE.one_off %} <span style="color:var(--mut);font-size:12px">one run - an observation, not a trait</span>{% endif %}</p>{% endif %}
+     {% if SE.text %}<p>{{ SE.text }}</p>{% endif %}
+     <table class="why"><tr><td style="color:var(--mut)">Run</td><td style="color:var(--mut)">Last 1f</td><td style="color:var(--mut)">vs field</td><td style="color:var(--mut)">FSP</td><td style="color:var(--mut)">2 out &rarr; fin</td><td style="color:var(--mut)">OR</td></tr>
+     {% for s_ in SE.runs %}<tr><td>{{ s_.date }} {{ s_.course }} {{ s_.dist }}</td><td>{{ s_.last1 }}s ({{ s_.last1_rank }}/{{ s_.n }})</td><td class="{{ 'dn' if s_.last1_med_diff >= 0.2 else 'up' if s_.last1_med_diff <= -0.4 else '' }}">{{ '%+.2f'|format(s_.last1_med_diff) }}s</td>
+      <td>{{ ('%.0f'|format(s_.fsp) ~ '%') if s_.fsp else '-' }}</td><td>{{ s_.pos_2out or '?' }} &rarr; {{ s_.pos_fin }}</td><td>{{ s_.or_ or '-' }}</td></tr>{% endfor %}</table>
+     <p style="color:var(--mut);font-size:12px">Final-furlong splits, newest first: {% for s_ in SE.runs %}{{ s_.splits[-3:]|join(' / ') }}{% if not loop.last %} &middot; {% endif %}{% endfor %}</p></div>{% endif %}
     <div class="area"><h4>Recent form and performance</h4>
      {% if lr %}<p>Last time: {{ lr.pos }}{% if lr.field %}/{{ lr.field }}{% endif %} at {{ lr.course }} over {{ lr.dist }} ({{ lr.going }}){% if lr.won_by %}, won by {{ lr.won_by }} l{% elif lr.beaten %}, beaten {{ lr.beaten }} l{% endif %}, {{ lr.days }} days ago.</p>{% if lr.comment %}<p style="color:var(--mut)">&ldquo;{{ lr.comment }}&rdquo;</p>{% endif %}{% endif %}
      {% if C.figs != '-' %}<p>Last 3 performance figures <span class="i" data-g="figures">i</span>: <b>{{ C.figs }}</b> <span style="color:var(--mut)">(newest first)</span> <span style="color:var(--mut)">({{ TA.source }})</span>{% if TA.direction %} &middot; {{ TA.direction|lower }}{% endif %}</p>{% endif %}</div>
@@ -235,6 +246,19 @@ table.ct th:nth-child(2){background:#2c3a4f}
   {% set suit_ = act|selectattr('h')|selectattr('h.assess')|list %}{% set pf = [] %}{% for x in suit_ %}{% if x.h.assess.suit and x.h.assess.suit.pace_fit %}{% set _ = pf.append(x.horse ~ ': ' ~ x.h.assess.suit.pace_fit[2:]) %}{% endif %}{% endfor %}
   {% if pf %}<div style="margin-top:10px;font-size:13px"><h4>Pace suitability</h4>{% for t_ in pf %}<div>{{ t_ }}</div>{% endfor %}</div>{% endif %}
   <p style="font-size:12px;color:var(--mut);margin:10px 0 0">Italic names rest on one run of evidence. In our backtest a horse's usual position only loosely predicted where it raced next time, so treat the map as indicative.</p>
+ </div></div>
+
+ <div class="sec" id="{{ rid }}-sect"><h3>Sectionals <span class="i" data-g="sectionals">i</span></h3><div class="box">
+  <p style="font-size:13px;color:var(--mut);margin:0 0 8px">Each horse against the field in its <b>own last race</b>. Sectional evidence for <b>{{ r.sect_cov }} of {{ act|length }}</b> runners.</p>
+  {% set sr = act|selectattr('c.s1.last1')|list %}
+  {% if sr %}<div class="ctw"><table class="ct"><thead><tr><th data-k="s">Horse</th><th data-k="n">Last 1f</th><th data-k="n">vs field</th><th data-k="n">1f rank</th><th data-k="n">Last 2f rank</th><th data-k="n">FSP</th><th data-k="n">2 out &rarr; finish</th><th data-k="s">Last race</th></tr></thead><tbody>
+  {% for x in sr|sort(attribute='c.s1.last1_med_diff', reverse=True) %}{% set S1 = x.c.s1 %}
+   <tr><td><b>{{ x.horse }}</b></td><td data-n="{{ S1.last1 }}">{{ S1.last1 }}s</td><td data-n="{{ S1.last1_med_diff }}" class="{{ 'dn' if S1.last1_med_diff >= 0.2 else 'up' if S1.last1_med_diff <= -0.4 else '' }}">{{ '%+.2f'|format(S1.last1_med_diff) }}s</td>
+   <td data-n="{{ S1.last1_rank }}">{{ S1.last1_rank }}/{{ S1.n }}</td><td data-n="{{ S1.last2_rank }}">{{ S1.last2_rank }}/{{ S1.n }}</td><td data-n="{{ S1.fsp or 0 }}">{{ ('%.1f'|format(S1.fsp) ~ '%') if S1.fsp else '-' }}</td>
+   <td data-n="{{ S1.gained or 0 }}">{{ S1.pos_2out or '?' }} &rarr; {{ S1.pos_fin }}{% if S1.gained %} <span class="{{ 'dn' if S1.gained > 0 else 'up' }}">({{ '%+d'|format(S1.gained) }})</span>{% endif %}</td>
+   <td style="color:var(--mut)">{{ S1.date }} {{ S1.course }} {{ S1.dist }}</td></tr>{% endfor %}</tbody></table></div>
+  <p style="font-size:12px;color:var(--mut);margin:8px 0 0">"vs field" is positive when the horse ran its final furlong faster than the median of that race. Raw times: not adjusted for course par, going, pace or weight, so compare runs at similar trips. One fast finish is an observation, not a trait.</p>
+  {% else %}<p style="font-size:13px;color:var(--mut);margin:0">No sectional data for these runners' last races yet (Racing TV doesn't time every course, and sectionals are collected from the morning lock onwards).</p>{% endif %}
  </div></div>
 
  <div class="sec" id="{{ rid }}-market"><h3>Market watch</h3><div class="box">
