@@ -216,7 +216,7 @@ table.ct th:nth-child(2){background:#2c3a4f}
     <div class="area"><h4>Previous races and form franking <span class="i" data-g="franked">i</span></h4>
      {% for k, lab in [('fs1','Last race'),('fs2','Second-last race')] %}{% set F = A[k] %}{% if F %}<p>{{ lab }}: <b>{{ F.label }}</b> - {{ F.winners }} winner{{ 's' if F.winners != 1 }} and {{ F.placed }} placed since from {{ F.runs }} runs; it finished {{ F.my_pos if F.my_pos else 'position not recorded' }}{% if F.my_beaten and F.my_pos not in (1,'1') %}, beaten {{ F.my_beaten }} l{% endif %}.</p>{% endif %}{% endfor %}
      {% if not A.fs1 and not A.fs2 %}<p style="color:var(--mut)">No previous race to check.</p>{% endif %}</div>
-    {% set EX = A.extra or {} %}{% if EX.pros or EX.cons or EX.t14 or EX.j14 %}<div class="area"><h4>Connections, market and other evidence</h4>
+    {% set EX = A.extra or {} %}{% if EX.pros or EX.cons or EX.t14 or EX.j14 %}<div class="area"><h4>All other evidence for and against</h4>
      {% if EX.pros %}<ul>{% for p_ in EX.pros %}<li class="dn">{{ p_ }}</li>{% endfor %}</ul>{% endif %}
      {% if EX.cons %}<ul>{% for n_ in EX.cons %}<li class="up">{{ n_ }}</li>{% endfor %}</ul>{% endif %}
      {% if EX.t14 %}<p style="color:var(--mut);font-size:13px">Trainer last 14 days: {{ EX.t14.wins }} from {{ EX.t14.runs }} ({{ EX.t14.pct }}%)</p>{% endif %}

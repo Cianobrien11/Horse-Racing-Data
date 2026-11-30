@@ -1747,3 +1747,105 @@ GLOSSARY.update({
     "sectionals": "Sectionals are each horse's time for every furlong, from Racing TV's sectionals tab. 'vs field' is the field median final-furlong time minus the horse's (positive = faster than the field). FSP is Racing TV's finishing speed %. Times are raw - not yet adjusted for course par, going or weight.",
     "weight": "OR movement and weight-carried movement usually come from the same handicap change (1 rating point = 1 lb), so they are shown together and should not be counted as two separate positives. Claims, penalties and weight-for-age can make them differ.",
 })
+
+
+
+# =====================================================================================
+# v8 (30 Nov 2026): more pros / cons from data already saved (no extra crawling)
+# =====================================================================================
+_SOFT = {"Firm": 0, "Good to firm": 1, "Good": 2, "Good to soft": 3, "Soft": 4, "Soft/Heavy": 5, "Heavy": 5}
+_AW = ("std", "standard", "slow", "fast", "std/slw", "std/fst")
+_NF = ("F", "UR", "PU", "BD", "RO", "REF", "SU", "CO")
+
+
+def more_evidence(h, race):
+    pros, cons, tags = [], [], []
+    code = race.get("code"); m = h.get("mark") or {}; od = m.get("today")
+    rows = h.get("form_rows") or []; same = [r for r in rows if r.get("code") == code]
+    lr = same[0] if same else None
+    days = (h.get("last_run") or {}).get("days")
+    bl = lambda r: beaten_lengths(r.get("beaten")) if r.get("finish_pos") != 1 else 0.0
+    # 1. won last time and not yet re-assessed
+    if lr and lr.get("finish_pos") == 1 and days is not None and days <= 14 and m.get("change") == 0:
+        pros.append(f"won {days} days ago and runs before the handicapper has raised it"); tags.append("m_not_reassessed")
+    # 2. close finishes
+    rec2 = [r for r in same[:2] if r.get("finish_pos")]
+    if len(rec2) == 2 and all(r["finish_pos"] > 1 and (bl(r) or 99) <= 3 for r in rec2):
+        pros.append("beaten 3 lengths or less in each of its last 2 runs"); tags.append("m_close_twice")
+    pl4 = sum(1 for r in same[:4] if r.get("finish_pos") and r["finish_pos"] <= 3)
+    if len(same) >= 4 and pl4 >= 3: pros.append(f"placed in {pl4} of its last 4"); tags.append("m_placed_3of4")
+    # 3. losing run
+    wins_any = [i for i, r in enumerate(same) if r.get("finish_pos") == 1]
+    if len(same) >= 10 and not wins_any: cons.append(f"no win in its last {len(same)} {code} runs"); tags.append("m_long_losing_run")
+    elif wins_any and wins_any[0] >= 8: cons.append(f"without a win in {wins_any[0]} runs"); tags.append("m_long_losing_run")
+    # 4. lightly raced / exposed
+    if 1 <= len(same) <= 5 and len(rows) < 12:
+        if any(r.get("finish_pos") and (r["finish_pos"] <= 2 or (bl(r) or 99) <= 2) for r in same[:2]):
+            pros.append(f"lightly raced ({len(same)} {code} run{'s' if len(same) != 1 else ''}) and still open to improvement"); tags.append("m_lightly_raced")
+    # 5. mark range
+    yr = [r["or_"] for r in rows if r.get("or_") and r.get("code") == code][:8]
+    if od and len(yr) >= 4:
+        if od <= min(yr): pros.append(f"on its lowest mark of its last {len(yr)} runs ({od})"); tags.append("m_lowest_mark")
+        elif od >= max(yr) and od > (m.get("highest_win") or 0) + 3: cons.append(f"on a career-high mark ({od}) and above its highest win"); tags.append("m_career_high")
+    # 6. completion (jumps)
+    if code in ("hurdle", "chase"):
+        nf = [r for r in same[:6] if (r.get("pos_token") or "").upper() in _NF]
+        if lr and (lr.get("pos_token") or "").upper() in ("F", "UR", "BD"): cons.append(f"{'fell' if lr['pos_token'].upper() == 'F' else 'unseated' if lr['pos_token'].upper() == 'UR' else 'brought down'} last time"); tags.append("m_nonfin_last")
+        if len(nf) >= 2: cons.append(f"failed to complete {len(nf)} of its last {min(6, len(same))}"); tags.append("m_nonfin_2plus")
+    # 7. class: ran well in a better race
+    try: tc = int(race.get("cls")) if race.get("cls") else None
+    except Exception: tc = None
+    if lr and tc:
+        try: lc = int(re.search(r"\d", str(lr.get("cl"))).group())
+        except Exception: lc = None
+        if lc and lc < tc and lr.get("finish_pos") and (lr["finish_pos"] <= 3 or (bl(lr) or 99) <= 4):
+            pros.append(f"ran well in a Class {lc} race last time; drops to Class {tc}"); tags.append("m_ran_well_higher_class")
+    # 8. surface switch (flat)
+    tg = going_group(race.get("going")); t_aw = (race.get("going") or "").lower().startswith(("std", "standard", "slow", "fast"))
+    if code == "flat" and lr:
+        l_aw = (lr.get("going") or "").lower().startswith(_AW)
+        if l_aw != t_aw:
+            sw = [r for r in same if ((r.get("going") or "").lower().startswith(_AW)) == t_aw]
+            ws = sum(1 for r in sw if r.get("finish_pos") == 1)
+            surf = "all-weather" if t_aw else "turf"
+            if ws: pros.append(f"back on {surf}, where it has won {ws} time{'s' if ws != 1 else ''}"); tags.append("m_surface_switch_winner")
+            elif len(sw) >= 3: cons.append(f"switches to {surf}: {len(sw)} runs there without a win"); tags.append("m_surface_switch_poor")
+            elif not sw: tags.append("m_surface_switch_untried")
+    # 9. much softer ground, untried on it
+    if lr and tg in _SOFT:
+        lg = going_group(lr.get("going"))
+        if lg in _SOFT and _SOFT[tg] - _SOFT[lg] >= 2 and not any(going_group(r.get("going")) == tg for r in same):
+            cons.append(f"much softer ground than last time ({tg.lower()} vs {lg.lower()}) and untried on it"); tags.append("m_big_softer_switch")
+    # 10. course specialist
+    cr = _rec(h.get("course_record"))
+    if cr and cr[1] >= 2: pros.append(f"won {cr[1]} times at this course"); tags.append("m_course_multi_winner")
+    # 11. returns from a break
+    if days is not None and days >= 60 and len(rows) >= 4:
+        rets = []
+        for a_, b_ in zip(rows[:-1], rows[1:]):
+            try:
+                import datetime as dt
+                gap = (dt.date.fromisoformat(a_["date"]) - dt.date.fromisoformat(b_["date"])).days
+            except Exception:
+                continue
+            if gap >= 60: rets.append(a_)
+        if rets:
+            w = sum(1 for r in rets if r.get("finish_pos") == 1); p = sum(1 for r in rets if r.get("finish_pos") and r["finish_pos"] <= 3)
+            if w: pros.append(f"has won after a break before ({w} of {len(rets)} returns)"); tags.append("m_wins_fresh")
+            elif len(rets) >= 3 and not p: cons.append(f"unplaced on all {len(rets)} returns from a break"); tags.append("m_poor_fresh")
+    return pros, cons, tags
+
+
+_enrich_prev8 = enrich_race
+def enrich_race(race, amap=None):
+    race = _enrich_prev8(race, amap)
+    for h in race.get("runners") or []:
+        A = h.get("assess") or {}
+        try: pr, cn, tg = more_evidence(h, race)
+        except Exception: pr, cn, tg = [], [], []
+        ex = A.setdefault("extra", {}); ex.setdefault("pros", []); ex.setdefault("cons", []); ex.setdefault("tags", [])
+        ex["pros"] += [p for p in pr if p not in ex["pros"]]; ex["cons"] += [c for c in cn if c not in ex["cons"]]; ex["tags"] += tg
+        A["pos"] = (A.get("pos") or []) + [p for p in pr if p not in (A.get("pos") or [])]
+        A["neg"] = (A.get("neg") or []) + [c for c in cn if c not in (A.get("neg") or [])]
+        h["assess"] = A
+    return race
