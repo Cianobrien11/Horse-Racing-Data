@@ -14,5 +14,10 @@
   "run": "8",
   "file": "handicap_2026-11-30.json",
   "races": 17
+ },
+ "settle-scorecards": {
+  "at": "2026-11-30 20:30",
+  "run": "8",
+  "settled_total": 59
  }
 }
