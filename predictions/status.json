@@ -34,5 +34,11 @@
   "run": "7",
   "file": null,
   "races": null
+ },
+ "preview-handicaps": {
+  "at": "2026-12-01 13:30",
+  "run": "7",
+  "file": "handicap_preview_2026-12-02.json",
+  "races": 28
  }
 }
