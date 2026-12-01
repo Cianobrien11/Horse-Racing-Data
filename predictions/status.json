@@ -18,5 +18,10 @@
  "price-check": {
   "at": "2026-12-01 03:59",
   "run": "4"
+ },
+ "settle-scorecards": {
+  "at": "2026-12-01 09:02",
+  "run": "9",
+  "settled_total": 59
  }
 }
