@@ -2,6 +2,20 @@
 # ci_save.sh "<label>" - commit whatever the job has produced so far and push it. Safe to call after every step.
 set +e
 label="$1"
+OUT="predictions handicap_forward_log.jsonl scorecard_forward_log.jsonl handicap_lessons.json style_history_live.json connections_log.jsonl hurdle_data/raceiq_history.json hurdle_data/style_history.json"
+git config user.name "scorecard-bot"
+git config user.email "actions@users.noreply.github.com"
+git config core.autocrlf false
+# 1. which output files did THIS run create or change? (never touch anything else)
+CHANGED=$(git status --porcelain --untracked-files=all -- $OUT | sed -E 's/^.. //; s/^"//; s/"$//' | grep -v '^predictions/status.json$' || true)
+if [ -z "$CHANGED" ]; then echo "[save] nothing new ($label)"; fi
+TMP=$(mktemp -d)
+for f in $CHANGED; do [ -f "$f" ] && mkdir -p "$TMP/$(dirname "$f")" && cp "$f" "$TMP/$f"; done
+for i in 1 2 3 4 5 6; do
+  git fetch -q origin main || { sleep 15; continue; }
+  git reset -q --hard origin/main
+  for f in $CHANGED; do [ -f "$TMP/$f" ] && mkdir -p "$(dirname "$f")" && cp "$TMP/$f" "$f"; done
+  # 2. status line is updated on top of GitHub's latest copy (merged, not overwritten)
 python - "$label" <<'PY'
 import json, os, sys, glob, datetime as dt, zoneinfo
 now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
@@ -21,21 +35,11 @@ if lab.startswith("settle") and os.path.exists("handicap_forward_log.jsonl"):
 s[lab] = info
 os.makedirs("predictions", exist_ok=True); json.dump(s, open(p, "w"), indent=1)
 PY
-git config user.name "scorecard-bot"
-git config user.email "actions@users.noreply.github.com"
-# Save = copy this job's output files aside, reset to the latest GitHub version, copy them back, commit, push.
-# Never pulls into a dirty tree, so phantom line-ending changes or stray files can't block it.
-OUT="predictions handicap_forward_log.jsonl scorecard_forward_log.jsonl handicap_lessons.json style_history_live.json connections_log.jsonl hurdle_data/raceiq_history.json hurdle_data/style_history.json"
-TMP=$(mktemp -d)
-for f in $OUT; do [ -e "$f" ] && mkdir -p "$TMP/$(dirname "$f")" && cp -r "$f" "$TMP/$f"; done
-for i in 1 2 3 4 5 6; do
-  git fetch -q origin main || { sleep 15; continue; }
-  git reset -q --hard origin/main
-  for f in $OUT; do [ -e "$TMP/$f" ] && mkdir -p "$(dirname "$f")" && rm -rf "$f" && cp -r "$TMP/$f" "$f"; done
-  git add $OUT 2>/dev/null
-  if git diff --cached --quiet; then echo "[save] nothing new ($label)"; exit 0; fi
+
+  git add -- $CHANGED predictions/status.json 2>/dev/null
+  if git diff --cached --quiet; then echo "[save] nothing to push ($label)"; exit 0; fi
   git commit -q -m "auto: $label $(date -u +%Y-%m-%dT%H:%MZ)"
-  if git push -q origin HEAD:main; then echo "[save] Saved to GitHub ($label)"; exit 0; fi
+  if git push -q origin HEAD:main; then echo "[save] Saved to GitHub ($label): $(echo $CHANGED | wc -w) file(s)"; exit 0; fi
   echo "[save] push attempt $i rejected - retrying"; sleep 15
 done
-echo "PUSH FAILED ($label) - results not saved"; git status --short | head -20; exit 1
+echo "PUSH FAILED ($label) - results not saved"; exit 1
