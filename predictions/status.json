@@ -23,5 +23,10 @@
   "at": "2026-12-01 09:02",
   "run": "9",
   "settled_total": 59
+ },
+ "settle-handicaps": {
+  "at": "2026-12-01 09:06",
+  "run": "9",
+  "settled_total": 62
  }
 }
