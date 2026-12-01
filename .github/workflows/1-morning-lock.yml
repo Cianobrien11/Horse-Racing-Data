@@ -3,10 +3,13 @@ name: 1 Morning lock
 # Locks TODAY's hurdle scorecards and handicap reviews. Several tries; each is a no-op once today is locked.
 on:
   schedule:
-    - cron: "11 6 * * *"
-    - cron: "37 7 * * *"
-    - cron: "23 9 * * *"
-    - cron: "49 10 * * *"
+    - cron: "11 5 * * *"
+    - cron: "37 6 * * *"
+    - cron: "23 8 * * *"
+    - cron: "49 9 * * *"
+    - cron: "13 11 * * *"
+    - cron: "41 12 * * *"
+    - cron: "17 14 * * *"
   workflow_dispatch:
     inputs:
       date: { description: "Date (YYYY-MM-DD), blank = today", required: false, default: "" }
@@ -43,7 +46,7 @@ jobs:
               try: return not os.path.exists(p) or len(__import__("json").load(open(p))) == 0
               except Exception: return True
           sc = empty(f"predictions/scorecard_{d}.json"); hc = empty(f"predictions/handicap_{d}.json")
-          ok = manual or 6 <= now.hour <= 14
+          ok = manual or 5 <= now.hour <= 20      # GitHub can fire schedules hours late; any time before evening racing still locks the rest of the card
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"date={d}\nscore={'true' if sc and ok else 'false'}\nhcap={'true' if hc and ok else 'false'}\n")
           print(now, d, "score", sc, "hcap", hc, "window", ok)
           PY
