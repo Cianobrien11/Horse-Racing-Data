@@ -1,0 +1,404 @@
+{
+ "_meta": {
+  "date": "2026-12-02",
+  "checked": "2026-12-02 11:54",
+  "source": "Racing TV racecard (best odds shown)"
+ },
+ "2026-12-02|catterick-bridge|1220": {
+  "easteagle": 3.5,
+  "monsieurlefuzz": 2.875,
+  "moonlightinthepark": 6.5,
+  "masterminding": 5.0,
+  "luminaries": 23.0,
+  "rebelintentions": 23.0
+ },
+ "_nr": {
+  "2026-12-02|catterick-bridge|1220": [
+   "Non-Runners 1/7 Rule Me In "
+  ],
+  "2026-12-02|catterick-bridge|1320": [
+   "Non-Runners 1/6 Golden Falls "
+  ],
+  "2026-12-02|catterick-bridge|1350": [
+   "Non-Runners 1/5 Mumford's Magic "
+  ],
+  "2026-12-02|catterick-bridge|1420": [
+   "Non-Runners 0/8 "
+  ],
+  "2026-12-02|catterick-bridge|1450": [
+   "Non-Runners 1/5 Disco Annie "
+  ],
+  "2026-12-02|dundalk|1710": [
+   "Non-Runners 0/17 "
+  ],
+  "2026-12-02|dundalk|1740": [
+   "Non-Runners 0/17 "
+  ],
+  "2026-12-02|dundalk|1810": [
+   "Non-Runners 0/9 "
+  ],
+  "2026-12-02|dundalk|1845": [
+   "Non-Runners 0/11 "
+  ],
+  "2026-12-02|haydock-park|1205": [
+   "Non-Runners 2/7 Jacksbar,  Lights Are Green "
+  ],
+  "2026-12-02|haydock-park|1235": [
+   "Non-Runners 2/6 Emid'io Pepe,  Modern Man "
+  ],
+  "2026-12-02|haydock-park|1405": [
+   "Non-Runners 0/8 "
+  ],
+  "2026-12-02|haydock-park|1440": [
+   "Non-Runners 2/12 Fresh Speculation,  High Dancer "
+  ],
+  "2026-12-02|haydock-park|1513": [
+   "Non-Runners 1/10 Hors Jeu "
+  ],
+  "2026-12-02|newcastle|1550": [
+   "Non-Runners 1/9 Crown Inn To Win "
+  ],
+  "2026-12-02|newcastle|1650": [
+   "Non-Runners 0/13 "
+  ],
+  "2026-12-02|newcastle|1720": [
+   "Non-Runners 1/11 Dolo's Star "
+  ],
+  "2026-12-02|newcastle|1750": [
+   "Non-Runners 0/10 "
+  ],
+  "2026-12-02|newcastle|1820": [
+   "Non-Runners 0/9 "
+  ],
+  "2026-12-02|newcastle|1850": [
+   "Non-Runners 0/11 "
+  ],
+  "2026-12-02|newcastle|1920": [
+   "Non-Runners 0/14 "
+  ],
+  "2026-12-02|southwell|1325": [
+   "Non-Runners 0/8 "
+  ],
+  "2026-12-02|southwell|1355": [
+   "Non-Runners 0/9 "
+  ],
+  "2026-12-02|southwell|1430": [
+   "Non-Runners 1/14 Midsummer Storm "
+  ],
+  "2026-12-02|southwell|1500": [
+   "Non-Runners 1/11 Physique "
+  ],
+  "2026-12-02|southwell|1600": [
+   "Non-Runners 2/13 Mariselle,  Spirited Dancer "
+  ],
+  "2026-12-02|southwell|1630": [
+   "Non-Runners 1/12 Searchingtheblues "
+  ],
+  "2026-12-02|southwell|1730": [
+   "Non-Runners 0/9 "
+  ]
+ },
+ "2026-12-02|catterick-bridge|1320": {
+  "missmaverick": 8.0,
+  "madeublush": 4.35,
+  "ourpeggy": 2.0,
+  "roarinsuccess": 10.0,
+  "joliecoeurallen": 8.5
+ },
+ "2026-12-02|catterick-bridge|1350": {
+  "inthetrenches": 3.75,
+  "illogicallogic": 5.0,
+  "mumfordsmagic": 2.0
+ },
+ "2026-12-02|catterick-bridge|1420": {
+  "paddyspolicy": 7.5,
+  "lighteningcompany": 8.0,
+  "bathgate": 4.5,
+  "littletownlad": 3.25,
+  "jambearee": 6.5,
+  "razzoitaliano": 51.0,
+  "artdancer": 15.0
+ },
+ "2026-12-02|catterick-bridge|1450": {
+  "startagain": 6.5,
+  "adeboy": 3.75,
+  "myrighthandman": 1.909,
+  "applejackpoet": 9.0,
+  "discoannie": 2.0
+ },
+ "2026-12-02|dundalk|1710": {
+  "moyassr": 11.0,
+  "coasting": 10.0,
+  "goout": 3.5,
+  "realforce": 13.0,
+  "jazzit": 5.5,
+  "lahoredaking": 6.0,
+  "taitambay": 23.0,
+  "thaloria": 34.0,
+  "albionpower": 26.0,
+  "cashme": 11.0,
+  "phoenixpairc": 23.0,
+  "zheleznayadama": 26.0,
+  "truestatesman": 67.0
+ },
+ "2026-12-02|dundalk|1740": {
+  "onecoolbear": 7.0,
+  "chesternimitz": 7.0,
+  "perfectbase": 17.0,
+  "thisguy": 11.0,
+  "caisleannicuan": 41.0,
+  "pansypoe": 41.0,
+  "aughlish": 29.0,
+  "inishmotprince": 7.5,
+  "platinobianco": 15.0,
+  "thecosycorner": 4.5,
+  "treasuredroyal": 6.0,
+  "heroofthehour": 17.0,
+  "philsdream": 9.0,
+  "venerated": 81.0,
+  "callthecavalry": 26.0,
+  "whatswrongnow": 23.0,
+  "sovereignbanter": 15.0
+ },
+ "2026-12-02|dundalk|1810": {
+  "pennsylvaniaave": 5.0,
+  "yellowsky": 1.909,
+  "angelinvincible": 17.0,
+  "firethunder": 10.0,
+  "sevengrandchildren": 67.0,
+  "elzante": 19.0,
+  "gusmccrae": 41.0,
+  "mutamaridlsk": 9.0,
+  "maximsofequity": 12.0
+ },
+ "2026-12-02|dundalk|1845": {
+  "unterberg": 12.0,
+  "nakasero": 9.0,
+  "sinbadmydad": 15.0,
+  "newradical": 29.0,
+  "spodokomodo": 9.0,
+  "anvika": 17.0,
+  "drummondhill": 2.625,
+  "ohailbhic": 12.0,
+  "selenic": 41.0,
+  "honouramongthieves": 6.5,
+  "calmthejets": 9.0
+ },
+ "2026-12-02|haydock-park|1205": {
+  "soyouknow": 2.375,
+  "crackops": 7.0,
+  "thefinalword": 3.5,
+  "granitesands": 5.5,
+  "maillotblanc": 29.0,
+  "jacksbar": 10.0
+ },
+ "2026-12-02|haydock-park|1235": {
+  "gatineaupark": 2.5,
+  "doujadou": 3.75,
+  "theblueroom": 3.75,
+  "greenbook": 9.5,
+  "modernman": 2.0,
+  "emidiopepe": 2.375
+ },
+ "2026-12-02|haydock-park|1405": {
+  "topofthebill": 5.5,
+  "yourdarling": 4.5,
+  "twig": 9.0,
+  "ourpower": 7.0,
+  "oconnell": 8.0,
+  "faniondestruval": 4.35,
+  "gustavian": 11.0
+ },
+ "2026-12-02|haydock-park|1440": {
+  "cowperhall": 34.0,
+  "bluessinger": 9.5,
+  "allwellandgood": 7.0,
+  "tintintin": 7.5,
+  "howaboutno": 29.0,
+  "itsinthename": 12.0,
+  "cornerforward": 2.5,
+  "queenmaeve": 5.5,
+  "windsofwinter": 34.0,
+  "famousliss": 101.0,
+  "freshspeculation": 7.5
+ },
+ "2026-12-02|haydock-park|1513": {
+  "krak": 34.0,
+  "joyauallen": 1.84,
+  "nedtanner": 19.0,
+  "laskodesobeaux": 7.0,
+  "timmysjetaway": 15.0,
+  "diligentmilitia": 51.0,
+  "rockonjet": 12.0,
+  "countadhemar": 6.0
+ },
+ "2026-12-02|newcastle|1550": {
+  "whateverbruce": 7.5,
+  "powerstrike": 4.5,
+  "iceshow": 7.0,
+  "elemma": 23.0,
+  "archangeljosepi": 7.5,
+  "liquidcooled": 3.25,
+  "scheffler": 10.0,
+  "shushaminute": 41.0
+ },
+ "2026-12-02|newcastle|1650": {
+  "theangelking": 7.0,
+  "newvega": 19.0,
+  "khaleejy": 5.0,
+  "midnightlion": 34.0,
+  "grandtraverse": 29.0,
+  "societykiss": 23.0,
+  "caragio": 7.5,
+  "bealestreet": 10.0,
+  "frankiesdream": 4.333,
+  "lordcapulet": 9.5,
+  "polroger": 81.0,
+  "countycarlow": 41.0
+ },
+ "2026-12-02|newcastle|1720": {
+  "jackabi": 10.0,
+  "masterofentropy": 3.25,
+  "trumph": 21.0,
+  "amberhamur": 9.5,
+  "parodadiva": 13.0,
+  "henryhalflight": 23.0,
+  "reddahlia": 12.0,
+  "viviana": 10.0,
+  "bluehill": 4.0,
+  "malistar": 34.0
+ },
+ "2026-12-02|newcastle|1750": {
+  "ecclefechan": 34.0,
+  "flowstate": 8.5,
+  "moonstoneboy": 6.0,
+  "bowood": 11.0,
+  "spartanfighter": 29.0,
+  "roaringralph": 9.5,
+  "thegayblade": 41.0,
+  "victorysound": 2.75
+ },
+ "2026-12-02|newcastle|1820": {
+  "ladyvega": 6.5,
+  "cavallopazzo": 4.0,
+  "hassaniya": 13.0,
+  "criminalshore": 8.0,
+  "jamaicanstorm": 5.5,
+  "coolree": 34.0,
+  "toughenough": 4.5,
+  "jkrcobbler": 19.0,
+  "boubyan": 17.0
+ },
+ "2026-12-02|newcastle|1850": {
+  "prosperitas": 2.875,
+  "harryshalo": 10.0,
+  "aberamagold": 9.5,
+  "methgal": 5.5,
+  "veydari": 13.0,
+  "tacticalblitz": 23.0,
+  "bravetraveller": 8.0,
+  "lumenbourg": 19.0,
+  "paljoey": 23.0,
+  "pitboss": 13.0
+ },
+ "2026-12-02|newcastle|1920": {
+  "lordabama": 6.5,
+  "aprildiamond": 81.0,
+  "stockmarket": 23.0,
+  "pivotalterms": 41.0,
+  "ottawa": 13.0,
+  "unclesam": 4.5,
+  "reeniesdream": 11.0,
+  "teardrops": 5.5,
+  "queensmaite": 15.0,
+  "spuntogold": 7.0,
+  "beachpartee": 34.0,
+  "pennymountain": 71.0,
+  "sedgemoor": 15.0,
+  "tickets": 10.0
+ },
+ "2026-12-02|southwell|1325": {
+  "caymantai": 5.5,
+  "numerovingt": 10.0,
+  "duskaura": 13.0,
+  "hoveronthewind": 17.0,
+  "albegone": 11.0,
+  "ourplanet": 2.0,
+  "letsgohugo": 13.0,
+  "bridgetsbaby": 19.0
+ },
+ "2026-12-02|southwell|1355": {
+  "thatdarncantor": 7.5,
+  "kingkernow": 21.0,
+  "belleofkt": 15.0,
+  "sycamoregap": 4.0,
+  "offspin": 7.5,
+  "markethouse": 8.0,
+  "framcastle": 6.5,
+  "pseudonym": 17.0,
+  "cameclose": 6.0
+ },
+ "2026-12-02|southwell|1430": {
+  "hitched": 7.5,
+  "danehillstar": 7.0,
+  "minimac": 4.0,
+  "signcastlecity": 8.0,
+  "reader": 29.0,
+  "greatbritishdream": 34.0,
+  "poppeye": 3.25,
+  "bannerbeauty": 81.0,
+  "mountking": 13.0,
+  "shawpark": 21.0,
+  "lamariposa": 81.0,
+  "stationbar": 15.0,
+  "supremelillia": 51.0
+ },
+ "2026-12-02|southwell|1500": {
+  "benacre": 7.0,
+  "cogitate": 6.5,
+  "haleend": 10.0,
+  "oratorical": 29.0,
+  "toastmaster": 2.625,
+  "studious": 15.0,
+  "kitarokich": 17.0,
+  "mwafaq": 17.0,
+  "foothold": 21.0
+ },
+ "2026-12-02|southwell|1600": {
+  "badhabits": 11.0,
+  "travis": 7.0,
+  "tomorrowday": 2.25,
+  "homerstokes": 29.0,
+  "esplanade": 51.0,
+  "elghuwah": 41.0,
+  "shawsphoenix": 29.0,
+  "thankthelord": 101.0,
+  "diligenthenry": 3.0,
+  "phidiasovation": 41.0,
+  "shesagoldigger": 34.0,
+  "mariselle": 51.0
+ },
+ "2026-12-02|southwell|1630": {
+  "likeadyinwasp": 51.0,
+  "danrana": 41.0,
+  "hommedefer": 23.0,
+  "mehmar": 3.0,
+  "ardaddy": 13.0,
+  "bluejayway": 21.0,
+  "mickeymongoose": 23.0,
+  "brotherdave": 26.0,
+  "keskon": 34.0,
+  "misterskyblue": 5.5,
+  "littleroy": 2.75
+ },
+ "2026-12-02|southwell|1730": {
+  "badri": 19.0,
+  "fivethousandtoone": 15.0,
+  "germanic": 21.0,
+  "annaf": 5.0,
+  "hammerthehammer": 3.25,
+  "sodarnhot": 4.0,
+  "marchingmac": 51.0,
+  "betsen": 29.0
+ }
+}
