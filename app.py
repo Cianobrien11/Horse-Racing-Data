@@ -605,8 +605,8 @@ def combined_page():
         r["runners"].sort(key=_sc)
         r["score_pick"] = next((x for x in r["runners"] if x.get("score_rank") == 1), None)
         r["review_pick"] = next((x for x in r["runners"] if x.get("review_rank") == 1), None)
-    dates = sorted({re.search(r"_(\d{4}-\d{2}-\d{2})\.json$", p).group(1) for p in
-                    _glob.glob(os.path.join(_PRED_DIR, "scorecard_*.json")) + _glob.glob(os.path.join(_PRED_DIR, "handicap_2*.json"))}, reverse=True)[:14]
+    dates = sorted({m_.group(1) for m_ in (re.search(r"_(\d{4}-\d{2}-\d{2})\.json$", p) for p in
+                    _glob.glob(os.path.join(_PRED_DIR, "scorecard_*.json")) + _glob.glob(os.path.join(_PRED_DIR, "handicap_2*.json"))) if m_}, reverse=True)[:14]
     # forward record over every frozen day
     hlp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
     hlog = [_json.loads(l) for l in open(hlp, encoding="utf-8") if l.strip()] if os.path.exists(hlp) else []
@@ -624,12 +624,12 @@ def combined_page():
 
 @app.route("/handicaps")
 def handicaps_page():
-    dates = sorted({re.search(r"handicap_(\d{4}-\d{2}-\d{2})\.json$", p).group(1)
-                    for p in _glob.glob(os.path.join(_PRED_DIR, "handicap_*.json"))}, reverse=True)
+    dates = sorted({m_.group(1) for m_ in (re.search(r"handicap_(\d{4}-\d{2}-\d{2})\.json$", p)
+                    for p in _glob.glob(os.path.join(_PRED_DIR, "handicap_2*.json"))) if m_}, reverse=True)
     today = _uk_today()
     tomorrow = (_dt.date.fromisoformat(today) + _dt.timedelta(days=1)).isoformat()
-    pv = sorted({re.search(r"handicap_preview_(\d{4}-\d{2}-\d{2})\.json$", p).group(1)
-                 for p in _glob.glob(os.path.join(_PRED_DIR, "handicap_preview_*.json"))}, reverse=True)
+    pv = sorted({m_.group(1) for m_ in (re.search(r"handicap_preview_(\d{4}-\d{2}-\d{2})\.json$", p)
+                 for p in _glob.glob(os.path.join(_PRED_DIR, "handicap_preview_*.json"))) if m_}, reverse=True)
     pv = [d for d in pv if d >= today and d not in dates]
     dates = sorted(set(dates) | set(pv), reverse=True)
     want = request.args.get("date") or (today if today in dates else (dates[0] if dates else None))
