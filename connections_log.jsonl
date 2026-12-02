@@ -1240,3 +1240,57 @@
 {"race_id": "2026-12-01|wolverhampton|2015", "date": "2026-12-01", "code": "flat", "horse": "(1)", "fp": 4, "sp": 21.0, "jockey": "H Crouch", "trainer": "H Palmer"}
 {"race_id": "2026-12-01|wolverhampton|2015", "date": "2026-12-01", "code": "flat", "horse": "(7)", "fp": 5, "sp": 2.75, "jockey": "T Eaves", "trainer": "T Faulkner"}
 {"race_id": "2026-12-01|wolverhampton|2015", "date": "2026-12-01", "code": "flat", "horse": "(3)", "fp": 6, "sp": 21.0, "jockey": "L Morris", "trainer": "James Owen"}
+{"race_id": "2026-12-02|catterick-bridge|1220", "date": "2026-12-02", "code": "hurdle", "horse": "Masterminding (IRE)", "fp": 1, "sp": 4.5, "jockey": "Leah Noreci", "trainer": "James Moffatt"}
+{"race_id": "2026-12-02|catterick-bridge|1220", "date": "2026-12-02", "code": "hurdle", "horse": "Luminaries (IRE)", "fp": 2, "sp": 23.0, "jockey": "Murray Dodd", "trainer": "Ewan Whillans"}
+{"race_id": "2026-12-02|catterick-bridge|1220", "date": "2026-12-02", "code": "hurdle", "horse": "3/4 l", "fp": 3, "sp": 7.0, "jockey": "Ben Smith", "trainer": "O Greenall & J Guerriero"}
+{"race_id": "2026-12-02|catterick-bridge|1220", "date": "2026-12-02", "code": "hurdle", "horse": "3/4 l", "fp": 4, "sp": 3.25, "jockey": "Ben Smith", "trainer": "O Greenall & J Guerriero"}
+{"race_id": "2026-12-02|catterick-bridge|1220", "date": "2026-12-02", "code": "hurdle", "horse": "Monsieur Le Fuzz (FR)", "fp": 5, "sp": 2.75, "jockey": "Benjamin Macey", "trainer": "R Menzies"}
+{"race_id": "2026-12-02|catterick-bridge|1220", "date": "2026-12-02", "code": "hurdle", "horse": "Rebel Intentions (IRE)", "fp": 6, "sp": 19.0, "jockey": "Tom Midgley", "trainer": "Annabelle Sowray"}
+{"race_id": "2026-12-02|catterick-bridge|1250", "date": "2026-12-02", "code": "hurdle", "horse": "Rose Warrior", "fp": 1, "sp": 2.88, "jockey": "Ian Power", "trainer": "J Candlish"}
+{"race_id": "2026-12-02|catterick-bridge|1250", "date": "2026-12-02", "code": "hurdle", "horse": "Yanka Blue (IRE)", "fp": 2, "sp": 8.0, "jockey": "R T Dunne", "trainer": "B J Murphy"}
+{"race_id": "2026-12-02|catterick-bridge|1250", "date": "2026-12-02", "code": "hurdle", "horse": "Royal Blaze", "fp": 3, "sp": 8.5, "jockey": "Craig Nichol", "trainer": "Ewan Whillans"}
+{"race_id": "2026-12-02|catterick-bridge|1250", "date": "2026-12-02", "code": "hurdle", "horse": "Mr Globalist (IRE)", "fp": 4, "sp": 21.0, "jockey": "Sean Quinlan", "trainer": "Lizzie Quinlan"}
+{"race_id": "2026-12-02|catterick-bridge|1250", "date": "2026-12-02", "code": "hurdle", "horse": "Princess Of Ballea (IRE)", "fp": 5, "sp": 4.0, "jockey": "B S Hughes", "trainer": "Daisy Hitchins"}
+{"race_id": "2026-12-02|catterick-bridge|1250", "date": "2026-12-02", "code": "hurdle", "horse": "Mac's Max", "fp": 6, "sp": 4.0, "jockey": "R P McLernon", "trainer": "B Haslam"}
+{"race_id": "2026-12-02|catterick-bridge|1250", "date": "2026-12-02", "code": "hurdle", "horse": "Chilly Breeze", "fp": 7, "sp": 151.0, "jockey": "Philip Armson", "trainer": "M C Chapman"}
+{"race_id": "2026-12-02|catterick-bridge|1250", "date": "2026-12-02", "code": "hurdle", "horse": "Nymphaea", "fp": 8, "sp": 51.0, "jockey": "Lewis Stones", "trainer": "J Candlish"}
+{"race_id": "2026-12-02|catterick-bridge|1320", "date": "2026-12-02", "code": "hurdle", "horse": "Our Peggy (IRE)", "fp": 1, "sp": 1.83, "jockey": "Jonjo O'Neill Jr.", "trainer": "J Tizzard"}
+{"race_id": "2026-12-02|catterick-bridge|1320", "date": "2026-12-02", "code": "hurdle", "horse": "Miss Maverick", "fp": 2, "sp": 6.5, "jockey": "Benjamin Macey", "trainer": "G Hanmer"}
+{"race_id": "2026-12-02|catterick-bridge|1320", "date": "2026-12-02", "code": "hurdle", "horse": "Jolie Coeur Allen (FR)", "fp": 3, "sp": 8.5, "jockey": "R P McLernon", "trainer": "B Haslam"}
+{"race_id": "2026-12-02|catterick-bridge|1320", "date": "2026-12-02", "code": "hurdle", "horse": "Roarin' Success", "fp": 4, "sp": 9.0, "jockey": "Peter Kavanagh", "trainer": "D McCain Jnr"}
+{"race_id": "2026-12-02|catterick-bridge|1320", "date": "2026-12-02", "code": "hurdle", "horse": "Made U Blush", "fp": 5, "sp": 5.5, "jockey": "B S Hughes", "trainer": "D Skelton"}
+{"race_id": "2026-12-02|catterick-bridge|1420", "date": "2026-12-02", "code": "hurdle", "horse": "Bathgate", "fp": 1, "sp": 4.5, "jockey": "Joe Williamson", "trainer": "P A Kirby"}
+{"race_id": "2026-12-02|catterick-bridge|1420", "date": "2026-12-02", "code": "hurdle", "horse": "Paddys Policy (IRE)", "fp": 2, "sp": 4.33, "jockey": "Harry Brown", "trainer": "D McCain Jnr"}
+{"race_id": "2026-12-02|catterick-bridge|1420", "date": "2026-12-02", "code": "hurdle", "horse": "Littletown Lad (IRE)", "fp": 3, "sp": 3.5, "jockey": "R P McLernon", "trainer": "S England"}
+{"race_id": "2026-12-02|catterick-bridge|1420", "date": "2026-12-02", "code": "hurdle", "horse": "Zenato (IRE)", "fp": 4, "sp": 12.0, "jockey": "Fern O'Brien", "trainer": "F O'Brien"}
+{"race_id": "2026-12-02|catterick-bridge|1420", "date": "2026-12-02", "code": "hurdle", "horse": "Jambearee (IRE)", "fp": 5, "sp": 7.0, "jockey": "B S Hughes", "trainer": "B Ellison"}
+{"race_id": "2026-12-02|catterick-bridge|1420", "date": "2026-12-02", "code": "hurdle", "horse": "Art Dancer", "fp": 6, "sp": 15.0, "jockey": "Charlie Maggs", "trainer": "C Grant"}
+{"race_id": "2026-12-02|catterick-bridge|1420", "date": "2026-12-02", "code": "hurdle", "horse": "Lightening Company (IRE)", "fp": 7, "sp": 9.0, "jockey": "Jonjo O'Neill Jr.", "trainer": "B Haslam"}
+{"race_id": "2026-12-02|catterick-bridge|1420", "date": "2026-12-02", "code": "hurdle", "horse": "Razzo Italiano (IRE)", "fp": null, "sp": 67.0, "jockey": "Tabitha Worsley", "trainer": "G Hanmer"}
+{"race_id": "2026-12-02|haydock-park|1205", "date": "2026-12-02", "code": "hurdle", "horse": "So You Know (IRE)", "fp": 1, "sp": 2.38, "jockey": "Aamilah Aswat", "trainer": "K Bailey & M Nicholls"}
+{"race_id": "2026-12-02|haydock-park|1205", "date": "2026-12-02", "code": "hurdle", "horse": "1/2 l", "fp": 2, "sp": 7.0, "jockey": "Lily Pinchin", "trainer": "O Greenall & J Guerriero"}
+{"race_id": "2026-12-02|haydock-park|1205", "date": "2026-12-02", "code": "hurdle", "horse": "The Final Word (IRE)", "fp": 3, "sp": 3.25, "jockey": "Miss Gina Andrews", "trainer": "P F Nicholls"}
+{"race_id": "2026-12-02|haydock-park|1205", "date": "2026-12-02", "code": "hurdle", "horse": "Granite Sands (FR)", "fp": 4, "sp": 5.0, "jockey": "Isabelle Ryder", "trainer": "D Killahena & G McPherson"}
+{"race_id": "2026-12-02|haydock-park|1205", "date": "2026-12-02", "code": "hurdle", "horse": "Maillot Blanc", "fp": 5, "sp": 29.0, "jockey": "Miss Jesika Rennie", "trainer": "N W Alexander"}
+{"race_id": "2026-12-02|haydock-park|1305", "date": "2026-12-02", "code": "hurdle", "horse": "Solid Performer (IRE)", "fp": 1, "sp": 3.0, "jockey": "Kielan Woods", "trainer": "D McCain Jnr"}
+{"race_id": "2026-12-02|haydock-park|1305", "date": "2026-12-02", "code": "hurdle", "horse": "Ludois (FR)", "fp": 2, "sp": 3.12, "jockey": "P W Wadge", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2026-12-02|haydock-park|1305", "date": "2026-12-02", "code": "hurdle", "horse": "Le Roi Remi (FR)", "fp": 3, "sp": 2.38, "jockey": "Jack Andrews", "trainer": "T Ellis"}
+{"race_id": "2026-12-02|haydock-park|1305", "date": "2026-12-02", "code": "hurdle", "horse": "Ted's Gift", "fp": null, "sp": 51.0, "jockey": "K Brogan", "trainer": "G Hanmer"}
+{"race_id": "2026-12-02|haydock-park|1335", "date": "2026-12-02", "code": "hurdle", "horse": "Poets Whisper (IRE)", "fp": 1, "sp": 1.44, "jockey": "Danny McMenamin", "trainer": "N G Richards"}
+{"race_id": "2026-12-02|haydock-park|1335", "date": "2026-12-02", "code": "hurdle", "horse": "3/4 l", "fp": 2, "sp": 3.75, "jockey": "S Bowen", "trainer": "O Murphy"}
+{"race_id": "2026-12-02|haydock-park|1335", "date": "2026-12-02", "code": "hurdle", "horse": "Heaven Can Wait", "fp": 3, "sp": 11.0, "jockey": "Kielan Woods", "trainer": "F O'Brien"}
+{"race_id": "2026-12-02|haydock-park|1335", "date": "2026-12-02", "code": "hurdle", "horse": "Venezuelan (IRE)", "fp": 4, "sp": 13.0, "jockey": "K Brogan", "trainer": "G Hanmer"}
+{"race_id": "2026-12-02|haydock-park|1335", "date": "2026-12-02", "code": "hurdle", "horse": "Striking Midnight (IRE)", "fp": 5, "sp": 12.0, "jockey": "Callum Bewley", "trainer": "J Parkinson & S Smith"}
+{"race_id": "2026-12-02|haydock-park|1335", "date": "2026-12-02", "code": "hurdle", "horse": "Intense Appeal (IRE)", "fp": 6, "sp": 41.0, "jockey": "G Sheehan", "trainer": "O Signy"}
+{"race_id": "2026-12-02|haydock-park|1335", "date": "2026-12-02", "code": "hurdle", "horse": "1/2 l", "fp": 7, "sp": 151.0, "jockey": "C O'Farrell", "trainer": "J Bedi"}
+{"race_id": "2026-12-02|haydock-park|1335", "date": "2026-12-02", "code": "hurdle", "horse": "Ameilya", "fp": null, "sp": 126.0, "jockey": "D R Fox", "trainer": "W Coltherd"}
+{"race_id": "2026-12-02|haydock-park|1440", "date": "2026-12-02", "code": "hurdle", "horse": "Corner Forward (IRE)", "fp": 1, "sp": 2.5, "jockey": "Harry Cobden", "trainer": "A J Honeyball"}
+{"race_id": "2026-12-02|haydock-park|1440", "date": "2026-12-02", "code": "hurdle", "horse": "Queen Maeve (IRE)", "fp": 2, "sp": 5.0, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-02|haydock-park|1440", "date": "2026-12-02", "code": "hurdle", "horse": "Tintintin (FR)", "fp": 3, "sp": 8.0, "jockey": "Kielan Woods", "trainer": "F O'Brien"}
+{"race_id": "2026-12-02|haydock-park|1440", "date": "2026-12-02", "code": "hurdle", "horse": "Blues Singer", "fp": 4, "sp": 9.5, "jockey": "Thomas Bellamy", "trainer": "A King"}
+{"race_id": "2026-12-02|haydock-park|1440", "date": "2026-12-02", "code": "hurdle", "horse": "All Well And Good", "fp": 5, "sp": 6.0, "jockey": "S Bowen", "trainer": "O Murphy"}
+{"race_id": "2026-12-02|haydock-park|1440", "date": "2026-12-02", "code": "hurdle", "horse": "Winds Of Winter (IRE)", "fp": 6, "sp": 34.0, "jockey": "Jonathon Bewley", "trainer": "G Bewley"}
+{"race_id": "2026-12-02|haydock-park|1440", "date": "2026-12-02", "code": "hurdle", "horse": "Itsinthename (IRE)", "fp": 7, "sp": 11.0, "jockey": "J M Quinlan", "trainer": "Nick Scholfield"}
+{"race_id": "2026-12-02|haydock-park|1440", "date": "2026-12-02", "code": "hurdle", "horse": "Cowper Hall (IRE)", "fp": 8, "sp": 34.0, "jockey": "Aamilah Aswat", "trainer": "C & A Pogson"}
+{"race_id": "2026-12-02|haydock-park|1440", "date": "2026-12-02", "code": "hurdle", "horse": "Famous Liss (IRE)", "fp": 9, "sp": 151.0, "jockey": "D R Fox", "trainer": "W Coltherd"}
+{"race_id": "2026-12-02|haydock-park|1440", "date": "2026-12-02", "code": "hurdle", "horse": "How About No (FR)", "fp": null, "sp": 23.0, "jockey": "G Sheehan", "trainer": "Lizzie Quinlan"}
