@@ -1,0 +1,1292 @@
+[
+ {
+  "race_id": "2026-12-03|leicester|1214",
+  "horse": "Fortis Et Liber",
+  "morning_price": 1.167,
+  "time": "12:14"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1214",
+  "horse": "Earnest Belief",
+  "morning_price": 7.0,
+  "time": "12:14"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1214",
+  "horse": "Retro Rocket",
+  "morning_price": 41.0,
+  "time": "12:14"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1249",
+  "horse": "Kaydence",
+  "morning_price": null,
+  "time": "12:49"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1249",
+  "horse": "Rhythm Of Life",
+  "morning_price": null,
+  "time": "12:49"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1249",
+  "horse": "Thelastmanfrompenr",
+  "morning_price": null,
+  "time": "12:49"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1249",
+  "horse": "Avas Friend Bill",
+  "morning_price": null,
+  "time": "12:49"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1324",
+  "horse": "Assured",
+  "morning_price": 19.0,
+  "time": "13:24"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1324",
+  "horse": "Mythical Bird",
+  "morning_price": 2.0,
+  "time": "13:24"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1324",
+  "horse": "Thatsnotmyname",
+  "morning_price": 2.1,
+  "time": "13:24"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1359",
+  "horse": "Aimeric",
+  "morning_price": null,
+  "time": "13:59"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1359",
+  "horse": "Spot On Soph",
+  "morning_price": null,
+  "time": "13:59"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1359",
+  "horse": "Snapius",
+  "morning_price": null,
+  "time": "13:59"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1359",
+  "horse": "Welsh Charger",
+  "morning_price": null,
+  "time": "13:59"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1359",
+  "horse": "Sioux Falls",
+  "morning_price": null,
+  "time": "13:59"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1359",
+  "horse": "King Jon Oliver",
+  "morning_price": null,
+  "time": "13:59"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1434",
+  "horse": "Zaraquelle",
+  "morning_price": 4.0,
+  "time": "14:34"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1434",
+  "horse": "Charles Morin",
+  "morning_price": 6.5,
+  "time": "14:34"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1434",
+  "horse": "Burning Embers",
+  "morning_price": 3.25,
+  "time": "14:34"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1434",
+  "horse": "Viva Vincente",
+  "morning_price": 5.0,
+  "time": "14:34"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1434",
+  "horse": "Wispit Twob",
+  "morning_price": 9.5,
+  "time": "14:34"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1434",
+  "horse": "Georgies Lady",
+  "morning_price": 29.0,
+  "time": "14:34"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1434",
+  "horse": "Celine Man",
+  "morning_price": 67.0,
+  "time": "14:34"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1508",
+  "horse": "Nobody Told Me",
+  "morning_price": null,
+  "time": "15:08"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1508",
+  "horse": "Battle Of Omdurman",
+  "morning_price": null,
+  "time": "15:08"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1508",
+  "horse": "Mcflo",
+  "morning_price": null,
+  "time": "15:08"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1508",
+  "horse": "Model Approach",
+  "morning_price": null,
+  "time": "15:08"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1508",
+  "horse": "Blazing Gaden",
+  "morning_price": null,
+  "time": "15:08"
+ },
+ {
+  "race_id": "2026-12-03|leicester|1508",
+  "horse": "Chambers",
+  "morning_price": null,
+  "time": "15:08"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1148",
+  "horse": "Final Surprise",
+  "morning_price": 2.75,
+  "time": "11:48"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1148",
+  "horse": "Ballygeary",
+  "morning_price": 3.75,
+  "time": "11:48"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1148",
+  "horse": "Freddy Robinson",
+  "morning_price": 6.5,
+  "time": "11:48"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1148",
+  "horse": "Lightning Flash Ire",
+  "morning_price": null,
+  "time": "11:48"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1148",
+  "horse": "Tiny Riot",
+  "morning_price": 29.0,
+  "time": "11:48"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1148",
+  "horse": "Berkshire Smudge",
+  "morning_price": 15.0,
+  "time": "11:48"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1223",
+  "horse": "Changing Lanes",
+  "morning_price": 3.75,
+  "time": "12:23"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1223",
+  "horse": "Captain Bruce",
+  "morning_price": 201.0,
+  "time": "12:23"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1223",
+  "horse": "Abdulhamid",
+  "morning_price": 5.0,
+  "time": "12:23"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1223",
+  "horse": "Berkshire Schmokin",
+  "morning_price": 67.0,
+  "time": "12:23"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1223",
+  "horse": "Dastan",
+  "morning_price": 6.0,
+  "time": "12:23"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1223",
+  "horse": "Electric Gambler",
+  "morning_price": 13.0,
+  "time": "12:23"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1223",
+  "horse": "Mature",
+  "morning_price": 3.5,
+  "time": "12:23"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1223",
+  "horse": "Trio Magic",
+  "morning_price": 67.0,
+  "time": "12:23"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1223",
+  "horse": "La Kosmos",
+  "morning_price": 41.0,
+  "time": "12:23"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1223",
+  "horse": "Karios",
+  "morning_price": 251.0,
+  "time": "12:23"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1223",
+  "horse": "Lion In Zion",
+  "morning_price": 11.0,
+  "time": "12:23"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "Mild Magic",
+  "morning_price": 6.5,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "Diamond Grace",
+  "morning_price": 7.0,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "Apieceovfortune",
+  "morning_price": 15.0,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "Millena Agent",
+  "morning_price": 23.0,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "It S Maisy",
+  "morning_price": 15.0,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "Khaleesi Queen",
+  "morning_price": 41.0,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "Briery Butterfly",
+  "morning_price": 5.5,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "Stylia",
+  "morning_price": 6.5,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "Fireball Frenzy",
+  "morning_price": 6.0,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "Tantivy Vavoom",
+  "morning_price": 10.0,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "Innisfree Lass",
+  "morning_price": 41.0,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1258",
+  "horse": "Warrioress",
+  "morning_price": 23.0,
+  "time": "12:58"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1333",
+  "horse": "Dartmouth Rose",
+  "morning_price": 13.0,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1333",
+  "horse": "Lone Star",
+  "morning_price": 3.25,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1333",
+  "horse": "Lynxman",
+  "morning_price": 81.0,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1333",
+  "horse": "Stung By Tariffs",
+  "morning_price": 3.75,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1333",
+  "horse": "Mr Maximillian",
+  "morning_price": 5.5,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1333",
+  "horse": "Mio Amico",
+  "morning_price": 23.0,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1333",
+  "horse": "Chief Sunday",
+  "morning_price": 4.5,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-12-03|market-rasen|1333",
+  "horse": "Ifyouhaveaplan",
+  "morning_price": 34.0,
+  "time": "13:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1130",
+  "horse": "Mode Avion",
+  "morning_price": 17.0,
+  "time": "11:30"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1130",
+  "horse": "Le Divin Enfant",
+  "morning_price": 3.25,
+  "time": "11:30"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1130",
+  "horse": "Ponitos",
+  "morning_price": null,
+  "time": "11:30"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1130",
+  "horse": "Malbay Madness",
+  "morning_price": 81.0,
+  "time": "11:30"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1130",
+  "horse": "Parnell Street",
+  "morning_price": 41.0,
+  "time": "11:30"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1130",
+  "horse": "Time Is A Thief",
+  "morning_price": 51.0,
+  "time": "11:30"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1130",
+  "horse": "Bloomhill",
+  "morning_price": 201.0,
+  "time": "11:30"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1130",
+  "horse": "Le Labo",
+  "morning_price": 5.0,
+  "time": "11:30"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1130",
+  "horse": "Free Spirit",
+  "morning_price": 9.5,
+  "time": "11:30"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1130",
+  "horse": "Accustomed",
+  "morning_price": 151.0,
+  "time": "11:30"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1130",
+  "horse": "Itaintmebabe",
+  "morning_price": 201.0,
+  "time": "11:30"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Depalma",
+  "morning_price": 9.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "My Good Pal",
+  "morning_price": 10.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Miss Lia",
+  "morning_price": 19.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Orlando Spirit",
+  "morning_price": 13.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Island Mccoo",
+  "morning_price": 7.5,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Onefortheditch",
+  "morning_price": 3.5,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Vroomvroomboo",
+  "morning_price": 26.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Mastermind",
+  "morning_price": 29.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Laska Du Breuil",
+  "morning_price": 10.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Snow Punt",
+  "morning_price": 13.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Mister Loolah",
+  "morning_price": 10.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "How Decc",
+  "morning_price": 51.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Joe S Turn",
+  "morning_price": 19.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Doyen Wolf",
+  "morning_price": 11.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Futurum Regem",
+  "morning_price": 34.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Rockstown Girl",
+  "morning_price": 23.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Zolpharine",
+  "morning_price": 29.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "Andyourbirdcansing",
+  "morning_price": 34.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1205",
+  "horse": "St Anthonys Corner",
+  "morning_price": 67.0,
+  "time": "12:05"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1240",
+  "horse": "Lakeshore",
+  "morning_price": 1.909,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1240",
+  "horse": "Red Acres",
+  "morning_price": 23.0,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1240",
+  "horse": "Cub Fox",
+  "morning_price": 23.0,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1240",
+  "horse": "Green Heritage",
+  "morning_price": 3.75,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1240",
+  "horse": "Quatre Saison",
+  "morning_price": 4.5,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Whisky Lads",
+  "morning_price": 1.5,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Marhaba Ghaiyyath",
+  "morning_price": 8.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Low Kick",
+  "morning_price": 3.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Nothingtodowithyou",
+  "morning_price": 67.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Khormor Syd",
+  "morning_price": 67.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Deralo Ir",
+  "morning_price": 81.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Sanctity Of Space",
+  "morning_price": 201.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Alfalfa Ire",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Mister Adam",
+  "morning_price": 34.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Vlhova",
+  "morning_price": 101.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Eddie The Legend",
+  "morning_price": 151.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Wungudi",
+  "morning_price": 101.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Kaspar Des Bordes",
+  "morning_price": 126.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Eagle Doll",
+  "morning_price": 201.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Oyster Cottage",
+  "morning_price": 81.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Cetshwayo",
+  "morning_price": 81.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Earthsong",
+  "morning_price": 201.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Attack Or Defend",
+  "morning_price": 151.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1315",
+  "horse": "Cerulean Summer",
+  "morning_price": 151.0,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1350",
+  "horse": "Rokanako",
+  "morning_price": 5.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1350",
+  "horse": "Tonightsagoodnight",
+  "morning_price": 7.5,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1350",
+  "horse": "Telegram Sam",
+  "morning_price": 6.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1350",
+  "horse": "Eben Zaabeel",
+  "morning_price": 7.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1350",
+  "horse": "Mystic Rose",
+  "morning_price": 13.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1350",
+  "horse": "Louiescall",
+  "morning_price": 12.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1350",
+  "horse": "Le Roi Du Livet",
+  "morning_price": 7.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1350",
+  "horse": "Johnny Blue",
+  "morning_price": 12.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1350",
+  "horse": "Approval Ch",
+  "morning_price": null,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1350",
+  "horse": "The Besty Woman",
+  "morning_price": 12.0,
+  "time": "13:50"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Atlantic Wonder",
+  "morning_price": 9.5,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Footstepstoglory",
+  "morning_price": 3.75,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Ddakji",
+  "morning_price": 17.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "The Monkey Pole",
+  "morning_price": 5.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Figero",
+  "morning_price": 7.5,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Ozarks Walk",
+  "morning_price": 5.5,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Calm Flight Ahead",
+  "morning_price": 12.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Nugentstown Sue",
+  "morning_price": 23.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Booklight",
+  "morning_price": 26.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Marian Place",
+  "morning_price": 11.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Frontier Rose",
+  "morning_price": 19.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Crystal Yeats",
+  "morning_price": 41.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Speakasyoufind",
+  "morning_price": 17.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Final Decision Ch",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Esticky End",
+  "morning_price": 41.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Slea Head",
+  "morning_price": 151.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Albatala",
+  "morning_price": 41.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1425",
+  "horse": "Deeter",
+  "morning_price": 67.0,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Caprison",
+  "morning_price": 2.5,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Minella Maverick",
+  "morning_price": 11.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Lady Cosmo",
+  "morning_price": 7.5,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Sea Swirl",
+  "morning_price": 21.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Bog Cross",
+  "morning_price": 13.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Ilens Dream",
+  "morning_price": 34.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Gethegoodtimesroll",
+  "morning_price": 51.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Georges Order",
+  "morning_price": 51.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Pearl Of Shirocco",
+  "morning_price": 67.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Line Speed",
+  "morning_price": 21.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Madison Twist",
+  "morning_price": 11.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Pinndar",
+  "morning_price": 6.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Churchroad Harry",
+  "morning_price": 34.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Barrow Side Boy",
+  "morning_price": 29.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Eagle River",
+  "morning_price": 201.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Sacramental",
+  "morning_price": 15.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1500",
+  "horse": "Park On The Green",
+  "morning_price": 51.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Good Bye Milan",
+  "morning_price": 9.5,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Mount Shenshan",
+  "morning_price": 6.5,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Mystery Decision",
+  "morning_price": 12.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Its Not Over Yet",
+  "morning_price": 13.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Kaylas Friend",
+  "morning_price": 13.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Larkins Lane",
+  "morning_price": 12.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Tudorista",
+  "morning_price": 9.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Star Cave",
+  "morning_price": 13.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Scathach",
+  "morning_price": 15.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Prophetess Miriam",
+  "morning_price": 34.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Ersudaly",
+  "morning_price": 5.5,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Tango Theatre",
+  "morning_price": 51.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Free A Minute",
+  "morning_price": 67.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Bethpage Theatre",
+  "morning_price": 13.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Eaglewood",
+  "morning_price": 13.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Graces Legacy",
+  "morning_price": 26.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Hey Babbs",
+  "morning_price": 17.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Fervida",
+  "morning_price": 17.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|thurles|1533",
+  "horse": "Datzdjazz",
+  "morning_price": 51.0,
+  "time": "15:33"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1232",
+  "horse": "Roxy Russet",
+  "morning_price": 4.0,
+  "time": "12:32"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1232",
+  "horse": "Maxi Mirage",
+  "morning_price": 7.0,
+  "time": "12:32"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1232",
+  "horse": "Another Classic",
+  "morning_price": 3.75,
+  "time": "12:32"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1232",
+  "horse": "Just A Heartbeat",
+  "morning_price": 2.875,
+  "time": "12:32"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1232",
+  "horse": "Briery Bluebelle",
+  "morning_price": 17.0,
+  "time": "12:32"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1307",
+  "horse": "Ellerton",
+  "morning_price": 3.25,
+  "time": "13:07"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1307",
+  "horse": "Western Soldier",
+  "morning_price": 5.0,
+  "time": "13:07"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1307",
+  "horse": "Snatch A Glance",
+  "morning_price": 3.25,
+  "time": "13:07"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1307",
+  "horse": "Thankyouandplease",
+  "morning_price": 4.333,
+  "time": "13:07"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1342",
+  "horse": "Our Wee Horse",
+  "morning_price": 2.625,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1342",
+  "horse": "Mystery Guest",
+  "morning_price": 4.0,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1342",
+  "horse": "Ready Steady Go",
+  "morning_price": 5.5,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1342",
+  "horse": "Top Railer",
+  "morning_price": 6.5,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1342",
+  "horse": "Poppys Mist",
+  "morning_price": 51.0,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1342",
+  "horse": "Roly Mo",
+  "morning_price": 11.0,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1417",
+  "horse": "Woodstock City",
+  "morning_price": 2.2,
+  "time": "14:17"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1417",
+  "horse": "Religous Cross",
+  "morning_price": 3.25,
+  "time": "14:17"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1417",
+  "horse": "Maasai Mara",
+  "morning_price": 13.0,
+  "time": "14:17"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1417",
+  "horse": "Secret Sniper",
+  "morning_price": 4.5,
+  "time": "14:17"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1452",
+  "horse": "Crest Of Arms",
+  "morning_price": 2.375,
+  "time": "14:52"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1452",
+  "horse": "Rangatira Jack",
+  "morning_price": 6.0,
+  "time": "14:52"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1452",
+  "horse": "Giddyupadingdong",
+  "morning_price": 7.5,
+  "time": "14:52"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1452",
+  "horse": "Look Dont Stare",
+  "morning_price": 17.0,
+  "time": "14:52"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1452",
+  "horse": "Bouquet De Paris",
+  "morning_price": 5.0,
+  "time": "14:52"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1452",
+  "horse": "Mach Ten",
+  "morning_price": 8.5,
+  "time": "14:52"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1523",
+  "horse": "Daring To Dream",
+  "morning_price": 5.0,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1523",
+  "horse": "Of Corse I Can",
+  "morning_price": 4.333,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1523",
+  "horse": "Black Dakota",
+  "morning_price": 3.5,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1523",
+  "horse": "Saint Invictus",
+  "morning_price": 4.5,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1523",
+  "horse": "Great D Ange",
+  "morning_price": 17.0,
+  "time": "15:23"
+ },
+ {
+  "race_id": "2026-12-03|wincanton|1523",
+  "horse": "Lacrima",
+  "morning_price": 13.0,
+  "time": "15:23"
+ }
+]
