@@ -20,9 +20,9 @@
   "run": "8"
  },
  "settle-scorecards": {
-  "at": "2026-12-03 10:13",
-  "run": "14",
-  "settled_total": 74
+  "at": "2026-12-03 20:16",
+  "run": "15",
+  "settled_total": 84
  },
  "settle-handicaps": {
   "at": "2026-12-03 10:18",
