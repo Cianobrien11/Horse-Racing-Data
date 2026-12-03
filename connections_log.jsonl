@@ -1365,3 +1365,221 @@
 {"race_id": "2026-12-03|wincanton|1523", "date": "2026-12-03", "code": "hurdle", "horse": "Of Corse I Can", "fp": 1, "sp": 4.5, "jockey": "Bradley Harris", "trainer": "N P Mulholland"}
 {"race_id": "2026-12-03|wincanton|1523", "date": "2026-12-03", "code": "hurdle", "horse": "Black Dakota", "fp": 2, "sp": 3.25, "jockey": "Robbie David", "trainer": "Daisy Hitchins"}
 {"race_id": "2026-12-03|wincanton|1523", "date": "2026-12-03", "code": "hurdle", "horse": "Saint Invictus", "fp": 3, "sp": 4.0, "jockey": "C P O'Shea", "trainer": "S Hosie"}
+{"race_id": "2026-12-02|catterick-bridge|1350", "date": "2026-12-02", "code": "chase", "horse": "Illogical Logic (FR)", "fp": 1, "sp": 5.5, "jockey": "James Best", "trainer": "D Thompson"}
+{"race_id": "2026-12-02|catterick-bridge|1350", "date": "2026-12-02", "code": "chase", "horse": "Royal Time (IRE)", "fp": 2, "sp": 3.75, "jockey": "Ellis Collier", "trainer": "Christian Williams"}
+{"race_id": "2026-12-02|catterick-bridge|1350", "date": "2026-12-02", "code": "chase", "horse": "Yes Day (IRE)", "fp": null, "sp": 2.88, "jockey": "Jonjo O'Neill Jr.", "trainer": "J & A O'Neill"}
+{"race_id": "2026-12-02|catterick-bridge|1350", "date": "2026-12-02", "code": "chase", "horse": "In The Trenches", "fp": null, "sp": 3.25, "jockey": "Sean Quinlan", "trainer": "J Candlish"}
+{"race_id": "2026-12-02|catterick-bridge|1450", "date": "2026-12-02", "code": "chase", "horse": "Ade Boy (IRE)", "fp": 1, "sp": 3.25, "jockey": "B S Hughes", "trainer": "C E Longsdon"}
+{"race_id": "2026-12-02|catterick-bridge|1450", "date": "2026-12-02", "code": "chase", "horse": "Myrighthandman (IRE)", "fp": 2, "sp": 2.1, "jockey": "Stan Sheppard", "trainer": "T Lacey"}
+{"race_id": "2026-12-02|catterick-bridge|1450", "date": "2026-12-02", "code": "chase", "horse": "Applejack Poet (IRE)", "fp": 3, "sp": 9.0, "jockey": "Callum Pritchard", "trainer": "B J Murphy"}
+{"race_id": "2026-12-02|catterick-bridge|1450", "date": "2026-12-02", "code": "chase", "horse": "Start Again (IRE)", "fp": 4, "sp": 5.0, "jockey": "Tom Broughton", "trainer": "F O'Brien"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 1, "sp": 6.5, "jockey": "Adam Caffrey", "trainer": "A McGuinness"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 2, "sp": 3.5, "jockey": "Colin Keane", "trainer": "Daniel Murphy"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 3, "sp": 12.0, "jockey": "J M Sheridan", "trainer": "A Oliver"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 4, "sp": 7.0, "jockey": "J M Sheridan", "trainer": "A Oliver"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "(15)", "fp": 5, "sp": 41.0, "jockey": "Kian McNally", "trainer": "N Lupini"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 6, "sp": 34.0, "jockey": "Colin Keane", "trainer": "Daniel Murphy"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 7, "sp": 12.0, "jockey": "Danny O'Leary", "trainer": "Gerard O'Leary"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 8, "sp": 4.33, "jockey": "J M Sheridan", "trainer": "A Oliver"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 9, "sp": 17.0, "jockey": "J M Sheridan", "trainer": "A Oliver"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "(5)", "fp": 10, "sp": 29.0, "jockey": "Seamie Heffernan", "trainer": "M O'Callaghan"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 11, "sp": 13.0, "jockey": "Colin Keane", "trainer": "Daniel Murphy"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "(11)", "fp": 12, "sp": 101.0, "jockey": "Rory Cleary", "trainer": "K H Clarke"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 13, "sp": 23.0, "jockey": "J M Sheridan", "trainer": "A Oliver"}
+{"race_id": "2026-12-02|dundalk|1710", "date": "2026-12-02", "code": "flat", "horse": "(16)", "fp": 14, "sp": 21.0, "jockey": "Leigh Roche", "trainer": "W McCreery"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "(13)", "fp": 1, "sp": 19.0, "jockey": "J M Sheridan", "trainer": "W Delahunty"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 2, "sp": 15.0, "jockey": "Joseph Harnett", "trainer": "M Fahey"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "(9)", "fp": 3, "sp": 8.5, "jockey": "James Ryan", "trainer": "T G McCourt"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 4, "sp": 5.5, "jockey": "James Ryan", "trainer": "T G McCourt"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "(17)", "fp": 5, "sp": 5.5, "jockey": "Camillus Byrne", "trainer": "A McGuinness"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "Dead Heat", "fp": 5, "sp": 4.0, "jockey": "Adam Grant", "trainer": "P Magee"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "(12)", "fp": 7, "sp": 34.0, "jockey": "J M Sheridan", "trainer": "W Delahunty"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 8, "sp": 5.0, "jockey": "Camillus Byrne", "trainer": "A McGuinness"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "(14)", "fp": 9, "sp": 26.0, "jockey": "Wayne Lordan", "trainer": "N Lupini"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 10, "sp": 51.0, "jockey": "Joseph Harnett", "trainer": "M Fahey"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 11, "sp": 15.0, "jockey": "Wayne Lordan", "trainer": "N Lupini"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "(15)", "fp": 12, "sp": 34.0, "jockey": "Donagh O'Connor", "trainer": "T Mullins"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "(16)", "fp": 13, "sp": 12.0, "jockey": "Adam Caffrey", "trainer": "A McGuinness"}
+{"race_id": "2026-12-02|dundalk|1740", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 14, "sp": 81.0, "jockey": "Colin Keane", "trainer": "C O'Connell"}
+{"race_id": "2026-12-02|dundalk|1810", "date": "2026-12-02", "code": "flat", "horse": "(4)", "fp": 1, "sp": 2.0, "jockey": "Rory Mulligan", "trainer": "J P Murtagh"}
+{"race_id": "2026-12-02|dundalk|1810", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 2, "sp": 9.5, "jockey": "Leigh Roche", "trainer": "M O'Callaghan"}
+{"race_id": "2026-12-02|dundalk|1810", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 3, "sp": 11.0, "jockey": "J M Sheridan", "trainer": "D Hogan"}
+{"race_id": "2026-12-02|dundalk|1810", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 4, "sp": 5.0, "jockey": "J M Sheridan", "trainer": "D Hogan"}
+{"race_id": "2026-12-02|dundalk|1810", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 5, "sp": 34.0, "jockey": "Luke McAteer", "trainer": "C Byrnes"}
+{"race_id": "2026-12-02|dundalk|1810", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 6, "sp": 6.5, "jockey": "J M Sheridan", "trainer": "D Hogan"}
+{"race_id": "2026-12-02|dundalk|1810", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 7, "sp": 34.0, "jockey": "J M Sheridan", "trainer": "D Hogan"}
+{"race_id": "2026-12-02|dundalk|1810", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 8, "sp": 15.0, "jockey": "Conor Cusack", "trainer": "Daniel McLoughlin"}
+{"race_id": "2026-12-02|dundalk|1810", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 9, "sp": 51.0, "jockey": "Declan McDonogh", "trainer": "J P O'Brien"}
+{"race_id": "2026-12-02|dundalk|1845", "date": "2026-12-02", "code": "flat", "horse": "(9)", "fp": 1, "sp": 8.5, "jockey": "Gavin Ryan", "trainer": "J Feane"}
+{"race_id": "2026-12-02|dundalk|1845", "date": "2026-12-02", "code": "flat", "horse": "(5)", "fp": 2, "sp": 9.5, "jockey": "Rory Mulligan", "trainer": "Laura Hourigan"}
+{"race_id": "2026-12-02|dundalk|1845", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 3, "sp": 11.0, "jockey": "Camillus Byrne", "trainer": "S Fahey"}
+{"race_id": "2026-12-02|dundalk|1845", "date": "2026-12-02", "code": "flat", "horse": "(10)", "fp": 4, "sp": 4.5, "jockey": "Rory Cleary", "trainer": "C W J Farrell"}
+{"race_id": "2026-12-02|dundalk|1845", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 5, "sp": 34.0, "jockey": "Donagh O'Connor", "trainer": "Miss H McLoughlin"}
+{"race_id": "2026-12-02|dundalk|1845", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 6, "sp": 9.0, "jockey": "Camillus Byrne", "trainer": "S Fahey"}
+{"race_id": "2026-12-02|dundalk|1845", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 7, "sp": 15.0, "jockey": "Robbie Colgan", "trainer": "S Lavery"}
+{"race_id": "2026-12-02|dundalk|1845", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 8, "sp": 29.0, "jockey": "James Ryan", "trainer": "J Davison"}
+{"race_id": "2026-12-02|dundalk|1845", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 9, "sp": 2.5, "jockey": "Rory Mulligan", "trainer": "Laura Hourigan"}
+{"race_id": "2026-12-02|haydock-park|1235", "date": "2026-12-02", "code": "chase", "horse": "The Blue Room (IRE)", "fp": 1, "sp": 3.25, "jockey": "S Bowen", "trainer": "O Murphy"}
+{"race_id": "2026-12-02|haydock-park|1235", "date": "2026-12-02", "code": "chase", "horse": "Gatineau Park (IRE)", "fp": 2, "sp": 2.25, "jockey": "Thomas Bellamy", "trainer": "K Bailey & M Nicholls"}
+{"race_id": "2026-12-02|haydock-park|1235", "date": "2026-12-02", "code": "chase", "horse": "Green Book (FR)", "fp": 3, "sp": 10.0, "jockey": "Ned Fox", "trainer": "Miss V Williams"}
+{"race_id": "2026-12-02|haydock-park|1235", "date": "2026-12-02", "code": "chase", "horse": "Doujadou (FR)", "fp": null, "sp": 4.5, "jockey": "Jamie Brace", "trainer": "Miss R Curtis"}
+{"race_id": "2026-12-02|haydock-park|1405", "date": "2026-12-02", "code": "chase", "horse": "Gustavian (IRE)", "fp": 1, "sp": 12.0, "jockey": "Rex Dingle", "trainer": "A J Honeyball"}
+{"race_id": "2026-12-02|haydock-park|1405", "date": "2026-12-02", "code": "chase", "horse": "Twig", "fp": 2, "sp": 7.0, "jockey": "Beau Morgan", "trainer": "B Pauling"}
+{"race_id": "2026-12-02|haydock-park|1405", "date": "2026-12-02", "code": "chase", "horse": "Top Of The Bill (IRE)", "fp": 3, "sp": 6.0, "jockey": "Sam Twiston-Davies", "trainer": "N & W Twiston-Davies"}
+{"race_id": "2026-12-02|haydock-park|1405", "date": "2026-12-02", "code": "chase", "horse": "Your Darling (IRE)", "fp": 4, "sp": 4.0, "jockey": "Ben Jones", "trainer": "B Pauling"}
+{"race_id": "2026-12-02|haydock-park|1405", "date": "2026-12-02", "code": "chase", "horse": "Capodanno (FR)", "fp": 5, "sp": 81.0, "jockey": "Harry Cobden", "trainer": "N P Mulholland"}
+{"race_id": "2026-12-02|haydock-park|1405", "date": "2026-12-02", "code": "chase", "horse": "Our Power (IRE)", "fp": null, "sp": 7.0, "jockey": "Dylan Johnston", "trainer": "S Thomas"}
+{"race_id": "2026-12-02|haydock-park|1405", "date": "2026-12-02", "code": "chase", "horse": "O'Connell (IRE)", "fp": null, "sp": 6.5, "jockey": "G Sheehan", "trainer": "J Parkinson & S Smith"}
+{"race_id": "2026-12-02|haydock-park|1405", "date": "2026-12-02", "code": "chase", "horse": "Fanion D'estruval (FR)", "fp": null, "sp": 4.5, "jockey": "S Bowen", "trainer": "Miss R Curtis"}
+{"race_id": "2026-12-02|haydock-park|1513", "date": "2026-12-02", "code": "chase", "horse": "Ned Tanner (IRE)", "fp": 1, "sp": 21.0, "jockey": "Danny McMenamin", "trainer": "N W Alexander"}
+{"race_id": "2026-12-02|haydock-park|1513", "date": "2026-12-02", "code": "chase", "horse": "Lasko Des Obeaux (FR)", "fp": 2, "sp": 5.5, "jockey": "Paul O'Brien", "trainer": "Harry Derham"}
+{"race_id": "2026-12-02|haydock-park|1513", "date": "2026-12-02", "code": "chase", "horse": "Count Adhemar (IRE)", "fp": 3, "sp": 6.0, "jockey": "Kielan Woods", "trainer": "D McCain Jnr"}
+{"race_id": "2026-12-02|haydock-park|1513", "date": "2026-12-02", "code": "chase", "horse": "Joyau Allen (FR)", "fp": 4, "sp": 2.1, "jockey": "G Sheehan", "trainer": "Jamie Snowden"}
+{"race_id": "2026-12-02|haydock-park|1513", "date": "2026-12-02", "code": "chase", "horse": "Diligent Militia (FR)", "fp": 5, "sp": 41.0, "jockey": "Rex Dingle", "trainer": "Tim Vaughan"}
+{"race_id": "2026-12-02|haydock-park|1513", "date": "2026-12-02", "code": "chase", "horse": "Rock On Jet (IRE)", "fp": 6, "sp": 12.0, "jockey": "Jonathon Bewley", "trainer": "G Bewley"}
+{"race_id": "2026-12-02|haydock-park|1513", "date": "2026-12-02", "code": "chase", "horse": "Krak (FR)", "fp": null, "sp": 29.0, "jockey": "William Featherstone", "trainer": "C & A Pogson"}
+{"race_id": "2026-12-02|haydock-park|1513", "date": "2026-12-02", "code": "chase", "horse": "Timmys Jet Away (IRE)", "fp": null, "sp": 11.0, "jockey": "Jack Tudor", "trainer": "O Greenall & J Guerriero"}
+{"race_id": "2026-12-02|haydock-park|1513", "date": "2026-12-02", "code": "chase", "horse": "Windsurfer", "fp": null, "sp": 15.0, "jockey": "Mr Charlie Case", "trainer": "B I Case"}
+{"race_id": "2026-12-02|newcastle|1550", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 1, "sp": 4.0, "jockey": "Ryan Sexton", "trainer": "Miss J A Camacho"}
+{"race_id": "2026-12-02|newcastle|1550", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 2, "sp": 8.0, "jockey": "Joanna Mason", "trainer": "G Tutty"}
+{"race_id": "2026-12-02|newcastle|1550", "date": "2026-12-02", "code": "flat", "horse": "(4)", "fp": 3, "sp": 6.0, "jockey": "Faye McManoman", "trainer": "K Scott"}
+{"race_id": "2026-12-02|newcastle|1550", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 4, "sp": 3.0, "jockey": "A Mullen", "trainer": "B Haslam"}
+{"race_id": "2026-12-02|newcastle|1550", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 5, "sp": 7.5, "jockey": "Mark Winn", "trainer": "D O'Meara"}
+{"race_id": "2026-12-02|newcastle|1550", "date": "2026-12-02", "code": "flat", "horse": "(9)", "fp": 6, "sp": 34.0, "jockey": "Rhys Elliott", "trainer": "J Ryan"}
+{"race_id": "2026-12-02|newcastle|1550", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 7, "sp": 10.0, "jockey": "T Eaves", "trainer": "Adrian Nicholls"}
+{"race_id": "2026-12-02|newcastle|1550", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 8, "sp": 41.0, "jockey": "Joanna Mason", "trainer": "G Tutty"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "(11)", "fp": 1, "sp": 3.75, "jockey": "Jack Callan", "trainer": "J Candlish"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 2, "sp": 7.5, "jockey": "R Havlin", "trainer": "E A L Dunlop"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 3, "sp": 4.5, "jockey": "R Havlin", "trainer": "E A L Dunlop"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 4, "sp": 7.0, "jockey": "Edward Greatrex", "trainer": "Ian Williams"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 5, "sp": 23.0, "jockey": "Harry Davies", "trainer": "S Crisford"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "(12)", "fp": 6, "sp": 34.0, "jockey": "Shane Gray", "trainer": "G A Harker"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 7, "sp": 11.0, "jockey": "Shane Gray", "trainer": "G A Harker"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "(13)", "fp": 8, "sp": 7.5, "jockey": "Shay Farmer", "trainer": "Adam Kirby"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "(9)", "fp": 9, "sp": 8.0, "jockey": "P Mulrennan", "trainer": "B Smart"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 10, "sp": 29.0, "jockey": "Lewis Edmunds", "trainer": "J Mackie"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "(4)", "fp": 11, "sp": 41.0, "jockey": "K Stott", "trainer": "I Mohammed & J Santos"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 12, "sp": 81.0, "jockey": "Harry Davies", "trainer": "S Crisford"}
+{"race_id": "2026-12-02|newcastle|1650", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 13, "sp": 51.0, "jockey": "Edward Greatrex", "trainer": "Ian Williams"}
+{"race_id": "2026-12-02|newcastle|1720", "date": "2026-12-02", "code": "flat", "horse": "(9)", "fp": 1, "sp": 19.0, "jockey": "Shane Gray", "trainer": "P Neville"}
+{"race_id": "2026-12-02|newcastle|1720", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 2, "sp": 9.0, "jockey": "K Stott", "trainer": "L A Mullaney"}
+{"race_id": "2026-12-02|newcastle|1720", "date": "2026-12-02", "code": "flat", "horse": "(11)", "fp": 3, "sp": 4.33, "jockey": "Shay Farmer", "trainer": "Adam Kirby"}
+{"race_id": "2026-12-02|newcastle|1720", "date": "2026-12-02", "code": "flat", "horse": "(10)", "fp": 4, "sp": 12.0, "jockey": "Shay Farmer", "trainer": "Adam Kirby"}
+{"race_id": "2026-12-02|newcastle|1720", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 5, "sp": 12.0, "jockey": "O J Orr", "trainer": "E Bethell"}
+{"race_id": "2026-12-02|newcastle|1720", "date": "2026-12-02", "code": "flat", "horse": "(5)", "fp": 6, "sp": 2.62, "jockey": "Shane Gray", "trainer": "P Neville"}
+{"race_id": "2026-12-02|newcastle|1720", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 7, "sp": 13.0, "jockey": "Billy Garritty", "trainer": "L Bailey"}
+{"race_id": "2026-12-02|newcastle|1720", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 8, "sp": 17.0, "jockey": "Alfie Redman", "trainer": "M Comley"}
+{"race_id": "2026-12-02|newcastle|1720", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 9, "sp": 23.0, "jockey": "K Stott", "trainer": "L A Mullaney"}
+{"race_id": "2026-12-02|newcastle|1720", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 10, "sp": 21.0, "jockey": "Callum Rodriguez", "trainer": "J & S Quinn"}
+{"race_id": "2026-12-02|newcastle|1750", "date": "2026-12-02", "code": "flat", "horse": "(10)", "fp": 1, "sp": 8.0, "jockey": "Mark Winn", "trainer": "D O'Meara"}
+{"race_id": "2026-12-02|newcastle|1750", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 2, "sp": 51.0, "jockey": "A Mullen", "trainer": "I Jardine"}
+{"race_id": "2026-12-02|newcastle|1750", "date": "2026-12-02", "code": "flat", "horse": "(5)", "fp": 3, "sp": 5.0, "jockey": "Lewis Edmunds", "trainer": "J Candlish"}
+{"race_id": "2026-12-02|newcastle|1750", "date": "2026-12-02", "code": "flat", "horse": "Dead Heat", "fp": 3, "sp": 10.0, "jockey": "Rhys Elliott", "trainer": "M Dods"}
+{"race_id": "2026-12-02|newcastle|1750", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 5, "sp": 13.0, "jockey": "Lauren Young", "trainer": "J S Goldie"}
+{"race_id": "2026-12-02|newcastle|1750", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 6, "sp": 2.62, "jockey": "Lauren Young", "trainer": "J S Goldie"}
+{"race_id": "2026-12-02|newcastle|1750", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 7, "sp": 29.0, "jockey": "Cam Hardie", "trainer": "A Brittain"}
+{"race_id": "2026-12-02|newcastle|1750", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 8, "sp": 8.5, "jockey": "Mark Winn", "trainer": "D O'Meara"}
+{"race_id": "2026-12-02|newcastle|1750", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 9, "sp": 34.0, "jockey": "Lauren Young", "trainer": "J S Goldie"}
+{"race_id": "2026-12-02|newcastle|1820", "date": "2026-12-02", "code": "flat", "horse": "(9)", "fp": 1, "sp": 4.0, "jockey": "Shane Gray", "trainer": "D Bourke"}
+{"race_id": "2026-12-02|newcastle|1820", "date": "2026-12-02", "code": "flat", "horse": "(4)", "fp": 2, "sp": 5.0, "jockey": "P Mulrennan", "trainer": "B Smart"}
+{"race_id": "2026-12-02|newcastle|1820", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 3, "sp": 4.33, "jockey": "Shane Gray", "trainer": "D Bourke"}
+{"race_id": "2026-12-02|newcastle|1820", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 4, "sp": 15.0, "jockey": "K Stott", "trainer": "L A Mullaney"}
+{"race_id": "2026-12-02|newcastle|1820", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 5, "sp": 8.0, "jockey": "Joanna Mason", "trainer": "G Tutty"}
+{"race_id": "2026-12-02|newcastle|1820", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 6, "sp": 6.5, "jockey": "Joanna Mason", "trainer": "G Tutty"}
+{"race_id": "2026-12-02|newcastle|1820", "date": "2026-12-02", "code": "flat", "horse": "(5)", "fp": 7, "sp": 15.0, "jockey": "P Mulrennan", "trainer": "B Smart"}
+{"race_id": "2026-12-02|newcastle|1820", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 8, "sp": 23.0, "jockey": "O J Orr", "trainer": "S England"}
+{"race_id": "2026-12-02|newcastle|1850", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 1, "sp": 4.5, "jockey": "K Shoemark", "trainer": "Dylan Cunha"}
+{"race_id": "2026-12-02|newcastle|1850", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 2, "sp": 3.0, "jockey": "Callum Rodriguez", "trainer": "T Kent"}
+{"race_id": "2026-12-02|newcastle|1850", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 3, "sp": 19.0, "jockey": "Rhys Elliott", "trainer": "K Scott"}
+{"race_id": "2026-12-02|newcastle|1850", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 4, "sp": 11.0, "jockey": "Rhys Elliott", "trainer": "K Scott"}
+{"race_id": "2026-12-02|newcastle|1850", "date": "2026-12-02", "code": "flat", "horse": "(9)", "fp": 5, "sp": 8.0, "jockey": "Rhys Elliott", "trainer": "K Scott"}
+{"race_id": "2026-12-02|newcastle|1850", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 6, "sp": 26.0, "jockey": "Mark Winn", "trainer": "D O'Meara"}
+{"race_id": "2026-12-02|newcastle|1850", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 7, "sp": 12.0, "jockey": "Ryan Sexton", "trainer": "Miss J A Camacho"}
+{"race_id": "2026-12-02|newcastle|1850", "date": "2026-12-02", "code": "flat", "horse": "(11)", "fp": 8, "sp": 7.5, "jockey": "P Mulrennan", "trainer": "B Smart"}
+{"race_id": "2026-12-02|newcastle|1850", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 9, "sp": 15.0, "jockey": "Ryan Sexton", "trainer": "Miss J A Camacho"}
+{"race_id": "2026-12-02|newcastle|1850", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 10, "sp": 23.0, "jockey": "Billy Garritty", "trainer": "L Bailey"}
+{"race_id": "2026-12-02|newcastle|1850", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 11, "sp": 51.0, "jockey": "Callum Rodriguez", "trainer": "T Kent"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 1, "sp": 6.0, "jockey": "Darragh O'Sullivan", "trainer": "A W Carroll"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 2, "sp": 4.33, "jockey": "Darragh O'Sullivan", "trainer": "A W Carroll"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 3, "sp": 11.0, "jockey": "Callum Rodriguez", "trainer": "R Craggs"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 4, "sp": 19.0, "jockey": "Cieren Fallon", "trainer": "A W Carroll"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 5, "sp": 6.0, "jockey": "Jack Callan", "trainer": "M Dods"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 6, "sp": 67.0, "jockey": "Greg Fairley", "trainer": "Gary Rutherford"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(11)", "fp": 7, "sp": 8.0, "jockey": "O J Orr", "trainer": "P Neville"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(10)", "fp": 8, "sp": 81.0, "jockey": "Barry McHugh", "trainer": "D Thompson"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(9)", "fp": 9, "sp": 5.0, "jockey": "Lauren Young", "trainer": "J S Goldie"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(13)", "fp": 10, "sp": 34.0, "jockey": "A Mullen", "trainer": "I Jardine"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(12)", "fp": 11, "sp": 17.0, "jockey": "Greg Fairley", "trainer": "Gary Rutherford"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 12, "sp": 10.0, "jockey": "P Mulrennan", "trainer": "B Smart"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 13, "sp": 51.0, "jockey": "K T O'Neill", "trainer": "S Dixon"}
+{"race_id": "2026-12-02|newcastle|1920", "date": "2026-12-02", "code": "flat", "horse": "(4)", "fp": 14, "sp": 23.0, "jockey": "A Mullen", "trainer": "I Jardine"}
+{"race_id": "2026-12-02|southwell|1325", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 1, "sp": 4.33, "jockey": "Ben Pollard", "trainer": "R Hannon"}
+{"race_id": "2026-12-02|southwell|1325", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 2, "sp": 11.0, "jockey": "Charlie Tucker", "trainer": "A W Carroll"}
+{"race_id": "2026-12-02|southwell|1325", "date": "2026-12-02", "code": "flat", "horse": "(5)", "fp": 3, "sp": 19.0, "jockey": "Myla Coppins", "trainer": "A W Carroll"}
+{"race_id": "2026-12-02|southwell|1325", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 4, "sp": 10.0, "jockey": "Taryn Langley", "trainer": "Robert Edwards"}
+{"race_id": "2026-12-02|southwell|1325", "date": "2026-12-02", "code": "flat", "horse": "(4)", "fp": 5, "sp": 13.0, "jockey": "Jake Dickson", "trainer": "T D Easterby"}
+{"race_id": "2026-12-02|southwell|1325", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 6, "sp": 17.0, "jockey": "Myla Coppins", "trainer": "A W Carroll"}
+{"race_id": "2026-12-02|southwell|1325", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 7, "sp": 1.91, "jockey": "Taryn Langley", "trainer": "Robert Edwards"}
+{"race_id": "2026-12-02|southwell|1325", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 8, "sp": 21.0, "jockey": "Ben Pollard", "trainer": "R Hannon"}
+{"race_id": "2026-12-02|southwell|1355", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 1, "sp": 6.0, "jockey": "Rowan Scott", "trainer": "E A L Dunlop"}
+{"race_id": "2026-12-02|southwell|1355", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 2, "sp": 15.0, "jockey": "Finley Marsh", "trainer": "J S Moore"}
+{"race_id": "2026-12-02|southwell|1355", "date": "2026-12-02", "code": "flat", "horse": "(4)", "fp": 3, "sp": 12.0, "jockey": "L Morris", "trainer": "James Owen"}
+{"race_id": "2026-12-02|southwell|1355", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 4, "sp": 4.0, "jockey": "Oliver Stammers", "trainer": "Grant Tuer"}
+{"race_id": "2026-12-02|southwell|1355", "date": "2026-12-02", "code": "flat", "horse": "(9)", "fp": 5, "sp": 12.0, "jockey": "Millie Wonnacott", "trainer": "J S Moore"}
+{"race_id": "2026-12-02|southwell|1355", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 6, "sp": 17.0, "jockey": "Daniel Muscutt", "trainer": "Ollie Sangster"}
+{"race_id": "2026-12-02|southwell|1355", "date": "2026-12-02", "code": "flat", "horse": "(5)", "fp": 7, "sp": 7.5, "jockey": "Billy Loughnane", "trainer": "Miss Gay Kelleway"}
+{"race_id": "2026-12-02|southwell|1355", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 8, "sp": 6.5, "jockey": "Millie Wonnacott", "trainer": "J S Moore"}
+{"race_id": "2026-12-02|southwell|1355", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 9, "sp": 6.0, "jockey": "Finley Marsh", "trainer": "J S Moore"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "(4)", "fp": 1, "sp": 3.75, "jockey": "Marco Ghiani", "trainer": "James Owen"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "(5)", "fp": 2, "sp": 6.5, "jockey": "Billy Loughnane", "trainer": "A W Carroll"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 3, "sp": 23.0, "jockey": "Kieren Fox", "trainer": "Charlie Pike"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "(12)", "fp": 4, "sp": 6.0, "jockey": "L Morris", "trainer": "D M Simcock"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "(11)", "fp": 5, "sp": 9.5, "jockey": "Ben Pollard", "trainer": "R Hannon"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 6, "sp": 51.0, "jockey": "Marco Ghiani", "trainer": "James Owen"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "(10)", "fp": 7, "sp": 12.0, "jockey": "Sean Kirrane", "trainer": "T D Easterby"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 8, "sp": 19.0, "jockey": "Charles Bishop", "trainer": "Eve Johnson Houghton"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 9, "sp": 26.0, "jockey": "Christian Howarth", "trainer": "S Dixon"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 10, "sp": 126.0, "jockey": "Finley Marsh", "trainer": "P Charalambous & J Clutterbuck"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 11, "sp": 101.0, "jockey": "Finley Marsh", "trainer": "P Charalambous & J Clutterbuck"}
+{"race_id": "2026-12-02|southwell|1430", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 12, "sp": 41.0, "jockey": "Billy Loughnane", "trainer": "A W Carroll"}
+{"race_id": "2026-12-02|southwell|1500", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 1, "sp": 2.0, "jockey": "Billy Loughnane", "trainer": "M Herrington"}
+{"race_id": "2026-12-02|southwell|1500", "date": "2026-12-02", "code": "flat", "horse": "(10)", "fp": 2, "sp": 26.0, "jockey": "Warren Fentiman", "trainer": "R A Fahey"}
+{"race_id": "2026-12-02|southwell|1500", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 3, "sp": 11.0, "jockey": "Sean Kirrane", "trainer": "M Dods"}
+{"race_id": "2026-12-02|southwell|1500", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 4, "sp": 19.0, "jockey": "Rob Hornby", "trainer": "D M Loughnane"}
+{"race_id": "2026-12-02|southwell|1500", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 5, "sp": 6.0, "jockey": "Charles Bishop", "trainer": "Eve Johnson Houghton"}
+{"race_id": "2026-12-02|southwell|1500", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 6, "sp": 9.5, "jockey": "Sean Kirrane", "trainer": "M Dods"}
+{"race_id": "2026-12-02|southwell|1500", "date": "2026-12-02", "code": "flat", "horse": "(4)", "fp": 7, "sp": 7.5, "jockey": "Rowan Scott", "trainer": "B Ellison"}
+{"race_id": "2026-12-02|southwell|1500", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 8, "sp": 19.0, "jockey": "Callum Shepherd", "trainer": "George Baker"}
+{"race_id": "2026-12-02|southwell|1500", "date": "2026-12-02", "code": "flat", "horse": "(11)", "fp": 9, "sp": 29.0, "jockey": "Laura Pearson", "trainer": "D Loughnane"}
+{"race_id": "2026-12-02|southwell|1500", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 10, "sp": 101.0, "jockey": "Rob Hornby", "trainer": "D M Loughnane"}
+{"race_id": "2026-12-02|southwell|1600", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 1, "sp": 8.5, "jockey": "J P Sullivan", "trainer": "Mrs R Carr"}
+{"race_id": "2026-12-02|southwell|1600", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 2, "sp": 2.25, "jockey": "Oliver Carmichael", "trainer": "G Tutty"}
+{"race_id": "2026-12-02|southwell|1600", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 3, "sp": 26.0, "jockey": "Molly Gunn", "trainer": "A W Carroll"}
+{"race_id": "2026-12-02|southwell|1600", "date": "2026-12-02", "code": "flat", "horse": "(11)", "fp": 4, "sp": 7.5, "jockey": "Sean Kirrane", "trainer": "G A Harker"}
+{"race_id": "2026-12-02|southwell|1600", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 5, "sp": 2.25, "jockey": "Billy Loughnane", "trainer": "M D I Usher"}
+{"race_id": "2026-12-02|southwell|1600", "date": "2026-12-02", "code": "flat", "horse": "(10)", "fp": 6, "sp": 26.0, "jockey": "Oliver Carmichael", "trainer": "G Tutty"}
+{"race_id": "2026-12-02|southwell|1600", "date": "2026-12-02", "code": "flat", "horse": "(5)", "fp": 7, "sp": 34.0, "jockey": "Darragh Keenan", "trainer": "D Flood"}
+{"race_id": "2026-12-02|southwell|1600", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 8, "sp": 51.0, "jockey": "Alex Jary", "trainer": "Joey Ramsden"}
+{"race_id": "2026-12-02|southwell|1600", "date": "2026-12-02", "code": "flat", "horse": "(9)", "fp": 9, "sp": 51.0, "jockey": "Rob Hornby", "trainer": "C Hills"}
+{"race_id": "2026-12-02|southwell|1600", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 10, "sp": 34.0, "jockey": "Sean Kirrane", "trainer": "G A Harker"}
+{"race_id": "2026-12-02|southwell|1600", "date": "2026-12-02", "code": "flat", "horse": "(4)", "fp": 11, "sp": 126.0, "jockey": "William Pyle", "trainer": "T D Barron"}
+{"race_id": "2026-12-02|southwell|1630", "date": "2026-12-02", "code": "flat", "horse": "(10)", "fp": 1, "sp": 2.25, "jockey": "H Crouch", "trainer": "Jack Jones"}
+{"race_id": "2026-12-02|southwell|1630", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 2, "sp": 19.0, "jockey": "Alistair Rawlinson", "trainer": "M Appleby"}
+{"race_id": "2026-12-02|southwell|1630", "date": "2026-12-02", "code": "flat", "horse": "(5)", "fp": 3, "sp": 26.0, "jockey": "H Crouch", "trainer": "Jack Jones"}
+{"race_id": "2026-12-02|southwell|1630", "date": "2026-12-02", "code": "flat", "horse": "1/2 l", "fp": 4, "sp": 29.0, "jockey": "William Carson", "trainer": "A W Carroll"}
+{"race_id": "2026-12-02|southwell|1630", "date": "2026-12-02", "code": "flat", "horse": "(11)", "fp": 5, "sp": 2.38, "jockey": "Billy Loughnane", "trainer": "H Palmer"}
+{"race_id": "2026-12-02|southwell|1630", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 6, "sp": 34.0, "jockey": "Alistair Rawlinson", "trainer": "M Appleby"}
+{"race_id": "2026-12-02|southwell|1630", "date": "2026-12-02", "code": "flat", "horse": "(12)", "fp": 7, "sp": 51.0, "jockey": "Billy Loughnane", "trainer": "H Palmer"}
+{"race_id": "2026-12-02|southwell|1630", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 8, "sp": 67.0, "jockey": "D Nolan", "trainer": "D Carroll"}
+{"race_id": "2026-12-02|southwell|1630", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 9, "sp": 7.5, "jockey": "Laura Coughlan", "trainer": "G Tutty"}
+{"race_id": "2026-12-02|southwell|1630", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 10, "sp": 29.0, "jockey": "Laura Coughlan", "trainer": "G Tutty"}
+{"race_id": "2026-12-02|southwell|1630", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 11, "sp": 17.0, "jockey": "Finley Marsh", "trainer": "P Charalambous & J Clutterbuck"}
+{"race_id": "2026-12-02|southwell|1730", "date": "2026-12-02", "code": "flat", "horse": "(9)", "fp": 1, "sp": 3.75, "jockey": "Daniel Muscutt", "trainer": "M Appleby"}
+{"race_id": "2026-12-02|southwell|1730", "date": "2026-12-02", "code": "flat", "horse": "(1)", "fp": 2, "sp": 15.0, "jockey": "C Lee", "trainer": "Miss J A Camacho"}
+{"race_id": "2026-12-02|southwell|1730", "date": "2026-12-02", "code": "flat", "horse": "(3)", "fp": 3, "sp": 29.0, "jockey": "C Lee", "trainer": "Miss J A Camacho"}
+{"race_id": "2026-12-02|southwell|1730", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 4, "sp": 3.0, "jockey": "O McSweeney", "trainer": "K A Ryan"}
+{"race_id": "2026-12-02|southwell|1730", "date": "2026-12-02", "code": "flat", "horse": "3/4 l", "fp": 5, "sp": 8.0, "jockey": "O McSweeney", "trainer": "K A Ryan"}
+{"race_id": "2026-12-02|southwell|1730", "date": "2026-12-02", "code": "flat", "horse": "(6)", "fp": 6, "sp": 67.0, "jockey": "Grace McEntee", "trainer": "P S McEntee"}
+{"race_id": "2026-12-02|southwell|1730", "date": "2026-12-02", "code": "flat", "horse": "(7)", "fp": 7, "sp": 4.0, "jockey": "Grace McEntee", "trainer": "P S McEntee"}
+{"race_id": "2026-12-02|southwell|1730", "date": "2026-12-02", "code": "flat", "horse": "(8)", "fp": 8, "sp": 23.0, "jockey": "Billy Loughnane", "trainer": "S C Williams"}
+{"race_id": "2026-12-02|southwell|1730", "date": "2026-12-02", "code": "flat", "horse": "(2)", "fp": 9, "sp": 29.0, "jockey": "P J McDonald", "trainer": "T D Easterby"}

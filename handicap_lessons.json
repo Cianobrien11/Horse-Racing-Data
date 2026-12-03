@@ -1,557 +1,627 @@
 {
  "version": "review-v1-2026-11-23",
- "settled_runners": 598,
- "races": 70,
+ "settled_runners": 653,
+ "races": 80,
  "table": [
   {
    "kind": "verdict",
    "key": "Each-way claims",
    "label": "Each-way claims",
-   "runners": 332,
-   "win": 12.7,
-   "place": 32.2,
-   "implied": 14.0,
+   "runners": 370,
+   "win": 13.2,
+   "place": 33.5,
+   "implied": 14.6,
    "edge": -1.3
   },
   {
    "kind": "verdict",
    "key": "Opposable",
    "label": "Opposable",
-   "runners": 152,
-   "win": 5.9,
-   "place": 21.1,
+   "runners": 160,
+   "win": 5.6,
+   "place": 20.6,
    "implied": 9.1,
-   "edge": -3.2
+   "edge": -3.5
   },
   {
    "kind": "verdict",
    "key": "Leading claims",
    "label": "Leading claims",
-   "runners": 83,
-   "win": 16.9,
-   "place": 42.2,
-   "implied": 16.3,
-   "edge": 0.6
+   "runners": 91,
+   "win": 18.7,
+   "place": 42.9,
+   "implied": 16.6,
+   "edge": 2.1
   },
   {
    "kind": "verdict",
    "key": "Needs to improve",
    "label": "Needs to improve",
-   "runners": 31,
-   "win": 9.7,
-   "place": 19.4,
-   "implied": 9.6,
-   "edge": 0.0
+   "runners": 32,
+   "win": 9.4,
+   "place": 18.8,
+   "implied": 10.3,
+   "edge": -0.9
   },
   {
    "kind": "tag",
    "key": "comment_negative",
    "label": "negative last-run comment",
-   "runners": 361,
-   "win": 8.6,
-   "place": 26.0,
-   "implied": 10.7,
-   "edge": -2.1
+   "runners": 385,
+   "win": 8.8,
+   "place": 26.5,
+   "implied": 10.8,
+   "edge": -1.9
   },
   {
    "kind": "tag",
    "key": "form_franked_any",
    "label": "form_franked_any",
-   "runners": 322,
-   "win": 10.6,
-   "place": 31.7,
-   "implied": 12.5,
-   "edge": -1.9
+   "runners": 357,
+   "win": 10.9,
+   "place": 31.9,
+   "implied": 13.1,
+   "edge": -2.2
   },
   {
    "kind": "tag",
    "key": "recent_winner",
    "label": "won in last 6",
-   "runners": 309,
-   "win": 14.9,
-   "place": 35.0,
-   "implied": 14.5,
-   "edge": 0.4
+   "runners": 343,
+   "win": 15.2,
+   "place": 35.9,
+   "implied": 14.9,
+   "edge": 0.2
   },
   {
    "kind": "tag",
    "key": "untried_track",
    "label": "untried at this track",
-   "runners": 288,
-   "win": 11.1,
-   "place": 30.2,
-   "implied": 12.6,
-   "edge": -1.5
+   "runners": 325,
+   "win": 12.0,
+   "place": 31.1,
+   "implied": 13.4,
+   "edge": -1.4
   },
   {
    "kind": "tag",
    "key": "good_recent_form",
    "label": "good recent form",
-   "runners": 268,
-   "win": 14.9,
-   "place": 37.7,
-   "implied": 16.3,
-   "edge": -1.4
+   "runners": 301,
+   "win": 15.3,
+   "place": 38.5,
+   "implied": 16.8,
+   "edge": -1.5
   },
   {
    "kind": "tag",
    "key": "form_franked2",
    "label": "form_franked2",
-   "runners": 265,
-   "win": 9.8,
-   "place": 30.9,
-   "implied": 12.1,
-   "edge": -2.3
+   "runners": 295,
+   "win": 10.2,
+   "place": 30.8,
+   "implied": 12.7,
+   "edge": -2.6
   },
   {
    "kind": "tag",
    "key": "dropped_1to4",
    "label": "dropped 1-4 lb since last run",
-   "runners": 258,
-   "win": 10.1,
-   "place": 29.1,
-   "implied": 11.1,
-   "edge": -1.1
+   "runners": 280,
+   "win": 11.1,
+   "place": 30.4,
+   "implied": 11.4,
+   "edge": -0.3
   },
   {
    "kind": "tag",
    "key": "form_franked",
    "label": "last-run form franked since",
-   "runners": 247,
-   "win": 13.0,
-   "place": 31.2,
-   "implied": 12.0,
-   "edge": 0.9
+   "runners": 264,
+   "win": 13.3,
+   "place": 31.4,
+   "implied": 12.4,
+   "edge": 0.8
   },
   {
    "kind": "tag",
    "key": "never_won_hcap",
    "label": "yet to win off any mark",
-   "runners": 240,
-   "win": 8.8,
-   "place": 29.2,
-   "implied": 12.2,
-   "edge": -3.5
+   "runners": 259,
+   "win": 9.7,
+   "place": 29.7,
+   "implied": 12.7,
+   "edge": -3.0
   },
   {
    "kind": "tag",
    "key": "proven_trip",
    "label": "proven at this trip",
-   "runners": 227,
-   "win": 14.5,
+   "runners": 250,
+   "win": 14.4,
    "place": 30.4,
-   "implied": 15.0,
-   "edge": -0.5
-  },
-  {
-   "kind": "tag",
-   "key": "reliability: Low",
-   "label": "reliability: Low",
-   "runners": 217,
-   "win": 12.0,
-   "place": 28.6,
-   "implied": 12.9,
-   "edge": -0.9
-  },
-  {
-   "kind": "tag",
-   "key": "suit: Well suited",
-   "label": "suit: Well suited",
-   "runners": 216,
-   "win": 13.9,
-   "place": 37.0,
-   "implied": 15.0,
-   "edge": -1.2
+   "implied": 15.2,
+   "edge": -0.8
   },
   {
    "kind": "tag",
    "key": "consistent",
    "label": "placed in at least half of last 6",
-   "runners": 211,
-   "win": 12.3,
-   "place": 35.5,
-   "implied": 13.9,
-   "edge": -1.6
+   "runners": 236,
+   "win": 12.7,
+   "place": 36.0,
+   "implied": 14.1,
+   "edge": -1.4
+  },
+  {
+   "kind": "tag",
+   "key": "suit: Well suited",
+   "label": "suit: Well suited",
+   "runners": 235,
+   "win": 14.0,
+   "place": 36.6,
+   "implied": 15.4,
+   "edge": -1.3
+  },
+  {
+   "kind": "tag",
+   "key": "reliability: Low",
+   "label": "reliability: Low",
+   "runners": 229,
+   "win": 13.5,
+   "place": 29.7,
+   "implied": 13.5,
+   "edge": 0.1
   },
   {
    "kind": "tag",
    "key": "reliability: Moderate",
    "label": "reliability: Moderate",
-   "runners": 200,
-   "win": 14.0,
-   "place": 35.0,
+   "runners": 221,
+   "win": 13.6,
+   "place": 34.8,
    "implied": 12.9,
-   "edge": 1.1
+   "edge": 0.7
   },
   {
    "kind": "tag",
    "key": "long_absence",
    "label": "off 120+ days",
-   "runners": 197,
-   "win": 10.2,
-   "place": 26.9,
-   "implied": 11.4,
-   "edge": -1.3
-  },
-  {
-   "kind": "tag",
-   "key": "hcap: Unproven off a mark",
-   "label": "hcap: Unproven off a mark",
-   "runners": 179,
-   "win": 8.9,
-   "place": 26.3,
-   "implied": 13.0,
-   "edge": -4.1
+   "runners": 210,
+   "win": 10.0,
+   "place": 26.7,
+   "implied": 11.5,
+   "edge": -1.5
   },
   {
    "kind": "tag",
    "key": "comment_excuse",
    "label": "excuse / eye-catching last run",
-   "runners": 178,
-   "win": 14.0,
-   "place": 34.3,
-   "implied": 16.3,
-   "edge": -2.2
-  },
-  {
-   "kind": "tag",
-   "key": "proven_going",
-   "label": "proven on today's going",
-   "runners": 175,
-   "win": 13.1,
-   "place": 36.6,
-   "implied": 14.3,
-   "edge": -1.1
+   "runners": 198,
+   "win": 14.6,
+   "place": 34.8,
+   "implied": 17.2,
+   "edge": -2.5
   },
   {
    "kind": "tag",
    "key": "hcap: Needs to find improvement",
    "label": "hcap: Needs to find improvement",
-   "runners": 173,
-   "win": 16.2,
-   "place": 35.3,
-   "implied": 13.4,
-   "edge": 2.8
+   "runners": 191,
+   "win": 17.3,
+   "place": 37.7,
+   "implied": 13.9,
+   "edge": 3.4
   },
   {
    "kind": "tag",
-   "key": "poor_going",
-   "label": "poor record on today's going",
-   "runners": 171,
-   "win": 10.5,
-   "place": 25.7,
-   "implied": 11.0,
-   "edge": -0.5
+   "key": "hcap: Unproven off a mark",
+   "label": "hcap: Unproven off a mark",
+   "runners": 189,
+   "win": 9.5,
+   "place": 25.9,
+   "implied": 13.5,
+   "edge": -3.9
   },
   {
    "kind": "tag",
-   "key": "suit: Questionable",
-   "label": "suit: Questionable",
-   "runners": 170,
-   "win": 7.6,
-   "place": 23.5,
-   "implied": 9.2,
-   "edge": -1.6
-  },
-  {
-   "kind": "tag",
-   "key": "poor_trip",
-   "label": "poor record at this trip",
-   "runners": 153,
-   "win": 9.2,
-   "place": 23.5,
-   "implied": 10.1,
-   "edge": -1.0
+   "key": "proven_going",
+   "label": "proven on today's going",
+   "runners": 188,
+   "win": 12.8,
+   "place": 35.6,
+   "implied": 14.6,
+   "edge": -1.8
   },
   {
    "kind": "tag",
    "key": "headgear",
    "label": "headgear",
-   "runners": 153,
+   "runners": 188,
+   "win": 9.6,
+   "place": 30.9,
+   "implied": 13.3,
+   "edge": -3.7
+  },
+  {
+   "kind": "tag",
+   "key": "suit: Questionable",
+   "label": "suit: Questionable",
+   "runners": 179,
    "win": 7.8,
-   "place": 28.8,
-   "implied": 12.2,
-   "edge": -4.4
+   "place": 24.0,
+   "implied": 9.3,
+   "edge": -1.5
   },
   {
    "kind": "tag",
-   "key": "proven_track",
-   "label": "proven at this track",
-   "runners": 138,
-   "win": 11.6,
-   "place": 32.6,
-   "implied": 14.6,
-   "edge": -3.0
+   "key": "poor_going",
+   "label": "poor record on today's going",
+   "runners": 177,
+   "win": 10.2,
+   "place": 26.0,
+   "implied": 11.0,
+   "edge": -0.9
   },
   {
    "kind": "tag",
-   "key": "poor_track",
-   "label": "poor record at this track",
-   "runners": 131,
-   "win": 9.2,
-   "place": 24.4,
-   "implied": 11.4,
-   "edge": -2.2
+   "key": "poor_trip",
+   "label": "poor record at this trip",
+   "runners": 165,
+   "win": 9.1,
+   "place": 24.2,
+   "implied": 10.3,
+   "edge": -1.2
   },
   {
    "kind": "tag",
    "key": "untried_going",
    "label": "untried on today's going",
-   "runners": 129,
-   "win": 10.9,
-   "place": 28.7,
-   "implied": 14.7,
-   "edge": -3.8
+   "runners": 156,
+   "win": 12.8,
+   "place": 31.4,
+   "implied": 15.7,
+   "edge": -2.9
+  },
+  {
+   "kind": "tag",
+   "key": "proven_track",
+   "label": "proven at this track",
+   "runners": 146,
+   "win": 12.3,
+   "place": 34.9,
+   "implied": 14.9,
+   "edge": -2.6
+  },
+  {
+   "kind": "tag",
+   "key": "poor_track",
+   "label": "poor record at this track",
+   "runners": 139,
+   "win": 9.4,
+   "place": 24.5,
+   "implied": 11.3,
+   "edge": -1.9
   },
   {
    "kind": "tag",
    "key": "suit: Neutral / unknown",
    "label": "suit: Neutral / unknown",
-   "runners": 126,
-   "win": 11.1,
-   "place": 28.6,
-   "implied": 13.5,
+   "runners": 137,
+   "win": 11.7,
+   "place": 29.9,
+   "implied": 14.1,
    "edge": -2.4
   },
   {
    "kind": "tag",
    "key": "hcap: Dropping - out of form",
    "label": "hcap: Dropping - out of form",
-   "runners": 119,
+   "runners": 135,
    "win": 5.9,
-   "place": 23.5,
-   "implied": 9.3,
-   "edge": -3.4
-  },
-  {
-   "kind": "tag",
-   "key": "placed_off_higher_12m",
-   "label": "placed off a higher mark in the last year",
-   "runners": 107,
-   "win": 11.2,
-   "place": 32.7,
-   "implied": 11.4,
-   "edge": -0.1
-  },
-  {
-   "kind": "tag",
-   "key": "class_drop",
-   "label": "dropping in class",
-   "runners": 106,
-   "win": 17.0,
-   "place": 31.1,
-   "implied": 14.6,
-   "edge": 2.4
-  },
-  {
-   "kind": "tag",
-   "key": "reliability: Very low",
-   "label": "reliability: Very low",
-   "runners": 103,
-   "win": 8.7,
-   "place": 28.2,
-   "implied": 14.6,
-   "edge": -5.8
+   "place": 24.4,
+   "implied": 9.7,
+   "edge": -3.8
   },
   {
    "kind": "tag",
    "key": "extra: x_won_at_class",
    "label": "extra: x_won_at_class",
-   "runners": 97,
-   "win": 14.4,
-   "place": 33.0,
-   "implied": 14.5,
-   "edge": -0.0
+   "runners": 126,
+   "win": 14.3,
+   "place": 36.5,
+   "implied": 15.4,
+   "edge": -1.1
   },
   {
    "kind": "tag",
-   "key": "code_switch",
-   "label": "switching code",
-   "runners": 96,
-   "win": 11.5,
-   "place": 29.2,
-   "implied": 12.0,
-   "edge": -0.5
+   "key": "class_drop",
+   "label": "dropping in class",
+   "runners": 121,
+   "win": 19.8,
+   "place": 33.9,
+   "implied": 15.0,
+   "edge": 4.8
+  },
+  {
+   "kind": "tag",
+   "key": "placed_off_higher_12m",
+   "label": "placed off a higher mark in the last year",
+   "runners": 120,
+   "win": 13.3,
+   "place": 35.0,
+   "implied": 11.8,
+   "edge": 1.5
+  },
+  {
+   "kind": "tag",
+   "key": "reliability: Very low",
+   "label": "reliability: Very low",
+   "runners": 114,
+   "win": 8.8,
+   "place": 28.9,
+   "implied": 15.6,
+   "edge": -6.8
   },
   {
    "kind": "tag",
    "key": "jockey claim",
    "label": "jockey claim",
-   "runners": 92,
-   "win": 10.9,
-   "place": 27.2,
-   "implied": 12.3,
-   "edge": -1.5
+   "runners": 104,
+   "win": 11.5,
+   "place": 28.8,
+   "implied": 12.8,
+   "edge": -1.3
   },
   {
    "kind": "tag",
    "key": "suit: Suited",
    "label": "suit: Suited",
-   "runners": 86,
-   "win": 12.8,
-   "place": 27.9,
-   "implied": 13.5,
-   "edge": -0.7
-  },
-  {
-   "kind": "tag",
-   "key": "reliability: High",
-   "label": "reliability: High",
-   "runners": 78,
-   "win": 6.4,
-   "place": 24.4,
-   "implied": 10.4,
-   "edge": -4.0
-  },
-  {
-   "kind": "tag",
-   "key": "well_above_highest_win",
-   "label": "7+ lb above highest winning mark",
-   "runners": 76,
-   "win": 18.4,
-   "place": 40.8,
-   "implied": 16.7,
-   "edge": 1.7
-  },
-  {
-   "kind": "tag",
-   "key": "won_off_higher",
-   "label": "has won off this mark or higher",
-   "runners": 74,
-   "win": 9.5,
-   "place": 33.8,
-   "implied": 12.2,
-   "edge": -2.7
-  },
-  {
-   "kind": "tag",
-   "key": "poor_recent_form",
-   "label": "poor recent form",
-   "runners": 73,
-   "win": 4.1,
-   "place": 12.3,
-   "implied": 7.8,
-   "edge": -3.7
-  },
-  {
-   "kind": "tag",
-   "key": "untried_trip",
-   "label": "untried at this trip",
-   "runners": 68,
+   "runners": 102,
    "win": 14.7,
-   "place": 39.7,
-   "implied": 13.9,
-   "edge": 0.8
+   "place": 31.4,
+   "implied": 14.5,
+   "edge": 0.2
   },
   {
    "kind": "tag",
-   "key": "class_rise",
-   "label": "up in class",
-   "runners": 68,
-   "win": 11.8,
-   "place": 30.9,
-   "implied": 14.8,
-   "edge": -3.0
+   "key": "code_switch",
+   "label": "switching code",
+   "runners": 102,
+   "win": 12.7,
+   "place": 29.4,
+   "implied": 12.6,
+   "edge": 0.2
   },
   {
    "kind": "tag",
    "key": "extra: x_jockey_change",
    "label": "extra: x_jockey_change",
-   "runners": 65,
-   "win": 6.2,
-   "place": 24.6,
-   "implied": 11.5,
-   "edge": -5.3
+   "runners": 95,
+   "win": 9.5,
+   "place": 27.4,
+   "implied": 12.9,
+   "edge": -3.5
+  },
+  {
+   "kind": "tag",
+   "key": "reliability: High",
+   "label": "reliability: High",
+   "runners": 89,
+   "win": 7.9,
+   "place": 27.0,
+   "implied": 10.8,
+   "edge": -3.0
+  },
+  {
+   "kind": "tag",
+   "key": "won_off_higher",
+   "label": "has won off this mark or higher",
+   "runners": 88,
+   "win": 11.4,
+   "place": 35.2,
+   "implied": 12.1,
+   "edge": -0.7
+  },
+  {
+   "kind": "tag",
+   "key": "well_above_highest_win",
+   "label": "7+ lb above highest winning mark",
+   "runners": 81,
+   "win": 18.5,
+   "place": 42.0,
+   "implied": 17.6,
+   "edge": 0.9
+  },
+  {
+   "kind": "tag",
+   "key": "poor_recent_form",
+   "label": "poor recent form",
+   "runners": 80,
+   "win": 3.8,
+   "place": 12.5,
+   "implied": 7.7,
+   "edge": -3.9
+  },
+  {
+   "kind": "tag",
+   "key": "class_rise",
+   "label": "up in class",
+   "runners": 77,
+   "win": 14.3,
+   "place": 31.2,
+   "implied": 15.9,
+   "edge": -1.7
+  },
+  {
+   "kind": "tag",
+   "key": "untried_trip",
+   "label": "untried at this trip",
+   "runners": 73,
+   "win": 15.1,
+   "place": 39.7,
+   "implied": 15.0,
+   "edge": 0.1
   },
   {
    "kind": "tag",
    "key": "on_or_below_last_win_mark",
    "label": "on or below last winning mark",
-   "runners": 61,
-   "win": 9.8,
-   "place": 32.8,
+   "runners": 72,
+   "win": 11.1,
+   "place": 31.9,
    "implied": 11.9,
-   "edge": -2.0
-  },
-  {
-   "kind": "tag",
-   "key": "near_last_win_mark",
-   "label": "within 3 lb of last winning mark",
-   "runners": 56,
-   "win": 14.3,
-   "place": 28.6,
-   "implied": 12.2,
-   "edge": 2.1
+   "edge": -0.8
   },
   {
    "kind": "tag",
    "key": "raised_5plus",
    "label": "raised 5+ lb since last run",
-   "runners": 55,
-   "win": 21.8,
-   "place": 40.0,
-   "implied": 19.8,
-   "edge": 2.0
+   "runners": 62,
+   "win": 22.6,
+   "place": 41.9,
+   "implied": 20.7,
+   "edge": 1.9
+  },
+  {
+   "kind": "tag",
+   "key": "near_last_win_mark",
+   "label": "within 3 lb of last winning mark",
+   "runners": 61,
+   "win": 13.1,
+   "place": 29.5,
+   "implied": 12.7,
+   "edge": 0.5
   },
   {
    "kind": "tag",
    "key": "extra: x_up_in_class_vs_wins",
    "label": "extra: x_up_in_class_vs_wins",
+   "runners": 61,
+   "win": 16.4,
+   "place": 34.4,
+   "implied": 14.4,
+   "edge": 2.0
+  },
+  {
+   "kind": "tag",
+   "key": "extra: sect_early_pace_exploiter",
+   "label": "extra: sect_early_pace_exploiter",
    "runners": 53,
-   "win": 13.2,
-   "place": 34.0,
-   "implied": 13.1,
-   "edge": 0.1
+   "win": 22.6,
+   "place": 47.2,
+   "implied": 20.2,
+   "edge": 2.4
   },
   {
    "kind": "tag",
    "key": "extra: x_up_in_trip",
    "label": "extra: x_up_in_trip",
-   "runners": 47,
-   "win": 10.6,
-   "place": 31.9,
-   "implied": 15.6,
-   "edge": -4.9
+   "runners": 51,
+   "win": 11.8,
+   "place": 31.4,
+   "implied": 17.1,
+   "edge": -5.3
   },
   {
    "kind": "tag",
    "key": "hcap: On the up",
    "label": "hcap: On the up",
-   "runners": 42,
-   "win": 21.4,
-   "place": 42.9,
-   "implied": 20.6,
-   "edge": 0.8
+   "runners": 47,
+   "win": 21.3,
+   "place": 44.7,
+   "implied": 22.1,
+   "edge": -0.8
   },
   {
    "kind": "tag",
    "key": "extra: x_down_in_trip",
    "label": "extra: x_down_in_trip",
-   "runners": 36,
-   "win": 8.3,
-   "place": 22.2,
+   "runners": 44,
+   "win": 11.4,
+   "place": 27.3,
+   "implied": 10.4,
+   "edge": 1.0
+  },
+  {
+   "kind": "tag",
+   "key": "extra: m_lowest_mark",
+   "label": "extra: m_lowest_mark",
+   "runners": 41,
+   "win": 14.6,
+   "place": 29.3,
+   "implied": 10.0,
+   "edge": 4.6
+  },
+  {
+   "kind": "tag",
+   "key": "extra: wt_scenario_A",
+   "label": "extra: wt_scenario_A",
+   "runners": 40,
+   "win": 5.0,
+   "place": 25.0,
    "implied": 9.5,
-   "edge": -1.2
+   "edge": -4.5
   },
   {
    "kind": "tag",
    "key": "extra: x_back_on_winning_going",
    "label": "extra: x_back_on_winning_going",
+   "runners": 39,
+   "win": 12.8,
+   "place": 41.0,
+   "implied": 15.4,
+   "edge": -2.5
+  },
+  {
+   "kind": "tag",
+   "key": "hcap: Mark may understate ability",
+   "label": "hcap: Mark may understate ability",
    "runners": 33,
    "win": 12.1,
-   "place": 39.4,
+   "place": 33.3,
+   "implied": 9.6,
+   "edge": 2.5
+  },
+  {
+   "kind": "tag",
+   "key": "extra: x_d_winner",
+   "label": "extra: x_d_winner",
+   "runners": 33,
+   "win": 18.2,
+   "place": 24.2,
    "implied": 15.2,
-   "edge": -3.1
+   "edge": 3.0
+  },
+  {
+   "kind": "tag",
+   "key": "extra: sect_late_weakener",
+   "label": "extra: sect_late_weakener",
+   "runners": 33,
+   "win": 12.1,
+   "place": 36.4,
+   "implied": 10.9,
+   "edge": 1.2
   },
   {
    "kind": "tag",
    "key": "dropped_5plus",
    "label": "dropped 5+ lb since last run",
-   "runners": 31,
-   "win": 6.5,
-   "place": 22.6,
-   "implied": 6.5,
-   "edge": -0.0
+   "runners": 32,
+   "win": 6.2,
+   "place": 21.9,
+   "implied": 6.6,
+   "edge": -0.3
+  },
+  {
+   "kind": "tag",
+   "key": "extra: sect_fast_finisher",
+   "label": "extra: sect_fast_finisher",
+   "runners": 32,
+   "win": 18.8,
+   "place": 46.9,
+   "implied": 17.3,
+   "edge": 1.4
   },
   {
    "kind": "tag",
@@ -565,33 +635,23 @@
   },
   {
    "kind": "tag",
-   "key": "hcap: Mark may understate ability",
-   "label": "hcap: Mark may understate ability",
-   "runners": 30,
-   "win": 10.0,
-   "place": 33.3,
-   "implied": 10.0,
-   "edge": 0.0
+   "key": "extra: x_good_jumper",
+   "label": "extra: x_good_jumper",
+   "runners": 31,
+   "win": 32.3,
+   "place": 71.0,
+   "implied": 19.4,
+   "edge": 12.9
   },
   {
    "kind": "tag",
-   "key": "extra: wt_scenario_A",
-   "label": "extra: wt_scenario_A",
-   "runners": 30,
-   "win": 6.7,
-   "place": 26.7,
-   "implied": 10.0,
-   "edge": -3.3
-  },
-  {
-   "kind": "tag",
-   "key": "extra: sect_early_pace_exploiter",
-   "label": "extra: sect_early_pace_exploiter",
-   "runners": 30,
-   "win": 20.0,
-   "place": 46.7,
-   "implied": 17.5,
-   "edge": 2.5
+   "key": "extra: m_placed_3of4",
+   "label": "extra: m_placed_3of4",
+   "runners": 31,
+   "win": 6.5,
+   "place": 35.5,
+   "implied": 14.2,
+   "edge": -7.7
   },
   {
    "kind": "tag",
@@ -605,43 +665,73 @@
   },
   {
    "kind": "tag",
-   "key": "extra: m_lowest_mark",
-   "label": "extra: m_lowest_mark",
-   "runners": 28,
-   "win": 10.7,
-   "place": 28.6,
-   "implied": 9.1,
-   "edge": 1.6
+   "key": "extra: x_claimer_replaces",
+   "label": "extra: x_claimer_replaces",
+   "runners": 27,
+   "win": 11.1,
+   "place": 18.5,
+   "implied": 13.1,
+   "edge": -2.0
   },
   {
    "kind": "tag",
-   "key": "extra: x_good_jumper",
-   "label": "extra: x_good_jumper",
+   "key": "extra: m_lightly_raced",
+   "label": "extra: m_lightly_raced",
+   "runners": 27,
+   "win": 18.5,
+   "place": 40.7,
+   "implied": 22.1,
+   "edge": -3.6
+  },
+  {
+   "kind": "tag",
+   "key": "extra: wt_scenario_C",
+   "label": "extra: wt_scenario_C",
    "runners": 26,
-   "win": 30.8,
-   "place": 76.9,
-   "implied": 17.8,
-   "edge": 13.0
+   "win": 23.1,
+   "place": 42.3,
+   "implied": 13.4,
+   "edge": 9.7
   },
   {
    "kind": "tag",
-   "key": "extra: x_d_winner",
-   "label": "extra: x_d_winner",
-   "runners": 23,
-   "win": 13.0,
-   "place": 13.0,
-   "implied": 12.9,
-   "edge": 0.1
+   "key": "extra: x_poor_jumper",
+   "label": "extra: x_poor_jumper",
+   "runners": 22,
+   "win": 13.6,
+   "place": 13.6,
+   "implied": 9.2,
+   "edge": 4.4
   },
   {
    "kind": "tag",
-   "key": "extra: sect_late_weakener",
-   "label": "extra: sect_late_weakener",
-   "runners": 23,
-   "win": 8.7,
-   "place": 26.1,
-   "implied": 8.6,
-   "edge": 0.1
+   "key": "extra: m_career_high",
+   "label": "extra: m_career_high",
+   "runners": 20,
+   "win": 20.0,
+   "place": 55.0,
+   "implied": 18.1,
+   "edge": 1.9
+  },
+  {
+   "kind": "tag",
+   "key": "extra: m_big_softer_switch",
+   "label": "extra: m_big_softer_switch",
+   "runners": 20,
+   "win": 15.0,
+   "place": 30.0,
+   "implied": 9.6,
+   "edge": 5.4
+  },
+  {
+   "kind": "tag",
+   "key": "hcap: Fairly treated",
+   "label": "hcap: Fairly treated",
+   "runners": 19,
+   "win": 5.3,
+   "place": 31.6,
+   "implied": 13.0,
+   "edge": -7.8
   },
   {
    "kind": "tag",
@@ -655,83 +745,63 @@
   },
   {
    "kind": "tag",
-   "key": "extra: sect_fast_finisher",
-   "label": "extra: sect_fast_finisher",
+   "key": "extra: m_long_losing_run",
+   "label": "extra: m_long_losing_run",
    "runners": 19,
-   "win": 15.8,
-   "place": 47.4,
-   "implied": 14.3,
-   "edge": 1.5
+   "win": 21.1,
+   "place": 36.8,
+   "implied": 10.3,
+   "edge": 10.8
   },
   {
    "kind": "tag",
-   "key": "hcap: Fairly treated",
-   "label": "hcap: Fairly treated",
+   "key": "extra: x_beaten_fav",
+   "label": "extra: x_beaten_fav",
+   "runners": 18,
+   "win": 27.8,
+   "place": 50.0,
+   "implied": 18.2,
+   "edge": 9.6
+  },
+  {
+   "kind": "tag",
+   "key": "extra: m_nonfin_2plus",
+   "label": "extra: m_nonfin_2plus",
    "runners": 18,
    "win": 5.6,
-   "place": 33.3,
-   "implied": 12.0,
-   "edge": -6.5
-  },
-  {
-   "kind": "tag",
-   "key": "extra: x_poor_jumper",
-   "label": "extra: x_poor_jumper",
-   "runners": 18,
-   "win": 11.1,
-   "place": 11.1,
-   "implied": 9.1,
-   "edge": 2.1
-  },
-  {
-   "kind": "tag",
-   "key": "extra: m_placed_3of4",
-   "label": "extra: m_placed_3of4",
-   "runners": 18,
-   "win": 11.1,
-   "place": 38.9,
-   "implied": 14.6,
-   "edge": -3.5
-  },
-  {
-   "kind": "tag",
-   "key": "extra: x_claimer_replaces",
-   "label": "extra: x_claimer_replaces",
-   "runners": 18,
-   "win": 11.1,
    "place": 16.7,
-   "implied": 12.0,
-   "edge": -0.9
+   "implied": 10.0,
+   "edge": -4.4
   },
   {
    "kind": "tag",
-   "key": "extra: m_big_softer_switch",
-   "label": "extra: m_big_softer_switch",
+   "key": "extra: wt_scenario_B",
+   "label": "extra: wt_scenario_B",
+   "runners": 18,
+   "win": 11.1,
+   "place": 27.8,
+   "implied": 20.1,
+   "edge": -9.0
+  },
+  {
+   "kind": "tag",
+   "key": "extra: x_cd_winner",
+   "label": "extra: x_cd_winner",
    "runners": 17,
-   "win": 17.6,
-   "place": 35.3,
-   "implied": 10.4,
-   "edge": 7.3
+   "win": 23.5,
+   "place": 52.9,
+   "implied": 16.5,
+   "edge": 7.0
   },
   {
    "kind": "tag",
-   "key": "extra: wt_scenario_C",
-   "label": "extra: wt_scenario_C",
+   "key": "extra: wt_scenario_D",
+   "label": "extra: wt_scenario_D",
    "runners": 17,
-   "win": 11.8,
-   "place": 23.5,
-   "implied": 10.3,
-   "edge": 1.5
-  },
-  {
-   "kind": "tag",
-   "key": "extra: m_lightly_raced",
-   "label": "extra: m_lightly_raced",
-   "runners": 16,
-   "win": 25.0,
-   "place": 37.5,
-   "implied": 18.4,
-   "edge": 6.6
+   "win": 35.3,
+   "place": 52.9,
+   "implied": 19.6,
+   "edge": 15.7
   },
   {
    "kind": "tag",
@@ -745,78 +815,58 @@
   },
   {
    "kind": "tag",
-   "key": "extra: x_beaten_fav",
-   "label": "extra: x_beaten_fav",
+   "key": "extra: sect_hidden_performer",
+   "label": "extra: sect_hidden_performer",
    "runners": 15,
-   "win": 20.0,
-   "place": 40.0,
-   "implied": 17.4,
-   "edge": 2.6
-  },
-  {
-   "kind": "tag",
-   "key": "extra: m_career_high",
-   "label": "extra: m_career_high",
-   "runners": 14,
-   "win": 21.4,
-   "place": 57.1,
-   "implied": 18.2,
-   "edge": 3.2
-  },
-  {
-   "kind": "tag",
-   "key": "extra: m_nonfin_2plus",
-   "label": "extra: m_nonfin_2plus",
-   "runners": 14,
-   "win": 7.1,
-   "place": 14.3,
-   "implied": 10.9,
-   "edge": -3.8
-  },
-  {
-   "kind": "tag",
-   "key": "extra: x_cd_winner",
-   "label": "extra: x_cd_winner",
-   "runners": 12,
-   "win": 16.7,
-   "place": 41.7,
-   "implied": 17.5,
-   "edge": -0.9
+   "win": 26.7,
+   "place": 26.7,
+   "implied": 21.5,
+   "edge": 5.2
   },
   {
    "kind": "tag",
    "key": "hcap: Dropping despite running well",
    "label": "hcap: Dropping despite running well",
+   "runners": 13,
+   "win": 7.7,
+   "place": 30.8,
+   "implied": 15.4,
+   "edge": -7.7
+  },
+  {
+   "kind": "tag",
+   "key": "extra: x_unfancied_ran_well",
+   "label": "extra: x_unfancied_ran_well",
    "runners": 11,
    "win": 9.1,
-   "place": 36.4,
-   "implied": 16.1,
-   "edge": -7.0
-  },
-  {
-   "kind": "tag",
-   "key": "extra: m_long_losing_run",
-   "label": "extra: m_long_losing_run",
-   "runners": 11,
-   "win": 18.2,
-   "place": 36.4,
-   "implied": 9.1,
-   "edge": 9.1
-  },
-  {
-   "kind": "tag",
-   "key": "extra: wt_scenario_B",
-   "label": "extra: wt_scenario_B",
-   "runners": 11,
-   "win": 18.2,
-   "place": 27.3,
-   "implied": 15.4,
-   "edge": 2.7
+   "place": 18.2,
+   "implied": 12.3,
+   "edge": -3.2
   },
   {
    "kind": "tag",
    "key": "extra: x_first_headgear",
    "label": "extra: x_first_headgear",
+   "runners": 11,
+   "win": 18.2,
+   "place": 45.5,
+   "implied": 12.9,
+   "edge": 5.3
+  },
+  {
+   "kind": "tag",
+   "key": "extra: x_wind_op",
+   "label": "extra: x_wind_op",
+   "runners": 10,
+   "win": 0.0,
+   "place": 0.0,
+   "implied": 15.8,
+   "edge": -15.8
+  },
+  {
+   "kind": "tag",
+   "key": "extra: m_course_multi_winner",
+   "label": "extra: m_course_multi_winner",
    "runners": 10,
    "win": 20.0,
    "place": 50.0,
@@ -825,63 +875,43 @@
   },
   {
    "kind": "tag",
-   "key": "extra: m_course_multi_winner",
-   "label": "extra: m_course_multi_winner",
-   "runners": 9,
-   "win": 11.1,
-   "place": 44.4,
-   "implied": 12.9,
-   "edge": -1.8
-  },
-  {
-   "kind": "tag",
-   "key": "extra: wt_scenario_D",
-   "label": "extra: wt_scenario_D",
-   "runners": 9,
-   "win": 44.4,
-   "place": 55.6,
-   "implied": 22.5,
-   "edge": 22.0
-  },
-  {
-   "kind": "tag",
-   "key": "extra: sect_hidden_performer",
-   "label": "extra: sect_hidden_performer",
-   "runners": 8,
-   "win": 12.5,
-   "place": 12.5,
-   "implied": 18.7,
-   "edge": -6.2
-  },
-  {
-   "kind": "tag",
    "key": "extra: m_wins_fresh",
    "label": "extra: m_wins_fresh",
-   "runners": 7,
-   "win": 14.3,
-   "place": 42.9,
-   "implied": 18.6,
-   "edge": -4.3
+   "runners": 10,
+   "win": 10.0,
+   "place": 50.0,
+   "implied": 17.3,
+   "edge": -7.3
   },
   {
    "kind": "tag",
-   "key": "extra: x_wind_op",
-   "label": "extra: x_wind_op",
+   "key": "extra: x_won_as_fancied",
+   "label": "extra: x_won_as_fancied",
+   "runners": 8,
+   "win": 37.5,
+   "place": 75.0,
+   "implied": 36.6,
+   "edge": 0.9
+  },
+  {
+   "kind": "tag",
+   "key": "extra: m_ran_well_higher_class",
+   "label": "extra: m_ran_well_higher_class",
+   "runners": 7,
+   "win": 0.0,
+   "place": 14.3,
+   "implied": 17.4,
+   "edge": -17.4
+  },
+  {
+   "kind": "tag",
+   "key": "extra: m_nonfin_last",
+   "label": "extra: m_nonfin_last",
    "runners": 6,
    "win": 0.0,
-   "place": 0.0,
-   "implied": 17.9,
-   "edge": -17.9
-  },
-  {
-   "kind": "tag",
-   "key": "extra: x_unfancied_ran_well",
-   "label": "extra: x_unfancied_ran_well",
-   "runners": 6,
-   "win": 16.7,
    "place": 33.3,
-   "implied": 11.8,
-   "edge": 4.8
+   "implied": 11.4,
+   "edge": -11.4
   },
   {
    "kind": "tag",
@@ -895,6 +925,26 @@
   },
   {
    "kind": "tag",
+   "key": "extra: x_new_trainer",
+   "label": "extra: x_new_trainer",
+   "runners": 5,
+   "win": 20.0,
+   "place": 20.0,
+   "implied": 14.6,
+   "edge": 5.4
+  },
+  {
+   "kind": "tag",
+   "key": "extra: x_trainer_hot",
+   "label": "extra: x_trainer_hot",
+   "runners": 5,
+   "win": 40.0,
+   "place": 60.0,
+   "implied": 28.1,
+   "edge": 11.9
+  },
+  {
+   "kind": "tag",
    "key": "hcap: Below last winning mark",
    "label": "hcap: Below last winning mark",
    "runners": 4,
@@ -902,6 +952,26 @@
    "place": 0.0,
    "implied": 8.5,
    "edge": -8.5
+  },
+  {
+   "kind": "tag",
+   "key": "extra: m_poor_fresh",
+   "label": "extra: m_poor_fresh",
+   "runners": 4,
+   "win": 0.0,
+   "place": 50.0,
+   "implied": 10.5,
+   "edge": -10.5
+  },
+  {
+   "kind": "tag",
+   "key": "extra: x_jockey_hot",
+   "label": "extra: x_jockey_hot",
+   "runners": 4,
+   "win": 25.0,
+   "place": 50.0,
+   "implied": 22.4,
+   "edge": 2.6
   },
   {
    "kind": "tag",
@@ -925,59 +995,9 @@
   },
   {
    "kind": "tag",
-   "key": "extra: x_won_as_fancied",
-   "label": "extra: x_won_as_fancied",
-   "runners": 3,
-   "win": 33.3,
-   "place": 66.7,
-   "implied": 25.9,
-   "edge": 7.5
-  },
-  {
-   "kind": "tag",
-   "key": "extra: x_new_trainer",
-   "label": "extra: x_new_trainer",
-   "runners": 3,
-   "win": 33.3,
-   "place": 33.3,
-   "implied": 22.1,
-   "edge": 11.2
-  },
-  {
-   "kind": "tag",
-   "key": "extra: m_poor_fresh",
-   "label": "extra: m_poor_fresh",
-   "runners": 3,
-   "win": 0.0,
-   "place": 33.3,
-   "implied": 9.8,
-   "edge": -9.8
-  },
-  {
-   "kind": "tag",
-   "key": "extra: m_ran_well_higher_class",
-   "label": "extra: m_ran_well_higher_class",
-   "runners": 2,
-   "win": 0.0,
-   "place": 50.0,
-   "implied": 20.8,
-   "edge": -20.8
-  },
-  {
-   "kind": "tag",
-   "key": "extra: m_nonfin_last",
-   "label": "extra: m_nonfin_last",
-   "runners": 2,
-   "win": 0.0,
-   "place": 0.0,
-   "implied": 5.0,
-   "edge": -5.0
-  },
-  {
-   "kind": "tag",
    "key": "extra: m_close_twice",
    "label": "extra: m_close_twice",
-   "runners": 1,
+   "runners": 2,
    "win": 0.0,
    "place": 0.0,
    "implied": 11.8,
