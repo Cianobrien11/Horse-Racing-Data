@@ -373,43 +373,6 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
 </details>
 {% endif %}
 
-<details class="rec panel" {{ 'open' if wt else '' }}><summary><b>Why winners won - tracker</b> <span class="fl">{% if wt %}({{ wt.races }} settled races){% else %}(fills in after the evening settle){% endif %}</span></summary>
-{% if wt %}
-<div class="kpis" style="margin-top:8px">
- <div class="kpi"><b>{{ wt.found }} / {{ wt.races }}</b><span>winners our review had in its top 3</span></div>
- <div class="kpi"><b>{{ wt.sel_won }}</b><span>selections won</span></div>
- <div class="kpi"><b>{% if wt.pace_n %}{{ wt.pace_right }} / {{ wt.pace_n }}{% else %}-{% endif %}</b><span>pace forecasts right</span></div>
- <div class="kpi"><b>{{ wt.styles['led'] + wt.styles['prominent'] }} / {{ wt.styles['held up'] }}</b><span>winners up with the pace / held up</span></div>
-</div>
-<h4 style="margin-top:8px">Single factors</h4><table class="ls"><tr><th>Pre-race factor</th><th>Winners with it</th><th>Runners with it</th><th>Win %</th><th>95% range</th><th>Lift vs average ({{ wt.base }}%)</th><th>% of all winners</th></tr>
-{% for r_ in wt.rows %}<tr><td>{{ r_.label }}</td><td>{{ r_.winners }}</td><td>{{ r_.runners }}</td><td>{{ r_.win }}</td><td class="fl">{{ r_.lo }}-{{ r_.hi }}</td>
-<td class="{{ 'tg' if (r_.lift or 0) > 1.2 else 'tr' if (r_.lift or 0) < 0.8 else '' }}"><b>{{ r_.lift }}x</b></td><td>{{ r_.share }}%</td></tr>{% endfor %}</table>
-{% if wt.patterns %}<h4 style="margin-top:12px">Patterns (combinations)</h4>
-<table class="ls"><tr><th>Pattern</th><th>Winners with it</th><th>Runners with it</th><th>Win %</th><th>95% range</th><th>Lift</th><th>Earlier / later half</th><th>% of all winners</th></tr>
-{% for r_ in wt.patterns %}<tr><td>{{ r_.label }} <span class="pill {{ 'won' if r_.status == 'Established' else 'cn' if r_.status == 'Exploratory' else 'v2' }}">{{ r_.status }}</span> <span class="fl">shrunk {{ r_.shrunk }}% ({{ r_.shrunk_lift }}x)</span></td><td>{{ r_.winners }}</td><td>{{ r_.runners }}</td><td>{{ r_.win }}</td><td class="fl">{{ r_.lo }}-{{ r_.hi }}</td>
-<td class="{{ 'tg' if (r_.lift or 0) > 1.2 else 'tr' if (r_.lift or 0) < 0.8 else '' }}"><b>{{ r_.lift }}x</b></td><td class="fl">{{ r_.lift1 or '-' }} / {{ r_.lift2 or '-' }}</td><td>{{ r_.share }}%</td></tr>{% endfor %}</table>
-<p class="fl"><b>Protection against false signals:</b> win % is shrunk towards the average ({{ wt.base }}%) as if each row had 30 extra average runners, and rows are sorted by that. <b>Too few</b> = under 30 runners or 3 winners. <b>Exploratory finding</b> = enough to look at, not to bet on. <b>Established</b> = 200+ runners, 20+ winners and above average in both the discovery half (to {{ wt.discovery_until }}) and the later validation half. No weights are changed from these results.
-{% if wt.by_code %}<br>By race type: {% for k_, v_ in wt.by_code.items() %}{{ k_ }} {{ v_.races }} races, winner in review top 3 {{ (100 * v_.found / v_.races)|round|int }}%, selection won {{ v_.sel }}{% if not loop.last %} &middot; {% endif %}{% endfor %}{% endif %}</p>
-<p class="fl">{{ wt.n_tests }} factors and patterns are being tested at once, so several will look strong by luck. "Holding up" = above average in BOTH the earlier and the later half of settled races, with 15+ runners in each half. Only those are worth a closer look.</p>{% endif %}
-<p class="fl">Lift = how much more often runners with that factor win than an average runner. Above 1.2 shows up in winners more than chance; the 95% range shows how unsure that is - with few races almost every range is wide, so wait for ~100 races before trusting a row. This measures winning, not profit; the "What's working" table checks the same evidence against the SP.</p>
-{% endif %}</details>
-<details class="rec panel"><summary><b>Handicap model performance</b> <span class="fl">{% if dash %}({{ dash.tot.n }} settled selections over {{ dash.days }} days){% else %}(awaiting settled races){% endif %}</span></summary>
-{% if dash %}{% set t = dash.tot %}
-<div class="kpis" style="margin-top:8px">
- <div class="kpi"><b>{{ t.win }}%</b><span>selection win rate (95% range {{ t.ci[0] }}-{{ t.ci[1] }}%)</span></div>
- <div class="kpi"><b class="{{ 'tg' if t.roi >= 0 else 'tr' }}">{{ '%+.1f'|format(t.roi) }}%</b><span>ROI at SP (EUR{{ '%+.0f'|format(t.pl) }})</span></div>
- <div class="kpi"><b>{{ t.place }}%</b><span>placed</span></div>
- <div class="kpi"><b>{{ t.ae }}</b><span>actual / expected winners (1.00 = as the SP said)</span></div>
- <div class="kpi"><b>EUR{{ '%.0f'|format(t.drawdown) }}</b><span>max drawdown</span></div>
-</div>
-<div class="opps">{% for g in dash.groups %}<div class="box"><h5>{{ g.title }}</h5><table class="ls"><tr><th>Group</th><th>Bets</th><th>Win %</th><th>ROI</th><th>A/E</th></tr>
-{% for r in g.rows %}<tr><td>{{ r.label }}</td><td>{{ r.n }}</td><td>{{ r.win }}</td><td class="{{ 'tg' if r.roi >= 0 else 'tr' }}">{{ '%+.0f'|format(r.roi) }}</td><td>{{ r.ae }}</td></tr>{% endfor %}</table></div>{% endfor %}
-<div class="box"><h5>Calibration: verdict x market chance (all runners)</h5><table class="ls"><tr><th>Verdict</th><th>SP chance</th><th>Runners</th><th>Won</th><th>Expected</th><th>A/E</th></tr>
-{% for c in dash.calib %}<tr><td>{{ c.verdict }}</td><td>{{ c.band }}</td><td>{{ c.n }}</td><td>{{ c.wins }}</td><td>{{ c.exp }}</td><td class="{{ 'tg' if (c.ae or 0) > 1 else 'tr' }}">{{ c.ae }}</td></tr>{% endfor %}</table>
-<p class="fl">A/E above 1 in a band means those horses won more often than their SP implied - the market under-rated them. This is the number that matters.</p></div></div>
-<p class="fl">BSP and closing-line value are not available (no Betfair data). Samples under ~200 bets are noise; the 95% range shows how wide the uncertainty is.</p>
-{% else %}<p class="fl" style="margin-top:8px">No settled races yet. After each evening settle this shows win rate with its 95% range, ROI, actual vs expected winners, drawdown, and breakdowns by code, country, confidence, price band and field size, plus calibration.</p>{% endif %}
-</details>
 {% for course, rs in races|groupby('course') %}
 <details class="meet" open data-course="{{ course }}">
   <summary><span class="caret">&#9656;</span><span class="cn2">{{ course }}</span>
@@ -546,6 +509,43 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
 {% endfor %}
 <div class="empty hid" id="none">No races match these filters.</div>
 {% if card_date and not races %}<p class="empty">No handicaps for this date yet.</p>{% endif %}
+<details class="rec panel" {{ 'open' if wt else '' }}><summary><b>Why winners won - tracker</b> <span class="fl">{% if wt %}({{ wt.races }} settled races){% else %}(fills in after the evening settle){% endif %}</span></summary>
+{% if wt %}
+<div class="kpis" style="margin-top:8px">
+ <div class="kpi"><b>{{ wt.found }} / {{ wt.races }}</b><span>winners our review had in its top 3</span></div>
+ <div class="kpi"><b>{{ wt.sel_won }}</b><span>selections won</span></div>
+ <div class="kpi"><b>{% if wt.pace_n %}{{ wt.pace_right }} / {{ wt.pace_n }}{% else %}-{% endif %}</b><span>pace forecasts right</span></div>
+ <div class="kpi"><b>{{ wt.styles['led'] + wt.styles['prominent'] }} / {{ wt.styles['held up'] }}</b><span>winners up with the pace / held up</span></div>
+</div>
+<h4 style="margin-top:8px">Single factors</h4><table class="ls"><tr><th>Pre-race factor</th><th>Winners with it</th><th>Runners with it</th><th>Win %</th><th>95% range</th><th>Lift vs average ({{ wt.base }}%)</th><th>% of all winners</th></tr>
+{% for r_ in wt.rows %}<tr><td>{{ r_.label }}</td><td>{{ r_.winners }}</td><td>{{ r_.runners }}</td><td>{{ r_.win }}</td><td class="fl">{{ r_.lo }}-{{ r_.hi }}</td>
+<td class="{{ 'tg' if (r_.lift or 0) > 1.2 else 'tr' if (r_.lift or 0) < 0.8 else '' }}"><b>{{ r_.lift }}x</b></td><td>{{ r_.share }}%</td></tr>{% endfor %}</table>
+{% if wt.patterns %}<h4 style="margin-top:12px">Patterns (combinations)</h4>
+<table class="ls"><tr><th>Pattern</th><th>Winners with it</th><th>Runners with it</th><th>Win %</th><th>95% range</th><th>Lift</th><th>Earlier / later half</th><th>% of all winners</th></tr>
+{% for r_ in wt.patterns %}<tr><td>{{ r_.label }} <span class="pill {{ 'won' if r_.status == 'Established' else 'cn' if r_.status == 'Exploratory' else 'v2' }}">{{ r_.status }}</span> <span class="fl">shrunk {{ r_.shrunk }}% ({{ r_.shrunk_lift }}x)</span></td><td>{{ r_.winners }}</td><td>{{ r_.runners }}</td><td>{{ r_.win }}</td><td class="fl">{{ r_.lo }}-{{ r_.hi }}</td>
+<td class="{{ 'tg' if (r_.lift or 0) > 1.2 else 'tr' if (r_.lift or 0) < 0.8 else '' }}"><b>{{ r_.lift }}x</b></td><td class="fl">{{ r_.lift1 or '-' }} / {{ r_.lift2 or '-' }}</td><td>{{ r_.share }}%</td></tr>{% endfor %}</table>
+<p class="fl"><b>Protection against false signals:</b> win % is shrunk towards the average ({{ wt.base }}%) as if each row had 30 extra average runners, and rows are sorted by that. <b>Too few</b> = under 30 runners or 3 winners. <b>Exploratory finding</b> = enough to look at, not to bet on. <b>Established</b> = 200+ runners, 20+ winners and above average in both the discovery half (to {{ wt.discovery_until }}) and the later validation half. No weights are changed from these results.
+{% if wt.by_code %}<br>By race type: {% for k_, v_ in wt.by_code.items() %}{{ k_ }} {{ v_.races }} races, winner in review top 3 {{ (100 * v_.found / v_.races)|round|int }}%, selection won {{ v_.sel }}{% if not loop.last %} &middot; {% endif %}{% endfor %}{% endif %}</p>
+<p class="fl">{{ wt.n_tests }} factors and patterns are being tested at once, so several will look strong by luck. "Holding up" = above average in BOTH the earlier and the later half of settled races, with 15+ runners in each half. Only those are worth a closer look.</p>{% endif %}
+<p class="fl">Lift = how much more often runners with that factor win than an average runner. Above 1.2 shows up in winners more than chance; the 95% range shows how unsure that is - with few races almost every range is wide, so wait for ~100 races before trusting a row. This measures winning, not profit; the "What's working" table checks the same evidence against the SP.</p>
+{% endif %}</details>
+<details class="rec panel"><summary><b>Handicap model performance</b> <span class="fl">{% if dash %}({{ dash.tot.n }} settled selections over {{ dash.days }} days){% else %}(awaiting settled races){% endif %}</span></summary>
+{% if dash %}{% set t = dash.tot %}
+<div class="kpis" style="margin-top:8px">
+ <div class="kpi"><b>{{ t.win }}%</b><span>selection win rate (95% range {{ t.ci[0] }}-{{ t.ci[1] }}%)</span></div>
+ <div class="kpi"><b class="{{ 'tg' if t.roi >= 0 else 'tr' }}">{{ '%+.1f'|format(t.roi) }}%</b><span>ROI at SP (EUR{{ '%+.0f'|format(t.pl) }})</span></div>
+ <div class="kpi"><b>{{ t.place }}%</b><span>placed</span></div>
+ <div class="kpi"><b>{{ t.ae }}</b><span>actual / expected winners (1.00 = as the SP said)</span></div>
+ <div class="kpi"><b>EUR{{ '%.0f'|format(t.drawdown) }}</b><span>max drawdown</span></div>
+</div>
+<div class="opps">{% for g in dash.groups %}<div class="box"><h5>{{ g.title }}</h5><table class="ls"><tr><th>Group</th><th>Bets</th><th>Win %</th><th>ROI</th><th>A/E</th></tr>
+{% for r in g.rows %}<tr><td>{{ r.label }}</td><td>{{ r.n }}</td><td>{{ r.win }}</td><td class="{{ 'tg' if r.roi >= 0 else 'tr' }}">{{ '%+.0f'|format(r.roi) }}</td><td>{{ r.ae }}</td></tr>{% endfor %}</table></div>{% endfor %}
+<div class="box"><h5>Calibration: verdict x market chance (all runners)</h5><table class="ls"><tr><th>Verdict</th><th>SP chance</th><th>Runners</th><th>Won</th><th>Expected</th><th>A/E</th></tr>
+{% for c in dash.calib %}<tr><td>{{ c.verdict }}</td><td>{{ c.band }}</td><td>{{ c.n }}</td><td>{{ c.wins }}</td><td>{{ c.exp }}</td><td class="{{ 'tg' if (c.ae or 0) > 1 else 'tr' }}">{{ c.ae }}</td></tr>{% endfor %}</table>
+<p class="fl">A/E above 1 in a band means those horses won more often than their SP implied - the market under-rated them. This is the number that matters.</p></div></div>
+<p class="fl">BSP and closing-line value are not available (no Betfair data). Samples under ~200 bets are noise; the 95% range shows how wide the uncertainty is.</p>
+{% else %}<p class="fl" style="margin-top:8px">No settled races yet. After each evening settle this shows win rate with its 95% range, ROI, actual vs expected winners, drawdown, and breakdowns by code, country, confidence, price band and field size, plus calibration.</p>{% endif %}
+</details>
 <div class="note"><b>How this works:</b> every horse gets a written review from its evidence - form in this code, record on today's going,
 at this track and trip, handicap mark against its winning and placed marks, the last-run comment and whether that form has been franked since.
 The review sorts it into Leading claims, Each-way claims, Needs to improve or Opposable, and the prediction comes from those verdicts.
