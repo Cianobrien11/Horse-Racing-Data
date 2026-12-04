@@ -1698,3 +1698,33 @@
 {"race_id": "2026-12-03|southwell|2030", "date": "2026-12-03", "code": "flat", "horse": "(8)", "fp": 6, "sp": 13.0, "jockey": "Cam Hardie", "trainer": "A Brittain"}
 {"race_id": "2026-12-03|southwell|2030", "date": "2026-12-03", "code": "flat", "horse": "3/4 l", "fp": 7, "sp": 3.0, "jockey": "Cieren Fallon", "trainer": "James Owen"}
 {"race_id": "2026-12-03|southwell|2030", "date": "2026-12-03", "code": "flat", "horse": "(4)", "fp": 8, "sp": 3.5, "jockey": "Cieren Fallon", "trainer": "James Owen"}
+{"race_id": "2026-12-04|exeter|1220", "date": "2026-12-04", "code": "hurdle", "horse": "Hardy Buck", "fp": 1, "sp": 4.5, "jockey": "Fern O'Brien", "trainer": "M Comley"}
+{"race_id": "2026-12-04|exeter|1220", "date": "2026-12-04", "code": "hurdle", "horse": "Lydeard Girl", "fp": 2, "sp": 4.5, "jockey": "Mr Joshua Newman", "trainer": "K Woollacott"}
+{"race_id": "2026-12-04|exeter|1220", "date": "2026-12-04", "code": "hurdle", "horse": "Locked Down Lad", "fp": 3, "sp": 8.5, "jockey": "Harry Atkins", "trainer": "J Tickle"}
+{"race_id": "2026-12-04|exeter|1250", "date": "2026-12-04", "code": "hurdle", "horse": "Running Happy", "fp": 1, "sp": 2.1, "jockey": "Benjamin Macey", "trainer": "J W Mullins"}
+{"race_id": "2026-12-04|exeter|1250", "date": "2026-12-04", "code": "hurdle", "horse": "Valiant Soldier", "fp": 2, "sp": 4.0, "jockey": "Harry Cobden", "trainer": "J Tizzard"}
+{"race_id": "2026-12-04|exeter|1250", "date": "2026-12-04", "code": "hurdle", "horse": "Baddy Wood", "fp": 3, "sp": 2.75, "jockey": "Sean Houlihan", "trainer": "P Hobbs & J White"}
+{"race_id": "2026-12-04|exeter|1426", "date": "2026-12-04", "code": "hurdle", "horse": "Morissette", "fp": 1, "sp": 5.5, "jockey": "Bryan Carver", "trainer": "D Summersby"}
+{"race_id": "2026-12-04|exeter|1426", "date": "2026-12-04", "code": "hurdle", "horse": "Saccary", "fp": 2, "sp": 8.5, "jockey": "David Noonan", "trainer": "D Pipe"}
+{"race_id": "2026-12-04|exeter|1426", "date": "2026-12-04", "code": "hurdle", "horse": "The Padster", "fp": 3, "sp": 4.5, "jockey": "Dylan Johnston", "trainer": "J Tickle"}
+{"race_id": "2026-12-04|sandown-park|1240", "date": "2026-12-04", "code": "hurdle", "horse": "Mix Match", "fp": 1, "sp": 1.91, "jockey": "G Sheehan", "trainer": "Jamie Snowden"}
+{"race_id": "2026-12-04|sandown-park|1240", "date": "2026-12-04", "code": "hurdle", "horse": "Heroics", "fp": 2, "sp": 2.88, "jockey": "Thomas Bellamy", "trainer": "A King"}
+{"race_id": "2026-12-04|sandown-park|1240", "date": "2026-12-04", "code": "hurdle", "horse": "Westender", "fp": 3, "sp": 4.0, "jockey": "Caoilin Quinn", "trainer": "Jamie & Josh Moore"}
+{"race_id": "2026-12-04|sandown-park|1340", "date": "2026-12-04", "code": "hurdle", "horse": "Vango Can Go", "fp": 1, "sp": 2.75, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-04|sandown-park|1340", "date": "2026-12-04", "code": "hurdle", "horse": "Smokehouse", "fp": 2, "sp": 6.0, "jockey": "G Sheehan", "trainer": "Jamie Snowden"}
+{"race_id": "2026-12-04|sandown-park|1340", "date": "2026-12-04", "code": "hurdle", "horse": "New Rules", "fp": 3, "sp": 1.44, "jockey": "Sam Twiston-Davies", "trainer": "P F Nicholls"}
+{"race_id": "2026-12-04|sandown-park|1525", "date": "2026-12-04", "code": "hurdle", "horse": "Sytadel", "fp": 1, "sp": 4.5, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-04|sandown-park|1525", "date": "2026-12-04", "code": "hurdle", "horse": "Military Cross", "fp": 2, "sp": 7.0, "jockey": "R P McLernon", "trainer": "S England"}
+{"race_id": "2026-12-04|sandown-park|1525", "date": "2026-12-04", "code": "hurdle", "horse": "Gallivanted", "fp": 3, "sp": 4.0, "jockey": "Paul O'Brien", "trainer": "Harry Derham"}
+{"race_id": "2026-12-04|uttoxeter|1200", "date": "2026-12-04", "code": "hurdle", "horse": "Blue Marvel", "fp": 1, "sp": 3.25, "jockey": "Murray Dodd", "trainer": "S Edmunds"}
+{"race_id": "2026-12-04|uttoxeter|1200", "date": "2026-12-04", "code": "hurdle", "horse": "Katie's Melody", "fp": 2, "sp": 9.5, "jockey": "Calum Hogan", "trainer": "Harry Derham"}
+{"race_id": "2026-12-04|uttoxeter|1200", "date": "2026-12-04", "code": "hurdle", "horse": "Windsor Blue", "fp": 3, "sp": 4.33, "jockey": "Elliott England", "trainer": "H D Daly"}
+{"race_id": "2026-12-04|uttoxeter|1230", "date": "2026-12-04", "code": "hurdle", "horse": "Octo Gane", "fp": 1, "sp": 2.1, "jockey": "Ben Jones", "trainer": "B Pauling"}
+{"race_id": "2026-12-04|uttoxeter|1230", "date": "2026-12-04", "code": "hurdle", "horse": "Sudu", "fp": 2, "sp": 6.5, "jockey": "Freddie Gordon", "trainer": "N J Henderson"}
+{"race_id": "2026-12-04|uttoxeter|1230", "date": "2026-12-04", "code": "hurdle", "horse": "Got To Be Real", "fp": 3, "sp": 1.33, "jockey": "S Bowen", "trainer": "O Murphy"}
+{"race_id": "2026-12-04|uttoxeter|1403", "date": "2026-12-04", "code": "hurdle", "horse": "Georgia's Charm", "fp": 1, "sp": 8.5, "jockey": "Kielan Woods", "trainer": "F O'Brien"}
+{"race_id": "2026-12-04|uttoxeter|1403", "date": "2026-12-04", "code": "hurdle", "horse": "Little Venice", "fp": 2, "sp": 10.0, "jockey": "C O'Farrell", "trainer": "N P Mulholland"}
+{"race_id": "2026-12-04|uttoxeter|1403", "date": "2026-12-04", "code": "hurdle", "horse": "Gaelic Saint", "fp": 3, "sp": 4.5, "jockey": "Ned Fox", "trainer": "T Symonds"}
+{"race_id": "2026-12-04|uttoxeter|1508", "date": "2026-12-04", "code": "hurdle", "horse": "Finjimk", "fp": 1, "sp": 7.5, "jockey": "Kielan Woods", "trainer": "Nick Scholfield"}
+{"race_id": "2026-12-04|uttoxeter|1508", "date": "2026-12-04", "code": "hurdle", "horse": "Savanna Storm", "fp": 2, "sp": 4.5, "jockey": "Jonjo O'Neill Jr.", "trainer": "T Lacey"}
+{"race_id": "2026-12-04|uttoxeter|1508", "date": "2026-12-04", "code": "hurdle", "horse": "Titanium Ring", "fp": 3, "sp": 2.88, "jockey": "C Gethings", "trainer": "H D Daly"}
