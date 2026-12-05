@@ -1932,3 +1932,29 @@
 {"race_id": "2026-12-04|uttoxeter|1438", "date": "2026-12-04", "code": "chase", "horse": "Pertemps (IRE)", "fp": null, "sp": 13.0, "jockey": "S Bowen", "trainer": "O Murphy"}
 {"race_id": "2026-12-04|uttoxeter|1438", "date": "2026-12-04", "code": "chase", "horse": "Matthias", "fp": null, "sp": 9.5, "jockey": "Adam Wedge", "trainer": "A J Honeyball"}
 {"race_id": "2026-12-04|uttoxeter|1438", "date": "2026-12-04", "code": "chase", "horse": "Highbury Hill", "fp": null, "sp": 26.0, "jockey": "James Best", "trainer": "N J Hawke"}
+{"race_id": "2026-12-05|aintree|1515", "date": "2026-12-05", "code": "hurdle", "horse": "Lirion (FR)", "fp": 1, "sp": 4.0, "jockey": "S Bowen", "trainer": "O Murphy"}
+{"race_id": "2026-12-05|aintree|1515", "date": "2026-12-05", "code": "hurdle", "horse": "Secret Vino", "fp": 2, "sp": 5.0, "jockey": "Jack Andrews", "trainer": "T Ellis"}
+{"race_id": "2026-12-05|aintree|1515", "date": "2026-12-05", "code": "hurdle", "horse": "1/2 l", "fp": 3, "sp": 6.5, "jockey": "Tristan Durrell", "trainer": "D Skelton"}
+{"race_id": "2026-12-05|aintree|1515", "date": "2026-12-05", "code": "hurdle", "horse": "1/2 l", "fp": 4, "sp": 4.5, "jockey": "Tristan Durrell", "trainer": "D Skelton"}
+{"race_id": "2026-12-05|aintree|1515", "date": "2026-12-05", "code": "hurdle", "horse": "Stream Of Stars", "fp": 5, "sp": 15.0, "jockey": "Sam Twiston-Davies", "trainer": "N & W Twiston-Davies"}
+{"race_id": "2026-12-05|aintree|1515", "date": "2026-12-05", "code": "hurdle", "horse": "Star Of Guiting (IRE)", "fp": 6, "sp": 9.0, "jockey": "Craig Nichol", "trainer": "Ewan Whillans"}
+{"race_id": "2026-12-05|aintree|1515", "date": "2026-12-05", "code": "hurdle", "horse": "Bucephalus (GER)", "fp": 7, "sp": 8.5, "jockey": "Harriet Tucker", "trainer": "N P Mulholland"}
+{"race_id": "2026-12-05|aintree|1515", "date": "2026-12-05", "code": "hurdle", "horse": "Ip Up (FR)", "fp": 8, "sp": 26.0, "jockey": "Peter Kavanagh", "trainer": "Jedd O'Keeffe"}
+{"race_id": "2026-12-05|chepstow|1425", "date": "2026-12-05", "code": "hurdle", "horse": "Love Of Neymore", "fp": 1, "sp": 4.0, "jockey": "Charlie Price", "trainer": "R L Llewellyn"}
+{"race_id": "2026-12-05|chepstow|1425", "date": "2026-12-05", "code": "hurdle", "horse": "Double Click (IRE)", "fp": 2, "sp": 10.0, "jockey": "Isabelle Ryder", "trainer": "Jamie Snowden"}
+{"race_id": "2026-12-05|chepstow|1425", "date": "2026-12-05", "code": "hurdle", "horse": "Imperial Merlin (IRE)", "fp": 3, "sp": 6.5, "jockey": "Kielan Woods", "trainer": "J & S Quinn"}
+{"race_id": "2026-12-05|chepstow|1425", "date": "2026-12-05", "code": "hurdle", "horse": "Idefix De Ciergues (FR)", "fp": 4, "sp": 6.0, "jockey": "Jamie Brace", "trainer": "Miss R Curtis"}
+{"race_id": "2026-12-05|chepstow|1425", "date": "2026-12-05", "code": "hurdle", "horse": "Thank You Ma'am", "fp": 5, "sp": 4.0, "jockey": "Lorcan Murtagh", "trainer": "G Nicholls"}
+{"race_id": "2026-12-05|chepstow|1425", "date": "2026-12-05", "code": "hurdle", "horse": "Tzarmix (FR)", "fp": 6, "sp": 11.0, "jockey": "Lorcan Williams", "trainer": "A Ralph"}
+{"race_id": "2026-12-05|chepstow|1425", "date": "2026-12-05", "code": "hurdle", "horse": "Diamatiste (IRE)", "fp": null, "sp": 8.5, "jockey": "Dylan Johnston", "trainer": "K Woollacott"}
+{"race_id": "2026-12-05|sandown-park|1500", "date": "2026-12-05", "code": "hurdle", "horse": "Macktoad (FR)", "fp": 1, "sp": 3.75, "jockey": "Caoilin Quinn", "trainer": "Jamie & Josh Moore"}
+{"race_id": "2026-12-05|sandown-park|1500", "date": "2026-12-05", "code": "hurdle", "horse": "Sherminator (GER)", "fp": 2, "sp": 8.0, "jockey": "Bryan Carver", "trainer": "H Fry"}
+{"race_id": "2026-12-05|sandown-park|1500", "date": "2026-12-05", "code": "hurdle", "horse": "Knickerbockerglory (IRE)", "fp": 3, "sp": 6.0, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-05|sandown-park|1500", "date": "2026-12-05", "code": "hurdle", "horse": "Bibe Mus (FR)", "fp": 4, "sp": 13.0, "jockey": "Jay Tidball", "trainer": "P F Nicholls"}
+{"race_id": "2026-12-05|sandown-park|1500", "date": "2026-12-05", "code": "hurdle", "horse": "Just A Glance", "fp": 5, "sp": 13.0, "jockey": "C Gethings", "trainer": "I Chanin"}
+{"race_id": "2026-12-05|sandown-park|1500", "date": "2026-12-05", "code": "hurdle", "horse": "Nemean Lion (GER)", "fp": 6, "sp": 21.0, "jockey": "C O'Farrell", "trainer": "Kerry Lee"}
+{"race_id": "2026-12-05|sandown-park|1500", "date": "2026-12-05", "code": "hurdle", "horse": "Double Measure (FR)", "fp": 7, "sp": 13.0, "jockey": "Paul O'Brien", "trainer": "D Skelton"}
+{"race_id": "2026-12-05|sandown-park|1500", "date": "2026-12-05", "code": "hurdle", "horse": "Iberico Lord (FR)", "fp": 8, "sp": 29.0, "jockey": "N de Boinville", "trainer": "N J Henderson"}
+{"race_id": "2026-12-05|sandown-park|1500", "date": "2026-12-05", "code": "hurdle", "horse": "Give It To Me Oj", "fp": 9, "sp": 34.0, "jockey": "R T Dunne", "trainer": "Jamie & Josh Moore"}
+{"race_id": "2026-12-05|sandown-park|1500", "date": "2026-12-05", "code": "hurdle", "horse": "Lady Vega Allen (FR)", "fp": null, "sp": 51.0, "jockey": "Miss Heidi Palin", "trainer": "D Skelton"}
+{"race_id": "2026-12-05|sandown-park|1500", "date": "2026-12-05", "code": "hurdle", "horse": "Mustang Du Breuil (FR)", "fp": null, "sp": 3.25, "jockey": "Harry Cobden", "trainer": "N J Henderson"}
