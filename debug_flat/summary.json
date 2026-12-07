@@ -1,0 +1,118 @@
+[
+ {
+  "race": "2026-12-02|dundalk|1710",
+  "code": "flat",
+  "url": "https://www.racingtv.com/results/2026-12-02/dundalk/1710",
+  "chars": 13660,
+  "has_POS": true,
+  "has_ran": true,
+  "parsed": 14,
+  "winner": [
+   "(8)"
+  ],
+  "first3": [
+   [
+    "1st",
+    "(8)",
+    6.5
+   ],
+   [
+    "2nd",
+    "1/2 l",
+    3.5
+   ],
+   [
+    "3rd",
+    "3/4 l",
+    12.0
+   ]
+  ]
+ },
+ {
+  "race": "2026-12-02|dundalk|1740",
+  "code": "flat",
+  "url": "https://www.racingtv.com/results/2026-12-02/dundalk/1740",
+  "chars": 14256,
+  "has_POS": true,
+  "has_ran": true,
+  "parsed": 14,
+  "winner": [
+   "(13)"
+  ],
+  "first3": [
+   [
+    "1st",
+    "(13)",
+    19.0
+   ],
+   [
+    "2nd",
+    "1/2 l",
+    15.0
+   ],
+   [
+    "3rd",
+    "(9)",
+    8.5
+   ]
+  ]
+ },
+ {
+  "race": "2026-12-02|dundalk|1810",
+  "code": "flat",
+  "url": "https://www.racingtv.com/results/2026-12-02/dundalk/1810",
+  "chars": 10191,
+  "has_POS": true,
+  "has_ran": true,
+  "parsed": 9,
+  "winner": [
+   "(4)"
+  ],
+  "first3": [
+   [
+    "1st",
+    "(4)",
+    2.0
+   ],
+   [
+    "2nd",
+    "(6)",
+    9.5
+   ],
+   [
+    "3rd",
+    "1/2 l",
+    11.0
+   ]
+  ]
+ },
+ {
+  "race": "2026-12-02|catterick-bridge|1220",
+  "code": "hurdle",
+  "url": "https://www.racingtv.com/results/2026-12-02/catterick-bridge/1220",
+  "chars": 11422,
+  "has_POS": true,
+  "has_ran": true,
+  "parsed": 6,
+  "winner": [
+   "Masterminding (IRE)"
+  ],
+  "first3": [
+   [
+    "1st",
+    "Masterminding (IRE)",
+    4.5
+   ],
+   [
+    "2nd",
+    "Luminaries (IRE)",
+    23.0
+   ],
+   [
+    "3rd",
+    "3/4 l",
+    7.0
+   ]
+  ]
+ }
+]

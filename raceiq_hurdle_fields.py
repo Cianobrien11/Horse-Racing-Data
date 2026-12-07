@@ -194,8 +194,10 @@ def extract_runners(text: str) -> list[dict]:
         for ln in row_lines:
             if not ln:
                 continue
-            if re.match(r"^\d+(\s+\d+/\d+)?\s*l$", ln, re.I) or \
-               ln.lower() in ("short head", "head", "nose", "dist", "distance", "nk", "neck"):
+            if re.match(r"^(\d+(\s+\d+/\d+)?|\d+/\d+)\s*l?$", ln, re.I) or \
+               ln.lower() in ("short head", "head", "nose", "dist", "distance", "nk", "neck", "sh", "hd", "dht"):
+                continue
+            if re.match(r"^\(\d{1,2}\)$", ln):        # flat draw, e.g. '(8)'
                 continue
             if re.match(r"^\d{1,2}$", ln):            # draw number
                 continue

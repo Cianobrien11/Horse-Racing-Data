@@ -333,6 +333,8 @@ def freeze(date, preview=False):
             if links: break
         import crawl_hurdles as CH
         links = [l for l in links if not any(h in l.split("/")[3] for h in CH.FOREIGN_HINTS)]
+        _NOT_UKIRE = ("happy-valley", "sha-tin", "meydan", "jebel-ali", "abu-dhabi", "saratoga", "la-teste", "chantilly", "deauville", "longchamp", "saint-cloud", "cagnes", "pau", "auteuil", "kranji", "flemington", "woodbine", "gulfstream", "santa-anita", "turffontein", "kenilworth")
+        links = [l for l in links if l.split("/")[3] not in _NOT_UKIRE]
         print(f"[cards] {date}: {len(links)} UK/IRE races", flush=True)
         going_map = {}   # Racing Post removed (blocked); Timeform fallback below covers today
         if date == now.date().isoformat():
