@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race results - Find The Gap</title>
+<link rel="manifest" href="/static/manifest.json">
+<style>
+:root{--bg:#0f1720;--card:#16212d;--card2:#1b2836;--line:#243446;--txt:#e6edf3;--mut:#8aa0b4;--acc:#3fb950;--top:#1f6feb;--bad:#f85149;--gold:#d4a72c}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
+header{padding:14px 18px 0;border-bottom:1px solid var(--line);background:linear-gradient(120deg,#16213a,#1b2a55)}h1{margin:0;font-size:20px}.sub{color:var(--mut);margin:4px 0 10px}
+.tabs a{display:inline-block;padding:6px 14px;margin-right:6px;border-radius:8px 8px 0 0;color:var(--mut);text-decoration:none;border:1px solid transparent;border-bottom:0}
+.tabs a.on{background:var(--card);color:var(--txt);border-color:var(--line)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.96);border-bottom:1px solid var(--line);padding:8px 14px}
+.bar .row{max-width:1150px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=search]{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px}
+.chip{display:inline-block;padding:5px 11px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:12px;text-decoration:none}
+.chip.on{background:var(--top);border-color:var(--top);color:#fff}
+.btn{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;font-size:12px}
+main{max-width:1150px;margin:0 auto;padding:12px 14px 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:4px 0 12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.kpi b{display:block;font-size:20px}.kpi span{color:var(--mut);font-size:12px}
+.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;background:#243446;margin-right:4px;white-space:nowrap}
+.v0{background:#1f5f33;color:#c9f5d3}.v1{background:#4a4210;color:#f5e9a8}.v2{background:#2a3340;color:#c7d1db}.v3{background:#5c1f1f;color:#ffc9c3}
+.won{background:#1f5f33;color:#c9f5d3}.lost{background:#3a2326;color:#ffc9c3}.sel{background:#123a6b;color:#cfe3ff}
+.race{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+.race>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card2)}
+.race>summary::-webkit-details-marker{display:none}
+.tm{font-size:18px;font-weight:700}.cn{font-weight:700}.fl{color:var(--mut);font-size:12px}.ttl{color:var(--mut);font-size:12px;width:100%}
+.verdict{padding:10px 14px;border-bottom:1px solid var(--line);line-height:1.5}
+table.res{width:100%;border-collapse:collapse}
+table.res th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.res td{padding:7px 8px;border-bottom:1px solid #1c2a39;vertical-align:top}
+tr.r1 td{background:rgba(63,185,80,.08)} tr.issel td:first-child{box-shadow:inset 3px 0 0 var(--top)}
+.pos{font-weight:700;font-size:16px;width:38px}.r1 .pos{color:var(--gold)}
+.hn{font-weight:600}.num{text-align:right;white-space:nowrap}
+.rv{display:none}.rv td{background:#121c27;font-size:13px;line-height:1.5;color:#c7d1db}
+.rv.show{display:table-row}.pp{color:#8ddb9b}.nn{color:#ff9a8f}
+.tog{cursor:pointer;color:var(--top);font-size:12px;white-space:nowrap}
+.empty{color:var(--mut);padding:30px;text-align:center}
+@media(max-width:700px){.hide{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Race results</h1>
+<div class="sub">Every settled handicap, finishing order first to last, with the review we wrote before the race.</div>
+<nav class="tabs"><a href="/racecards">Racecards</a><a href="/reviews">Reviews</a><a href="/race-results" class="on">Race results</a><a href="/results">Why winners won</a></nav>
+</header>
+<div class="bar"><div class="row">
+<form method="get" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<select name="date" onchange="this.form.submit()">{% for d in dates %}<option value="{{ d }}" {{ 'selected' if d == want }}>{{ d }}</option>{% endfor %}</select>
+<input type="hidden" name="code" value="{{ code }}">
+</form>
+{% for c, lab in [('', 'All'), ('flat', 'Flat'), ('hurdle', 'Hurdles'), ('chase', 'Chases')] %}<a class="chip {{ 'on' if code == c }}" href="?date={{ want }}&code={{ c }}">{{ lab }}</a>{% endfor %}
+<input type="search" id="q" placeholder="Find a horse...">
+<span style="flex:1"></span>
+<button class="btn" onclick="all_(true)">Show all reviews</button><button class="btn" onclick="all_(false)">Hide reviews</button>
+</div></div>
+<main>
+{% if races %}
+<div class="kpis">
+ <div class="kpi"><b>{{ summ.races }}</b><span>races settled</span></div>
+ <div class="kpi"><b>{{ summ.sel_won }}</b><span>selections won</span></div>
+ <div class="kpi"><b>{{ summ.top3 }} / {{ summ.races }}</b><span>winner in our review top 3</span></div>
+ <div class="kpi"><b>{{ summ.fav_won }}</b><span>SP favourites won</span></div>
+ <div class="kpi"><b style="color:{{ '#8ddb9b' if summ.pl >= 0 else '#ff9a8f' }}">EUR{{ '%+.0f'|format(summ.pl) }}</b><span>selections, EUR10 at SP</span></div>
+</div>
+{% for r in races %}
+<details class="race" open id="{{ r.anchor }}" data-horses="{{ r.rows|map(attribute='horse')|join('|')|lower }}">
+<summary>
+ <span class="tm">{{ r.time }}</span><span class="cn">{{ r.course }}</span>
+ <span class="pill">{{ (r.code or '')|capitalize }}{% if r.cls %} C{{ r.cls }}{% endif %}</span>
+ <span class="fl">{{ r.distance or '' }}{% if r.going %} &middot; {{ r.going }}{% endif %} &middot; {{ r.ran }} ran</span>
+ {% if r.sel %}<span class="pill {{ 'won' if r.sel.fp == 1 else 'lost' }}">Selection {{ r.sel.horse }}: {{ 'WON' if r.sel.fp == 1 else (r.sel.fp ~ (['th','st','nd','rd'][r.sel.fp] if r.sel.fp and r.sel.fp < 4 else 'th')) if r.sel.fp else 'did not finish' }} ({{ r.sel.price }})</span>{% endif %}
+ {% if r.confidence %}<span class="pill">{{ r.confidence }}</span>{% endif %}
+ {% if r.title %}<div class="ttl">{{ r.title }}</div>{% endif %}
+</summary>
+<div class="verdict">
+ <b>Won by {{ r.winner }}</b> ({{ r.winner_sp }}){% if r.fav %} &middot; <span class="fl">favourite {{ r.fav }} {{ 'won' if r.fav_won else 'beaten' }}</span>{% endif %}
+ &middot; <span class="fl">our top 3: {% for q in r.top3 %}{{ q.horse }} ({{ q.fp ~ ('st' if q.fp == 1 else 'nd' if q.fp == 2 else 'rd' if q.fp == 3 else 'th') if q.fp else 'DNF' }}){{ ', ' if not loop.last }}{% endfor %}</span>
+ {% if r.post_race %}<div class="fl" style="margin-top:4px">{{ r.post_race }}</div>{% endif %}
+</div>
+<table class="res">
+<tr><th>Pos</th><th>Horse</th><th class="num">SP</th><th class="hide num">Morning</th><th class="hide num">OR</th><th>Our verdict</th><th class="num">Our rank</th><th></th></tr>
+{% for h in r.rows %}
+<tr class="{{ 'r1' if h.fp == 1 }} {{ 'issel' if h.sel }}">
+ <td class="pos">{{ h.fp if h.fp else 'DNF' }}</td>
+ <td><span class="hn">{{ h.horse }}</span>{% if h.sel %} <span class="pill sel">our selection</span>{% elif h.danger %} <span class="pill">danger</span>{% endif %}{% if h.trainer %}<div class="fl hide">{{ h.trainer }}</div>{% endif %}</td>
+ <td class="num">{{ h.price }}</td>
+ <td class="num hide fl">{{ h.morning or '-' }}</td>
+ <td class="num hide fl">{{ h.or_today or '-' }}</td>
+ <td>{% if h.verdict %}<span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}.get(h.verdict, 2) }}">{{ h.verdict }}</span>{% else %}-{% endif %}</td>
+ <td class="num">{{ h.rank or '-' }}</td>
+ <td>{% if h.review or h.positives or h.negatives %}<span class="tog" onclick="tg(this)">review &#9662;</span>{% endif %}</td>
+</tr>
+{% if h.review or h.positives or h.negatives %}
+<tr class="rv"><td></td><td colspan="7">
+ {% if h.review %}<div>{{ h.review }}</div>{% endif %}
+ {% if h.positives %}<div style="margin-top:4px"><span class="pp">For:</span> {{ h.positives|join(' &middot; ')|safe }}</div>{% endif %}
+ {% if h.negatives %}<div><span class="nn">Against:</span> {{ h.negatives|join(' &middot; ')|safe }}</div>{% endif %}
+</td></tr>
+{% endif %}
+{% endfor %}
+</table>
+</details>
+{% endfor %}
+{% else %}
+<p class="empty">No settled races for this date yet. Results are added after the evening settle.</p>
+{% endif %}
+</main>
+<script>
+function tg(el){var tr=el.closest('tr').nextElementSibling;if(tr&&tr.classList.contains('rv')){tr.classList.toggle('show');el.innerHTML=tr.classList.contains('show')?'hide &#9652;':'review &#9662;';}}
+function all_(on){document.querySelectorAll('tr.rv').forEach(function(t){t.classList.toggle('show',on)});document.querySelectorAll('.tog').forEach(function(e){e.innerHTML=on?'hide &#9652;':'review &#9662;'})}
+document.getElementById('q').addEventListener('input',function(){var v=this.value.trim().toLowerCase();document.querySelectorAll('details.race').forEach(function(d){d.style.display=!v||d.dataset.horses.indexOf(v)>=0?'':'none'})});
+</script>
+</body>
+</html>

@@ -124,7 +124,7 @@ table.ct th:nth-child(2){background:#2c3a4f}
 <body>
 <div class="top">
   <h1>Find The Gap <span>Racecards</span></h1>
-  <nav class="tabs"><a href="/racecards" class="on">Racecards</a><a href="/reviews">Reviews</a><a href="/results">Results</a></nav>
+  <nav class="tabs"><a href="/racecards" class="on">Racecards</a><a href="/reviews">Reviews</a><a href="/race-results">Race results</a><a href="/results">Results</a></nav>
   <div class="status">{% set lk = (card_lock|replace('T',' '))[:16] if card_lock else None %}
     <span class="dot" style="background:{{ '#16a34a' if lk and lk[:10] == today else '#dc2626' }}"></span>{% if is_preview %}Preview for {{ card_date }} - not locked yet{% elif lk %}Card locked {{ lk }} UK{% else %}Card not locked yet{% endif %}
     {% if site_status and site_status.settle %} &middot; results settled {{ site_status.settle.at }}{% endif %}</div>

@@ -455,6 +455,56 @@ def winners_page():
                                                           going=a_.get("going", ""), trip=a_.get("trip", "")))
 
 
+@app.route("/race-results")
+def race_results_page():
+    """Every settled handicap: actual finishing order 1st -> last, with our pre-race review for each horse."""
+    logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
+    log = {}
+    if os.path.exists(logp):
+        for l in open(logp, encoding="utf-8"):
+            if l.strip():
+                r = _json.loads(l); log[r["race_id"]] = r
+    dates = sorted({r["race_id"].split("|")[0] for r in log.values()}, reverse=True)
+    want = request.args.get("date") or (dates[0] if dates else "")
+    code = request.args.get("code", "")
+    fp = os.path.join(_PRED_DIR, f"handicap_{want}.json")
+    cards = {x["race_id"]: x for x in _json.load(open(fp, encoding="utf-8"))} if os.path.exists(fp) else {}
+    races = []
+    for rid, r in log.items():
+        if not rid.startswith(want + "|"): continue
+        if code and r.get("code") != code: continue
+        c = cards.get(rid, {}); pred = c.get("prediction") or {}
+        rev = {h["horse"]: h for h in c.get("runners", [])}
+        rows = []
+        for h in r.get("runners", []):
+            ch = rev.get(h["horse"], {})
+            fpos = h.get("fp") if isinstance(h.get("fp"), int) else None
+            rows.append(dict(horse=h["horse"], fp=fpos, sp=h.get("sp"), price=_frac(h.get("sp")) if h.get("sp") else "-",
+                             rank=h.get("rank"), verdict=h.get("verdict"), review=ch.get("review", ""),
+                             positives=ch.get("positives") or [], negatives=ch.get("negatives") or [],
+                             morning=_frac(ch.get("morning_price")) if ch.get("morning_price") else "",
+                             or_today=(ch.get("mark") or {}).get("today"), trainer=ch.get("trainer"),
+                             sel=h["horse"] == (pred.get("selection") or r.get("top")),
+                             danger=h["horse"] in (pred.get("dangers") or [])))
+        rows.sort(key=lambda q: (q["fp"] is None, q["fp"] or 99))
+        sel = next((q for q in rows if q["sel"]), None)
+        # where did our review top 3 finish, and did the verdicts line up with the result
+        top3 = sorted([q for q in rows if q["rank"]], key=lambda q: q["rank"])[:3]
+        races.append(dict(race_id=rid, anchor=rid.replace("|", "-"), time=c.get("time") or rid.split("|")[2],
+                          course=c.get("course") or rid.split("|")[1].replace("-", " ").title(), title=c.get("title", ""),
+                          code=r.get("code"), cls=c.get("cls"), distance=c.get("distance"), going=c.get("going"),
+                          ran=r.get("ran"), rows=rows, sel=sel, confidence=r.get("confidence") or pred.get("confidence"),
+                          post_race=r.get("post_race"), winner=r.get("winner"), winner_sp=_frac(r.get("winner_sp")) if r.get("winner_sp") else "",
+                          fav=r.get("fav"), fav_won=r.get("fav_won"), top3=top3,
+                          top3_hit=any(q["fp"] == 1 for q in top3), why=(r.get("review") or {}).get("stood") or []))
+    races.sort(key=lambda x: (x["course"], x["time"]))
+    # day summary
+    n = len(races); sw = sum(1 for x in races if x["sel"] and x["sel"]["fp"] == 1)
+    pl = sum(((x["sel"]["sp"] or 0) - 1) * 10 if x["sel"]["fp"] == 1 else -10 for x in races if x["sel"] and x["sel"]["sp"])
+    summ = dict(races=n, sel_won=sw, top3=sum(1 for x in races if x["top3_hit"]), fav_won=sum(1 for x in races if x["fav_won"]), pl=pl)
+    return render_template("race_results.html", races=races, dates=dates[:30], want=want, code=code, summ=summ)
+
+
 _STD = [1.2, 1.25, 1.33, 1.4, 1.44, 1.5, 1.57, 1.62, 1.67, 1.73, 1.8, 1.83, 1.91, 2.0, 2.1, 2.2, 2.25, 2.38, 2.5, 2.62, 2.75, 2.88, 3.0,
         3.25, 3.5, 3.75, 4.0, 4.33, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 11.0, 12.0, 13.0, 15.0, 17.0, 19.0,
         21.0, 23.0, 26.0, 29.0, 34.0, 41.0, 51.0, 67.0, 81.0, 101.0, 126.0, 151.0, 201.0]
