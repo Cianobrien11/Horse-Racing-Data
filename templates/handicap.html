@@ -276,15 +276,15 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
  .note{font-size:12px}
 }
 .rs .rsb{border-top:1px solid #243446;padding:8px 0}.rs .rsb:first-of-type{border-top:0}
-.rsk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.rsk div,.rsw div{background:rgba(255,255,255,.03);border:1px solid #243446;border-radius:8px;padding:6px 8px}
+.rsk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0;max-width:720px}.rsk div,.rsw div{background:rgba(255,255,255,.03);border:1px solid #243446;border-radius:8px;padding:6px 8px}
 .rsk b,.rsw b{display:block;font-size:18px}.rsk small{font-size:12px;color:#8aa0b4}.rsk span,.rsw span{font-size:11px;color:#8aa0b4}
 .rsw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rsw .hl{border-color:#2f7d46;background:rgba(63,185,80,.08)}
-.rsg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rsc h6{margin:4px 0;font-size:12px;color:#c7d1db}
+.rsg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}.rsc{background:rgba(255,255,255,.02);border:1px solid #243446;border-radius:8px;padding:8px}.rsc table td:first-child{white-space:normal}.rsc table td.v{white-space:nowrap}.rs .rsb{padding:10px 0}.rsc h6{margin:4px 0;font-size:12px;color:#c7d1db}
 .rss{margin:8px 0 4px;color:#c7d1db;font-size:13px;line-height:1.5}
 .rvt{font-size:12px;margin-top:4px}.rvt tr.sub td{border-bottom:1px solid #1c2a39;padding-top:0}.rvt tr.ah td:first-child{color:#d4a72c}
 .chipx{display:inline-block;margin:1px 3px 1px 0;padding:0 6px;border-radius:7px;background:#1b2836;font-size:11px;color:#8aa0b4}.chipx.w{background:#1f5f33;color:#c9f5d3}.chipx.p{background:#2b3a1f;color:#d8efc0}
 .tw{color:#8ddb9b}.tl{color:#ff9a8f}
-@media(max-width:700px){.rsk,.rsw{grid-template-columns:repeat(2,1fr)}.rsg{grid-template-columns:1fr}}
+@media(max-width:1100px){.rsg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.rsk,.rsw{grid-template-columns:repeat(2,1fr)}.rsg{grid-template-columns:1fr}}
 </style>
 <link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#16213a">
 <link rel="apple-touch-icon" href="/static/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -466,7 +466,7 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
          </table>
          <div class="fl">Same code only. Beaten more than 10 lengths = not used for "best". {% if 'estimate' in (TA.source or '') %}The first figures are an <b>OR-adjusted finishing-margin index</b> (its own mark &plusmn; lengths x lb-per-length) - not a performance rating, and measured against today's field. The <b>race-anchored figure</b> instead sets the winner's level from the marks and margins of the rivals around it, so a horse beaten 2 l in a race the winner won easily can rate above its mark. Neither is an RPR.{% endif %}</div>
          {% else %}<div class="fl">{{ TA.cat or 'Not enough rated runs in this code.' }}</div>{% endif %}</div>
-        <div class="box rs"><h5>Previous race strength</h5>
+        <div class="box rs" style="grid-column:1/-1"><h5>Previous race strength</h5>
          {% for key, lab in [('rs1','Last race'),('rs2','Second-last race')] %}{% set R = A[key] %}
           {% if R %}{% set P = R.perf %}{% set Hc = R.hcap %}
           <div class="rsb">
