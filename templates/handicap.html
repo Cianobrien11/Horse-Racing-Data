@@ -504,8 +504,17 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
               {% if Hc.odd %}<tr><td colspan="2" class="fl">{{ Hc.odd }} change{{ 's' if Hc.odd != 1 }} of 10+ lb left out - usually a different code's mark.</td></tr>{% endif %}
              </table></div>
             <div class="rsc"><h6>3. Performance vs expectation</h6>
-             {% if R.exp.available %}<div class="fl">{{ R.exp.big_price_wins }} rival win{{ 's' if R.exp.big_price_wins != 1 }} at 4/1 or bigger since (the market didn't expect it).</div>
-             {% else %}<div class="fl">Not recorded on this card (per-run prices are saved from 9 Dec 2026). Speed figures for rivals are not collected yet.</div>{% endif %}</div>
+             {% set E = R.exp %}
+             <table class="ls st">
+              <tr><td>Against its price</td><td class="v">{% if E.my_sp %}<span class="pill {{ {'g':'v0','a':'v1','r':'v3'}.get(E.market_cls,'v2') }}">{{ E.market_call }}</span>{% else %}-{% endif %}</td></tr>
+              {% if E.my_sp %}<tr><td>Its SP that day</td><td class="v">{{ E.my_sp_txt }}{% if E.my_fav %} <span class="fl">fav</span>{% endif %} <span class="fl">({{ E.my_implied }}% chance)</span></td></tr>{% endif %}
+              <tr><td>Against the ratings</td><td class="v">{% if E.rating_call %}<span class="pill {{ {'g':'v0','a':'v1','r':'v3'}.get(E.rating_cls,'v2') }}">{{ E.rating_call }}</span>{% else %}-{% endif %}</td></tr>
+              {% if E.rated %}<tr><td>Beat rivals rated higher</td><td class="v">{{ E.beat_higher }}{% if E.beat_higher %} <span class="fl">(up to {{ E.beat_higher_by }} lb)</span>{% endif %}</td></tr>
+              <tr><td>Beaten by rivals rated lower</td><td class="v">{{ E.lost_lower }}{% if E.lost_lower %} <span class="fl">(up to {{ E.lost_lower_by }} lb)</span>{% endif %}</td></tr>
+              {% if E.avg_or_ahead %}<tr><td>Average mark of those ahead of it</td><td class="v">{{ E.avg_or_ahead }} <span class="fl">(it ran off {{ R.my_or }})</span></td></tr>{% endif %}{% endif %}
+              {% if E.available %}<tr><td>Rival wins at 4/1+ since</td><td class="v">{{ E.big_price_wins }}</td></tr>{% endif %}
+             </table>
+             <div class="fl">Ratings = official marks that day for the rivals tracked. Rivals' later prices are saved from 9 Dec 2026; speed figures for rivals are not collected yet.</div></div>
            </div>
            <p class="rss">{{ R.summary }}</p>
            {% if R.rivals %}<details><summary class="fl" style="cursor:pointer"><b>Rival by rival ({{ R.rivals|length }})</b> &#9662;</summary>

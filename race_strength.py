@@ -31,7 +31,15 @@ def _days(a, b):
     except Exception: return None
 
 
-def assess(fr, code=None, on_date=None):
+_FR = [(1.5, "1/2"), (1.67, "4/6"), (1.8, "4/5"), (2.0, "Evs"), (2.25, "5/4"), (2.5, "6/4"), (2.75, "7/4"), (3.0, "2/1"), (3.5, "5/2"),
+       (4.0, "3/1"), (4.5, "7/2"), (5.0, "4/1"), (5.5, "9/2"), (6.0, "5/1"), (7.0, "6/1"), (8.0, "7/1"), (9.0, "8/1"), (10.0, "9/1"),
+       (11.0, "10/1"), (13.0, "12/1"), (15.0, "14/1"), (17.0, "16/1"), (21.0, "20/1"), (26.0, "25/1"), (34.0, "33/1"), (51.0, "50/1"), (101.0, "100/1")]
+
+
+def _fr(d): return min(_FR, key=lambda z: abs(1 / z[0] - 1 / d))[1] if d else "-"
+
+
+def assess(fr, code=None, on_date=None, form_rows=None):
     if not fr or not fr.get("details") and not fr.get("horses"): return None
     mine = fr.get("mine") or {}
     my_pos = mine.get("pos"); my_bl = _len(mine.get("beaten")) if my_pos and my_pos != 1 else 0.0
@@ -84,9 +92,38 @@ def assess(fr, code=None, on_date=None):
                 plc_ahead=sum(1 for r in plc_h if r["ahead"]), plc_behind=sum(1 for r in plc_h if not r["ahead"]),
                 thin=sum(1 for r in ran if r["runs"] == 1),
                 first_runs=[r["first"] for r in rivals if r["first"]], nonfin=sum(r["nonfin"] for r in rivals))
-    # 3. performance vs expectation (only when per-run SPs were saved)
+    # 3. performance vs expectation
     detail = any(r["detail"] for r in rivals)
     exp = dict(available=detail, big_price_wins=sum(r["big_price_wins"] for r in rivals) if detail else None)
+    #   a) our horse against its price that day (from its own form row for that date)
+    row = next((r for r in (form_rows or []) if r.get("date") == race_date), None) or {}
+    sp = row.get("sp_dec"); fav = row.get("fav")
+    exp["my_sp"] = sp; exp["my_fav"] = bool(fav); exp["my_sp_txt"] = _fr(sp) if isinstance(sp, (int, float)) and sp > 1 else None
+    if isinstance(sp, (int, float)) and sp > 1 and my_pos:
+        exp["my_implied"] = round(100 / sp)
+        if my_pos == 1 and sp >= 5: m_call, m_cls = "Won at a price the market didn't expect", "g"
+        elif my_pos == 1: m_call, m_cls = "Won as the market expected", "a"
+        elif my_pos <= 3 and sp >= 8: m_call, m_cls = "Ran well above its price", "g"
+        elif my_pos <= 3: m_call, m_cls = "Ran to its price", "a"
+        elif sp <= 4: m_call, m_cls = "Ran below market expectation", "r"
+        else: m_call, m_cls = "Unplaced at a price", "n"
+        exp["market_call"], exp["market_cls"] = m_call, m_cls
+    elif isinstance(sp, (int, float)) and sp > 1:
+        exp["my_implied"] = round(100 / sp); exp["market_call"], exp["market_cls"] = "Did not finish", "r"
+    #   b) our horse against the ratings of the rivals tracked
+    my_or = mine.get("or_")
+    rated = [r for r in rivals if r["or_then"] and r["pos"]]
+    if my_or and my_pos and rated:
+        beat_higher = [r for r in rated if r["or_then"] > my_or and r["pos"] > my_pos]
+        lost_lower = [r for r in rated if r["or_then"] < my_or and r["pos"] < my_pos]
+        avg_ahead = [r["or_then"] for r in rated if r["pos"] < my_pos]
+        exp.update(rated=len(rated), beat_higher=len(beat_higher), beat_higher_by=max([r["or_then"] - my_or for r in beat_higher] or [0]),
+                   lost_lower=len(lost_lower), lost_lower_by=max([my_or - r["or_then"] for r in lost_lower] or [0]),
+                   avg_or_ahead=round(st.mean(avg_ahead)) if avg_ahead else None)
+        if beat_higher and not lost_lower: exp["rating_call"], exp["rating_cls"] = "Beat higher-rated rivals", "g"
+        elif lost_lower and not beat_higher: exp["rating_call"], exp["rating_cls"] = "Beaten by lower-rated rivals", "r"
+        elif beat_higher and lost_lower: exp["rating_call"], exp["rating_cls"] = "Mixed against the ratings", "a"
+        else: exp["rating_call"], exp["rating_cls"] = "Finished about where its rating said", "n"
     # headline call (descriptive, not a score)
     if not runs:
         call, cls = "Too early to judge", "n"
@@ -115,6 +152,12 @@ def assess(fr, code=None, on_date=None):
         s.append(f"The handicapper has re-assessed {hcap['new_mark']} of {hcap['n']} rivals with a comparable mark "
                  f"(average {hcap['mean']:+.1f} lb, median {hcap['median']:+.1f}, {hcap['pct_up']}% up, {hcap['pct_down']}% down). "
                  "A higher mark means the handicapper thinks they ran well, not that they improved by exactly that much.")
+    if exp.get("market_call") and exp.get("my_sp"):
+        s.append(f"It started at {_fr(exp['my_sp'])}{' (favourite)' if exp.get('my_fav') else ''}: {exp['market_call'].lower()}.")
+    if exp.get("beat_higher"):
+        s.append(f"It beat {exp['beat_higher']} rival{'s' if exp['beat_higher'] != 1 else ''} rated higher (by up to {exp['beat_higher_by']} lb).")
+    if exp.get("lost_lower"):
+        s.append(f"{exp['lost_lower']} rival{'s' if exp['lost_lower'] != 1 else ''} rated lower (by up to {exp['lost_lower_by']} lb) finished ahead of it.")
     if hcap["odd"]: s.append(f"{hcap['odd']} mark change{'s' if hcap['odd'] != 1 else ''} of {MAX_OR_MOVE}+ lb left out (usually a different code's mark).")
     if perf["thin"] and perf["thin"] == len(ran): s.append("Every rival that has run has only run once, so confidence is low.")
     conf = "Low" if runs < 3 or len(ran) < 2 else "Moderate" if runs < 8 or len(ran) < 3 else "Good"

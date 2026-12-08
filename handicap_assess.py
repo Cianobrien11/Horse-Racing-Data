@@ -1128,7 +1128,7 @@ def enrich_race(race, amap=None):
         A["fs1"] = form_strength(h.get("franked"), race.get("code")); A["fs2"] = form_strength(h.get("franked2"), race.get("code"))
         try:
             import race_strength as _RS
-            A["rs1"] = _RS.assess(h.get("franked"), race.get("code"), race.get("date")); A["rs2"] = _RS.assess(h.get("franked2"), race.get("code"), race.get("date"))
+            A["rs1"] = _RS.assess(h.get("franked"), race.get("code"), race.get("date"), h.get("form_rows")); A["rs2"] = _RS.assess(h.get("franked2"), race.get("code"), race.get("date"), h.get("form_rows"))
         except Exception:
             A["rs1"] = A["rs2"] = None
         ev = A.get("evid") or {}
