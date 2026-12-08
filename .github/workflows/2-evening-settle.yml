@@ -48,7 +48,9 @@ jobs:
         run: python handicap_breakdown.py --settle-recent
       - name: Rebuild what's-working tables (factors, combinations, forward tests)
         continue-on-error: true
-        run: python factor_tracker.py
+        run: |
+          python predicted_odds.py --fit
+          python factor_tracker.py
       - name: Save handicap results
         if: always()
         run: bash ci_save.sh settle-handicaps

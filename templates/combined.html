@@ -119,6 +119,10 @@ table.ct th{background:#2c3a4f;color:var(--mut);border-color:var(--line)}table.c
 table.ct td:nth-child(2),table.ct th:nth-child(2){position:sticky;left:0;background:#263142;z-index:1}
 table.ct th:nth-child(2){background:#2c3a4f}
 @media(max-width:700px){.three,.scn{grid-template-columns:1fr}}
+.odds{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--mut);margin:6px 0 4px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.odds b{color:var(--txt)}.odds .ol{font-weight:700;padding:1px 8px;border-radius:9px}.odds .fl0{font-size:12px}
+.odds.ov{border-color:#2f7d46}.odds.ov .ol{background:#1f5f33;color:#c9f5d3}
+.odds.sh{border-color:#7d2f2f}.odds.sh .ol{background:#5c1f1f;color:#ffc9c3}
 </style>
 </head>
 <body>
@@ -180,6 +184,10 @@ table.ct th:nth-child(2){background:#2c3a4f}
      {% if C.unconf %}<span class="v v1">Not on racecard - check</span>{% elif C.nr %}<span class="v v3">Non-runner</span>{% elif x.verdict %}<span class="v v{{ vmap.get(x.verdict,2) }}">{{ x.verdict }}</span>{% endif %}</div>
     <div class="px"><b>{{ x.price_txt or '-' }}</b><span>morning</span>{% if x.now_txt %}<span class="{{ 'dn' if x.move_lab == 'Shortened' else 'up' if x.move_lab == 'Drifted' else '' }}" style="font-weight:600">now {{ x.now_txt }}</span>{% endif %}</div>
    </div>
+   {% set O = h.odds or {} %}{% if O.chance %}<div class="odds {{ 'ov' if O.label == 'Looks overpriced' else 'sh' if O.label == 'Shorter than it should be' else '' }}">
+    <span>Our chance <b>{{ O.chance }}%</b></span><span>Our odds <b>{{ O.fair }}</b></span><span>Market {{ O.market }}%</span>
+    {% if O.label and O.label != 'Fair' %}<span class="ol">{{ O.label }}</span>{% else %}<span class="fl0">Fair price</span>{% endif %}
+   </div>{% endif %}
    <div class="kv"><div><span>Weight</span><b>{{ C.wt_txt }}</b></div><div><span>OR</span><b>{{ C.OR or '-' }}{% set ch = mk.get('change') %}{% if ch %} <small class="{{ 'dn' if ch < 0 else 'up' }}">{{ '%+d'|format(ch) }}</small>{% endif %}</b></div>
     <div><span>Form</span><b>{{ C.form }}</b></div><div><span>Last run</span><b>{{ (C.days ~ ' days') if C.days is not none else '-' }}</b></div></div>
    <div class="pc">

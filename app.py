@@ -504,6 +504,7 @@ def race_results_page():
                              positives=ch.get("positives") or [], negatives=ch.get("negatives") or [],
                              morning=_frac(ch.get("morning_price")) if ch.get("morning_price") else "",
                              or_today=(ch.get("mark") or {}).get("today"), trainer=ch.get("trainer"),
+                             odds=ch.get("odds") or {},
                              sel=h["horse"] == (pred.get("selection") or r.get("top")),
                              danger=h["horse"] in (pred.get("dangers") or [])))
         rows.sort(key=lambda q: (q["fp"] is None, q["fp"] or 99))

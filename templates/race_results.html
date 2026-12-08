@@ -81,7 +81,7 @@ tr.r1 td{background:rgba(63,185,80,.08)} tr.issel td:first-child{box-shadow:inse
  {% if r.post_race %}<div class="fl" style="margin-top:4px">{{ r.post_race }}</div>{% endif %}
 </div>
 <table class="res">
-<tr><th>Pos</th><th>Horse</th><th class="num">SP</th><th class="hide num">Morning</th><th class="hide num">OR</th><th>Our verdict</th><th class="num">Our rank</th><th></th></tr>
+<tr><th>Pos</th><th>Horse</th><th class="num">SP</th><th class="hide num">Morning</th><th class="hide num">OR</th><th class="num hide">Our odds</th><th>Price call</th><th>Our verdict</th><th class="num">Our rank</th><th></th></tr>
 {% for h in r.rows %}
 <tr class="{{ 'r1' if h.fp == 1 }} {{ 'issel' if h.sel }}">
  <td class="pos">{{ h.fp if h.fp else 'DNF' }}</td>
@@ -89,12 +89,14 @@ tr.r1 td{background:rgba(63,185,80,.08)} tr.issel td:first-child{box-shadow:inse
  <td class="num">{{ h.price }}</td>
  <td class="num hide fl">{{ h.morning or '-' }}</td>
  <td class="num hide fl">{{ h.or_today or '-' }}</td>
+ <td class="num hide fl">{{ h.odds.fair or '-' }}{% if h.odds.chance %} <span class="fl">({{ h.odds.chance }}%)</span>{% endif %}</td>
+ <td>{% if h.odds.label == 'Looks overpriced' %}<span class="pill won">overpriced</span>{% elif h.odds.label == 'Shorter than it should be' %}<span class="pill lost">too short</span>{% elif h.odds.label %}<span class="fl">fair</span>{% else %}<span class="fl">-</span>{% endif %}</td>
  <td>{% if h.verdict %}<span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}.get(h.verdict, 2) }}">{{ h.verdict }}</span>{% else %}-{% endif %}</td>
  <td class="num">{{ h.rank or '-' }}</td>
  <td>{% if h.review or h.positives or h.negatives %}<span class="tog" onclick="tg(this)">review &#9662;</span>{% endif %}</td>
 </tr>
 {% if h.review or h.positives or h.negatives %}
-<tr class="rv"><td></td><td colspan="7">
+<tr class="rv"><td></td><td colspan="9">
  {% if h.review %}<div>{{ h.review }}</div>{% endif %}
  {% if h.positives %}<div style="margin-top:4px"><span class="pp">For:</span> {{ h.positives|join(' &middot; ')|safe }}</div>{% endif %}
  {% if h.negatives %}<div><span class="nn">Against:</span> {{ h.negatives|join(' &middot; ')|safe }}</div>{% endif %}

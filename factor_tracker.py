@@ -107,6 +107,8 @@ def runner_rows(races, cards):
                 tags |= set(new_tags(x, c))
                 tags |= set(market_tags(dict(morning_price=x.get("morning_price"), sp=h["sp"])))
             if h.get("verdict"): tags.add("verdict: " + h["verdict"])
+            _od = (x.get("odds") or {}) if x else {}
+            if _od.get("label"): tags.add("o: " + _od["label"])
             rows.append(dict(code=r.get("code"), date=r["race_id"][:10], sp=h["sp"], fp=_fp(h), p=(1 / h["sp"]) / book,
                              rank=h.get("rank"), verdict=h.get("verdict"), tags=tags, race_id=r["race_id"],
                              conf=r.get("confidence"), sel=h["horse"] == r.get("top")))
@@ -227,6 +229,9 @@ TESTS = [
     dict(id="T16", code="chase", tag=("recent_winner", "extra: m_career_high"), desc="Chases: won in last 6 + career-high mark", was="A/E 1.69 (45)"),
     dict(id="T17", code="flat", tag=("suit: Suited", "extra: x_c_winner"), desc="Flat: suited to conditions + course winner", was="new combination - not searched"),
     dict(id="T18", code="flat", tag=("suit: Questionable", "poor_going"), desc="Flat: conditions questionable + poor going record (expected NEGATIVE)", was="A/E 0.45 (237)", expect="neg"),
+    # predicted odds (predicted_odds.py, odds-v1), locked 2026-12-08: judged on the label frozen at lock time
+    dict(id="T19", code="all", tag="o: Looks overpriced", desc="Predicted odds: 'Looks overpriced' (our chance 1.15-1.4x market, 4/1-10/1, not hurdles)", was="walk-forward 4/1-10/1 overpriced: A/E 1.45, +18% at morning price (44)", price="morning"),
+    dict(id="T20", code="all", tag="o: Shorter than it should be", desc="Predicted odds: 'Shorter than it should be' (expected NEGATIVE)", was="walk-forward: 7 wins from 215, A/E 0.46", expect="neg"),
 ]
 TARGET = 300   # runners per test before it is judged
 
@@ -257,7 +262,7 @@ def forward_tests(rows):
 
 # ---------------------------------------------------------------- combinations (pairs) + chance control
 COMBO_MIN = 40          # runners with both factors
-COMBO_SKIP = ("m: ", "verdict: ", "reliability")
+COMBO_SKIP = ("m: ", "verdict: ", "reliability", "o: ")
 
 
 def _pair_scan(sub, fpkey, mid):
