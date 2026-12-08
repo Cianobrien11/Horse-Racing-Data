@@ -285,6 +285,19 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 .chipx{display:inline-block;margin:1px 3px 1px 0;padding:0 6px;border-radius:7px;background:#1b2836;font-size:11px;color:#8aa0b4}.chipx.w{background:#1f5f33;color:#c9f5d3}.chipx.p{background:#2b3a1f;color:#d8efc0}
 .tw{color:#8ddb9b}.tl{color:#ff9a8f}
 @media(max-width:1100px){.rsg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.rsk,.rsw{grid-template-columns:repeat(2,1fr)}.rsg{grid-template-columns:1fr}}
+.grid3.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.grid3.g2b{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.grid3{gap:10px;align-items:stretch}.grid3>.box{padding:10px 12px}.box .ls.st td{padding:4px 6px;vertical-align:top}.box .ls.st td:first-child{width:58%}
+.box .ls.st td.v{white-space:nowrap}
+.bet h6{margin:10px 0 4px;font-size:12px;color:#c7d1db}
+.betk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+.betk div{background:rgba(255,255,255,.03);border:1px solid #243446;border-radius:8px;padding:6px 8px}
+.betk span{display:block;font-size:11px;color:#8aa0b4}.betk b{display:block;font-size:18px}.betk small{font-size:11px;color:#8aa0b4}
+.betk .ov{border-color:#2f7d46;background:rgba(63,185,80,.08)}.betk .sh{border-color:#7d2f2f;background:rgba(248,81,73,.07)}
+.betcall{border-left:3px solid #3a4a5c;padding:4px 8px;margin:0 0 6px;font-size:12.5px;color:#c7d1db}.betcall b{display:block;font-size:13px}
+.betcall.ov{border-color:#3fb950}.betcall.ov b{color:#8ddb9b}.betcall.sh{border-color:#f85149}.betcall.sh b{color:#ff9a8f}
+.evb div{display:grid;grid-template-columns:80px 1fr 44px;align-items:center;gap:8px;font-size:12px;margin:3px 0}
+.evb span{color:#8aa0b4}.evb i{height:6px;background:#1b2836;border-radius:4px;overflow:hidden}.evb em{display:block;height:100%;background:#3d7bd6;border-radius:4px}.evb b{text-align:right}
+@media(max-width:900px){.grid3.g2,.grid3.g2b{grid-template-columns:1fr}.betk{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#16213a">
 <link rel="apple-touch-icon" href="/static/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -426,7 +439,7 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
     <div class="body">
       {% if A %}<div style="grid-column:1/-1">
        {% for t,s in A.warn %}<div class="warn {{ 'sev' if t == 'severe' else '' }}">{{ s }}</div>{% endfor %}
-       <div class="grid3">
+       <div class="grid3 g2">
         <div class="box"><h5>1. Handicap assessment</h5><div class="big t{{ A.hcap.cat_cls }}">{{ A.hcap.cat }}</div><div class="fl">{{ A.hcap.why }}</div>
           <table class="ls st"><tr><td>OR today</td><td class="v">{{ A.hcap.today or '-' }}{% if A.hcap.change %} <span class="{{ 'tg' if A.hcap.change < 0 else 'tr' }}">{{ '&#9660;'|safe if A.hcap.change < 0 else '&#9650;'|safe }}{{ A.hcap.change|abs }}</span>{% endif %}</td></tr>
           <tr><td>Last / highest winning mark</td><td class="v">{{ A.hcap.last_win or '-' }} / {{ A.hcap.highest_win or '-' }}</td></tr>
@@ -442,15 +455,10 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
           <tr><td colspan="6" class="fl">{{ A.prior_note }}; adjusted = (top-3s + 5 x expected) / (runs + 5)</td></tr>
           <tr><td>Running style</td><td class="v">{{ h.style_info.label if h.style_info else 'unknown' }}</td><td class="fl">{{ (A.style_rel or {}).note or (A.evid.style_runs ~ ' runs') }} &middot; {{ (A.style_rel or {}).level or '-' }}</td></tr></table>
           {% if A.suit.pace_fit %}<div class="fl">Pace: {{ A.suit.pace_fit }}</div>{% endif %}</div>
-        <div class="box"><h5>3. Betting assessment</h5>{% if A.bet.price %}<div class="big">{{ A.bet.price }}</div>
-          <table class="ls st"><tr><td>Market chance (margin removed)</td><td class="v">{{ A.bet.mkt }}%</td></tr><tr><td>Raw implied</td><td class="v">{{ A.bet.raw }}%</td></tr>
-          <tr><td>Model chance</td><td class="v fl">not yet calibrated</td></tr></table>{% else %}<div class="fl">No morning price.</div>{% endif %}
-          <h5 style="margin-top:8px">Evidence</h5><table class="ls st"><tr><td>Form / handicap / conditions / pace</td><td class="v">{{ A.evid.form }} / {{ A.evid.hcap }} / {{ A.evid.cond }} / {{ A.evid.style }}%</td></tr>
-          <tr><td>Data completeness</td><td class="v">{{ A.evid.completeness }}%</td></tr>
-          <tr><td>Evidence reliability</td><td class="v">{{ A.evid.label }} ({{ A.evid.reliability or A.evid.overall }}%)</td></tr></table></div>
+        
        </div>
        {% set TA = A.ability or {} %}
-       <div class="grid3" style="grid-template-columns:1.3fr 1fr">
+       <div class="grid3 g2b">
         <div class="box"><h5>True ability vs official rating <span class="fl">({{ TA.source or 'estimate' }})</span></h5>
          {% if TA.wavg3 is defined %}<div class="big t{{ TA.cls }}">{{ TA.cat }}</div>
          <table class="ls st">
@@ -466,6 +474,27 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
          </table>
          <div class="fl">Same code only. Beaten more than 10 lengths = not used for "best". {% if 'estimate' in (TA.source or '') %}The first figures are an <b>OR-adjusted finishing-margin index</b> (its own mark &plusmn; lengths x lb-per-length) - not a performance rating, and measured against today's field. The <b>race-anchored figure</b> instead sets the winner's level from the marks and margins of the rivals around it, so a horse beaten 2 l in a race the winner won easily can rate above its mark. Neither is an RPR.{% endif %}</div>
          {% else %}<div class="fl">{{ TA.cat or 'Not enough rated runs in this code.' }}</div>{% endif %}</div>
+        <div class="box bet"><h5>3. Betting assessment</h5>
+          {% set O = h.odds or {} %}
+          {% if A.bet.price %}
+          <div class="betk">
+           <div><span>Morning price</span><b>{{ A.bet.price }}</b></div>
+           <div><span>Market chance</span><b>{{ A.bet.mkt }}%</b><small>margin removed (raw {{ A.bet.raw }}%)</small></div>
+           <div class="{{ 'ov' if O.label == 'Looks overpriced' else 'sh' if O.label == 'Shorter than it should be' else '' }}"><span>Our chance</span><b>{{ (O.chance ~ '%') if O.chance else '-' }}</b><small>{{ ('our odds ' ~ O.fair) if O.fair else 'not priced on this card' }}</small></div>
+          </div>
+          {% if O.label %}<div class="betcall {{ 'ov' if O.label == 'Looks overpriced' else 'sh' if O.label == 'Shorter than it should be' else '' }}">
+           <b>{{ O.label if O.label != 'Fair' else 'Fair price' }}</b>
+           <span>{% if O.label == 'Looks overpriced' %}We rate it {{ O.ratio }}x its market chance - an angle being tested (T19), not a tip.
+            {% elif O.label == 'Shorter than it should be' %}We rate it at {{ O.ratio }}x its market chance - the market may be over-rating it (test T20).
+            {% else %}Our chance is close to the market's{% if O.ratio and O.ratio > 1.4 %} (big disagreements are capped - they won 0 of 22 in testing){% endif %}.{% endif %}</span></div>{% endif %}
+          {% else %}<div class="fl" style="margin-bottom:6px">No morning price, so no market or predicted chance.</div>{% endif %}
+          <h6>Evidence behind the review</h6>
+          <div class="evb">
+           {% for lab, v in [('Form', A.evid.form), ('Handicap', A.evid.hcap), ('Conditions', A.evid.cond), ('Pace', A.evid.style)] %}
+           <div><span>{{ lab }}</span><i><em style="width:{{ v or 0 }}%"></em></i><b>{{ v if v is not none else '-' }}%</b></div>{% endfor %}
+          </div>
+          <table class="ls st"><tr><td>Data completeness</td><td class="v">{{ A.evid.completeness }}%</td></tr>
+          <tr><td>Evidence reliability</td><td class="v">{{ A.evid.label }} ({{ A.evid.reliability or A.evid.overall }}%)</td></tr></table></div>
         <div class="box rs" style="grid-column:1/-1"><h5>Previous race strength</h5>
          {% for key, lab in [('rs1','Last race'),('rs2','Second-last race')] %}{% set R = A[key] %}
           {% if R %}{% set P = R.perf %}{% set Hc = R.hcap %}
