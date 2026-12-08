@@ -1,3 +1,4 @@
+import re
 import os
 import json
 """handicap_assess.py - three separate assessments per handicap runner, built at page time from the
@@ -1062,7 +1063,35 @@ def form_strength(fr, code):
     raw += 0.08 * sum(max(0, x) for x in rise)           # rivals raised = they outran their marks
     score = round(raw * closeness, 2)
     lab = "Strong" if score >= 1.5 else "Useful" if score >= 0.7 else "Weak" if fr.get("runs", 0) >= 3 else "Unproven"
+    # rival-by-rival rows (names that are really beaten distances, e.g. '1/2 l', are an old reading bug)
+    rows_ = []
+    for d in det:
+        nm = d.get("horse") or ""
+        bad = bool(re.match(r"^(\d+(\s+\d+/\d+)?|\d+/\d+)\s*l?$|^(nose|head|neck|short head|dist)$", nm.strip().lower()))
+        rows_.append(dict(horse="(name not read)" if bad else re.sub(r"\s*\([A-Z]{2,3}\)$", "", nm), pos=d.get("pos"),
+                          ahead=bool(pos and d.get("pos") and d["pos"] < pos), beaten=d.get("beaten"), runs=d.get("runs", 0),
+                          wins=d.get("wins", 0), places=d.get("places", 0), or_then=d.get("or_then"), or_now=d.get("or_now"),
+                          or_change=d.get("or_change"), weight=d.get("weight")))
+    rows_.sort(key=lambda r: r["pos"] or 99)
+    # plain-English summary
+    nr = fr.get("runs", 0); nw = fr.get("wins", 0); npl = fr.get("places", 0)
+    me = ("won" if pos == 1 else f"finished {pos}" + (f", beaten {mine.get('beaten')} l" if mine.get("beaten") else "")) if pos else "ran"
+    if not nr:
+        summ = f"It {me}. None of the first four home have run since, so this form can't be judged yet."
+    else:
+        bits = [f"It {me}. Since then the first four home (other than it) have run {nr} time{'s' if nr != 1 else ''}: {nw} win{'s' if nw != 1 else ''} and {npl} top-three finish{'es' if npl != 1 else ''}."]
+        if ahead_w or behind_w:
+            bits.append(f"{ahead_w} winner{'s' if ahead_w != 1 else ''} finished ahead of it and {behind_w} behind it" +
+                        (" - beating a subsequent winner is the strongest sign." if behind_w else "."))
+        if rise:
+            av = sum(rise) / len(rise)
+            bits.append(f"The handicapper has moved those rivals {'+' if av >= 0 else ''}{av:.1f} lb on average since, " +
+                        ("so the race is now rated stronger than it looked." if av >= 2 else "so the race now looks weaker than it did." if av <= -2 else "so the race is rated about the same."))
+        if closeness < 0.5:
+            bits.append("It was well beaten, so the race's strength only counts for a fifth.")
+        summ = " ".join(bits)
     return dict(score=score, label=lab, closeness=closeness, my_pos=pos, my_beaten=mine.get("beaten"),
+                rivals=rows_, summary=summ, my_or=mine.get("or_"), my_weight=mine.get("weight"), field=mine.get("field"), dist=mine.get("dist"), date=fr.get("date"),
                 winners=fr.get("wins", 0), placed=fr.get("places", 0), runs=fr.get("runs", 0),
                 avg_or_rise=round(sum(rise) / len(rise), 1) if rise else None, n_rise=len(rise),
                 avg_or=round(sum(ors) / len(ors)) if ors else None, ahead_w=ahead_w, behind_w=behind_w,
@@ -1097,6 +1126,11 @@ def enrich_race(race, amap=None):
             A.setdefault("warn", []).append(("info", f"Running style ({h['style_info']['label'].lower()}) rests on {sr['note']} - low confidence"))
         ta = tas[h["horse"]]; A["ability"] = ta
         A["fs1"] = form_strength(h.get("franked"), race.get("code")); A["fs2"] = form_strength(h.get("franked2"), race.get("code"))
+        try:
+            import race_strength as _RS
+            A["rs1"] = _RS.assess(h.get("franked"), race.get("code"), race.get("date")); A["rs2"] = _RS.assess(h.get("franked2"), race.get("code"), race.get("date"))
+        except Exception:
+            A["rs1"] = A["rs2"] = None
         ev = A.get("evid") or {}
         ev["completeness"] = h.get("evidence")
         rel_parts = [ev.get("form", 0), ev.get("hcap", 0), ev.get("cond", 0), {"None": 0, "Very low": 15, "Low": 40, "Moderate": 70, "Good": 100}[sr["level"]]]

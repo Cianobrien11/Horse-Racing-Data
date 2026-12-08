@@ -450,7 +450,9 @@ def freeze(date, preview=False):
                         res_ = H.extract_runners(rt_)
                     except Exception:
                         res_ = []
+                    # first 4 home drive the score (unchanged); every other finisher is tracked too (since-runs only, capped for time)
                     oth = [r for r in res_ if r.get("profile_path") and r.get("profile_path") != pp and r.get("finish_pos") and r["finish_pos"] <= 4][:4]
+                    extra_ = [r for r in res_ if r.get("profile_path") and r.get("profile_path") != pp and r not in oth][:8] if time.time() - t0 < 60 * 60 else []
                     fw = fp_ = fr = 0; winners = []; det = []
                     for o in oth:
                         op = o["profile_path"]
@@ -464,7 +466,27 @@ def freeze(date, preview=False):
                         or_then = (then or {}).get("or_"); or_now = next((r["or_"] for r in since if r.get("or_")), None)
                         det.append(dict(horse=o.get("horse") or SCT.slug_name(op), pos=o.get("finish_pos"), runs=len(since), wins=w_, places=p_,
                                         or_then=or_then, or_now=or_now, or_change=(or_now - or_then) if (or_now and or_then) else None,
-                                        beaten=(then or {}).get("beaten"), weight=o.get("weight_lbs")))
+                                        beaten=(then or {}).get("beaten"), weight=o.get("weight_lbs"), code_then=(then or {}).get("code"),
+                                        cls_then=(then or {}).get("cl"), or_max=max([r["or_"] for r in since if r.get("or_")] or [0]) or None,
+                                        since_runs=[dict(date=r["date"], pos=r.get("pos_token"), field=r.get("field"), code=r.get("code"),
+                                                         course=r.get("course"), cl=r.get("cl"), going=r.get("going"), or_=r.get("or_"),
+                                                         sp=r.get("sp_dec")) for r in sorted(since, key=lambda r: r["date"])][:6]))
+                    for o in extra_:
+                        op = o["profile_path"]
+                        if op not in prof: prof[op] = fetch(BASE + op)
+                        allr = parse_form(prof[op] or "")
+                        then = next((r for r in allr if r["date"] == row["date"]), None)
+                        since = [r for r in allr if r["date"] and r["date"] > row["date"] and r["date"] < date]
+                        or_then = (then or {}).get("or_"); or_now = next((r["or_"] for r in since if r.get("or_")), None)
+                        det.append(dict(horse=o.get("horse") or SCT.slug_name(op), pos=o.get("finish_pos"), pos_token=o.get("pos_token"), extra=True,
+                                        runs=len(since), wins=sum(1 for r in since if r["finish_pos"] == 1),
+                                        places=sum(1 for r in since if r["finish_pos"] and r["finish_pos"] <= 3),
+                                        or_then=or_then, or_now=or_now, or_change=(or_now - or_then) if (or_now and or_then) else None,
+                                        beaten=(then or {}).get("beaten"), code_then=(then or {}).get("code"), cls_then=(then or {}).get("cl"),
+                                        or_max=max([r["or_"] for r in since if r.get("or_")] or [0]) or None,
+                                        since_runs=[dict(date=r["date"], pos=r.get("pos_token"), field=r.get("field"), code=r.get("code"),
+                                                         course=r.get("course"), cl=r.get("cl"), going=r.get("going"), or_=r.get("or_"),
+                                                         sp=r.get("sp_dec")) for r in sorted(since, key=lambda r: r["date"])][:6]))
                     me_res = next((r for r in res_ if r.get("profile_path") == pp), {}) or {}
                     mine = dict(pos=row.get("finish_pos"), beaten=row.get("beaten"), field=row.get("field"), or_=row.get("or_"),
                                 dist=row.get("dist"), weight=me_res.get("weight_lbs"))

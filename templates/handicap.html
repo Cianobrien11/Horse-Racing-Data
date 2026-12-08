@@ -275,6 +275,16 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
  .cmpbar{bottom:calc(76px + env(safe-area-inset-bottom))}#cmpPanel{inset:4% 2%}
  .note{font-size:12px}
 }
+.rs .rsb{border-top:1px solid #243446;padding:8px 0}.rs .rsb:first-of-type{border-top:0}
+.rsk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.rsk div,.rsw div{background:rgba(255,255,255,.03);border:1px solid #243446;border-radius:8px;padding:6px 8px}
+.rsk b,.rsw b{display:block;font-size:18px}.rsk small{font-size:12px;color:#8aa0b4}.rsk span,.rsw span{font-size:11px;color:#8aa0b4}
+.rsw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rsw .hl{border-color:#2f7d46;background:rgba(63,185,80,.08)}
+.rsg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rsc h6{margin:4px 0;font-size:12px;color:#c7d1db}
+.rss{margin:8px 0 4px;color:#c7d1db;font-size:13px;line-height:1.5}
+.rvt{font-size:12px;margin-top:4px}.rvt tr.sub td{border-bottom:1px solid #1c2a39;padding-top:0}.rvt tr.ah td:first-child{color:#d4a72c}
+.chipx{display:inline-block;margin:1px 3px 1px 0;padding:0 6px;border-radius:7px;background:#1b2836;font-size:11px;color:#8aa0b4}.chipx.w{background:#1f5f33;color:#c9f5d3}.chipx.p{background:#2b3a1f;color:#d8efc0}
+.tw{color:#8ddb9b}.tl{color:#ff9a8f}
+@media(max-width:700px){.rsk,.rsw{grid-template-columns:repeat(2,1fr)}.rsg{grid-template-columns:1fr}}
 </style>
 <link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#16213a">
 <link rel="apple-touch-icon" href="/static/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -456,18 +466,62 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
          </table>
          <div class="fl">Same code only. Beaten more than 10 lengths = not used for "best". {% if 'estimate' in (TA.source or '') %}The first figures are an <b>OR-adjusted finishing-margin index</b> (its own mark &plusmn; lengths x lb-per-length) - not a performance rating, and measured against today's field. The <b>race-anchored figure</b> instead sets the winner's level from the marks and margins of the rivals around it, so a horse beaten 2 l in a race the winner won easily can rate above its mark. Neither is an RPR.{% endif %}</div>
          {% else %}<div class="fl">{{ TA.cat or 'Not enough rated runs in this code.' }}</div>{% endif %}</div>
-        <div class="box"><h5>Form strength</h5>
-         {% for key, lab in [('fs1','Last race'),('fs2','Second-last race')] %}{% set F = A[key] %}
-          {% if F %}<div style="margin-bottom:6px"><b>{{ lab }}:</b> <span class="pill {{ {'Strong':'v0','Useful':'v1','Weak':'v3'}.get(F.label,'v2') }}">{{ F.label }}</span>
-           <span class="fl">finished {{ F.my_pos or '?' }}{% if F.my_beaten and F.my_pos != 1 %}, btn {{ F.my_beaten }}{% endif %} &middot; credit x{{ F.closeness }}</span>
-           <table class="ls st"><tr><td>Winners / placed since</td><td class="v">{{ F.winners }} / {{ F.placed }} from {{ F.runs }} runs</td></tr>
-           {% if F.has_details %}<tr><td>Winners that finished ahead / behind it</td><td class="v">{{ F.ahead_w }} / {{ F.behind_w }}</td></tr>
-           <tr><td>Rivals' marks since (avg change)</td><td class="v">{{ '%+.1f'|format(F.avg_or_rise) if F.avg_or_rise is not none else '-' }} <span class="fl">({{ F.n_rise }} horses)</span></td></tr>
-           <tr><td>Average rival mark that day</td><td class="v">{{ F.avg_or or '-' }}</td></tr>{% endif %}
-           <tr><td>Days since that race</td><td class="v">{{ F.days if F.days is not none else '-' }}</td></tr></table></div>{% endif %}
+        <div class="box rs"><h5>Previous race strength</h5>
+         {% for key, lab in [('rs1','Last race'),('rs2','Second-last race')] %}{% set R = A[key] %}
+          {% if R %}{% set P = R.perf %}{% set Hc = R.hcap %}
+          <div class="rsb">
+           <div><b>{{ lab }}</b> <span class="pill {{ {'g':'v0','a':'v1','r':'v3'}.get(R.cls,'v2') }}">{{ R.call }}</span>
+            <div class="fl">{{ R.date or '' }}{% if R.dist %} &middot; {{ R.dist }}{% endif %}{% if R.field %} &middot; {{ R.field }} ran{% endif %} &middot;
+             {{ 'Won' if R.my_pos == 1 else ('Finished ' ~ R.my_pos ~ (', beaten ' ~ R.my_beaten ~ ' l' if R.my_beaten else '')) if R.my_pos else 'ran' }}{% if R.my_or %} off {{ R.my_or }}{% endif %}
+             {% if R.days is not none %} &middot; {{ R.days }} days ago{% endif %} &middot; confidence {{ R.confidence }}</div></div>
+           <div class="rsk">
+            <div><b>{{ P.wins }}<small>/{{ P.runs }}</small></b><span>wins / runs since</span></div>
+            <div><b>{{ P.places }}<small>/{{ P.runs }}</small></b><span>top-3 (incl. wins)</span></div>
+            <div><b>{{ P.ran }}<small>/{{ P.rivals }}</small></b><span>rivals have run</span></div>
+            <div><b>{{ ('%+.1f'|format(Hc.mean)) if Hc.mean is not none else '-' }}</b><span>avg mark change</span></div>
+           </div>
+           <div class="rsg">
+            <div class="rsc"><h6>1. Subsequent performance</h6>
+             <table class="ls st">
+              <tr><td>Win rate / top-3 rate</td><td class="v">{{ P.win_rate if P.win_rate is not none else '-' }}% / {{ P.place_rate if P.place_rate is not none else '-' }}%</td></tr>
+              <tr><td>Rivals that have won / placed</td><td class="v">{{ P.win_horses }} / {{ P.place_horses }} horses</td></tr>
+              <tr><td>Rivals yet to run</td><td class="v">{{ P.yet }}</td></tr>
+              {% if P.nonfin %}<tr><td>Non-completions since</td><td class="v">{{ P.nonfin }}</td></tr>{% endif %}
+             </table></div>
+            <div class="rsc"><h6>Where the later winners and placed horses came from</h6>
+             <div class="rsw">
+              <div class="{{ 'hl' if P.win_behind }}"><b>{{ P.win_behind }}</b><span>winners finished <b>behind</b> it</span></div>
+              <div><b>{{ P.win_ahead }}</b><span>winners finished ahead</span></div>
+              <div class="{{ 'hl' if P.plc_behind }}"><b>{{ P.plc_behind }}</b><span>placed horses behind it</span></div>
+              <div><b>{{ P.plc_ahead }}</b><span>placed horses ahead</span></div>
+             </div></div>
+            <div class="rsc"><h6>2. Handicap development</h6>
+             <table class="ls st">
+              <tr><td>Average rival mark that day</td><td class="v">{{ Hc.avg_or_day or '-' }}{% if Hc.my_or %} <span class="fl">(ours {{ Hc.my_or }})</span>{% endif %}</td></tr>
+              <tr><td>Mark change: average / median</td><td class="v">{{ ('%+.1f'|format(Hc.mean)) if Hc.mean is not none else '-' }} / {{ ('%+.1f'|format(Hc.median)) if Hc.median is not none else '-' }} lb</td></tr>
+              <tr><td>Biggest rise / biggest drop</td><td class="v">{{ ('%+d'|format(Hc.max)) if Hc.max is not none else '-' }} / {{ ('%+d'|format(Hc.min)) if Hc.min is not none else '-' }}</td></tr>
+              <tr><td>Rivals raised / dropped</td><td class="v">{{ Hc.pct_up if Hc.pct_up is not none else '-' }}% / {{ Hc.pct_down if Hc.pct_down is not none else '-' }}% <span class="fl">({{ Hc.new_mark }} of {{ Hc.n }} re-assessed)</span></td></tr>
+              {% if Hc.odd %}<tr><td colspan="2" class="fl">{{ Hc.odd }} change{{ 's' if Hc.odd != 1 }} of 10+ lb left out - usually a different code's mark.</td></tr>{% endif %}
+             </table></div>
+            <div class="rsc"><h6>3. Performance vs expectation</h6>
+             {% if R.exp.available %}<div class="fl">{{ R.exp.big_price_wins }} rival win{{ 's' if R.exp.big_price_wins != 1 }} at 4/1 or bigger since (the market didn't expect it).</div>
+             {% else %}<div class="fl">Not recorded on this card (per-run prices are saved from 9 Dec 2026). Speed figures for rivals are not collected yet.</div>{% endif %}</div>
+           </div>
+           <p class="rss">{{ R.summary }}</p>
+           {% if R.rivals %}<details><summary class="fl" style="cursor:pointer"><b>Rival by rival ({{ R.rivals|length }})</b> &#9662;</summary>
+            <table class="ls rvt"><tr><th>Pos</th><th>Rival</th><th>Btn</th><th>Since</th><th>Mark then &rarr; latest (high)</th><th></th></tr>
+            {% for v in R.rivals %}<tr class="{{ 'ah' if v.ahead }}"><td>{{ v.pos_token or v.pos or '-' }}{% if v.ahead %} <span class="fl" title="finished ahead of our horse">&uarr;</span>{% endif %}</td>
+             <td>{{ v.horse }}</td><td class="fl">{{ ('winner' if v.pos == 1 else (v.beaten ~ ' l' if v.beaten else '-')) }}</td>
+             <td>{% if v.runs %}{% if v.wins %}<b class="tw">{{ v.wins }} win{{ 's' if v.wins != 1 }}</b>{% else %}no win{% endif %} &middot; {{ v.places }} top-3 / {{ v.runs }} run{{ 's' if v.runs != 1 }}{% if v.days_to_win is not none %} <span class="fl">(won after {{ v.days_to_win }}d)</span>{% endif %}{% else %}<span class="fl">not run yet</span>{% endif %}</td>
+             <td>{% if v.or_then %}{{ v.or_then }} &rarr; {{ v.or_now or 'pending' }}{% if v.or_max and v.or_max != v.or_now %} <span class="fl">({{ v.or_max }})</span>{% endif %}{% if v.or_change is not none %} <span class="{{ 'tw' if v.or_change > 0 else 'tl' if v.or_change < 0 else 'fl' }}">{{ '%+d'|format(v.or_change) }}</span>{% if v.or_odd %} <span class="fl" title="10+ lb - probably a different code's mark">?</span>{% endif %}{% endif %}{% else %}-{% endif %}</td>
+             <td class="fl">{{ v.trend or '' }}</td></tr>
+             {% if v.since %}<tr class="sub"><td></td><td colspan="5">{% for q in v.since %}<span class="chipx {{ 'w' if q.pos|string == '1' else 'p' if (q.pos|string).isdigit() and (q.pos|int) <= 3 else '' }}">{{ q.date[5:] }} {{ q.course or '' }} {{ q.pos }}{% if q.field %}/{{ q.field }}{% endif %}{% if q.or_ %} off {{ q.or_ }}{% endif %}</span>{% endfor %}</td></tr>{% endif %}
+            {% endfor %}</table>
+            <div class="fl">Pos = where the rival finished in that race; &uarr; = ahead of our horse. "winner" means it won <i>that</i> race; "Since" is what it has done after. Top-3 counts include wins.</div></details>{% endif %}
+          </div>{% endif %}
          {% endfor %}
-         {% if not A.fs1 and not A.fs2 %}<div class="fl">No previous race to check.</div>{% endif %}
-         <div class="fl">Credit is scaled by how close it finished: 1.0 if within a length, 0.8 within 3 l, 0.5 within 6 l, 0.2 further back.</div></div>
+         {% if not A.rs1 and not A.rs2 %}<div class="fl">No previous race to check.</div>{% endif %}
+         <div class="fl" style="margin-top:6px">The three kinds of evidence are kept separate on purpose: a race can produce winners without being strong, and be strong before any winner appears. Rivals that haven't run yet are not counted against the race.</div></div>
        </div>
        {% set HA_ = A.hidden or {} %}{% if HA_.found %}<div class="box" style="margin:6px 0;border-top:3px solid #c084fc"><h5>Hidden ability {% if not HA_.call %}<span class="fl">(only {{ HA_.found|length }} indicator - not enough to call it)</span>{% endif %}</h5>
         {% if HA_.text %}<p style="margin:2px 0 6px">{{ HA_.text }}</p>{% endif %}
