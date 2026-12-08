@@ -1,0 +1,264 @@
+"""factor_tracker.py - "what's working" by race type (flat / hurdle / chase).
+
+1. new_tags(h, race): extra pre-race tags computed from the LOCKED card only
+   (market move uses morning price -> SP and is labelled as a post-race market tag).
+2. factor_table(log, cards): every tag x race type -> runners, winners, win %, SP-implied %,
+   A/E, ROI, A/E in each half, status (Too few / Exploratory / Established / Warning).
+3. Pre-declared forward tests (locked 2026-12-08): counted ONLY on races dated after the lock.
+
+Run: python factor_tracker.py   -> writes factor_table.json + forward_tests.json
+"""
+import glob, json, os, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PRED = os.path.join(HERE, "predictions")
+LOG = os.path.join(HERE, "handicap_forward_log.jsonl")
+LOCK_DATE = "2026-12-08"           # tests count only races on/after this date
+NOT_UKIRE = ("happy-valley", "sha-tin", "meydan", "kranji")
+
+
+def _fp(h):
+    return h["fp"] if isinstance(h.get("fp"), int) else 99
+
+
+# ---------------------------------------------------------------- new tags
+def new_tags(h, race):
+    """Pre-race tags from the locked card. Return list of 'n: ...' tags."""
+    out = []
+    card = h.get("card") or {}
+    runners = [x for x in race.get("runners", []) if not (x.get("card") or {}).get("nr")]
+    code = race.get("code")
+    # age
+    age = h.get("age")
+    if isinstance(age, int):
+        if code == "flat":
+            out.append("n: age 3" if age <= 3 else "n: age 4-5" if age <= 5 else "n: age 6+")
+        else:
+            out.append("n: age 4-5" if age <= 5 else "n: age 6-8" if age <= 8 else "n: age 9+")
+    # handicap debut / few handicap runs (runs with an OR in the same code)
+    rows = [r for r in (h.get("form_rows") or []) if r.get("date", "") < race.get("date", "9")]
+    hc = [r for r in rows if r.get("or_") and (r.get("code") == code or (code != "flat" and r.get("code") in ("hurdle", "chase")))]
+    if not hc:
+        out.append("n: handicap debut")
+    elif len(hc) <= 2:
+        out.append("n: 2nd or 3rd handicap run")
+    # weight
+    ws = [(x.get("card") or {}).get("weight_carried") or (x.get("card") or {}).get("weight_lbs") for x in runners]
+    ws = [w for w in ws if isinstance(w, (int, float))]
+    w = card.get("weight_carried") or card.get("weight_lbs")
+    if ws and isinstance(w, (int, float)) and len(ws) >= 4:
+        if w <= min(ws) + 1: out.append("n: bottom weight")
+        elif w >= max(ws) - 1: out.append("n: top weight")
+    lw = h.get("last_weight")
+    if isinstance(lw, dict): lw = lw.get("weight_carried") or lw.get("weight_lbs")
+    if isinstance(lw, (int, float)) and isinstance(w, (int, float)):
+        if w <= lw - 5: out.append("n: 5+ lb less weight than last run")
+        elif w >= lw + 5: out.append("n: 5+ lb more weight than last run")
+    # draw (flat only): low / middle / high third of the field
+    d = card.get("draw")
+    n = len(runners)
+    if code == "flat" and isinstance(d, int) and n >= 6:
+        third = d / n
+        out.append("n: low draw" if third <= 1 / 3 else "n: high draw" if third > 2 / 3 else "n: middle draw")
+    return out
+
+
+def market_tags(h):
+    """Morning price -> SP move (known only after the off; a market signal, not a pre-race factor)."""
+    mp, sp = h.get("morning_price"), h.get("sp")
+    if not (isinstance(mp, (int, float)) and isinstance(sp, (int, float)) and mp > 1 and sp > 1):
+        return []
+    move = 1 / sp - 1 / mp                      # change in implied chance
+    if move >= 0.03: return ["m: shortened in the market"]
+    if move <= -0.03: return ["m: drifted in the market"]
+    return ["m: price steady"]
+
+
+# ---------------------------------------------------------------- loading
+def load():
+    log = {}
+    if os.path.exists(LOG):
+        for l in open(LOG, encoding="utf-8"):
+            if l.strip():
+                r = json.loads(l); log[r["race_id"]] = r
+    cards = {}
+    for f in glob.glob(os.path.join(PRED, "handicap_2*.json")):
+        try:
+            for r in json.load(open(f, encoding="utf-8")): cards[r["race_id"]] = r
+        except Exception:
+            pass
+    races = [r for r in log.values() if r["race_id"].split("|")[1] not in NOT_UKIRE]
+    races.sort(key=lambda r: r["race_id"])
+    return races, cards
+
+
+def runner_rows(races, cards):
+    """One row per settled runner: code, date, sp, fp, full tag set (logged + new + market)."""
+    rows = []
+    for r in races:
+        c = cards.get(r["race_id"], {})
+        ch = {x["horse"]: x for x in c.get("runners", [])}
+        book = sum(1 / h["sp"] for h in r.get("runners", []) if isinstance(h.get("sp"), (int, float)) and h["sp"] > 1) or 1.0
+        for h in r.get("runners", []):
+            if not (isinstance(h.get("sp"), (int, float)) and h["sp"] > 1): continue
+            x = ch.get(h["horse"], {})
+            tags = set(h.get("tags", []))
+            if x:
+                tags |= set(new_tags(x, c))
+                tags |= set(market_tags(dict(morning_price=x.get("morning_price"), sp=h["sp"])))
+            if h.get("verdict"): tags.add("verdict: " + h["verdict"])
+            rows.append(dict(code=r.get("code"), date=r["race_id"][:10], sp=h["sp"], fp=_fp(h), p=(1 / h["sp"]) / book,
+                             rank=h.get("rank"), verdict=h.get("verdict"), tags=tags, race_id=r["race_id"],
+                             conf=r.get("confidence"), sel=h["horse"] == r.get("top")))
+    return rows
+
+
+# ---------------------------------------------------------------- table
+def _stat(rs):
+    n = len(rs); w = sum(1 for x in rs if x["fp"] == 1)
+    e = sum(x["p"] for x in rs)            # market chance with the bookmaker margin removed
+    pl = sum((x["sp"] - 1) if x["fp"] == 1 else -1 for x in rs)
+    return n, w, e, pl
+
+
+def status(n, w, ae, ae1, ae2):
+    if n < 30 or w < 5: return "Too few"
+    if n >= 200 and w >= 20 and ae1 is not None and ae2 is not None:
+        if ae >= 1.1 and ae1 >= 1.0 and ae2 >= 1.0: return "Established"
+        if ae <= 0.85 and ae1 <= 1.0 and ae2 <= 1.0: return "Established negative"
+    return "Exploratory"
+
+
+def factor_table(rows):
+    dates = sorted({x["date"] for x in rows})
+    mid = dates[len(dates) // 2] if dates else ""
+    out = {}
+    for code in ("all", "flat", "hurdle", "chase"):
+        sub = [x for x in rows if code == "all" or x["code"] == code]
+        if not sub: continue
+        bn, bw, be, _ = _stat(sub)
+        tags = sorted({t for x in sub for t in x["tags"]})
+        tab = []
+        for t in tags:
+            rs = [x for x in sub if t in x["tags"]]
+            n, w, e, pl = _stat(rs)
+            if n < 15: continue
+            a = [x for x in rs if x["date"] < mid]; b = [x for x in rs if x["date"] >= mid]
+            ae1 = (_stat(a)[1] / _stat(a)[2]) if a and _stat(a)[2] else None
+            ae2 = (_stat(b)[1] / _stat(b)[2]) if b and _stat(b)[2] else None
+            ae = w / e if e else 0
+            tab.append(dict(tag=t, label=label(t), group=group(t), runners=n, winners=w,
+                            win=round(100 * w / n, 1), implied=round(100 * e / n, 1), ae=round(ae, 2),
+                            roi=round(100 * pl / n, 1),
+                            ae1=round(ae1, 2) if ae1 is not None else None, ae2=round(ae2, 2) if ae2 is not None else None,
+                            status=status(n, w, ae, ae1, ae2)))
+        tab.sort(key=lambda d: -d["ae"])
+        out[code] = dict(races=len({x["race_id"] for x in sub}), runners=bn, winners=bw,
+                         base_ae=round(bw / be, 2) if be else None, rows=tab, n_tests=len(tab), mid=mid)
+    return out
+
+
+LABELS = {
+    "extra: x_first_headgear": "First-time headgear", "untried_trip": "Untried at the trip",
+    "extra: x_c_winner": "Course winner", "extra: x_d_winner": "Distance winner", "extra: x_cd_winner": "Course & distance winner",
+    "extra: m_surface_switch_winner": "Switching back to a surface it has won on", "suit: Suited": "Suited to conditions",
+    "suit: Well suited": "Well suited to conditions", "suit: Questionable": "Conditions questionable",
+    "hcap: On the up": "Handicap: on the up", "hcap: Unproven off a mark": "Handicap: unproven off its mark",
+    "extra: x_beaten_fav": "Beaten favourite last time", "proven_going": "Proven on the going", "proven_track": "Proven at the track",
+    "proven_trip": "Proven at the trip", "extra: sect_fast_finisher": "Fast finisher (sectionals)",
+    "extra: m_long_losing_run": "Long losing run", "extra: m_big_softer_switch": "Big switch to softer ground",
+    "extra: x_up_in_trip": "Stepping up in trip", "extra: x_down_in_trip": "Dropping in trip",
+    "well_above_highest_win": "Well above highest winning mark", "extra: m_nonfin_2plus": "2+ recent non-finishes",
+    "extra: x_good_jumper": "Good jumper (Race IQ)", "extra: x_poor_jumper": "Poor jumper (Race IQ)",
+    "extra: m_lowest_mark": "Lowest mark for some time", "class_drop": "Dropping in class", "class_rise": "Rising in class",
+    "extra: x_back_on_winning_going": "Back on winning going", "extra: x_won_at_class": "Has won at this class",
+    "form_franked": "Last-run form franked", "extra: m_wins_fresh": "Wins when fresh", "extra: m_career_high": "Career-high mark",
+    "near_last_win_mark": "Near last winning mark", "on_or_below_last_win_mark": "On or below last winning mark",
+    "poor_track": "Poor record at the track", "poor_trip": "Poor record at the trip", "poor_going": "Poor record on the going",
+    "hcap: Dropping - out of form": "Mark dropping - out of form", "never_won_hcap": "Never won a handicap",
+    "reliability: Very low": "Evidence very low", "reliability: Low": "Evidence low", "headgear": "Wears headgear",
+    "comment_negative": "Negative last-run comment", "comment_excuse": "Excuse in last-run comment",
+    "recent_winner": "Won in last 6 runs", "long_absence": "Long absence", "jockey claim": "Jockey claim",
+    "extra: x_claimer_replaces": "Claimer replaces usual jockey", "extra: m_placed_3of4": "Placed in 3 of last 4",
+}
+
+
+def label(t):
+    if t in LABELS: return LABELS[t]
+    if t.startswith(("n: ", "m: ")): return t[3:].capitalize()
+    if t.startswith("verdict: "): return "Verdict: " + t[9:]
+    if t.startswith("hcap: "): return "Handicap: " + t[6:].lower()
+    if t.startswith("suit: "): return "Suitability: " + t[6:].lower()
+    if t.startswith("reliability: "): return "Evidence " + t[13:].lower()
+    return t.replace("extra: ", "").replace("x_", "").replace("m_", "").replace("sect_", "sectionals: ").replace("_", " ").capitalize()
+
+
+def group(t):
+    if t.startswith("n: "): return "New"
+    if t.startswith("m: "): return "Market (after the off)"
+    if t.startswith("verdict: "): return "Verdict"
+    if t.startswith(("hcap", "near_last", "on_or_below", "well_above", "dropped", "raised", "won_off", "placed_off", "never_won")) or "mark" in t: return "Handicap"
+    if "sect_" in t or "jumper" in t: return "Sectionals / jumping"
+    if t.startswith(("proven", "poor_", "untried", "suit")) or "going" in t or "trip" in t or "_c_" in t or "_d_" in t or "_cd_" in t: return "Conditions"
+    if "class" in t: return "Class"
+    if "franked" in t or "form" in t or "comment" in t or "winner" in t or "losing" in t or "nonfin" in t or "placed" in t: return "Form"
+    return "Other"
+
+
+# ---------------------------------------------------------------- pre-declared forward tests
+# LOCKED 2026-12-08 from the 233-race review. Do not edit a test once locked: add a new one with a new id.
+TESTS = [
+    dict(id="T01", code="flat", tag="verdict: Leading claims", desc="Flat: Leading claims runners", was="A/E 1.17, +12% (162 runners)"),
+    dict(id="T02", code="flat", tag="extra: x_first_headgear", desc="Flat: first-time headgear", was="A/E 1.52 (49 runners)"),
+    dict(id="T03", code="flat", tag="untried_trip", desc="Flat: untried at the trip", was="A/E 1.51 (68)"),
+    dict(id="T04", code="flat", tag="suit: Suited", desc="Flat: suited to conditions", was="A/E 1.15 both halves (180)"),
+    dict(id="T05", code="flat", tag="on_or_below_last_win_mark", desc="Flat: on/below last winning mark (expected NEGATIVE)", was="A/E 0.61 (367)", expect="neg"),
+    dict(id="T06", code="hurdle", tag="extra: x_good_jumper", desc="Hurdles: good jumper (Race IQ)", was="A/E 1.29, +56% (90)"),
+    dict(id="T07", code="hurdle", tag="extra: x_up_in_trip", desc="Hurdles: stepping up in trip", was="A/E 1.34 both halves (75)"),
+    dict(id="T08", code="hurdle", tag="extra: m_lowest_mark", desc="Hurdles: lowest mark for some time", was="A/E 1.28 both halves (87)"),
+    dict(id="T09", code="hurdle", tag="extra: m_long_losing_run", desc="Hurdles: long losing run", was="A/E 1.60 (49)"),
+    dict(id="T10", code="hurdle", tag="sel", desc="Hurdles: our selection (expected NEGATIVE)", was="A/E 0.68, -47% (65)", expect="neg"),
+    dict(id="T11", code="chase", tag="extra: x_d_winner", desc="Chases: distance winner", was="A/E 1.34 both halves (44)"),
+    dict(id="T12", code="chase", tag="extra: m_career_high", desc="Chases: career-high mark", was="A/E 1.25 (51)"),
+    dict(id="T13", code="all", tag="verdict: Opposable", desc="All: Opposable (expected NEGATIVE)", was="A/E 0.68 both halves (413)", expect="neg"),
+    dict(id="T14", code="all", tag="selband_8_16", desc="All: selection priced 8/1-16/1 (expected NEGATIVE)", was="1 win from 45, A/E 0.24", expect="neg"),
+]
+TARGET = 300   # runners per test before it is judged
+
+
+def forward_tests(rows):
+    new = [x for x in rows if x["date"] >= LOCK_DATE]
+    out = []
+    for t in TESTS:
+        sub = [x for x in new if t["code"] == "all" or x["code"] == t["code"]]
+        if t["tag"] == "sel": rs = [x for x in sub if x["sel"]]
+        elif t["tag"] == "selband_8_16": rs = [x for x in sub if x["sel"] and 9 <= x["sp"] < 17]
+        else: rs = [x for x in sub if t["tag"] in x["tags"]]
+        n, w, e, pl = _stat(rs) if rs else (0, 0, 0, 0)
+        ae = round(w / e, 2) if e else None
+        neg = t.get("expect") == "neg"
+        if n < 30: verdict = "Collecting"
+        elif n >= TARGET and w >= 20:
+            verdict = ("Confirmed" if (ae <= 0.85 if neg else ae >= 1.10) else "Not confirmed")
+        else:
+            verdict = "On track" if (ae is not None and (ae < 1.0 if neg else ae > 1.0)) else "Behind"
+        out.append(dict(t, runners=n, winners=w, ae=ae, roi=round(100 * pl / n, 1) if n else None,
+                        win=round(100 * w / n, 1) if n else None, verdict=verdict, target=TARGET))
+    return dict(locked=LOCK_DATE, tests=out, races=len({x["race_id"] for x in new}))
+
+
+def build():
+    races, cards = load()
+    rows = runner_rows(races, cards)
+    ft = factor_table(rows); fw = forward_tests(rows)
+    json.dump(ft, open(os.path.join(HERE, "factor_table.json"), "w", encoding="utf-8"), indent=1, default=list)
+    json.dump(fw, open(os.path.join(HERE, "forward_tests.json"), "w", encoding="utf-8"), indent=1)
+    return ft, fw
+
+
+if __name__ == "__main__":
+    ft, fw = build()
+    for k, v in ft.items():
+        print(f"{k}: {v['races']} races, {v['n_tests']} factors, "
+              f"{sum(1 for r in v['rows'] if r['status'].startswith('Established'))} established")
+    print(f"forward tests: {len(fw['tests'])} locked {fw['locked']}, {fw['races']} new races so far")

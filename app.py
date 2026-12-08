@@ -455,6 +455,22 @@ def winners_page():
                                                           going=a_.get("going", ""), trip=a_.get("trip", "")))
 
 
+@app.route("/whats-working")
+def whats_working_page():
+    """Every factor x race type: A/E vs fair SP, both halves, status; plus the locked forward tests."""
+    import factor_tracker as FT
+    races, cards = FT.load()
+    rows = FT.runner_rows(races, cards)
+    ft = FT.factor_table(rows); fw = FT.forward_tests(rows)
+    code = request.args.get("code", "all")
+    if code not in ft: code = "all"
+    grp = request.args.get("group", "")
+    status = request.args.get("status", "")
+    tab = [r for r in ft[code]["rows"] if (not grp or r["group"] == grp) and (not status or r["status"] == status)]
+    groups = sorted({r["group"] for r in ft[code]["rows"]})
+    return render_template("whats_working.html", ft=ft, fw=fw, code=code, tab=tab, groups=groups, grp=grp, status=status)
+
+
 @app.route("/race-results")
 def race_results_page():
     """Every settled handicap: actual finishing order 1st -> last, with our pre-race review for each horse."""

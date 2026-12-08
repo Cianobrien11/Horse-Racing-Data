@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's working - Find The Gap</title>
+<link rel="manifest" href="/static/manifest.json">
+<style>
+:root{--bg:#0f1720;--card:#16212d;--card2:#1b2836;--line:#243446;--txt:#e6edf3;--mut:#8aa0b4;--top:#1f6feb}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
+header{padding:14px 18px 0;border-bottom:1px solid var(--line);background:linear-gradient(120deg,#16213a,#1b2a55)}h1{margin:0;font-size:20px}.sub{color:var(--mut);margin:4px 0 10px}
+.tabs a{display:inline-block;padding:6px 14px;margin-right:6px;border-radius:8px 8px 0 0;color:var(--mut);text-decoration:none;border:1px solid transparent;border-bottom:0}
+.tabs a.on{background:var(--card);color:var(--txt);border-color:var(--line)}
+main{max-width:1150px;margin:0 auto;padding:12px 14px 60px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.chip{display:inline-block;padding:5px 11px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:12px;text-decoration:none}
+.chip.on{background:var(--top);border-color:var(--top);color:#fff}
+select{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+h2{font-size:16px;margin:0 0 6px}.fl{color:var(--mut);font-size:12px}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid #1c2a39}td.n{text-align:right;white-space:nowrap}
+.up{color:#8ddb9b;font-weight:700}.dn{color:#ff9a8f;font-weight:700}
+.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;background:#243446;white-space:nowrap}
+.s-est{background:#1f5f33;color:#c9f5d3}.s-neg{background:#5c1f1f;color:#ffc9c3}.s-exp{background:#2a3340;color:#c7d1db}.s-few{background:#1b2330;color:#6f8396}
+.g{font-size:11px;color:var(--mut)}
+@media(max-width:700px){.hide{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>What's working</h1>
+<div class="sub">Every factor in our reviews, by race type, against the market. Recalculated from the results log every time the page loads.</div>
+<nav class="tabs"><a href="/racecards">Racecards</a><a href="/reviews">Reviews</a><a href="/race-results">Race results</a><a href="/whats-working" class="on">What's working</a><a href="/results">Why winners won</a></nav>
+</header>
+<main>
+
+<div class="box">
+<h2>Pre-declared forward tests <span class="fl">(locked {{ fw.locked }} &middot; only races from that date count &middot; {{ fw.races }} new races so far)</span></h2>
+<p class="fl">These were chosen from the first 233 races and written down before any new race was run. They are judged only on new races, so they cannot be fitted to the results. Each needs {{ fw.tests[0].target if fw.tests else 300 }} runners and 20 winners before it is called.</p>
+<table>
+<tr><th>Test</th><th>What we expect</th><th class="hide">When locked</th><th class="n">Runners</th><th class="n">Winners</th><th class="n">A/E</th><th class="n">ROI</th><th>Status</th></tr>
+{% for t in fw.tests %}
+<tr><td><b>{{ t.id }}</b> {{ t.desc }}</td><td class="fl">{{ 'Below market (A/E &lt; 1)'|safe if t.expect == 'neg' else 'Beats market (A/E &gt; 1)'|safe }}</td><td class="fl hide">{{ t.was }}</td>
+<td class="n">{{ t.runners }}</td><td class="n">{{ t.winners }}</td>
+<td class="n {{ 'up' if t.ae and t.ae >= 1.1 else 'dn' if t.ae and t.ae <= 0.9 else '' }}">{{ t.ae if t.ae is not none else '-' }}</td>
+<td class="n">{{ ('%+.0f'|format(t.roi) ~ '%') if t.roi is not none else '-' }}</td>
+<td><span class="pill {{ 's-est' if t.verdict in ('Confirmed','On track') else 's-neg' if t.verdict in ('Not confirmed','Behind') else 's-few' }}">{{ t.verdict }}</span></td></tr>
+{% endfor %}
+</table>
+</div>
+
+<div class="bar">
+{% for c, lab in [('all','All races'),('flat','Flat'),('hurdle','Hurdles'),('chase','Chases')] %}{% if c in ft %}<a class="chip {{ 'on' if code == c }}" href="?code=[REDACTED_PARAM] c }}">{{ lab }} ({{ ft[c].races }})</a>{% endif %}{% endfor %}
+<form method="get" style="display:flex;gap:8px">
+<input type="hidden" name="code" value="{{ code }}">
+<select name="group" onchange="this.form.submit()"><option value="">All factor groups</option>{% for g in groups %}<option value="{{ g }}" {{ 'selected' if g == grp }}>{{ g }}</option>{% endfor %}</select>
+<select name="status" onchange="this.form.submit()"><option value="">Any status</option>{% for s in ['Established','Established negative','Exploratory','Too few'] %}<option {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}</select>
+</form>
+</div>
+
+{% set F = ft[code] %}
+<div class="box">
+<h2>{{ {'all':'All races','flat':'Flat','hurdle':'Hurdles','chase':'Chases'}[code] }}: {{ F.races }} races, {{ F.runners }} runners, {{ F.winners }} winners</h2>
+<p class="fl"><b>A/E</b> = actual winners &divide; winners the starting prices predicted, with the bookmaker margin removed. 1.00 = exactly as the market expected; above 1 = the market under-rated horses with this factor.
+<b>Halves</b> = A/E in races before / from {{ F.mid }}. <b>Established</b> needs 200+ runners, 20+ winners, A/E 1.10+ overall and 1.00+ in both halves (negative: 0.85 or below, under 1.00 in both).
+{{ F.n_tests }} factors are tested here, so some will look good or bad by luck. Factors marked "Market (after the off)" use the starting price and cannot be used before the race.</p>
+<table id="t">
+<tr><th>Factor</th><th class="hide">Group</th><th class="n">Runners</th><th class="n">Winners</th><th class="n">Win %</th><th class="n hide">Market %</th><th class="n">A/E</th><th class="n">1st half</th><th class="n">2nd half</th><th class="n hide">ROI</th><th>Status</th></tr>
+{% for r in tab %}
+<tr><td>{{ r.label }}</td><td class="g hide">{{ r.group }}</td><td class="n">{{ r.runners }}</td><td class="n">{{ r.winners }}</td><td class="n">{{ r.win }}</td><td class="n hide fl">{{ r.implied }}</td>
+<td class="n {{ 'up' if r.ae >= 1.1 else 'dn' if r.ae <= 0.9 else '' }}">{{ '%.2f'|format(r.ae) }}</td>
+<td class="n fl">{{ r.ae1 if r.ae1 is not none else '-' }}</td><td class="n fl">{{ r.ae2 if r.ae2 is not none else '-' }}</td>
+<td class="n hide fl">{{ '%+.0f'|format(r.roi) }}%</td>
+<td><span class="pill {{ 's-est' if r.status == 'Established' else 's-neg' if r.status == 'Established negative' else 's-few' if r.status == 'Too few' else 's-exp' }}">{{ r.status }}</span></td></tr>
+{% else %}<tr><td colspan="11" class="fl">No factors match these filters.</td></tr>
+{% endfor %}
+</table>
+</div>
+</main>
+<script>
+document.querySelectorAll('#t th').forEach(function(th,i){th.addEventListener('click',function(){var t=th.closest('table'),rows=[].slice.call(t.querySelectorAll('tr')).slice(1),asc=th.dataset.a!=='1';th.dataset.a=asc?'1':'0';
+rows.sort(function(a,b){var x=a.children[i].innerText.replace(/[%+]/g,''),y=b.children[i].innerText.replace(/[%+]/g,''),nx=parseFloat(x),ny=parseFloat(y);if(!isNaN(nx)&&!isNaN(ny))return asc?nx-ny:ny-nx;return asc?x.localeCompare(y):y.localeCompare(x)});rows.forEach(function(r){t.appendChild(r)})})});
+</script>
+</body>
+</html>
