@@ -1,0 +1,488 @@
+[
+ {
+  "race_id": "2026-12-09|hexham|1201",
+  "horse": "Malinas Party",
+  "morning_price": null,
+  "time": "12:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1201",
+  "horse": "Afraidso",
+  "morning_price": null,
+  "time": "12:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1201",
+  "horse": "Crazy Nancy",
+  "morning_price": null,
+  "time": "12:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1201",
+  "horse": "Doubleosue",
+  "morning_price": null,
+  "time": "12:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1201",
+  "horse": "Lady Walk On Bye",
+  "morning_price": null,
+  "time": "12:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1201",
+  "horse": "Little Ruby",
+  "morning_price": null,
+  "time": "12:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1201",
+  "horse": "Lonely Dancer",
+  "morning_price": null,
+  "time": "12:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1201",
+  "horse": "Myfriendcooper",
+  "morning_price": null,
+  "time": "12:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1201",
+  "horse": "Penny Rocket",
+  "morning_price": null,
+  "time": "12:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1201",
+  "horse": "Popton Point",
+  "morning_price": null,
+  "time": "12:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1201",
+  "horse": "Marthas Cottage",
+  "morning_price": null,
+  "time": "12:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "Supreme Force",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "Aughafatten",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "Eazy Breezy",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "Lost Frequencies",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "Get On Son",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "Mr Trip",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "Ebchester",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "Orderly",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "Secret Jet Away",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "You Some Soldier",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "Dempseys Diamond",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1231",
+  "horse": "Teescomponents Gal",
+  "morning_price": null,
+  "time": "12:31"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1301",
+  "horse": "De Deli Counter",
+  "morning_price": null,
+  "time": "13:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1301",
+  "horse": "Big Storm Brewing",
+  "morning_price": null,
+  "time": "13:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1301",
+  "horse": "Ratemenow",
+  "morning_price": null,
+  "time": "13:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1301",
+  "horse": "Takeyoutotheisland",
+  "morning_price": null,
+  "time": "13:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1301",
+  "horse": "Poetry Man",
+  "morning_price": null,
+  "time": "13:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1301",
+  "horse": "Pimmsoclock",
+  "morning_price": null,
+  "time": "13:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1301",
+  "horse": "Pike Road",
+  "morning_price": null,
+  "time": "13:01"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1436",
+  "horse": "The Brave Guy",
+  "morning_price": null,
+  "time": "14:36"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1436",
+  "horse": "King Berry",
+  "morning_price": null,
+  "time": "14:36"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1436",
+  "horse": "Credit Union",
+  "morning_price": null,
+  "time": "14:36"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1436",
+  "horse": "Secret Secret Ire",
+  "morning_price": null,
+  "time": "14:36"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1436",
+  "horse": "Yorkshire Man Sam",
+  "morning_price": null,
+  "time": "14:36"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1436",
+  "horse": "Fearless Dragon",
+  "morning_price": null,
+  "time": "14:36"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1436",
+  "horse": "Pure Sirloin",
+  "morning_price": null,
+  "time": "14:36"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1436",
+  "horse": "Shoeshine Boy",
+  "morning_price": null,
+  "time": "14:36"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1436",
+  "horse": "Coylton King",
+  "morning_price": null,
+  "time": "14:36"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1436",
+  "horse": "Raceview Road",
+  "morning_price": null,
+  "time": "14:36"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1436",
+  "horse": "Solway Primrose",
+  "morning_price": null,
+  "time": "14:36"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1506",
+  "horse": "Je Mr Dawson",
+  "morning_price": null,
+  "time": "15:06"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1506",
+  "horse": "Coventry",
+  "morning_price": null,
+  "time": "15:06"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1506",
+  "horse": "Masterminding",
+  "morning_price": null,
+  "time": "15:06"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1506",
+  "horse": "Guernesey",
+  "morning_price": null,
+  "time": "15:06"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1506",
+  "horse": "Alidam",
+  "morning_price": null,
+  "time": "15:06"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1506",
+  "horse": "Goodoldbill",
+  "morning_price": null,
+  "time": "15:06"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1506",
+  "horse": "Maura Jeanne",
+  "morning_price": null,
+  "time": "15:06"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1506",
+  "horse": "Strathcatcha",
+  "morning_price": null,
+  "time": "15:06"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1506",
+  "horse": "Better Be Definite",
+  "morning_price": null,
+  "time": "15:06"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1506",
+  "horse": "Cuillin Ridge",
+  "morning_price": null,
+  "time": "15:06"
+ },
+ {
+  "race_id": "2026-12-09|hexham|1506",
+  "horse": "Lewa House",
+  "morning_price": null,
+  "time": "15:06"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1242",
+  "horse": "Berry Edge",
+  "morning_price": null,
+  "time": "12:42"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1242",
+  "horse": "Gordon Grey",
+  "morning_price": null,
+  "time": "12:42"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1242",
+  "horse": "Caelan",
+  "morning_price": null,
+  "time": "12:42"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1242",
+  "horse": "Mariole France 484728",
+  "morning_price": null,
+  "time": "12:42"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1312",
+  "horse": "Teeshan",
+  "morning_price": null,
+  "time": "13:12"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1312",
+  "horse": "Lets Love",
+  "morning_price": null,
+  "time": "13:12"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1312",
+  "horse": "Sea Coral",
+  "morning_price": null,
+  "time": "13:12"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1312",
+  "horse": "Faro Island",
+  "morning_price": null,
+  "time": "13:12"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1312",
+  "horse": "Milord Danjou",
+  "morning_price": null,
+  "time": "13:12"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1312",
+  "horse": "Theory Of Tides",
+  "morning_price": null,
+  "time": "13:12"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1312",
+  "horse": "Ideal Du Gazeau",
+  "morning_price": null,
+  "time": "13:12"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1342",
+  "horse": "Nate Of Spades",
+  "morning_price": null,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1342",
+  "horse": "Taranis Dubh",
+  "morning_price": null,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1342",
+  "horse": "Fortis Et Liber",
+  "morning_price": null,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1342",
+  "horse": "Karamel Biscuits",
+  "morning_price": null,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1342",
+  "horse": "Master Potter",
+  "morning_price": null,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1342",
+  "horse": "Storm Dudley",
+  "morning_price": null,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1342",
+  "horse": "A Merry Walk",
+  "morning_price": null,
+  "time": "13:42"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1415",
+  "horse": "Nobody Told Me",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1415",
+  "horse": "Al Mootamarid",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1415",
+  "horse": "Walk The Plank",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1415",
+  "horse": "Elusive Pb",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1415",
+  "horse": "Bossofthebus",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1445",
+  "horse": "Getarose",
+  "morning_price": null,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1445",
+  "horse": "Lady Boujee",
+  "morning_price": null,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1445",
+  "horse": "Polkaface",
+  "morning_price": null,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1445",
+  "horse": "Ritaan",
+  "morning_price": null,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1445",
+  "horse": "Lady Of The Isles",
+  "morning_price": null,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-09|leicester|1445",
+  "horse": "Footage Detectives",
+  "morning_price": null,
+  "time": "14:45"
+ }
+]
