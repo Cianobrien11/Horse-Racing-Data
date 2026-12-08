@@ -40,7 +40,29 @@ def iso(s):
     return dt.date(int(m.group(3)), MO[m.group(2).title()], int(m.group(1))).isoformat() if m else None
 
 
-def nk(s): return re.sub(r"[^a-z0-9]", "", re.sub(r"\((?:ire|gb|fr|ger|usa|uk|aus|nz|saf|ity|jpn)\)", "", str(s or "").lower()))
+_CTRY = r"(?:ire|gb|fr|ger|usa|us|uk|aus|nz|saf|ity|jpn|spa|pol|bra|arg|chi|can|hk|swe|den|nor|cze|hun|bel|ned|swi|aut|tur|jpn|qat|uae|kor)"
+def nk(s):
+    t = str(s or "").lower().strip()
+    t = re.sub(r"\(\s*" + _CTRY + r"\s*\)", "", t)          # 'Lirion (FR)'
+    t = re.sub(r"[\s-]+" + _CTRY + r"$", "", t)                # 'Bucephalus Ger' / slug suffix
+    t = re.sub(r"[\s-]+(?:united-states|united states|great-britain|ireland|france)$", "", t)
+    t = re.sub(r"\s+[a-z]$", "", t)                         # duplicate-name letter, 'Manuelito B'
+    return re.sub(r"[^a-z0-9]", "", t)
+
+
+_RACING_WORDS = re.compile(r"\b(led|held|tracked|prominent|ridden|pushed|headway|weakened|kept|stayed|outpaced|chased|rear|mid|"
+                           r"behind|close|furlong|out|lead|pace|start|hampered|slowly|no extra|one pace|always|soon|jumped|blundered|"
+                           r"mistake|fell|pulled|unseated|towards|in touch|reminders|driven|went|never|disputed|smooth|travelled|clear|made all|brought down|midfield|unchallenged|comfortably|won|eased|refused|ran out)\b", re.I)
+
+
+def comment_ok(c):
+    """Reject strings that are not in-running comments (owner/trainer/jockey names, syndicates, empty, too short)."""
+    c = (c or "").strip()
+    if len(c) < 15 or c.count(" ") < 2: return False
+    if c.lower().startswith(("winning time", "miss ", "mr ", "mrs ")): return False
+    if not _RACING_WORDS.search(c): return False
+    if re.fullmatch(r"[A-Z][\w'.\- ]{0,30}\s(?:&|and)\s[A-Z][\w'.\- ]{0,30}", c): return False
+    return True
 
 
 def furl(d):
@@ -143,6 +165,7 @@ def last_run_comment(result_text, horse):
             for l2 in lines[i + 1:i + 18]:
                 if l2.startswith(("J:", "T:")) or len(l2) < 22 or l2.count(" ") < 3: continue
                 if re.match(r"^\d+(st|nd|rd|th)$", l2): break
+                if not comment_ok(l2): continue
                 return l2
     return None
 
@@ -250,7 +273,10 @@ def analyse(horse, rows, today, frank=None, comment=None):
             m += 0.15; out["positives"].append(f"placed off {max(pl12)} in the last year - runs {max(pl12) - od} lb lower today")
         if ors:
             ch = od - ors[0][1]; out["mark"]["change"] = ch
-            if ch <= -5: m -= 0.20; out["negatives"].append(f"dropped {-ch} lb since last run (backtest warning group)")
+            if abs(ch) >= 10:
+                out["mark"]["check"] = True
+                out["notes"].append(f"mark change of {ch:+d} lb since last run is unusually large - needs checking, not used as evidence")
+            elif ch <= -5: m -= 0.20; out["negatives"].append(f"dropped {-ch} lb since last run (backtest warning group)")
             elif ch < 0: m += 0.05; out["positives"].append(f"dropped {-ch} lb since last run")
             elif ch >= 5: out["notes"].append(f"raised {ch} lb since last run")
         comp["mark"] = max(0.0, min(1.0, m))
