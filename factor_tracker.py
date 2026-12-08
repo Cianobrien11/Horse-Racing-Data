@@ -222,6 +222,11 @@ TESTS = [
     dict(id="T12", code="chase", tag="extra: m_career_high", desc="Chases: career-high mark", was="A/E 1.25 (51)"),
     dict(id="T13", code="all", tag="verdict: Opposable", desc="All: Opposable (expected NEGATIVE)", was="A/E 0.68 both halves (413)", expect="neg"),
     dict(id="T14", code="all", tag="selband_8_16", desc="All: selection priced 8/1-16/1 (expected NEGATIVE)", was="1 win from 45, A/E 0.24", expect="neg"),
+    # combinations, locked 2026-12-08 (chosen because they make racing sense AND match single factors that held up)
+    dict(id="T15", code="jumps", tag=("class_drop", "dropped_1to4"), desc="Hurdles & chases: dropping in class + dropped 1-4 lb", was="A/E 2.21 hurdles (44), 1.57 chases (46)"),
+    dict(id="T16", code="chase", tag=("recent_winner", "extra: m_career_high"), desc="Chases: won in last 6 + career-high mark", was="A/E 1.69 (45)"),
+    dict(id="T17", code="flat", tag=("suit: Suited", "extra: x_c_winner"), desc="Flat: suited to conditions + course winner", was="new combination - not searched"),
+    dict(id="T18", code="flat", tag=("suit: Questionable", "poor_going"), desc="Flat: conditions questionable + poor going record (expected NEGATIVE)", was="A/E 0.45 (237)", expect="neg"),
 ]
 TARGET = 300   # runners per test before it is judged
 
@@ -230,14 +235,17 @@ def forward_tests(rows):
     new = [x for x in rows if x["date"] >= LOCK_DATE]
     out = []
     for t in TESTS:
-        sub = [x for x in new if t["code"] == "all" or x["code"] == t["code"]]
+        sub = [x for x in new if t["code"] == "all" or x["code"] == t["code"]
+               or (t["code"] == "jumps" and x["code"] in ("hurdle", "chase"))]
         if t["tag"] == "sel": rs = [x for x in sub if x["sel"]]
         elif t["tag"] == "selband_8_16": rs = [x for x in sub if x["sel"] and 9 <= x["sp"] < 17]
+        elif isinstance(t["tag"], (tuple, list)): rs = [x for x in sub if all(g in x["tags"] for g in t["tag"])]
         else: rs = [x for x in sub if t["tag"] in x["tags"]]
         n, w, e, pl = _stat(rs) if rs else (0, 0, 0, 0)
         ae = round(w / e, 2) if e else None
         neg = t.get("expect") == "neg"
-        if n < 30: verdict = "Collecting"
+        need = 100 if isinstance(t["tag"], (tuple, list)) else 30
+        if n < need: verdict = "Collecting"
         elif n >= TARGET and w >= 20:
             verdict = ("Confirmed" if (ae <= 0.85 if neg else ae >= 1.10) else "Not confirmed")
         else:
@@ -247,12 +255,81 @@ def forward_tests(rows):
     return dict(locked=LOCK_DATE, tests=out, races=len({x["race_id"] for x in new}))
 
 
-def build():
+# ---------------------------------------------------------------- combinations (pairs) + chance control
+COMBO_MIN = 40          # runners with both factors
+COMBO_SKIP = ("m: ", "verdict: ", "reliability")
+
+
+def _pair_scan(sub, fpkey, mid):
+    """All factor pairs in `sub` with 40+ runners. Returns list of dicts (A/E uses fair market chance)."""
+    import itertools, collections
+    def st(rs):
+        w = sum(1 for x in rs if x[fpkey] == 1); e = sum(x["p"] for x in rs); return len(rs), w, (w / e if e else 0.0)
+    tc = collections.Counter(t for x in sub for t in x["tags"] if not t.startswith(COMBO_SKIP))
+    tags = sorted(t for t, c in tc.items() if c >= COMBO_MIN)
+    idx = {t: [i for i, x in enumerate(sub) if t in x["tags"]] for t in tags}
+    single = {t: st([sub[i] for i in idx[t]])[2] for t in tags}
+    out = []
+    for a, b in itertools.combinations(tags, 2):
+        ib = set(idx[b]); both = [sub[i] for i in idx[a] if i in ib]
+        if len(both) < COMBO_MIN: continue
+        n, w, A = st(both)
+        _, _, A1 = st([x for x in both if x["date"] < mid]); _, _, A2 = st([x for x in both if x["date"] >= mid])
+        out.append(dict(a=a, b=b, n=n, w=w, ae=A, ae1=A1, ae2=A2, best_single=max(single[a], single[b]),
+                        pl=sum((x["sp"] - 1) if x[fpkey] == 1 else -1 for x in both) / n * 100))
+    return out
+
+
+def _strong(o): return o["w"] >= 6 and o["ae"] >= 1.3 and o["ae1"] >= 1.1 and o["ae2"] >= 1.1 and o["ae"] > o["best_single"] + 0.1
+def _weak(o): return o["w"] >= 3 and o["ae"] <= 0.6 and o["ae1"] <= 0.8 and o["ae2"] <= 0.8
+
+
+def combo_table(rows, n_null=5, seed=7):
+    """Every pair of factors by race type, plus how many 'strong'/'weak' pairs chance alone produces:
+    winners are re-drawn n_null times from the fair SP chances (a world where the market is exactly right)."""
+    import random, collections
+    dates = sorted({x["date"] for x in rows}); mid = dates[len(dates) // 2] if dates else ""
+    byrace = collections.defaultdict(list)
+    for x in rows: byrace[x["race_id"]].append(x)
+    out = {}
+    for code in ("all", "flat", "hurdle", "chase"):
+        sub = [x for x in rows if code == "all" or x["code"] == code]
+        if not sub: continue
+        real = _pair_scan(sub, "fp", mid)
+        nulls = []
+        rnd = random.Random(seed)
+        for k in range(n_null):
+            for rs in byrace.values():
+                r = rnd.random() * sum(x["p"] for x in rs); acc = 0.0; win = rs[-1]
+                for x in rs:
+                    acc += x["p"]
+                    if r <= acc: win = x; break
+                for x in rs: x["_fn"] = 1 if x is win else 9
+            sc = _pair_scan(sub, "_fn", mid)
+            nulls.append(dict(strong=sum(_strong(o) for o in sc), weak=sum(_weak(o) for o in sc)))
+        strong = sorted([o for o in real if _strong(o)], key=lambda o: -o["ae"])
+        weak = sorted([o for o in real if _weak(o)], key=lambda o: o["ae"])
+        fmt = lambda o: dict(a=label(o["a"]), b=label(o["b"]), runners=o["n"], winners=o["w"], ae=round(o["ae"], 2),
+                             ae1=round(o["ae1"], 2), ae2=round(o["ae2"], 2), best_single=round(o["best_single"], 2), roi=round(o["pl"], 1))
+        ns = sorted(x["strong"] for x in nulls); nw = sorted(x["weak"] for x in nulls)
+        out[code] = dict(pairs=len(real), strong_n=len(strong), weak_n=len(weak),
+                         chance_strong=ns, chance_weak=nw,
+                         chance_strong_avg=round(sum(ns) / len(ns)) if ns else 0, chance_weak_avg=round(sum(nw) / len(nw)) if nw else 0,
+                         strong=[fmt(o) for o in strong[:40]], weak=[fmt(o) for o in weak[:25]], mid=mid)
+    return out
+
+
+def build(combos=True):
     races, cards = load()
     rows = runner_rows(races, cards)
     ft = factor_table(rows); fw = forward_tests(rows)
     json.dump(ft, open(os.path.join(HERE, "factor_table.json"), "w", encoding="utf-8"), indent=1, default=list)
     json.dump(fw, open(os.path.join(HERE, "forward_tests.json"), "w", encoding="utf-8"), indent=1)
+    if combos:
+        import datetime as _dt
+        ct = combo_table(rows)
+        ct["_built"] = _dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+        json.dump(ct, open(os.path.join(HERE, "combo_table.json"), "w", encoding="utf-8"), indent=1)
     return ft, fw
 
 

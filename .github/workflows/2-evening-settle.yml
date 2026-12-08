@@ -46,6 +46,9 @@ jobs:
         continue-on-error: true
         env: { PLAYWRIGHT_PROXY: "${{ secrets.PLAYWRIGHT_PROXY }}" }
         run: python handicap_breakdown.py --settle-recent
+      - name: Rebuild what's-working tables (factors, combinations, forward tests)
+        continue-on-error: true
+        run: python factor_tracker.py
       - name: Save handicap results
         if: always()
         run: bash ci_save.sh settle-handicaps

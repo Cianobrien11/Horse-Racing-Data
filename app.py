@@ -468,7 +468,11 @@ def whats_working_page():
     status = request.args.get("status", "")
     tab = [r for r in ft[code]["rows"] if (not grp or r["group"] == grp) and (not status or r["status"] == status)]
     groups = sorted({r["group"] for r in ft[code]["rows"]})
-    return render_template("whats_working.html", ft=ft, fw=fw, code=code, tab=tab, groups=groups, grp=grp, status=status)
+    cp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "combo_table.json")
+    try: ct = _json.load(open(cp, encoding="utf-8")) if os.path.exists(cp) else {}
+    except Exception: ct = {}
+    return render_template("whats_working.html", ft=ft, fw=fw, code=code, tab=tab, groups=groups, grp=grp, status=status,
+                           ct=ct.get(code), ct_built=ct.get("_built"))
 
 
 @app.route("/race-results")

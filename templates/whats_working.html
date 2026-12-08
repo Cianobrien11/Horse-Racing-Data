@@ -75,7 +75,30 @@ td{padding:6px 8px;border-bottom:1px solid #1c2a39}td.n{text-align:right;white-s
 {% else %}<tr><td colspan="11" class="fl">No factors match these filters.</td></tr>
 {% endfor %}
 </table>
+{% if ct %}
+<div class="box">
+<h2>Combinations of two factors <span class="fl">({{ {'all':'all races','flat':'flat','hurdle':'hurdles','chase':'chases'}[code] }} &middot; rebuilt {{ ct_built }})</span></h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0">
+ <div class="box" style="margin:0"><b style="font-size:20px">{{ ct.pairs }}</b><div class="fl">pairs tested (40+ runners with both)</div></div>
+ <div class="box" style="margin:0"><b style="font-size:20px">{{ ct.strong_n }}</b><div class="fl">look strong in the real results</div></div>
+ <div class="box" style="margin:0"><b style="font-size:20px">{{ ct.chance_strong_avg }}</b><div class="fl">look strong by chance alone (range {{ ct.chance_strong|first }}-{{ ct.chance_strong|last }})</div></div>
+ <div class="box" style="margin:0"><b style="font-size:20px;color:{{ '#8ddb9b' if ct.strong_n > (ct.chance_strong|last) else '#ff9a8f' }}">{{ ct.strong_n - ct.chance_strong_avg }}</b><div class="fl">more than chance</div></div>
 </div>
+<p class="fl"><b>How to read this.</b> "Strong" = A/E 1.30+, at least 1.10 in both halves, 6+ winners, and better than either factor on its own.
+"By chance alone" = the same search run {{ ct.chance_strong|length }} times with winners re-drawn at random from the starting prices, i.e. a world where the market is exactly right and no combination works.
+{% if ct.strong_n <= (ct.chance_strong|last) %}<b style="color:#ff9a8f">At the moment the real results produce no more strong pairs than chance does, so treat every pair below as a lead, not a finding.</b>{% else %}<b style="color:#8ddb9b">The real results produce more strong pairs than chance, but most of the list below is still luck; only pairs that hold up on new races (forward tests) count.</b>{% endif %}</p>
+<details class="panel"><summary class="fl" style="cursor:pointer"><b>Strongest pairs</b> ({{ ct.strong|length }} shown) - click to open</summary>
+<table style="margin-top:6px"><tr><th>Factor A</th><th>Factor B</th><th class="n">Runners</th><th class="n">Winners</th><th class="n">A/E</th><th class="n">1st half</th><th class="n">2nd half</th><th class="n hide">Best single</th><th class="n hide">ROI</th></tr>
+{% for o in ct.strong %}<tr><td>{{ o.a }}</td><td>{{ o.b }}</td><td class="n">{{ o.runners }}</td><td class="n">{{ o.winners }}</td><td class="n up">{{ '%.2f'|format(o.ae) }}</td><td class="n fl">{{ o.ae1 }}</td><td class="n fl">{{ o.ae2 }}</td><td class="n fl hide">{{ o.best_single }}</td><td class="n fl hide">{{ '%+.0f'|format(o.roi) }}%</td></tr>
+{% else %}<tr><td colspan="9" class="fl">None.</td></tr>{% endfor %}</table></details>
+<details class="panel" style="margin-top:8px"><summary class="fl" style="cursor:pointer"><b>Weakest pairs</b> ({{ ct.weak_n }} found, chance alone gives {{ ct.chance_weak_avg }}) - click to open</summary>
+<table style="margin-top:6px"><tr><th>Factor A</th><th>Factor B</th><th class="n">Runners</th><th class="n">Winners</th><th class="n">A/E</th><th class="n">1st half</th><th class="n">2nd half</th><th class="n hide">ROI</th></tr>
+{% for o in ct.weak %}<tr><td>{{ o.a }}</td><td>{{ o.b }}</td><td class="n">{{ o.runners }}</td><td class="n">{{ o.winners }}</td><td class="n dn">{{ '%.2f'|format(o.ae) }}</td><td class="n fl">{{ o.ae1 }}</td><td class="n fl">{{ o.ae2 }}</td><td class="n fl hide">{{ '%+.0f'|format(o.roi) }}%</td></tr>
+{% else %}<tr><td colspan="8" class="fl">None.</td></tr>{% endfor %}</table></details>
+</div>
+{% else %}
+<div class="box fl">Combinations table not built yet - it is rebuilt after each evening settle (or run <code>python factor_tracker.py</code>).</div>
+{% endif %}
 </main>
 <script>
 document.querySelectorAll('#t th').forEach(function(th,i){th.addEventListener('click',function(){var t=th.closest('table'),rows=[].slice.call(t.querySelectorAll('tr')).slice(1),asc=th.dataset.a!=='1';th.dataset.a=asc?'1':'0';
