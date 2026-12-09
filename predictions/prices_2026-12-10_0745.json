@@ -1,0 +1,824 @@
+[
+ {
+  "race_id": "2026-12-10|newcastle|1245",
+  "horse": "Imperial Trooper",
+  "morning_price": null,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1245",
+  "horse": "Betteryouthanme",
+  "morning_price": null,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1245",
+  "horse": "Jeepydoff Meel",
+  "morning_price": null,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1245",
+  "horse": "Donegal",
+  "morning_price": null,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1245",
+  "horse": "Snapaudaciaheros",
+  "morning_price": null,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1245",
+  "horse": "Jolyjump",
+  "morning_price": null,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1245",
+  "horse": "Travis Wheatley",
+  "morning_price": null,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1245",
+  "horse": "Born Like Me",
+  "morning_price": null,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1245",
+  "horse": "National Question",
+  "morning_price": null,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1245",
+  "horse": "Jedhi Knight",
+  "morning_price": null,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1315",
+  "horse": "Kaldoun Des Rocs",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1315",
+  "horse": "Twentysixsoldiers",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1315",
+  "horse": "Chisum",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1315",
+  "horse": "Beluga Lagoon",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1315",
+  "horse": "Vino Victrix",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1315",
+  "horse": "Red Savannah",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1315",
+  "horse": "Icy Glen",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1315",
+  "horse": "Pedro The Poet",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1315",
+  "horse": "Avide",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1315",
+  "horse": "Forbidden Cargo",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1315",
+  "horse": "Whos The Goat",
+  "morning_price": null,
+  "time": "13:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1415",
+  "horse": "Evaluation",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1415",
+  "horse": "Double Digits",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1415",
+  "horse": "Just Call Me Lucy",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1415",
+  "horse": "Vanilla Dancer",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1415",
+  "horse": "El Gavilan",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1415",
+  "horse": "Glen Road",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1415",
+  "horse": "Flaming Norman",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-10|newcastle|1415",
+  "horse": "Largy Meadow",
+  "morning_price": null,
+  "time": "14:15"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1235",
+  "horse": "Hera Dinor",
+  "morning_price": null,
+  "time": "12:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1235",
+  "horse": "Catch Your Dreams",
+  "morning_price": null,
+  "time": "12:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1235",
+  "horse": "Mighty Mouse",
+  "morning_price": null,
+  "time": "12:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1235",
+  "horse": "Poppys Mist",
+  "morning_price": null,
+  "time": "12:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1305",
+  "horse": "Great Dance",
+  "morning_price": null,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1305",
+  "horse": "Finisk Wings",
+  "morning_price": null,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1305",
+  "horse": "Orchard",
+  "morning_price": null,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1305",
+  "horse": "Gaelic Storm",
+  "morning_price": null,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1305",
+  "horse": "Mighty Mass",
+  "morning_price": null,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1305",
+  "horse": "Thunderous Sea",
+  "morning_price": null,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1305",
+  "horse": "West Hill Rosie",
+  "morning_price": null,
+  "time": "13:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1335",
+  "horse": "Jerseygeordie",
+  "morning_price": null,
+  "time": "13:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1335",
+  "horse": "Crest Of Arms",
+  "morning_price": null,
+  "time": "13:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1335",
+  "horse": "Louie The Legend",
+  "morning_price": null,
+  "time": "13:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1335",
+  "horse": "Happy Chandler",
+  "morning_price": null,
+  "time": "13:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1335",
+  "horse": "Future Times",
+  "morning_price": null,
+  "time": "13:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1335",
+  "horse": "Thepassingcyclone",
+  "morning_price": null,
+  "time": "13:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1335",
+  "horse": "Freddie Fleetfoot",
+  "morning_price": null,
+  "time": "13:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1335",
+  "horse": "Devon Dude",
+  "morning_price": null,
+  "time": "13:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1405",
+  "horse": "Fidendum",
+  "morning_price": null,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1405",
+  "horse": "Dakota Star",
+  "morning_price": null,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1405",
+  "horse": "Lightning Flash Ire",
+  "morning_price": null,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1405",
+  "horse": "Bandjo",
+  "morning_price": null,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1405",
+  "horse": "Arms Park",
+  "morning_price": null,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1405",
+  "horse": "Martins Denuo",
+  "morning_price": null,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1405",
+  "horse": "Ellerton",
+  "morning_price": null,
+  "time": "14:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1435",
+  "horse": "Black Dakota",
+  "morning_price": null,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1435",
+  "horse": "Anothermanicmonday",
+  "morning_price": null,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1435",
+  "horse": "Makinbecon",
+  "morning_price": null,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1435",
+  "horse": "Talap",
+  "morning_price": null,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1435",
+  "horse": "Katana",
+  "morning_price": null,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1435",
+  "horse": "Jefe Triunfo",
+  "morning_price": null,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1435",
+  "horse": "Poet S Reflection",
+  "morning_price": null,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1435",
+  "horse": "Dalcassian Girl",
+  "morning_price": null,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1435",
+  "horse": "Jack S A Legend",
+  "morning_price": null,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1435",
+  "horse": "Diamond Days",
+  "morning_price": null,
+  "time": "14:35"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1505",
+  "horse": "Barafundle Bay",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1505",
+  "horse": "Yanka Blue",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1505",
+  "horse": "Leave Her To Me",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1505",
+  "horse": "Rhythm Of Life",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1505",
+  "horse": "Reel Orange",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1505",
+  "horse": "Freddiemissmolli",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-12-10|taunton|1505",
+  "horse": "Ashpriors",
+  "morning_price": null,
+  "time": "15:05"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Seven Stars",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Crystalate",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Sheezer Dancer",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Roxy Rocks",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Jotas Gold",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Blues Secret Gem",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Gaelic Heather",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Lady Kameko",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "La Fille Friday",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Millstatt Abbey",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Numero Ventotto",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Sightforsoreeyes",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Wait For This",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Boombox Baby",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Hey Stella",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Crescendo Lady",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Bonnie Lazarevic",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1155",
+  "horse": "Island Jetaway",
+  "morning_price": null,
+  "time": "11:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Jems Lilly",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Made For Mary",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Iconic Elsa",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Golden Sanjida",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Handfulofpromises",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Pepper Fizz",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Burds Of A Feather",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Donwell Abbey",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Fiercestone",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Lady Coco",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Queens Glance",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Sparkling Water",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Martini Majesty",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Pixie Dust",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Soizick",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Shes A Driver",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1225",
+  "horse": "Rose Of Knocknamoe",
+  "morning_price": null,
+  "time": "12:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Baron Du Brizais",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Navy Boy",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Jack The Master",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Orchard County",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Gone Away Madam",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Little Patience",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Longlands",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Musical Chairs",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Talktotherocks",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "The Bardman",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Clemcos Revenge",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Georgie Simmons",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Soldier In Defence",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Itsyourcall",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1255",
+  "horse": "Barascaria Ten",
+  "morning_price": null,
+  "time": "12:55"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Sir Hobnob",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Fresh Speculation",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Leo Wood",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Theabsolutegovnor",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Karma Police France 471913",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Firestream",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Blue Run",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Golden Maverick",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Hot Goddess",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Mostly Sunny Ire",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "At Mangan Bridge",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Zillow",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Sign Again",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Super Saint Fr",
+  "morning_price": null,
+  "time": "14:25"
+ },
+ {
+  "race_id": "2026-12-10|warwick|1425",
+  "horse": "Lovely Gino",
+  "morning_price": null,
+  "time": "14:25"
+ }
+]
