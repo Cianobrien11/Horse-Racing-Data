@@ -1,11 +1,11 @@
 {
  "name": "Find The Gap",
  "short_name": "Find The Gap",
- "start_url": "/?src=app",
+ "start_url": "/app?src=pwa",
  "scope": "/",
  "display": "standalone",
- "background_color": "#1c2533",
- "theme_color": "#16213a",
+ "background_color": "#0f1720",
+ "theme_color": "#0f1720",
  "icons": [
   {
    "src": "/static/icon-192.png",

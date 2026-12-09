@@ -1,0 +1,832 @@
+"""
+app.py — Flask backend for the horse racing predictions website.
+
+Endpoints:
+    GET  /                       -> serves the web page (templates/index.html)
+    GET  /api/predictions/today  -> JSON: today's races with model predictions
+    GET  /api/health             -> health check (shows data source)
+
+Run locally:
+    pip install flask numpy pandas requests
+    python app.py
+    # open http://127.0.0.1:5000
+
+REAL DATA: set env vars RACING_API_USER / RACING_API_PASS (in Render's
+Environment tab). data_feed.fetch_todays_races() then returns real cards;
+with no key it falls back to synthetic data so the app always runs.
+
+IMPORTANT (deploy): the model trains LAZILY on the first prediction request,
+NOT at import time. Training the from-scratch model at startup on a small
+free instance took longer than the platform's port-bind timeout, causing
+"no open ports detected" deploy failures. Lazy init lets gunicorn bind the
+port immediately.
+"""
+
+import os
+import re
+import threading
+import numpy as np
+import pandas as pd
+from flask import Flask, jsonify, render_template, request
+
+from model import PredictionService, FEATURES, generate_data
+from data_feed import fetch_todays_races as feed_fetch  # real feed (auto-detects key)
+import results_tracker  # log predictions + score vs real results
+
+app = Flask(__name__)
+
+# ---- Lazy, thread-safe model init (do NOT train at import time) -------------
+_SERVICE = None
+_SERVICE_LOCK = threading.Lock()
+
+
+def get_service():
+    global _SERVICE
+    if _SERVICE is None:
+        with _SERVICE_LOCK:
+            if _SERVICE is None:
+                _SERVICE = PredictionService().train()
+    return _SERVICE
+
+
+# Synthetic display names — ONLY used when the feed provides no real names.
+_rng = np.random.default_rng(7)
+PREFIX = ["Thunder","Silent","Royal","Midnight","Golden","Lucky","Storm","Native","Flying","Diamond",
+          "Northern","Celtic","Rapid","Bold","Shadow","Emerald","Crimson","Silver","Iron","Swift"]
+SUFFIX = ["Runner","Star","Dancer","Bullet","Spirit","Legend","Arrow","Blaze","Whisper","Empire",
+          "Crown","Comet","Baron","Fury","Knight","Breeze","Quest","Rebel","Saint","Wind"]
+JOCKEYS = ["R. Moore","W. Buick","O. Murphy","T. Marquand","H. Doyle","C. Soumillon","J. Crowley","K. Shoemark"]
+TRAINERS = ["A. O'Brien","J. Gosden","W. Mullins","C. Appleby","A. Balding","R. Varian","K. Burke","M. Johnston"]
+COURSES = ["Leopardstown","Ascot","The Curragh","Newmarket","Cheltenham","Goodwood","York","Sandown"]
+
+
+def _val(row, *keys, default=None):
+    for k in keys:
+        if k in row.index and pd.notna(row[k]):
+            return row[k]
+    return default
+
+
+_COURSE_SLUG_RE = re.compile(r"/results/(\d{4}-\d{2}-\d{2})/([a-z0-9-]+)/(\d{3,4})")
+
+
+def _prior_runs(finishes):
+    """Turn the cache's `finishes` (a list of Racing TV result URLs, newest
+    first) into structured prior-run objects for the 'where' evidence view:
+    {date, course, time, url}. Returns [] when absent/unparseable. This is the
+    provenance of each horse's Race IQ score — the actual past races measured."""
+    if not isinstance(finishes, list):
+        return []
+    out = []
+    for u in finishes:
+        m = _COURSE_SLUG_RE.search(str(u))
+        if not m:
+            continue
+        date, course, hhmm = m.group(1), m.group(2), m.group(3)
+        out.append({
+            "date": date,
+            "course": course.replace("-", " ").title(),
+            "time": f"{hhmm[:2]}:{hhmm[2:]}",
+            "url": "https://www.racingtv.com" + str(u) if str(u).startswith("/") else str(u),
+        })
+    return out
+
+
+def _decorate(race_id, group):
+    group = group.sort_values("amr_prob", ascending=False)
+    runners = []
+    for _, row in group.iterrows():
+        name = _val(row, "horse", "name")
+        # Clean a trailing days/flags token that can leak from the racecard
+        # anchor text, e.g. "Fram Castle (IRE)30CD" -> "Fram Castle (IRE)".
+        disp_name = str(name) if name is not None else f"{_rng.choice(PREFIX)} {_rng.choice(SUFFIX)}"
+        disp_name = re.sub(r"(?<=[a-z\)])\d+[A-Z]{0,3}$", "", disp_name).strip()
+        runners.append(dict(
+            name=disp_name,
+            jockey=str(_val(row, "jockey", default=_rng.choice(JOCKEYS))),
+            trainer=str(_val(row, "trainer", default=_rng.choice(TRAINERS))),
+            odds=round(float(row["odds"]), 2) if pd.notna(row.get("odds")) else None,
+            opening_odds=round(float(row["opening_odds"]), 2) if pd.notna(row.get("opening_odds")) else None,
+            model_prob=round(float(row["model_prob"]) * 100, 1),
+            market_prob=round(float(row["market_prob"]) * 100, 1) if pd.notna(row.get("market_prob")) else None,
+            amr_prob=round(float(row["amr_prob"]) * 100, 1) if pd.notna(row.get("amr_prob")) else None,
+            raceiq_speed=(round(float(row["RaceIQ_Speed"]), 1)
+                          if pd.notna(row.get("RaceIQ_Speed"))
+                          else (round(float(row["raceiq_speed"]), 1) if pd.notna(row.get("raceiq_speed")) else None)),
+            iq_fsp_avg=round(float(row["iq_fsp_avg"]), 1) if pd.notna(row.get("iq_fsp_avg")) else None,
+            iq_topspd_rank_avg=round(float(row["iq_topspd_rank_avg"]), 1) if pd.notna(row.get("iq_topspd_rank_avg")) else None,
+            iq_runs=int(row["iq_runs"]) if pd.notna(row.get("iq_runs")) else None,
+            iq_trust=round(float(row["iq_trust"]), 2) if pd.notna(row.get("iq_trust")) else None,
+            iq_fsp_rank_avg=round(float(row["iq_fsp_rank_avg"]), 1) if pd.notna(row.get("iq_fsp_rank_avg")) else None,
+            iq_topspd_avg=round(float(row["iq_topspd_avg"]), 1) if pd.notna(row.get("iq_topspd_avg")) else None,
+            iq_stride_avg=round(float(row["iq_stride_avg"]), 2) if pd.notna(row.get("iq_stride_avg")) else None,
+            iq_stride_rank_avg=round(float(row["iq_stride_rank_avg"]), 1) if pd.notna(row.get("iq_stride_rank_avg")) else None,
+            iq_accel_avg=round(float(row["iq_accel_avg"]), 2) if pd.notna(row.get("iq_accel_avg")) else None,
+            iq_accel_rank_avg=round(float(row["iq_accel_rank_avg"]), 1) if pd.notna(row.get("iq_accel_rank_avg")) else None,
+            iq_fsp_last=round(float(row["iq_fsp_last"]), 2) if pd.notna(row.get("iq_fsp_last")) else None,
+            iq_fsp_pace_adj=round(float(row["iq_fsp_pace_adj"]), 1) if pd.notna(row.get("iq_fsp_pace_adj")) else None,
+            finishes=(str(row["finishes"]) if isinstance(row.get("finishes"), str) and row.get("finishes") else None),
+            prior_runs=_prior_runs(row.get("finishes")),
+            spark=(row["spark"] if isinstance(row.get("spark"), list) else None),
+        ))
+    # race_id may be a string (real API, e.g. 'rac_32297905458') or int (synthetic).
+    try:
+        i = int(race_id)
+    except (ValueError, TypeError):
+        i = abs(hash(str(race_id))) % 100000   # stable numeric fallback for display defaults
+    course = _val(group.iloc[0], "course")
+    time = _val(group.iloc[0], "time", "race_time")
+    dist = _val(group.iloc[0], "distance")
+    going = _val(group.iloc[0], "going")
+    _r0 = group.iloc[0]
+    iq_cov = _r0.get("iq_coverage") if hasattr(_r0, "get") else None
+    iq_conf = _r0.get("iq_confidence") if hasattr(_r0, "get") else None
+    iq_conf_reason = _r0.get("iq_confidence_reason") if hasattr(_r0, "get") else None
+    return dict(
+        race_id=str(race_id),
+        iq_coverage=round(float(iq_cov), 3) if pd.notna(iq_cov) else None,
+        iq_confidence=str(iq_conf) if (iq_conf is not None and pd.notna(iq_conf)) else None,
+        iq_confidence_reason=(str(iq_conf_reason)
+                              if (iq_conf_reason is not None and pd.notna(iq_conf_reason))
+                              else None),
+        course=str(course) if course is not None else str(_rng.choice(COURSES)),
+        time=str(time) if time is not None else f"{13 + i // 2}:{'00' if i % 2 == 0 else '30'}",
+        distance=str(dist) if dist is not None else f"{_rng.choice([5,6,7,8,10,12,14,16])}f",
+        going=str(going) if going is not None else str(_rng.choice(["Good","Good to Firm","Good to Soft","Soft","Heavy"])),
+        field_size=len(runners),
+        runners=runners,
+    )
+
+
+
+# ==============================================================================
+# AMR RATING (value-weighted) — same weights as the daily schedule / live page
+# ==============================================================================
+AMR_WEIGHTS = dict(market=.15, speed=.25, form=.22, suitability=.22,
+                   connections=.11, handicap=.05)
+
+
+def _add_amr(df):
+    """Add an 'amr_prob' column: value-weighted rating normalised per race.
+
+    Components use the feature columns already on df (from data_feed). Missing
+    signals sit at a neutral 0.5 so they don't distort. Market component comes
+    from market_prob when present, else from the model's odds-implied prob.
+    """
+    import numpy as _np
+    d = df.copy()
+
+    def _norm(s):
+        s = _np.asarray(s, float)
+        rng = _np.nanmax(s) - _np.nanmin(s)
+        if not _np.isfinite(rng) or rng == 0:
+            return _np.full(len(s), 0.5)
+        return (s - _np.nanmin(s)) / rng
+
+    # form: lower recent_form (avg finish pos) is better -> invert
+    form = 1.0 - _norm(d.get("recent_form", 5.0))
+    speed = _np.full(len(d), 0.5)  # neutral unless a speed feed is wired
+    suit = _norm(d.get("sire_sr_distance", 0.5)) if "sire_sr_distance" in d else _np.full(len(d), 0.5)
+    conn = _norm(d.get("trainer_sr", 0.5)) if "trainer_sr" in d else _np.full(len(d), 0.5)
+    hcap = _np.full(len(d), 0.5)
+    mkt = d["market_prob"].fillna(1.0 / d["odds"]) if "market_prob" in d else 1.0 / d["odds"]
+    mkt = _np.asarray(mkt, float)
+
+    raw = (AMR_WEIGHTS["market"] * _np.nan_to_num(mkt, nan=0.1) +
+           AMR_WEIGHTS["speed"] * speed +
+           AMR_WEIGHTS["form"] * _np.nan_to_num(form, nan=0.5) +
+           AMR_WEIGHTS["suitability"] * _np.nan_to_num(suit, nan=0.5) +
+           AMR_WEIGHTS["connections"] * _np.nan_to_num(conn, nan=0.5) +
+           AMR_WEIGHTS["handicap"] * hcap)
+    d["_amr_raw"] = raw
+    # normalise per race to sum to 1
+    d["amr_prob"] = d.groupby("race_id")["_amr_raw"].transform(lambda x: x / x.sum())
+    return d
+
+
+# ==============================================================================
+# ROUTES
+# ==============================================================================
+# ---- Hurdle scorecards: the site's main (and only visible) page -------------
+# Old model pages are HIDDEN, not deleted: they now live under /legacy and /legacy/results.
+import json as _json, glob as _glob, datetime as _dt
+from best_bet import pick_best_bet
+import handicap_review as _HR
+import handicap_assess as _HA
+_CB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_bias.json")
+_CB = _json.load(open(_CB_PATH, encoding="utf-8"))["courses"] if os.path.exists(_CB_PATH) else {}
+
+
+def _course_bias(course, going):
+    c = _CB.get(re.sub(r"[^a-z]", "", str(course or "").lower()))
+    if not c:
+        return None
+    g = str(going or "").lower()
+    gk = "Heavy" if "heavy" in g else "Good to Soft" if ("good to soft" in g or "good to yielding" in g) \
+        else "Soft" if ("soft" in g or "yield" in g) else "Good" if ("good" in g or "firm" in g) else None
+    if gk and c.get(gk) and c[gk]["races"] >= 12:
+        b = dict(c[gk]); b["scope"] = f"{gk} at this course"
+    elif c.get("ALL"):
+        b = dict(c["ALL"]); b["scope"] = "this course, all going"
+    else:
+        return None
+    b["label"] = ("Front-runner bias" if b["led"] >= 55 else "Hold-up friendly" if b["led"] <= 42 else "Fair")
+    b["cls"] = "fr" if b["led"] >= 55 else "hu" if b["led"] <= 42 else "fair"
+    return b
+_PRED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "predictions")
+_FWD_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scorecard_forward_log.jsonl")
+
+
+def _uk_today():
+    try:
+        import zoneinfo
+        return _dt.datetime.now(zoneinfo.ZoneInfo("Europe/London")).date().isoformat()
+    except Exception:
+        return _dt.date.today().isoformat()
+
+
+def _scorecard_dates():
+    out = []
+    for p in _glob.glob(os.path.join(_PRED_DIR, "scorecard_*.json")):
+        m = re.search(r"scorecard_(\d{4}-\d{2}-\d{2})\.json$", p)
+        if m:
+            out.append(m.group(1))
+    return sorted(out, reverse=True)
+
+
+def _forward_rows():
+    rows = []
+    if os.path.exists(_FWD_LOG):
+        for line in open(_FWD_LOG, encoding="utf-8"):
+            try:
+                rows.append(_json.loads(line))
+            except Exception:
+                pass
+    return rows
+
+
+def _record(rows):
+    if not rows:
+        return None
+    n = len(rows)
+    pnl = [r["pnl"] for r in rows if r.get("pnl") is not None]
+    fp = [r["fav_pnl"] for r in rows if r.get("fav_pnl") is not None]
+    rules = []
+    for key, label in (("rule_fav_narrowed", "Rule bet: top pick = fav 6/4 or shorter (not UK hcap, 7+ runners, under 3m)"),
+                       ("rule_skip4", "Top pick at 4/1 or shorter"),
+                       ("rule_ire_skip3", "Ireland: top pick at 3/1 or shorter"),
+                       ("rule_bias_prominent", "Top pick races prominently at a front-runner-bias course (recorded only)")):
+        rs = [r for r in rows if r.get(key)]
+        p = [r["pnl"] for r in rs if r.get("pnl") is not None]
+        rules.append(dict(label=label, bets=len(rs),
+                          win=round(100 * sum(1 for r in rs if r.get("won")) / len(rs), 1) if rs else None,
+                          roi=round(100 * sum(p) / (10 * len(p)), 1) if p else None))
+    for key, label in (("rule_holdup_fair", "Hold-up types at fairer courses (recorded only, every qualifying runner)"),
+                       ("rule_holdup_3m", "Hold-up types at 3m+ (recorded only, every qualifying runner)"),
+                       ("rule_drop_1to4", "Handicap: dropped 1-4 lbs since last run (recorded only)"),
+                       ("rule_drop_5plus", "Handicap: dropped 5+ lbs - warning group (recorded only)")):
+        b = [x for r in rows for x in r.get("holdup_bets", []) if x.get("rule") == key and isinstance(x.get("sp"), (int, float))]
+        p = [(x["sp"] - 1) * 10 if x.get("finish") == 1 else -10 for x in b]
+        rules.append(dict(label=label, bets=len(b), win=round(100 * sum(x.get("finish") == 1 for x in b) / len(b), 1) if b else None,
+                          roi=round(100 * sum(p) / (10 * len(p)), 1) if p else None))
+    return dict(races=n, days=len({r["date"] for r in rows}),
+                top_half=round(100 * sum(1 for r in rows if r.get("top_half")) / n, 1),
+                random_half=round(100 * sum((r["runners"] // 2) / r["runners"] for r in rows if r.get("runners")) / n, 1),
+                win=round(100 * sum(1 for r in rows if r.get("won")) / n, 1),
+                pl=round(sum(pnl)), roi=round(100 * sum(pnl) / (10 * len(pnl)), 1) if pnl else None,
+                fav_win=round(100 * sum(1 for r in rows if r.get("fav_won")) / n, 1),
+                fav_roi=round(100 * sum(fp) / (10 * len(fp)), 1) if fp else None, rules=rules)
+
+
+def _best_bet_record(fwd):
+    """Forward record of the best bet: for each locked day, the best bet is that day's
+    rule-qualifying top pick, so its result is the top-pick row in the forward log."""
+    by = {r["race_id"]: r for r in fwd}
+    out = []
+    for d in _scorecard_dates():
+        try:
+            rows = _json.load(open(os.path.join(_PRED_DIR, f"scorecard_{d}.json"), encoding="utf-8"))
+        except Exception:
+            continue
+        b = pick_best_bet(rows)
+        if b and b["race_id"] in by:
+            out.append(by[b["race_id"]])
+    if not out:
+        return None
+    p = [r["pnl"] for r in out if r.get("pnl") is not None]
+    return dict(bets=len(out), win=round(100 * sum(1 for r in out if r.get("won")) / len(out), 1),
+                pl=round(sum(p)), roi=round(100 * sum(p) / (10 * len(p)), 1) if p else None)
+
+
+def _frac(dec):
+    if not dec:
+        return ""
+    if abs(dec - 2.0) < 0.01:
+        return "Evs"
+    best = None
+    for den in (1, 2, 3, 4, 5, 6, 8, 10, 11, 13, 20):
+        num = round((dec - 1) * den)
+        if num <= 0:
+            continue
+        err = abs((num / den + 1) - dec)
+        if best is None or err < best[0] - 1e-9:
+            best = (err, num, den)
+    return f"{best[1]}/{best[2]}" if best else f"{dec:.2f}"
+
+
+def _build_cards(rows, results):
+    races = {}
+    for r in rows:
+        races.setdefault(r["race_id"], []).append(r)
+    cards = []
+    for rid, hs in races.items():
+        hs.sort(key=lambda h: h.get("rank", 99))
+        h0 = hs[0]
+        _pr = [h.get("morning_price") for h in hs if h.get("morning_price")]
+        _book = sum(1 / p for p in _pr) if len(_pr) == len(hs) else None   # needs every runner priced
+        horses = []
+        for h in hs:
+            flags = [f for f in (h.get("flags") or "").split(", ") if f and not f.startswith(("AGREE", "WARNING: favourite"))]
+            mp = h.get("morning_price")
+            horses.append(dict(rank=h.get("rank"), horse=h.get("horse"), score=h.get("score"),
+                               adj=h.get("adj_score") if h.get("country") == "ENG" and mp else None,
+                               win_pct=h.get("win_pct"), fair=h.get("fair_odds"), price=_frac(mp),
+                               mkt=round(100 / mp / _book, 1) if (mp and _book) else None,
+                               mkt_raw=h.get("market_pct"), top=h.get("rank") == 1, fav=bool(h.get("is_fav")),
+                               rule=bool(h.get("rule_fav_narrowed")),
+                               agree="AGREE" in (h.get("flags") or ""),
+                               warn="WARNING" in (h.get("flags") or ""), flags=flags,
+                               rtv_pace=h.get("rtv_pace")))
+        cards.append(dict(race_id=rid, time=h0.get("time") or "", course=h0.get("course"), country=h0.get("country"),
+                          type=h0.get("type"), grade=h0.get("grade"), going=h0.get("going"),
+                          distance=h0.get("distance"), n=h0.get("runners") or len(hs), horses=horses,
+                          book=round(100 * _book, 1) if _book else None,
+                          bias=_course_bias(h0.get("course"), h0.get("going")),
+                          rule_bet=any(x["rule"] for x in horses), result=results.get(rid)))
+    cards.sort(key=lambda c: c["time"])
+    return cards
+
+
+@app.route("/")
+def home():
+    from flask import redirect
+    q = request.query_string.decode()
+    return redirect("/racecards" + (("?" + q) if q else ""))
+
+
+@app.route("/scores")
+def index():
+    tab = "tomorrow" if request.args.get("tab") == "tomorrow" else "today"
+    today = _uk_today()
+    dates = _scorecard_dates()
+
+    def _load(name):
+        p = os.path.join(_PRED_DIR, name)
+        return _json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+
+    is_preview = False
+    if tab == "tomorrow":
+        want = request.args.get("date") or (_dt.date.fromisoformat(today) + _dt.timedelta(days=1)).isoformat()
+        rows = _load(f"scorecard_{want}.json")
+        if rows is None:
+            rows = _load(f"preview_{want}.json"); is_preview = rows is not None
+    else:
+        want = request.args.get("date") or today
+        rows = _load(f"scorecard_{want}.json")
+        if rows is None and want == today:
+            rows = _load(f"preview_{want}.json"); is_preview = rows is not None
+        if rows is None and not request.args.get("date") and dates:
+            want = dates[0]; rows = _load(f"scorecard_{want}.json")
+    rows = rows or []
+    fwd = _forward_rows()
+    results = {}
+    for r in fwd:
+        if r.get("date") == want:
+            results[r["race_id"]] = dict(finish=r.get("finish"), won=r.get("won"), sp=r.get("sp"))
+    cards = _build_cards(rows, results)
+    frozen = min((r.get("frozen_ts") for r in rows if r.get("frozen_ts")), default=None)
+    best = pick_best_bet(rows) if rows else None
+    if best:
+        best["price"] = _frac(best["morning_price"])
+        best["result"] = results.get(best["race_id"])
+    return render_template("scorecards.html", tab=tab, is_preview=is_preview, best=best,
+                           best_record=_best_bet_record(fwd),
+                           card_date=(want if rows or tab == "today" else None),
+                           is_today=(want == today), dates=dates[:14], frozen_ts=frozen,
+                           record=_record(fwd) if tab == "today" else None,
+                           uk=[c for c in cards if c["country"] == "ENG"],
+                           ire=[c for c in cards if c["country"] == "IRE"],
+                           other=[c for c in cards if c["country"] not in ("ENG", "IRE")])
+
+
+_AMAP_P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_abbrev_map.json")
+_AMAP = _json.load(open(_AMAP_P, encoding="utf-8")) if os.path.exists(_AMAP_P) else {}
+
+
+@app.route("/sw.js")
+def service_worker():
+    from flask import send_from_directory
+    r = send_from_directory(os.path.join(os.path.dirname(os.path.abspath(__file__)), "static"), "sw.js", mimetype="application/javascript")
+    r.headers["Cache-Control"] = "no-cache"; return r
+
+
+@app.route("/winners")
+def winners_page():
+    logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
+    log = [_json.loads(l) for l in open(logp, encoding="utf-8") if l.strip()] if os.path.exists(logp) else []
+    # older settled rows: fill course / going / type from the frozen card if the review lacks them
+    cache = {}
+    for r in log:
+        v = r.get("review")
+        if not v or v.get("course"): continue
+        d = r.get("date") or r["race_id"].split("|")[0]
+        if d not in cache:
+            fp = os.path.join(_PRED_DIR, f"handicap_{d}.json")
+            cache[d] = {x["race_id"]: x for x in _json.load(open(fp, encoding="utf-8"))} if os.path.exists(fp) else {}
+        rc = cache[d].get(r["race_id"]) or {}
+        v.update(course=rc.get("course") or r["race_id"].split("|")[1].replace("-", " ").title(), code=rc.get("code") or r.get("code"),
+                 going=rc.get("going"), going_grp=_HA.going_group(rc.get("going")), cls=rc.get("cls"), distance=rc.get("distance"),
+                 trip=_HA.trip_band(rc.get("distance"), rc.get("code") or r.get("code")), time=rc.get("time"), date=d, race_id=r["race_id"])
+    a_ = request.args
+    data = _HA.winners_page_data(log, a_.get("course", ""), a_.get("code", ""), a_.get("going", ""), a_.get("trip", ""))
+    bt_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backtest_new_measures.json")
+    bt = _json.load(open(bt_p, encoding="utf-8")) if os.path.exists(bt_p) else None
+    return render_template("winners.html", d=data, pace=_HR.pace_record(), bt=bt, f=dict(course=a_.get("course", ""), code=a_.get("code", ""),
+                                                          going=a_.get("going", ""), trip=a_.get("trip", "")))
+
+
+@app.route("/whats-working")
+def whats_working_page():
+    """Every factor x race type: A/E vs fair SP, both halves, status; plus the locked forward tests."""
+    import factor_tracker as FT
+    races, cards = FT.load()
+    rows = FT.runner_rows(races, cards)
+    ft = FT.factor_table(rows); fw = FT.forward_tests(rows)
+    code = request.args.get("code", "all")
+    if code not in ft: code = "all"
+    grp = request.args.get("group", "")
+    status = request.args.get("status", "")
+    tab = [r for r in ft[code]["rows"] if (not grp or r["group"] == grp) and (not status or r["status"] == status)]
+    groups = sorted({r["group"] for r in ft[code]["rows"]})
+    cp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "combo_table.json")
+    try: ct = _json.load(open(cp, encoding="utf-8")) if os.path.exists(cp) else {}
+    except Exception: ct = {}
+    return render_template("whats_working.html", ft=ft, fw=fw, code=code, tab=tab, groups=groups, grp=grp, status=status,
+                           ct=ct.get(code), ct_built=ct.get("_built"))
+
+
+@app.route("/race-results")
+def race_results_page():
+    """Every settled handicap: actual finishing order 1st -> last, with our pre-race review for each horse."""
+    logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
+    log = {}
+    if os.path.exists(logp):
+        for l in open(logp, encoding="utf-8"):
+            if l.strip():
+                r = _json.loads(l); log[r["race_id"]] = r
+    dates = sorted({r["race_id"].split("|")[0] for r in log.values()}, reverse=True)
+    want = request.args.get("date") or (dates[0] if dates else "")
+    code = request.args.get("code", "")
+    fp = os.path.join(_PRED_DIR, f"handicap_{want}.json")
+    cards = {x["race_id"]: x for x in _json.load(open(fp, encoding="utf-8"))} if os.path.exists(fp) else {}
+    races = []
+    for rid, r in log.items():
+        if not rid.startswith(want + "|"): continue
+        if code and r.get("code") != code: continue
+        c = cards.get(rid, {}); pred = c.get("prediction") or {}
+        rev = {h["horse"]: h for h in c.get("runners", [])}
+        rows = []
+        for h in r.get("runners", []):
+            ch = rev.get(h["horse"], {})
+            fpos = h.get("fp") if isinstance(h.get("fp"), int) else None
+            rows.append(dict(horse=h["horse"], fp=fpos, sp=h.get("sp"), price=_frac(h.get("sp")) if h.get("sp") else "-",
+                             rank=h.get("rank"), verdict=h.get("verdict"), review=ch.get("review", ""),
+                             positives=ch.get("positives") or [], negatives=ch.get("negatives") or [],
+                             morning=_frac(ch.get("morning_price")) if ch.get("morning_price") else "",
+                             or_today=(ch.get("mark") or {}).get("today"), trainer=ch.get("trainer"),
+                             odds=ch.get("odds") or {},
+                             sel=h["horse"] == (pred.get("selection") or r.get("top")),
+                             danger=h["horse"] in (pred.get("dangers") or [])))
+        rows.sort(key=lambda q: (q["fp"] is None, q["fp"] or 99))
+        sel = next((q for q in rows if q["sel"]), None)
+        # where did our review top 3 finish, and did the verdicts line up with the result
+        top3 = sorted([q for q in rows if q["rank"]], key=lambda q: q["rank"])[:3]
+        races.append(dict(race_id=rid, anchor=rid.replace("|", "-"), time=c.get("time") or rid.split("|")[2],
+                          course=c.get("course") or rid.split("|")[1].replace("-", " ").title(), title=c.get("title", ""),
+                          code=r.get("code"), cls=c.get("cls"), distance=c.get("distance"), going=c.get("going"),
+                          ran=r.get("ran"), rows=rows, sel=sel, confidence=r.get("confidence") or pred.get("confidence"),
+                          post_race=r.get("post_race"), winner=r.get("winner"), winner_sp=_frac(r.get("winner_sp")) if r.get("winner_sp") else "",
+                          fav=r.get("fav"), fav_won=r.get("fav_won"), top3=top3,
+                          top3_hit=any(q["fp"] == 1 for q in top3), why=(r.get("review") or {}).get("stood") or []))
+    races.sort(key=lambda x: (x["course"], x["time"]))
+    # day summary
+    n = len(races); sw = sum(1 for x in races if x["sel"] and x["sel"]["fp"] == 1)
+    pl = sum(((x["sel"]["sp"] or 0) - 1) * 10 if x["sel"]["fp"] == 1 else -10 for x in races if x["sel"] and x["sel"]["sp"])
+    summ = dict(races=n, sel_won=sw, top3=sum(1 for x in races if x["top3_hit"]), fav_won=sum(1 for x in races if x["fav_won"]), pl=pl)
+    return render_template("race_results.html", races=races, dates=dates[:30], want=want, code=code, summ=summ)
+
+
+_STD = [1.2, 1.25, 1.33, 1.4, 1.44, 1.5, 1.57, 1.62, 1.67, 1.73, 1.8, 1.83, 1.91, 2.0, 2.1, 2.2, 2.25, 2.38, 2.5, 2.62, 2.75, 2.88, 3.0,
+        3.25, 3.5, 3.75, 4.0, 4.33, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 11.0, 12.0, 13.0, 15.0, 17.0, 19.0,
+        21.0, 23.0, 26.0, 29.0, 34.0, 41.0, 51.0, 67.0, 81.0, 101.0, 126.0, 151.0, 201.0]
+
+
+def _snap(dec):
+    """Nearest standard bookmaker price, shown as a fraction (the checker reads decimals)."""
+    try: return _frac(min(_STD, key=lambda p: abs(p - dec)))
+    except Exception: return _frac(dec)
+
+
+def _site_status():
+    p = os.path.join(_PRED_DIR, "status.json")
+    try: s = _json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    except Exception: s = {}
+    def g(*ks):
+        best = None
+        for k in ks:
+            v = s.get(k)
+            if v and (best is None or v.get("at", "") > best.get("at", "")): best = v
+        return best
+    return dict(lock=g("lock-handicaps", "lock-scorecards"), settle=g("settle-handicaps", "settle-scorecards"),
+                preview=g("preview-handicaps", "preview-scorecards"), today=_uk_today())
+
+
+@app.context_processor
+def _inject_status():
+    try: return dict(site_status=_site_status())
+    except Exception: return dict(site_status=None)
+
+
+def _fwd_compare(log):
+    morning = {}
+    for f in _glob.glob(os.path.join(_PRED_DIR, "handicap_2*.json")):
+        try:
+            for r in _json.load(open(f, encoding="utf-8")):
+                morning[r["race_id"]] = {re.sub(r"[^a-z0-9]", "", re.sub(r"\([A-Z]{2,3}\)", "", h["horse"]).lower()): h.get("morning_price")
+                                         for h in r.get("runners", [])}
+        except Exception:
+            pass
+    try: return _HA.forward_compare(log, morning)
+    except Exception: return None
+
+
+@app.route("/racecards")
+def racecards_page():
+    return combined_page()
+
+
+@app.route("/reviews")
+def reviews_page():
+    return handicaps_page()
+
+
+@app.route("/results")
+def results_tab():
+    return winners_page()
+
+
+@app.route("/combined")
+def combined_page():
+    import blended as _BL
+    today = _uk_today(); tomorrow = (_dt.date.fromisoformat(today) + _dt.timedelta(days=1)).isoformat()
+    want = request.args.get("date") or (tomorrow if request.args.get("tab") == "tomorrow" else today)
+    def _ld(*names):
+        for nm in names:
+            p = os.path.join(_PRED_DIR, nm)
+            if os.path.exists(p): return _json.load(open(p, encoding="utf-8")), nm.startswith(("preview", "handicap_preview"))
+        return [], False
+    srows, sprev = _ld(f"scorecard_{want}.json", f"preview_{want}.json")
+    hraces, hprev = _ld(f"handicap_{want}.json", f"handicap_preview_{want}.json")
+    hraces = [r for r in hraces if not _HA.is_foreign(r)]
+    for r_ in hraces:
+        for h in r_.get("runners", []):
+            h["price"] = _frac(h.get("morning_price"))
+            try:
+                h["style_info"] = _HR.running_style(h)
+                h["review_paras"] = _HR.write_review(h, r_, _AMAP)
+            except Exception:
+                h["review_paras"] = [h.get("review", "")] if h.get("review") else []
+        try: r_["overview"] = _HR.race_overview(r_, _AMAP)
+        except Exception: r_["overview"] = None
+        try: _HA.enrich_race(r_, _AMAP)
+        except Exception as e: print("racecard assess failed", r_.get("race_id"), e)
+    races = _BL.merge([], hraces)          # scorecard hidden (28 Nov 2026): handicaps + review only
+    _ov = {r_["race_id"]: r_.get("overview") for r_ in hraces}
+    _hr = {r_["race_id"]: r_ for r_ in hraces}
+    def _rec3(s_):
+        m_ = re.match(r"(\d+) runs?, (\d+) wins?, (\d+) placed", s_ or "")
+        return f"{m_.group(2)}/{m_.group(1)}" if m_ else "-"
+    def _rec3p(s_):
+        m_ = re.match(r"(\d+) runs?, (\d+) wins?, (\d+) placed", s_ or "")
+        return f"{m_.group(3)}/{m_.group(1)}" if m_ else "-"
+    _pc = sorted(_glob.glob(os.path.join(_PRED_DIR, f"prices_handicap_{want}_*.json")))
+    _last = {}
+    if _pc:
+        try: _last = _json.load(open(_pc[-1], encoding="utf-8"))
+        except Exception: _last = {}
+    _pmeta = _last.get("_meta") or {}
+    _pk = lambda s_: re.sub(r"[^a-z0-9]", "", re.sub(r"\((?:ire|gb|fr|ger|usa|uk|aus|nz|saf|ity|jpn)\)", "", str(s_).lower()))
+    for r in races:
+        lp = _last.get(r["race_id"]) or {}
+        for x in r["runners"]:
+            now_p = lp.get(_pk(x["horse"])); mp = x.get("price")
+            x["now_price"] = now_p; x["now_txt"] = _snap(now_p) if now_p else ""
+            if now_p and mp and mp > 1 and now_p > 1:
+                d_ = 100 / now_p - 100 / mp       # change in implied chance, points
+                x["move"] = round(d_, 1)
+                x["move_lab"] = "Shortened" if d_ >= 2 else "Drifted" if d_ <= -2 else "Steady"
+            else:
+                x["move"], x["move_lab"] = None, None
+        r["price_meta"] = _pmeta
+    for r in races:
+        src = _hr.get(r["race_id"]) or {}
+        r["shape"] = src.get("shape") or {}
+        r["summary"] = src.get("summary"); r["pace_story"] = src.get("pace_story") or {}; r["three"] = src.get("three") or {}
+        r["unconfirmed"] = src.get("unconfirmed") or []
+        r["sect_cov"] = src.get("sect_cov") or 0
+        r["active"] = src.get("active") or r.get("n")
+        r["ew_terms"] = src.get("ew_terms")
+        for x in r["runners"]:
+            h = x.get("h") or {}; cd = h.get("card") or {}; A_ = h.get("assess") or {}; mk = h.get("mark") or {}
+            figs = [round(f_["perf"]) for f_ in ((A_.get("ability") or {}).get("figs") or [])[:3]]
+            wc = cd.get("weight_carried") or ((cd.get("weight_lbs") - (cd.get("claim") or 0)) if cd.get("weight_lbs") else None)
+            x["c"] = dict(OR=mk.get("today"), wt=wc, wt_txt=(f"{wc // 14}-{wc % 14}" if wc else "-"), form=h.get("form_string") or "-",
+                          days=(h.get("last_run") or {}).get("days"), figs=", ".join(str(f_) for f_ in figs) or "-",
+                          hiwin=mk.get("highest_win"), bestpl=mk.get("best_placed_12m"), course=_rec3(h.get("course_record")),
+                          trip=_rec3(h.get("trip_record")), going=_rec3(h.get("going_record")), price=x.get("price") or 999,
+                          course_p=_rec3p(h.get("course_record")), trip_p=_rec3p(h.get("trip_record")), going_p=_rec3p(h.get("going_record")),
+                          unconf=bool(h.get("_unconfirmed")), draw=cd.get("draw"), style=((h.get("style_info") or {}).get("label") or "-"),
+                          style_n=(h.get("style_info") or {}).get("n"), mark6=((A_.get("ability") or {}).get("trend") if False else (A_.get("hcap") or {}).get("trend6")),
+                          trend=(A_.get("ability") or {}).get("direction"),
+                          s1=((A_.get("sect") or {}).get("runs") or [{}])[0],
+                          vrank={"Leading claims": 0, "Each-way claims": 1, "Needs to improve": 2, "Opposable": 3}.get(x.get("verdict"), 4),
+                          nr=bool(cd.get("nr")) or bool(h.get("_unconfirmed")), hidden=bool((A_.get("hidden") or {}).get("call")),
+                          limited=(A_.get("evid") or {}).get("label") in ("Low", "Very low"),
+                          hconcern=(A_.get("hcap") or {}).get("cat_cls") == "r" or (A_.get("ability") or {}).get("cls") == "r")
+        paras = ((_ov.get(r["race_id"]) or {}).get("paras") or [])
+        r["overview_info"] = [p for p in paras if not p.startswith(("Selection", "Dangers"))]
+    for r in races:
+        for x in r["runners"]:
+            x["price_txt"] = _frac(x.get("price")); x["spot"] = _BL.spotlight(x)
+        # blend retired (28 Nov 2026): racecard order, picks shown separately from each system
+        def _sc(x):
+            c = ((x.get("h") or {}).get("card") or ((x.get("s") or {}).get("card")) or {})
+            v = str(c.get("saddle") or "")
+            return (1, 0) if v == "NR" else (0, int(v)) if v.isdigit() else (0, 99)
+        r["runners"].sort(key=_sc)
+        r["score_pick"] = next((x for x in r["runners"] if x.get("score_rank") == 1), None)
+        r["review_pick"] = next((x for x in r["runners"] if x.get("review_rank") == 1), None)
+    dates = sorted({m_.group(1) for m_ in (re.search(r"_(\d{4}-\d{2}-\d{2})\.json$", p) for p in
+                    _glob.glob(os.path.join(_PRED_DIR, "scorecard_*.json")) + _glob.glob(os.path.join(_PRED_DIR, "handicap_2*.json"))) if m_}, reverse=True)[:14]
+    # forward record over every frozen day
+    hlp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
+    hlog = [_json.loads(l) for l in open(hlp, encoding="utf-8") if l.strip()] if os.path.exists(hlp) else []
+    fb = {}
+    for d in dates:
+        s_ = os.path.join(_PRED_DIR, f"scorecard_{d}.json"); h_ = os.path.join(_PRED_DIR, f"handicap_{d}.json")
+        fb[d] = _BL.merge(_json.load(open(s_, encoding="utf-8")) if os.path.exists(s_) else [],
+                          _json.load(open(h_, encoding="utf-8")) if os.path.exists(h_) else [])
+    rec = None
+    card_lock = min((r_.get("frozen_ts") for r_ in hraces if r_.get("frozen_ts")), default=None)
+    return render_template("combined.html", card_lock=card_lock, glossary=_HA.GLOSSARY, races=races, short=_BL.shortlist(races), rec=rec, version=_BL.VERSION,
+                           card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=(sprev or hprev),
+                           best=None)
+
+
+@app.route("/handicaps")
+def handicaps_page():
+    dates = sorted({m_.group(1) for m_ in (re.search(r"handicap_(\d{4}-\d{2}-\d{2})\.json$", p)
+                    for p in _glob.glob(os.path.join(_PRED_DIR, "handicap_2*.json"))) if m_}, reverse=True)
+    today = _uk_today()
+    tomorrow = (_dt.date.fromisoformat(today) + _dt.timedelta(days=1)).isoformat()
+    pv = sorted({m_.group(1) for m_ in (re.search(r"handicap_preview_(\d{4}-\d{2}-\d{2})\.json$", p)
+                 for p in _glob.glob(os.path.join(_PRED_DIR, "handicap_preview_*.json"))) if m_}, reverse=True)
+    pv = [d for d in pv if d >= today and d not in dates]
+    dates = sorted(set(dates) | set(pv), reverse=True)
+    want = request.args.get("date") or (today if today in dates else (dates[0] if dates else None))
+    if request.args.get("tab") == "tomorrow": want = tomorrow
+    code = request.args.get("code") or ""
+    races = []; is_preview = False
+    if want and os.path.exists(os.path.join(_PRED_DIR, f"handicap_{want}.json")):
+        races = _json.load(open(os.path.join(_PRED_DIR, f"handicap_{want}.json"), encoding="utf-8"))
+    elif want and os.path.exists(os.path.join(_PRED_DIR, f"handicap_preview_{want}.json")):
+        races = _json.load(open(os.path.join(_PRED_DIR, f"handicap_preview_{want}.json"), encoding="utf-8")); is_preview = True
+        races = [r for r in races if not _HA.is_foreign(r)]
+    logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
+    log = [_json.loads(l) for l in open(logp, encoding="utf-8") if l.strip()] if os.path.exists(logp) else []
+    res = {r["race_id"]: r for r in log}
+    for r in races:
+        r["result"] = res.get(r["race_id"])
+        for h in r["runners"]:
+            h["price"] = _frac(h.get("morning_price"))
+            try:
+                h["style_info"] = _HR.running_style(h)
+                h["review_paras"] = _HR.write_review(h, r, _AMAP)
+                h["stats"] = _HR.explain_stats(h, r, _AMAP)
+            except Exception as e:
+                h["review_paras"] = [h.get("review", "")]; h["stats"] = []
+        try:
+            r["overview"] = _HR.race_overview(r, _AMAP)
+        except Exception:
+            r["overview"] = None
+        try:
+            _HA.enrich_race(r, _AMAP)
+        except Exception as e:
+            print("assess failed", r.get("race_id"), e)
+    if code: races = [r for r in races if r.get("code") == code]
+    races.sort(key=lambda r: r.get("time") or "")
+    rec = []
+    for lab, g in (("All", None), ("Flat", "flat"), ("Hurdles", "hurdle"), ("Chases", "chase")):
+        rs = [r for r in log if g is None or r.get("code") == g]
+        if not rs: continue
+        p = [((r["top_sp"] - 1) if r["top_won"] else -1) for r in rs if isinstance(r.get("top_sp"), (int, float))]
+        rec.append(dict(label=lab, races=len(rs), win=round(100 * sum(r["top_won"] for r in rs) / len(rs), 1),
+                        rand=round(100 * sum(1 / r["ran"] for r in rs) / len(rs), 1),
+                        placed=round(100 * sum(r["top_placed"] for r in rs) / len(rs), 1),
+                        roi=round(100 * sum(p) / len(p), 1) if p else None,
+                        fav=round(100 * sum(r["fav_won"] for r in rs) / len(rs), 1)))
+    frozen = races[0].get("frozen_ts") if races else None
+    lp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_lessons.json")
+    lessons = _json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else None
+    conf = []
+    for c_ in ("strong", "open race", "no selection"):
+        rs = [r for r in log if r.get("confidence") == c_]
+        if rs:
+            p = [((r["top_sp"] - 1) if r["top_won"] else -1) for r in rs if isinstance(r.get("top_sp"), (int, float))]
+            conf.append(dict(label=c_, races=len(rs), win=round(100 * sum(r["top_won"] for r in rs) / len(rs), 1),
+                             placed=round(100 * sum(r["top_placed"] for r in rs) / len(rs), 1), roi=round(100 * sum(p) / len(p), 1) if p else None))
+    return render_template("handicap.html", card_date=want, dates=dates[:14], races=races, code=code, record=rec, frozen_ts=frozen,
+                           lessons=lessons, conf=conf, show_lessons=request.args.get("view") == "lessons",
+                           opps=_HA.opportunities(races), dash=_HA.dashboard(log), wt=_HA.winner_tracker(log),
+                           is_preview=is_preview, today=today, tomorrow=tomorrow,
+                           fresh=_HA.data_freshness(want, today, frozen, is_preview), card_lock=frozen,
+                           fwd=_fwd_compare(log))
+
+
+@app.route("/api/scorecards")
+def api_scorecards():
+    want = request.args.get("date") or _uk_today()
+    p = os.path.join(_PRED_DIR, f"scorecard_{want}.json")
+    rows = _json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+    return jsonify(date=want, races=_build_cards(rows, {}), record=_record(_forward_rows()))
+
+
+@app.route("/legacy")
+def legacy_index():
+    return render_template("index.html")
+
+
+@app.route("/api/health")
+def health():
+    # Must respond instantly (no training) so the platform sees the port bound.
+    has_key = bool(os.environ.get("RACING_API_USER") and os.environ.get("RACING_API_PASS"))
+    return jsonify(status="ok", model_trained=_SERVICE is not None,
+                   racing_api_key_set=has_key)
+
+
+@app.route("/api/predictions/today")
+def predictions_today():
+    day = request.args.get("day", "today")
+    if day not in ("today", "tomorrow"):
+        day = "today"
+    try:
+        races = feed_fetch(day)
+        source = races.attrs.get("source", "unknown")
+    except Exception as e:
+        races = generate_data(n_races=6, seed=int(np.random.randint(0, 10_000)))
+        source = f"synthetic (feed error: {type(e).__name__})"
+
+    predicted = get_service().predict(races)   # trains on first call only
+    predicted = _add_amr(predicted)            # add value-weighted AMR rating
+    out = [_decorate(rid, g) for rid, g in predicted.groupby("race_id")]
+    # record today's picks for later scoring (best-effort; never break the response)
+    try:
+        results_tracker.log_predictions(out)
+    except Exception:
+        pass
+    return jsonify(
+        generated_at=pd.Timestamp.now().isoformat(timespec="seconds"),
+        data_source=source,
+        day=day,
+        n_races=len(out),
+        races=out,
+    )
+
+
+@app.route("/api/performance")
+def performance():
+    """Update results (best-effort) and return the model's tracked performance."""
+    try:
+        results_tracker.update_results()
+    except Exception:
+        pass
+    return jsonify(results_tracker.performance_summary())
+
+
+@app.route("/legacy/results")
+def results_page():
+    return render_template("results.html")
+
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)

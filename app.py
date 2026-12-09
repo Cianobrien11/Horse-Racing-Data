@@ -688,6 +688,8 @@ def combined_page():
                           _json.load(open(h_, encoding="utf-8")) if os.path.exists(h_) else [])
     rec = None
     card_lock = min((r_.get("frozen_ts") for r_ in hraces if r_.get("frozen_ts")), default=None)
+    if request.environ.get("ftg.data_only"):    # used by the /app mobile view (same data, different template)
+        return dict(card_lock=card_lock, races=races, card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=(sprev or hprev))
     return render_template("combined.html", card_lock=card_lock, glossary=_HA.GLOSSARY, races=races, short=_BL.shortlist(races), rec=rec, version=_BL.VERSION,
                            card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=(sprev or hprev),
                            best=None)
@@ -827,6 +829,34 @@ def performance():
 def results_page():
     return render_template("results.html")
 
+
+
+# ---------------------------------------------------------------- mobile app view (/app) - 9 Dec 2026
+# A separate phone layout. The desktop / Safari pages above are unchanged; this reuses their data.
+def _app_data(fn):
+    request.environ["ftg.data_only"] = True
+    try: return fn()
+    finally: request.environ.pop("ftg.data_only", None)
+
+
+@app.route("/app")
+@app.route("/app/")
+def app_home():
+    d = _app_data(combined_page)
+    if not isinstance(d, dict): return d
+    rid = request.args.get("race")
+    race = next((r for r in d["races"] if r.get("race_id") == rid), None) if rid else None
+    return render_template("app.html", screen="race" if race else "cards", race=race, **d)
+
+
+@app.route("/manifest.webmanifest")
+def app_manifest():
+    from flask import Response
+    m = dict(name="Find The Gap", short_name="Find The Gap", start_url="/app?src=pwa", scope="/", display="standalone",
+             background_color="#0f1720", theme_color="#0f1720", orientation="portrait",
+             icons=[dict(src="/static/icon-192.png", sizes="192x192", type="image/png"),
+                    dict(src="/static/icon-512.png", sizes="512x512", type="image/png", purpose="any maskable")])
+    r = Response(_json.dumps(m), mimetype="application/manifest+json"); r.headers["Cache-Control"] = "no-cache"; return r
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
