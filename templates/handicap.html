@@ -489,6 +489,12 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
          </table>
          <div class="fl">Same code only. Beaten more than 10 lengths = not used for "best". {% if 'estimate' in (TA.source or '') %}The first figures are an <b>OR-adjusted finishing-margin index</b> (its own mark &plusmn; lengths x lb-per-length) - not a performance rating, and measured against today's field. The <b>race-anchored figure</b> instead sets the winner's level from the marks and margins of the rivals around it, so a horse beaten 2 l in a race the winner won easily can rate above its mark. Neither is an RPR.{% endif %}</div>
          {% else %}<div class="fl">{{ TA.cat or 'Not enough rated runs in this code.' }}</div>{% endif %}</div>
+        {% set D = A.debut %}{% if D %}<div class="box" style="grid-column:1/-1;border-left:3px solid {{ '#3fb950' if D.cls == 'g' else '#f85149' if D.cls == 'r' else '#c084fc' }}"><h5>Handicap debut: is the mark right?</h5>
+          <div class="big">{{ D.call }}</div><p class="fl" style="margin:2px 0 6px;color:#c7d1db">{{ D.text }}</p>
+          {% for rr in D.races %}<div class="fl" style="margin-top:4px"><b>{{ rr.which|capitalize }}</b> ({{ rr.date }}{% if rr.dist %}, {{ rr.dist }}{% endif %}): finished {{ rr.pos }}{% if rr.beaten and rr.pos != 1 %}, btn {{ rr.beaten }} l{% endif %} &rarr; ran to about <b>{{ rr.level }}</b> (range {{ rr.lo }}-{{ rr.hi }}){% if rr.rough %} &middot; rough{% endif %}</div>
+          <table class="ls" style="font-size:12px;margin:2px 0 4px"><tr><th>Rival</th><th>Pos</th><th>Its mark</th><th>Lengths vs ours</th><th>Weight adj</th><th>Our level</th></tr>
+          {% for e in rr.rivals %}<tr><td>{{ e.horse }}</td><td>{{ e.pos }}</td><td>{{ e.mark }}{% if not e.latest %} <span class="fl">(that day)</span>{% endif %}</td><td>{{ '%+.2f'|format(-e.lengths) }}</td><td>{{ '%+d'|format(e.weight) }}</td><td><b>{{ e.level }}</b></td></tr>{% endfor %}</table>{% endfor %}
+          <div class="fl">Only rivals within 12 lengths of it, using their latest mark in the same type of race. Level = rival's mark minus the lengths it beat ours by (in lb for the trip), plus any weight it gave away. A guide, not a rating.</div></div>{% endif %}
         <div class="box bet"><h5>3. Betting assessment</h5>
           {% set O = h.odds or {} %}
           {% if A.bet.price %}

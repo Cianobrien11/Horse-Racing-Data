@@ -60,6 +60,12 @@ def new_tags(h, race):
     if code == "flat" and isinstance(d, int) and n >= 6:
         third = d / n
         out.append("n: low draw" if third <= 1 / 3 else "n: high draw" if third > 2 / 3 else "n: middle draw")
+    try:
+        import horse_notes as _HN
+        D = _HN.debut_mark(h, race)
+        if D and D.get("tag"): out.append(D["tag"])
+    except Exception:
+        pass
     return out
 
 

@@ -123,6 +123,14 @@ table.ct th:nth-child(2){background:#2c3a4f}
 .odds b{color:var(--txt)}.odds .ol{font-weight:700;padding:1px 8px;border-radius:9px}.odds .fl0{font-size:12px}
 .odds.ov{border-color:#2f7d46}.odds.ov .ol{background:#1f5f33;color:#c9f5d3}
 .odds.sh{border-color:#7d2f2f}.odds.sh .ol{background:#5c1f1f;color:#ffc9c3}
+.qt{margin:8px 0 6px;padding:8px 10px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:10px}
+.qt h4{margin:0 0 6px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.ql{display:grid;grid-template-columns:100px 1fr;gap:8px;font-size:13.5px;line-height:1.45;padding:3px 0;border-top:1px solid rgba(255,255,255,.05)}
+.ql:first-of-type{border-top:0}.ql b{color:var(--mut);font-weight:600;font-size:12.5px}
+.q-for span{color:#a8e6b4}.q-against span{color:#ffb4ab}.q-handicap-debut b{color:#d8b4fe}
+.deb{margin:4px 0 6px;padding:6px 10px;border-radius:8px;font-size:13px;border-left:3px solid #6b7c8f;background:rgba(255,255,255,.03)}
+.deb span{color:var(--mut)}.deb-g{border-color:#3fb950}.deb-g b{color:#8ddb9b}.deb-r{border-color:#f85149}.deb-r b{color:#ff9a8f}.deb-a b{color:#f0c060}
+@media(max-width:600px){.ql{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
@@ -190,6 +198,10 @@ table.ct th:nth-child(2){background:#2c3a4f}
    </div>{% endif %}
    <div class="kv"><div><span>Weight</span><b>{{ C.wt_txt }}</b></div><div><span>OR</span><b>{{ C.OR or '-' }}{% set ch = mk.get('change') %}{% if ch %} <small class="{{ 'dn' if ch < 0 else 'up' }}">{{ '%+d'|format(ch) }}</small>{% endif %}</b></div>
     <div><span>Form</span><b>{{ C.form }}</b></div><div><span>Last run</span><b>{{ (C.days ~ ' days') if C.days is not none else '-' }}</b></div></div>
+   {% if A.quick %}<div class="qt"><h4>Quick take</h4>
+    {% for lab_, txt_ in A.quick %}<div class="ql q-{{ lab_|lower|replace(' ','-') }}"><b>{{ lab_ }}</b><span>{{ txt_ }}</span></div>{% endfor %}
+   </div>{% endif %}
+   {% set D = A.debut %}{% if D and D.best %}<div class="deb deb-{{ D.cls }}"><b>Handicap debut: {{ D.call }}</b> <span>ran to about {{ D.best.level }} vs a mark of {{ D.today }} ({{ '%+d'|format(D.gap) }} lb) &middot; confidence {{ D.confidence }}</span></div>{% endif %}
    <div class="pc">
     <div class="like"><h4>What the evidence supports</h4>{% if A.pos %}<ul>{% for p_ in A.pos[:3] %}<li>{{ p_[0]|upper ~ p_[1:] }}</li>{% endfor %}</ul>{% else %}<span style="color:var(--mut);font-size:14px">Nothing stands out.</span>{% endif %}</div>
     <div class="con"><h4>Main concern</h4>{% if A.neg %}<ul><li>{{ A.neg[0][0]|upper ~ A.neg[0][1:] }}</li></ul>{% else %}<span style="color:var(--mut);font-size:14px">None flagged.</span>{% endif %}</div>

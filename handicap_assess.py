@@ -1883,3 +1883,20 @@ def enrich_race(race, amap=None):
         A["neg"] = (A.get("neg") or []) + [c for c in cn if c not in (A.get("neg") or [])]
         h["assess"] = A
     return race
+
+_enrich_prev9 = enrich_race
+def enrich_race(race, amap=None):
+    """9 Dec 2026: handicap-debut mark check + quick-take summary per runner (descriptive only)."""
+    race = _enrich_prev9(race, amap)
+    try:
+        import horse_notes as _HN
+    except Exception:
+        return race
+    for h in race.get("runners") or []:
+        A = h.get("assess") or {}
+        try: A["debut"] = _HN.debut_mark(h, race)
+        except Exception: A["debut"] = None
+        h["assess"] = A
+        try: A["quick"] = _HN.summary(h, race, amap)
+        except Exception: A["quick"] = []
+    return race
