@@ -234,3 +234,71 @@ def summary(h, race, amap=None):
     elif mp:
         out.append(("Price", f"Morning {_fr(mp)}."))
     return out
+
+
+
+# ----------------------------------------------------------------------------------------------------------
+# Fit readings for the app's horse cards (9 Dec 2026). Each is a word (Strong / Good / Mixed / Weak / Unknown)
+# with the reason beside it - deliberately NOT a number and NOT combined into one score.
+def _lvl_cls(l): return {"Strong": "g", "Good": "g", "Mixed": "a", "Weak": "r"}.get(l, "n")
+
+
+def last_runs(h, race, n=4):
+    code = race.get("code"); d = race.get("date", "9999")
+    rows = [r for r in (h.get("form_rows") or []) if (r.get("date") or "") < d]
+    same = [r for r in rows if _fam(r.get("code")) == _fam(code)] or rows
+    return [dict(date=r.get("date"), course=r.get("course"), dist=r.get("dist"), going=r.get("going"), cl=r.get("cl"),
+                 pos=r.get("pos_token"), field=r.get("field"), beaten=r.get("beaten"), or_=r.get("or_"),
+                 sp=_fr(r.get("sp_dec")) if r.get("sp_dec") else None) for r in same[:n]]
+
+
+def fits(h, race):
+    A = h.get("assess") or {}
+    out = []
+    # 1. form
+    lr = last_runs(h, race, 4)
+    pos = [int(r["pos"]) if str(r["pos"]).isdigit() else 99 for r in lr]
+    if not lr:
+        out.append(("Form", "Unknown", "No runs in this type of race yet."))
+    else:
+        top3 = sum(1 for p_ in pos if p_ <= 3); last = pos[0]
+        bl0 = _bl(lr[0].get("beaten")) if last != 1 else 0
+        if top3 >= 2 and (last <= 3 or (bl0 is not None and bl0 <= 4)): lv = "Strong"
+        elif top3 >= 1 or (bl0 is not None and bl0 <= 5): lv = "Good" if top3 >= 2 or last <= 3 else "Mixed"
+        else: lv = "Weak"
+        out.append(("Form", lv, f"Last {len(lr)}: " + "-".join(str(r["pos"]) for r in lr) + f" ({top3} top-three)" +
+                    (f"; beaten {lr[0]['beaten']} l last time" if last != 1 and lr[0].get("beaten") else "; won last time" if last == 1 else "")))
+    # 2. conditions (going / track / trip)
+    su = (A.get("suit") or {}).get("label") or ""
+    lv = {"Well suited": "Strong", "Suited": "Good", "Questionable": "Weak"}.get(su, "Unknown" if "unknown" in su.lower() or not su else "Mixed")
+    bits = []
+    for lab, key in (("going", "going_record"), ("track", "course_record"), ("trip", "trip_record")):
+        m = re.match(r"(\d+) runs?, (\d+) wins?, (\d+) placed", h.get(key) or "")
+        if m: bits.append(f"{lab} {m.group(2)}-{m.group(1)}" + (f" ({m.group(3)} placed)" if m.group(3) != "0" else ""))
+        else: bits.append(f"{lab} untried")
+    out.append(("Conditions", lv, (su + ": " if su else "") + ", ".join(bits) + " (wins-runs)"))
+    # 3. pace fit
+    S = race.get("shape") or {}; pace = S.get("pace"); st_ = (h.get("style_info") or {})
+    sty = st_.get("style"); nrun = st_.get("n") or 0
+    if not sty or pace in (None, "unknown"):
+        out.append(("Pace", "Unknown", "No pace forecast for this race." if sty else "Running style not known yet."))
+    else:
+        if pace == "strong": lv, why = ({"held up": ("Good", "a strong pace should help a hold-up horse"),
+                                        "mid-division": ("Good", "sits off a pace that may be too quick"),
+                                        "prominent": ("Mixed", "close to a contested lead"),
+                                        "led": ("Weak", "likely to be taken on for the lead")}[sty])
+        elif pace == "slow": lv, why = ({"led": ("Strong", "may get an easy lead in a steadily run race"),
+                                        "prominent": ("Good", "handy position suits a slow pace"),
+                                        "mid-division": ("Mixed", "may need to be closer than usual"),
+                                        "held up": ("Weak", "could be left with too much to do")}[sty])
+        else: lv, why = ("Mixed", "even gallop expected - no pace bias either way")
+        if nrun <= 1 and lv in ("Strong", "Good"): lv = "Mixed"; why += " (style from one run only)"
+        out.append(("Pace", lv, f"Usually {sty}; {pace} pace expected - {why}."))
+    # 4. mark
+    HC = A.get("hcap") or {}
+    if HC.get("cat"):
+        lv = {"g": "Good", "a": "Mixed", "r": "Weak"}.get(HC.get("cat_cls"), "Unknown")
+        out.append(("Mark", lv, HC["cat"] + (f" - {HC['why']}" if HC.get("why") else "")))
+    elif (A.get("debut") or {}).get("call"):
+        D = A["debut"]; out.append(("Mark", {"g": "Good", "a": "Mixed", "r": "Weak"}.get(D.get("cls"), "Unknown"), "Handicap debut: " + D["call"].lower()))
+    return [dict(name=a, level=b, cls=_lvl_cls(b), why=c) for a, b, c in out]

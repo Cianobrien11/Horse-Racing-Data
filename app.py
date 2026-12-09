@@ -849,6 +849,124 @@ def app_home():
     return render_template("app.html", screen="race" if race else "cards", race=race, **d)
 
 
+@app.route("/app/results")
+def app_results():
+    """Settled races, finishing order, our pre-race verdict, and 'what did we get wrong'."""
+    import post_mortem as _PM
+    logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
+    log = {}
+    if os.path.exists(logp):
+        for l in open(logp, encoding="utf-8"):
+            if l.strip():
+                r = _json.loads(l); log[r["race_id"]] = r
+    log = {k: v for k, v in log.items() if not _HA.is_foreign({"race_id": k, "course": k.split("|")[1]})}
+    dates = sorted({k.split("|")[0] for k in log}, reverse=True)
+    want = request.args.get("date") or (dates[0] if dates else _uk_today())
+    fp = os.path.join(_PRED_DIR, f"handicap_{want}.json")
+    cards = {x["race_id"]: x for x in _json.load(open(fp, encoding="utf-8"))} if os.path.exists(fp) else {}
+    races = []
+    for rid, r in sorted(log.items()):
+        if not rid.startswith(want + "|"): continue
+        c = cards.get(rid, {})
+        rows = sorted(r.get("runners") or [], key=lambda h: (h.get("fp") if isinstance(h.get("fp"), int) else 99))
+        ch = {h["horse"]: h for h in c.get("runners", [])}
+        for h in rows:
+            h["price"] = _frac(h.get("sp")) if h.get("sp") else "-"
+            h["ours"] = ((ch.get(h["horse"]) or {}).get("odds") or {}).get("fair")
+            h["call"] = ((ch.get(h["horse"]) or {}).get("odds") or {}).get("label")
+        try: pm = _PM.explain(r, c)
+        except Exception: pm = None
+        races.append(dict(race_id=rid, time=c.get("time") or rid.split("|")[2], course=c.get("course") or rid.split("|")[1].replace("-", " ").title(),
+                          code=r.get("code"), cls=c.get("cls"), distance=c.get("distance"), going=c.get("going"), rows=rows, sel=r.get("top"),
+                          pm=pm, post=r.get("post_race")))
+    races.sort(key=lambda x: (x["course"], x["time"]))
+    return render_template("app.html", screen="results", races=races, card_date=want, dates=dates[:10], today=_uk_today(),
+                           tomorrow="", card_lock=None, is_preview=False, race=None)
+
+
+@app.route("/app/performance")
+def app_performance():
+    """Model performance: verdicts, selection, rank vs finish, by race type / field size / price, against the market."""
+    logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
+    log = {}
+    if os.path.exists(logp):
+        for l in open(logp, encoding="utf-8"):
+            if l.strip():
+                r = _json.loads(l); log[r["race_id"]] = r
+    R = [r for k, r in log.items() if not _HA.is_foreign({"race_id": k, "course": k.split("|")[1]})]
+    fpos = lambda h: h["fp"] if isinstance(h.get("fp"), int) else 99
+    def grp(rows):
+        rows = [h for h in rows if h and isinstance(h.get("sp"), (int, float)) and h["sp"] > 1]
+        n = len(rows)
+        if not n: return None
+        w = sum(1 for h in rows if fpos(h) == 1); e = sum(h.get("_p", 1 / h["sp"]) for h in rows)
+        pl = sum((h["sp"] - 1) if fpos(h) == 1 else -1 for h in rows)
+        return dict(n=n, w=w, win=round(100 * w / n, 1), exp=round(100 * e / n, 1), ae=round(w / e, 2) if e else None, roi=round(100 * pl / n, 1),
+                    plc=round(100 * sum(1 for h in rows if fpos(h) <= 3) / n, 1))
+    for r in R:
+        bk = sum(1 / h["sp"] for h in r.get("runners") or [] if isinstance(h.get("sp"), (int, float)) and h["sp"] > 1) or 1
+        for h in r.get("runners") or []:
+            if isinstance(h.get("sp"), (int, float)) and h["sp"] > 1: h["_p"] = (1 / h["sp"]) / bk
+    sel = lambda r: next((h for h in r.get("runners") or [] if h["horse"] == r.get("top")), None)
+    fav = lambda r: min([h for h in r.get("runners") or [] if isinstance(h.get("sp"), (int, float))], key=lambda h: h["sp"], default=None)
+    all_h = [h for r in R for h in r.get("runners") or []]
+    verd = [(v, grp([h for h in all_h if h.get("verdict") == v])) for v in ("Leading claims", "Each-way claims", "Needs to improve", "Opposable")]
+    top = dict(sel=grp([sel(r) for r in R]), fav=grp([fav(r) for r in R]))
+    wr = [next((h for h in r.get("runners") or [] if fpos(h) == 1), None) for r in R]
+    wr = [w for w in wr if w]
+    rk = dict(t1=sum(1 for w in wr if (w.get("rank") or 99) == 1), t3=sum(1 for w in wr if (w.get("rank") or 99) <= 3),
+              t5=sum(1 for w in wr if (w.get("rank") or 99) <= 5), n=len(wr))
+    def mk3(r):
+        sps = sorted(h["sp"] for h in r.get("runners") or [] if isinstance(h.get("sp"), (int, float)))
+        w = next((h for h in r.get("runners") or [] if fpos(h) == 1), None)
+        return bool(w and w.get("sp") in sps and sps.index(w["sp"]) < 3)
+    rk["m3"] = sum(1 for r in R if mk3(r))
+    by_code = [(c, grp([sel(r) for r in R if r.get("code") == c]), len([r for r in R if r.get("code") == c])) for c in ("flat", "hurdle", "chase")]
+    by_fs = [(lab, grp([sel(r) for r in R if lo <= (r.get("ran") or 0) <= hi])) for lab, lo, hi in (("7 or fewer", 1, 7), ("8-11", 8, 11), ("12+", 12, 99))]
+    by_px = [(lab, grp([s for s in (sel(r) for r in R) if s and isinstance(s.get("sp"), (int, float)) and lo <= s["sp"] < hi]))
+             for lab, lo, hi in (("Under 2/1", 1, 3), ("2/1-4/1", 3, 5), ("4/1-8/1", 5, 9), ("8/1-16/1", 9, 17), ("16/1+", 17, 9999))]
+    by_conf = [(c, grp([sel(r) for r in R if r.get("confidence") == c])) for c in ("strong", "open race")]
+    pace = [r.get("review") or {} for r in R]
+    pace_ok = sum(1 for v in pace if v.get("pace_forecast") not in (None, "unknown") and v.get("pace_actual") and v["pace_forecast"] == v["pace_actual"])
+    pace_n = sum(1 for v in pace if v.get("pace_forecast") not in (None, "unknown") and v.get("pace_actual"))
+    try:
+        fw = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "forward_tests.json"), encoding="utf-8"))
+    except Exception:
+        fw = None
+    d = dict(races=len(R), first=min((r["race_id"][:10] for r in R), default=""), last=max((r["race_id"][:10] for r in R), default=""),
+             verd=verd, top=top, rk=rk, by_code=by_code, by_fs=by_fs, by_px=by_px, by_conf=by_conf, pace_ok=pace_ok, pace_n=pace_n, fw=fw)
+    return render_template("app.html", screen="perf", P=d, races=[], card_date="", dates=[], today=_uk_today(), tomorrow="",
+                           card_lock=None, is_preview=False, race=None)
+
+
+@app.route("/app/shortlist")
+def app_shortlist():
+    return render_template("app.html", screen="shortlist", races=[], card_date="", dates=[], today=_uk_today(), tomorrow="",
+                           card_lock=None, is_preview=False, race=None)
+
+
+@app.route("/app/api/runners")
+def app_api_runners():
+    """Today's + tomorrow's runners for the shortlist / horse search (name, race, time, price, verdict)."""
+    from flask import jsonify
+    out = []
+    t = _uk_today(); tm = (_dt.date.fromisoformat(t) + _dt.timedelta(days=1)).isoformat()
+    for d in (t, tm):
+        for nm in (f"handicap_{d}.json", f"handicap_preview_{d}.json"):
+            fp = os.path.join(_PRED_DIR, nm)
+            if not os.path.exists(fp): continue
+            for r in _json.load(open(fp, encoding="utf-8")):
+                if _HA.is_foreign(r): continue
+                for h in r.get("runners") or []:
+                    if (h.get("card") or {}).get("nr"): continue
+                    out.append(dict(horse=h["horse"], key=re.sub(r"[^a-z0-9]", "", h["horse"].lower()), date=d, time=r.get("time"),
+                                    course=r.get("course"), race_id=r["race_id"], verdict=h.get("verdict"),
+                                    price=_frac(h.get("morning_price")) if h.get("morning_price") else "",
+                                    ours=(h.get("odds") or {}).get("fair"), label=(h.get("odds") or {}).get("label")))
+            break
+    r = jsonify(out); r.headers["Cache-Control"] = "no-cache"; return r
+
+
 @app.route("/manifest.webmanifest")
 def app_manifest():
     from flask import Response

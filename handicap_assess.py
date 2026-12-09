@@ -1899,4 +1899,6 @@ def enrich_race(race, amap=None):
         h["assess"] = A
         try: A["quick"] = _HN.summary(h, race, amap)
         except Exception: A["quick"] = []
+        try: A["fits"] = _HN.fits(h, race); A["last4"] = _HN.last_runs(h, race, 4)
+        except Exception: A["fits"], A["last4"] = [], []
     return race
