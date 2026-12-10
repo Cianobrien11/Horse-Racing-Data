@@ -4,34 +4,34 @@
   "run": "310"
  },
  "lock-scorecards": {
-  "at": "2026-12-09 21:34",
-  "run": "59",
-  "file": "handicap_2026-12-09.json",
-  "races": 2
+  "at": "2026-12-10 05:11",
+  "run": "64",
+  "file": null,
+  "races": null
  },
  "lock-handicaps": {
-  "at": "2026-12-09 21:34",
-  "run": "59",
-  "file": "handicap_2026-12-09.json",
-  "races": 2
+  "at": "2026-12-10 06:22",
+  "run": "64",
+  "file": "handicap_2026-12-10.json",
+  "races": 14
  },
  "price-check": {
-  "at": "2026-12-09 00:12",
-  "run": "18"
+  "at": "2026-12-10 04:21",
+  "run": "20"
  },
  "settle-scorecards": {
-  "at": "2026-12-09 06:08",
-  "run": "32",
-  "settled_total": 244
+  "at": "2026-12-10 09:58",
+  "run": "35",
+  "settled_total": 246
  },
  "settle-handicaps": {
-  "at": "2026-12-09 06:08",
-  "run": "32",
-  "settled_total": 244
+  "at": "2026-12-10 09:58",
+  "run": "35",
+  "settled_total": 246
  },
  "preview-scorecards": {
-  "at": "2026-12-09 12:10",
-  "run": "31",
+  "at": "2026-12-10 11:12",
+  "run": "32",
   "file": "handicap_preview_2026-12-10.json",
   "races": 14
  },

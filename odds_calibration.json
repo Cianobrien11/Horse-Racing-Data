@@ -1,8 +1,63 @@
 {
- "runners": 0,
- "races": 0,
- "bands": [],
- "better_than_market": null,
- "ll_us": 0,
- "ll_mk": 0
+ "runners": 22,
+ "races": 2,
+ "bands": [
+  {
+   "band": "under 5%",
+   "runners": 11,
+   "winners": 0,
+   "said": 2.4,
+   "actual": 0.0,
+   "market": 2.5,
+   "ratio": 0.0
+  },
+  {
+   "band": "5-10%",
+   "runners": 4,
+   "winners": 1,
+   "said": 8.0,
+   "actual": 25.0,
+   "market": 8.1,
+   "ratio": 3.11
+  },
+  {
+   "band": "10-15%",
+   "runners": 3,
+   "winners": 1,
+   "said": 12.4,
+   "actual": 33.3,
+   "market": 13.5,
+   "ratio": 2.7
+  },
+  {
+   "band": "15-20%",
+   "runners": 1,
+   "winners": 0,
+   "said": 19.8,
+   "actual": 0.0,
+   "market": 18.1,
+   "ratio": 0.0
+  },
+  {
+   "band": "20-30%",
+   "runners": 2,
+   "winners": 0,
+   "said": 24.3,
+   "actual": 0.0,
+   "market": 22.6,
+   "ratio": 0.0
+  },
+  {
+   "band": "30%+",
+   "runners": 1,
+   "winners": 0,
+   "said": 33.5,
+   "actual": 0.0,
+   "market": 34.8,
+   "ratio": 0.0
+  }
+ ],
+ "better_than_market": true,
+ "ll_us": -6.8,
+ "ll_mk": -6.9
 }
