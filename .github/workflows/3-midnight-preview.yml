@@ -38,7 +38,10 @@ jobs:
           import os, datetime as dt, zoneinfo
           now = dt.datetime.now(zoneinfo.ZoneInfo("Europe/London"))
           # 23:xx UK -> the day after tomorrow becomes "tomorrow" at midnight; 00:00-11:59 -> today + 1
-          d = (os.environ.get("INPUT_DATE") or "").strip() or (now.date() + dt.timedelta(days=2 if now.hour >= 12 else 1)).isoformat()
+          # build the EARLIEST missing day of tomorrow / day after (GitHub can fire this hours late, so never skip tomorrow)
+          def have(x): return os.path.exists(f"predictions/handicap_preview_{x}.json") or os.path.exists(f"predictions/handicap_{x}.json")
+          cands = [(now.date() + dt.timedelta(days=k)).isoformat() for k in ((1, 2) if now.hour >= 12 else (1,))]
+          d = (os.environ.get("INPUT_DATE") or "").strip() or next((x for x in cands if not have(x)), cands[-1])
           sc = not os.path.exists(f"predictions/preview_{d}.json") and not os.path.exists(f"predictions/scorecard_{d}.json")
           hc = not os.path.exists(f"predictions/handicap_preview_{d}.json") and not os.path.exists(f"predictions/handicap_{d}.json")
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"date={d}\nscore={'true' if sc else 'false'}\nhcap={'true' if hc else 'false'}\n")
