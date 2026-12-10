@@ -1,0 +1,125 @@
+"""shadow_review.py - "review v2", scored alongside the live rules but NEVER shown on the site (10 Dec 2026).
+
+Same evidence as the live review (positives / negatives / tags already on the LOCKED card). Three changes,
+taken from the 'Hits and misses' review of 244 races, each written down before any new race is seen:
+  1. Unknown is neutral, not negative: untried track / trip / going, unproven off a mark, never won a
+     handicap and 'very low evidence' no longer cost a point; the horse is flagged 'unexposed' instead.
+  2. A bad last run with a reason is excused: a negative last-run comment does not count when today's
+     conditions differ (new trip / track / going, class drop, first-time headgear, or 60+ days off).
+  3. Change gets credit: first-time headgear, stepping up in trip and a class drop each add a point.
+Related evidence is counted once (consistent / won in last 6 / placed off higher count as one 'form' point).
+
+shadow_rank(race) -> {horse: dict(points, rank, verdict)}; compare() scores v1 vs v2 on every settled race.
+Locked: version shadow-v2-2026-12-10. Do not edit - add a v3 instead.
+"""
+import json
+import os
+
+VERSION = "shadow-v2-2026-12-10"
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+UNKNOWN = ("untried_track", "untried_trip", "untried_going", "hcap: Unproven off a mark", "never_won_hcap",
+           "reliability: Very low", "no_code_form")
+CHANGE = ("extra: x_first_headgear", "extra: x_up_in_trip", "class_drop")
+CONDITION_CHANGE = ("untried_trip", "untried_track", "untried_going", "class_drop", "extra: x_first_headgear",
+                    "extra: x_up_in_trip", "extra: x_down_in_trip", "long_absence", "extra: m_surface_switch_winner")
+FORM_GROUP = ("consistent", "recent_winner", "placed_off_higher_12m", "good_recent_form")
+
+
+def _neg_unknown(txt):
+    t = (txt or "").lower()
+    return any(k in t for k in ("untried", "unproven", "yet to win a handicap", "never won", "no previous mark", "no form in this code"))
+
+
+def score(h, race):
+    tags = set(h.get("tags") or [])
+    pos = list(h.get("positives") or []); neg = list(h.get("negatives") or [])
+    # start from the live balance
+    pts = len(pos) - len(neg)
+    # 1. unknown is neutral
+    unk = [n for n in neg if _neg_unknown(n)]
+    pts += len(unk)
+    # 2. excuse a bad last run when conditions change today
+    if "comment_negative" in tags and tags & set(CONDITION_CHANGE):
+        pts += sum(1 for n in neg if n.lower().startswith("last-run negatives"))
+    # 3. credit for change
+    pts += sum(1 for t in CHANGE if t in tags)
+    # count related form evidence once
+    fg = [t for t in FORM_GROUP if t in tags]
+    if len(fg) > 1: pts -= (len(fg) - 1)
+    # proven conditions half-point (as live)
+    pts += 0.5 * sum(1 for t in ("proven_going", "proven_track", "proven_trip") if t in tags)
+    unexposed = bool(tags & set(UNKNOWN))
+    return round(pts, 2), unexposed
+
+
+def shadow_rank(race):
+    rs = [h for h in race.get("runners") or [] if not (h.get("card") or {}).get("nr")]
+    sc = {h["horse"]: score(h, race) for h in rs}
+    order = sorted(rs, key=lambda h: (-sc[h["horse"]][0], h.get("morning_price") or 99))
+    top = sc[order[0]["horse"]][0] if order else 0
+    out = {}
+    for k, h in enumerate(order, 1):
+        p, unexp = sc[h["horse"]]
+        v = ("Leading claims" if p >= 3 and top - p <= 1 else "Each-way claims" if p >= 1 else
+             "Needs to improve" if p >= -1 else "Opposable")
+        out[h["horse"]] = dict(points=p, rank=k, verdict=v, unexposed=unexp)
+    return out
+
+
+def compare():
+    """v1 (live) vs v2 (shadow) on every settled race that has a locked card."""
+    import glob
+    log = {}
+    lp = os.path.join(HERE, "handicap_forward_log.jsonl")
+    for l in open(lp, encoding="utf-8"):
+        if l.strip():
+            r = json.loads(l); log[r["race_id"]] = r
+    cards = {}
+    for f in glob.glob(os.path.join(HERE, "predictions", "handicap_2*.json")):
+        for r in json.load(open(f, encoding="utf-8")): cards[r["race_id"]] = r
+    fp = lambda h: h["fp"] if isinstance(h.get("fp"), int) else 99
+    agg = {"v1": dict(n=0, w=0, e=0.0, pl=0.0, t3=0, lc_n=0, lc_w=0, lc_e=0.0),
+           "v2": dict(n=0, w=0, e=0.0, pl=0.0, t3=0, lc_n=0, lc_w=0, lc_e=0.0)}
+    by_code = {}
+    after = {"v1": dict(n=0, w=0, e=0.0, pl=0.0), "v2": dict(n=0, w=0, e=0.0, pl=0.0)}
+    for rid, L in log.items():
+        c = cards.get(rid)
+        if not c or rid.split("|")[1] in ("happy-valley", "sha-tin"): continue
+        res = {h["horse"]: h for h in L.get("runners") or [] if isinstance(h.get("sp"), (int, float)) and h["sp"] > 1}
+        if not res: continue
+        bk = sum(1 / h["sp"] for h in res.values())
+        sh = shadow_rank(c)
+        v1top = L.get("top"); v2top = min(sh, key=lambda k: sh[k]["rank"]) if sh else None
+        win = next((k for k, h in res.items() if fp(h) == 1), None)
+        for ver, top, rank_of, verd_of in (("v1", v1top, lambda k: (res.get(k) or {}).get("rank"), lambda k: (res.get(k) or {}).get("verdict")),
+                                           ("v2", v2top, lambda k: (sh.get(k) or {}).get("rank"), lambda k: (sh.get(k) or {}).get("verdict"))):
+            a = agg[ver]
+            if top in res:
+                h = res[top]; a["n"] += 1; a["w"] += fp(h) == 1; a["e"] += (1 / h["sp"]) / bk; a["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
+                bc = by_code.setdefault((c.get("code"), ver), dict(n=0, w=0, e=0.0, pl=0.0))
+                bc["n"] += 1; bc["w"] += fp(h) == 1; bc["e"] += (1 / h["sp"]) / bk; bc["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
+                if rid[:10] >= "2026-12-10":
+                    b = after[ver]; b["n"] += 1; b["w"] += fp(h) == 1; b["e"] += (1 / h["sp"]) / bk; b["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
+            if win and (rank_of(win) or 99) <= 3: a["t3"] += 1
+            for k, h in res.items():
+                if verd_of(k) == "Leading claims":
+                    a["lc_n"] += 1; a["lc_w"] += fp(h) == 1; a["lc_e"] += (1 / h["sp"]) / bk
+    f = lambda d: dict(n=d["n"], won=d["w"], win=round(100 * d["w"] / d["n"], 1) if d["n"] else None,
+                       ae=round(d["w"] / d["e"], 2) if d["e"] else None, roi=round(100 * d["pl"] / d["n"], 1) if d["n"] else None)
+    out = dict(version=VERSION, note="Both versions scored on the same locked cards. Races before 10 Dec were used to design v2, so only "
+                                     "the 'from 10 Dec' rows are a fair test.",
+               all={v: dict(f(a), top3=a["t3"], lc_n=a["lc_n"], lc_won=a["lc_w"], lc_ae=round(a["lc_w"] / a["lc_e"], 2) if a["lc_e"] else None)
+                    for v, a in agg.items()},
+               from_10_dec={v: f(b) for v, b in after.items()},
+               by_code={f"{c}|{v}": f(d) for (c, v), d in by_code.items()})
+    json.dump(out, open(os.path.join(HERE, "shadow_compare.json"), "w", encoding="utf-8"), indent=1)
+    return out
+
+
+if __name__ == "__main__":
+    o = compare()
+    for v in ("v1", "v2"):
+        a = o["all"][v]; b = o["from_10_dec"][v]
+        print(f"{v}: selection {a['won']}/{a['n']} won, A/E {a['ae']}, ROI {a['roi']}% | winner in top 3 {a['top3']} | "
+              f"Leading claims {a['lc_won']}/{a['lc_n']} A/E {a['lc_ae']} || from 10 Dec: {b['won']}/{b['n']} A/E {b['ae']}")

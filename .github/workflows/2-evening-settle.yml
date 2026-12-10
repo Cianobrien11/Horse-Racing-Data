@@ -51,6 +51,13 @@ jobs:
         run: |
           python predicted_odds.py --fit
           python factor_tracker.py
+          python shadow_review.py
+      - name: Health check (settle) - pages must load before saving
+        if: always()
+        continue-on-error: true
+        run: |
+          pip install -q flask
+          python health_check.py --pages
       - name: Save handicap results
         if: always()
         run: bash ci_save.sh settle-handicaps

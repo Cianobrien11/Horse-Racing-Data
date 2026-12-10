@@ -608,7 +608,7 @@ def combined_page():
                 h["review_paras"] = [h.get("review", "")] if h.get("review") else []
         try: r_["overview"] = _HR.race_overview(r_, _AMAP)
         except Exception: r_["overview"] = None
-        try: _HA.enrich_race(r_, _AMAP)
+        try: _cached_enrich(r_, want)
         except Exception as e: print("racecard assess failed", r_.get("race_id"), e)
     races = _BL.merge([], hraces)          # scorecard hidden (28 Nov 2026): handicaps + review only
     _ov = {r_["race_id"]: r_.get("overview") for r_ in hraces}
@@ -846,7 +846,16 @@ def app_home():
     if not isinstance(d, dict): return d
     rid = request.args.get("race")
     race = next((r for r in d["races"] if r.get("race_id") == rid), None) if rid else None
-    return render_template("app.html", screen="race" if race else "cards", race=race, **d)
+    trend = None
+    if race:
+        try:
+            ct = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_trends.json"), encoding="utf-8"))
+            slug = race["race_id"].split("|")[1]
+            trend = (ct.get("courses") or {}).get(f"{slug}|{race.get('code')}") or (ct.get("courses") or {}).get(f"{slug}|hurdle" if race.get("code") == "hurdle" else "")
+            if trend: trend = dict(trend, note=(ct.get("meta") or {}).get("note"))
+        except Exception:
+            trend = None
+    return render_template("app.html", screen="race" if race else "cards", race=race, trend=trend, **d)
 
 
 @app.route("/app/results")
@@ -965,6 +974,45 @@ def app_api_runners():
                                     ours=(h.get("odds") or {}).get("fair"), label=(h.get("odds") or {}).get("label")))
             break
     r = jsonify(out); r.headers["Cache-Control"] = "no-cache"; return r
+
+
+# ---------------------------------------------------------------- speed: build each race's analysis once (10 Dec 2026)
+_ENRICH_CACHE = {}
+
+
+def _cached_enrich(race, date):
+    """Run the full per-horse analysis once per race and keep it until that day's card file changes."""
+    import copy
+    key = race.get("race_id")
+    srcs = [os.path.join(_PRED_DIR, f) for f in (f"handicap_{date}.json", f"handicap_preview_{date}.json")]
+    stamp = max((os.path.getmtime(s) for s in srcs if os.path.exists(s)), default=0)
+    hit = _ENRICH_CACHE.get(key)
+    if hit and hit[0] == stamp:
+        race.clear(); race.update(copy.deepcopy(hit[1])); return race
+    _HA.enrich_race(race, _AMAP)
+    if len(_ENRICH_CACHE) > 400: _ENRICH_CACHE.clear()
+    _ENRICH_CACHE[key] = (stamp, copy.deepcopy(race))
+    return race
+
+
+@app.route("/app/health")
+def app_health():
+    h = {}
+    try: h = _json.load(open(os.path.join(_PRED_DIR, "health.json"), encoding="utf-8"))
+    except Exception: pass
+    sc = {}
+    try: sc = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "shadow_compare.json"), encoding="utf-8"))
+    except Exception: pass
+    cal = {}
+    try: cal = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "odds_calibration.json"), encoding="utf-8"))
+    except Exception: pass
+    return render_template("app.html", screen="health", H=h, SC=sc, CAL=cal, races=[], card_date="", dates=[], today=_uk_today(),
+                           tomorrow="", card_lock=None, is_preview=False, race=None)
+
+
+@app.route("/ping")
+def ping():
+    return "ok"
 
 
 @app.route("/manifest.webmanifest")

@@ -223,8 +223,8 @@ def summary(h, race, amap=None):
     pos = [p for p in (A.get("pos") or []) if p][:3]
     neg = [n for n in (A.get("neg") or []) if n][:2]
     cap = lambda z: z[0].upper() + z[1:]
-    if pos: out.append(("For", "; ".join(cap(p).rstrip(".") for p in pos) + "."))
-    if neg: out.append(("Against", "; ".join(cap(n).rstrip(".") for n in neg) + "."))
+    if pos: out.append(("For", cap("; ".join(plain(p).rstrip(".") for p in pos)) + "."))
+    if neg: out.append(("Against", cap("; ".join(plain(n).rstrip(".") for n in neg)) + "."))
     # 5. price
     O = h.get("odds") or {}
     mp = h.get("morning_price")
@@ -302,3 +302,61 @@ def fits(h, race):
     elif (A.get("debut") or {}).get("call"):
         D = A["debut"]; out.append(("Mark", {"g": "Good", "a": "Mixed", "r": "Weak"}.get(D.get("cls"), "Unknown"), "Handicap debut: " + D["call"].lower()))
     return [dict(name=a, level=b, cls=_lvl_cls(b), why=c) for a, b, c in out]
+
+
+
+# ----------------------------------------------------------------------------------------------------------
+# Plain-English rewording of the review's positives / negatives (10 Dec 2026) - display only.
+_REWORD = [
+    (r"^second-last run form franked: (\d+) winner\(s\) since from (\d+) horses? around it", lambda m: f"the race before last has produced {m[1]} winner{'s' if m[1] != '1' else ''} since"),
+    (r"^last-run form franked: (\d+) winner\(s\) since from (\d+) horses? around it", lambda m: f"its last race has produced {m[1]} winner{'s' if m[1] != '1' else ''} since"),
+    (r"^last-run form not franked: (\d+) wins? from (\d+) runs since", lambda m: f"nothing from its last race has won since ({m[2]} runs)"),
+    (r"^dropped (\d+) lb since last run \(backtest warning group\)", lambda m: f"dropped {m[1]} lb - big drops usually follow poor runs"),
+    (r"^dropped (\d+) lb since last run", lambda m: f"{m[1]} lb lower than last time"),
+    (r"^placed off (\d+) in the last year - runs (\d+) lb lower today", lambda m: f"placed off {m[1]} this year and runs {m[2]} lb lower"),
+    (r"^consistent: placed (\d+) of last (\d+)", lambda m: f"placed in {m[1]} of its last {m[2]}"),
+    (r"^has won off (\d+) or higher", lambda m: f"has won off {m[1]}"),
+    (r"^(\d+) wins? in last (\d+)", lambda m: f"{m[1]} win{'s' if m[1] != '1' else ''} in its last {m[2]}"),
+    (r"^proven at this trip \((\d+)-(\d+) from (\d+)\)", lambda m: f"won {m[1]} of {m[3]} at the trip"),
+    (r"^proven at this track \((\d+)-(\d+) from (\d+)\)", lambda m: f"won {m[1]} of {m[3]} at the course"),
+    (r"^proven on ([a-z\- ]+) \((\d+)-(\d+) from (\d+)\)", lambda m: f"won {m[2]} of {m[4]} on {m[1]}"),
+    (r"^on a winning mark: (\d+) vs last win off (\d+)", lambda m: (lambda d: "back on its last winning mark" if d == 0 else f"{abs(d)} lb {'below' if d < 0 else 'above'} its last winning mark")(int(m[1]) - int(m[2]))),
+    (r"^only (\d+) lb above last winning mark \((\d+)\)", lambda m: f"just {m[1]} lb above its last winning mark"),
+    (r"^(\d+) lb above highest winning mark \((\d+)\)", lambda m: f"{m[1]} lb higher than it has ever won off"),
+    (r"^dropping in class \(C(\d) to C(\d)\)", lambda m: f"down in class (Class {m[1]} to {m[2]})"),
+    (r"^last-run excuse/eye-catcher: (.+)", lambda m: f"caught the eye last time ({m[1]})"),
+    (r"^last-run negatives: (.+)", lambda m: f"{m[1]} last time"),
+    (r"^bottom half on each of last (\d+) runs", lambda m: f"in the bottom half on each of its last {m[1]} runs"),
+    (r"^off (\d+) days", lambda m: f"{m[1]} days off"),
+    (r"^(\d+) places from (\d+) at this trip", lambda m: f"placed {m[1]} times in {m[2]} runs at the trip"),
+    (r"^(\d+) places from (\d+) at this track", lambda m: f"placed {m[1]} times in {m[2]} runs at the course"),
+    (r"^(\d+) places from (\d+) on ([a-z\- ]+)", lambda m: f"placed {m[1]} times in {m[2]} runs on {m[3]}"),
+]
+
+
+def plain(txt):
+    t = (txt or "").strip()
+    for pat, f in _REWORD:
+        m = re.match(pat, t, re.I)
+        if m:
+            try:
+                g = [m.group(0)] + list(m.groups())
+                return f(g)
+            except Exception:
+                break
+    return t
+
+
+def bet_decision(h, race):
+    """Separate the ABILITY verdict from the BETTING decision (descriptive, never a tip)."""
+    v = h.get("verdict"); O = h.get("odds") or {}; lab = O.get("label"); mp = h.get("morning_price")
+    ability = {"Leading claims": "Leading contender", "Each-way claims": "Place contender", "Needs to improve": "Needs to improve", "Opposable": "Opposable"}.get(v, "-")
+    if not mp: bet = ("No price yet", "n")
+    elif lab == "Shorter than it should be": bet = ("Too short for its chance", "r")
+    elif lab == "Looks overpriced" and v in ("Leading claims", "Each-way claims"): bet = ("Price looks generous", "g")
+    elif lab == "Looks overpriced": bet = ("Bigger than we'd expect - weak case", "a")
+    elif v == "Leading claims" and mp <= 3.0: bet = ("Short enough - fair at best", "a")
+    elif v == "Each-way claims" and 6.0 <= mp <= 17.0 and (race.get("n") or 0) >= 8: bet = ("Each-way price", "a")
+    elif v == "Opposable" and mp <= 6.0: bet = ("Opposable at a short price", "r")
+    else: bet = ("Fair price", "n")
+    return dict(ability=ability, bet=bet[0], bet_cls=bet[1])

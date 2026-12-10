@@ -463,7 +463,9 @@ def freeze(date, preview=False):
                         fr += len(since); w_ = sum(1 for r in since if r["finish_pos"] == 1); fw += w_
                         p_ = sum(1 for r in since if r["finish_pos"] and r["finish_pos"] <= 3); fp_ += p_
                         if w_: winners.append(o.get("horse") or SCT.slug_name(op))
-                        or_then = (then or {}).get("or_"); or_now = next((r["or_"] for r in since if r.get("or_")), None)
+                        or_then = (then or {}).get("or_")
+                        _fam = lambda c_: "flat" if c_ == "flat" else "jumps"
+                        or_now = next((r["or_"] for r in since if r.get("or_") and _fam(r.get("code")) == _fam((then or {}).get("code") or code)), None)
                         det.append(dict(horse=o.get("horse") or SCT.slug_name(op), pos=o.get("finish_pos"), runs=len(since), wins=w_, places=p_,
                                         or_then=or_then, or_now=or_now, or_change=(or_now - or_then) if (or_now and or_then) else None,
                                         beaten=(then or {}).get("beaten"), weight=o.get("weight_lbs"), code_then=(then or {}).get("code"),
@@ -616,6 +618,7 @@ def settle(date):
                 print("  (connections log failed:", e, ")")
             if not res or not any(x.get("finish_pos") == 1 for x in res): print("  not settled yet:", r["race_id"]); continue
             R = {nk(x["horse"]): x for x in res}
+            Rp = {x["profile_path"].rsplit("/", 1)[-1]: x for x in res if x.get("profile_path")}   # stable horse ID
             rows = []
             try:
                 import handicap_assess as HA
@@ -623,7 +626,8 @@ def settle(date):
             except Exception:
                 _xt = lambda h: []
             for h in r["runners"]:
-                x = R.get(nk(h["horse"]))
+                _pid = (h.get("profile") or "").rsplit("/", 1)[-1]
+                x = (Rp.get(_pid) if _pid else None) or R.get(nk(h["horse"]))
                 if x is None: continue
                 rows.append(dict(horse=h["horse"], rank=h["rank"], verdict=h.get("verdict"), tags=h.get("tags", []) + _xt(h),
                                  review_points=h.get("review_points"), index=h.get("score"), sp=x.get("sp_dec"), fp=x.get("finish_pos"), race_id=r["race_id"]))

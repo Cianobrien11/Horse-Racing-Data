@@ -1901,4 +1901,6 @@ def enrich_race(race, amap=None):
         except Exception: A["quick"] = []
         try: A["fits"] = _HN.fits(h, race); A["last4"] = _HN.last_runs(h, race, 4)
         except Exception: A["fits"], A["last4"] = [], []
+        try: A["decision"] = _HN.bet_decision(h, race); A["pos_plain"] = [_HN.plain(x) for x in (A.get("pos") or [])]; A["neg_plain"] = [_HN.plain(x) for x in (A.get("neg") or [])]
+        except Exception: A["decision"] = None
     return race

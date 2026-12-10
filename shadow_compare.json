@@ -1,0 +1,88 @@
+{
+ "version": "shadow-v2-2026-12-10",
+ "note": "Both versions scored on the same locked cards. Races before 10 Dec were used to design v2, so only the 'from 10 Dec' rows are a fair test.",
+ "all": {
+  "v1": {
+   "n": 244,
+   "won": 41,
+   "win": 16.8,
+   "ae": 1.12,
+   "roi": -10.6,
+   "top3": 107,
+   "lc_n": 336,
+   "lc_won": 60,
+   "lc_ae": 1.22
+  },
+  "v2": {
+   "n": 233,
+   "won": 38,
+   "win": 16.3,
+   "ae": 1.23,
+   "roi": 11.8,
+   "top3": 105,
+   "lc_n": 469,
+   "lc_won": 69,
+   "lc_ae": 1.13
+  }
+ },
+ "from_10_dec": {
+  "v1": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v2": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  }
+ },
+ "by_code": {
+  "flat|v1": {
+   "n": 125,
+   "won": 25,
+   "win": 20.0,
+   "ae": 1.32,
+   "roi": 3.8
+  },
+  "flat|v2": {
+   "n": 119,
+   "won": 18,
+   "win": 15.1,
+   "ae": 1.26,
+   "roi": 10.3
+  },
+  "chase|v1": {
+   "n": 54,
+   "won": 8,
+   "win": 14.8,
+   "ae": 1.05,
+   "roi": -0.1
+  },
+  "chase|v2": {
+   "n": 53,
+   "won": 9,
+   "win": 17.0,
+   "ae": 1.24,
+   "roi": -3.6
+  },
+  "hurdle|v1": {
+   "n": 65,
+   "won": 8,
+   "win": 12.3,
+   "ae": 0.79,
+   "roi": -47.1
+  },
+  "hurdle|v2": {
+   "n": 61,
+   "won": 11,
+   "win": 18.0,
+   "ae": 1.18,
+   "roi": 28.1
+  }
+ }
+}

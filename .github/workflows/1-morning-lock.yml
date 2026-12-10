@@ -64,6 +64,12 @@ jobs:
         timeout-minutes: 170
         env: { PLAYWRIGHT_PROXY: "${{ secrets.PLAYWRIGHT_PROXY }}" }
         run: python handicap_breakdown.py --freeze "${{ steps.g.outputs.date }}"
+      - name: Health check (lock)
+        if: always()
+        continue-on-error: true
+        run: |
+          pip install -q flask
+          python health_check.py --pages
       - name: Save handicap reviews
         if: always()
         run: bash ci_save.sh lock-handicaps

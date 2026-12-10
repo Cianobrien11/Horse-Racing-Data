@@ -1,0 +1,5553 @@
+{
+ "meta": {
+  "built": "2026-12-10",
+  "races": 5518,
+  "note": "Two jumps seasons of Racing TV sectionals. Running position taken a quarter of the way through the race. Course running-style bias did not repeat between seasons in our test (correlation 0.00): shown as history only."
+ },
+ "courses": {
+  "kempton-park|hurdle": {
+   "course": "kempton-park",
+   "code": "hurdle",
+   "both": {
+    "races": 71,
+    "field": 8.0,
+    "led": 24,
+    "prominent": 27,
+    "mid": 37,
+    "held": 13,
+    "up_with_pace": 51,
+    "fav": 41,
+    "mkt_top3": 82,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 37,
+    "field": 7.2,
+    "led": 32,
+    "prominent": 27,
+    "mid": 30,
+    "held": 11,
+    "up_with_pace": 59,
+    "fav": 49,
+    "mkt_top3": 89,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 34,
+    "field": 8.9,
+    "led": 15,
+    "prominent": 26,
+    "mid": 44,
+    "held": 15,
+    "up_with_pace": 41,
+    "fav": 32,
+    "mkt_top3": 74,
+    "median_sp": 4.4
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "different"
+   }
+  },
+  "kempton-park|all": {
+   "course": "kempton-park",
+   "code": "all",
+   "both": {
+    "races": 71,
+    "field": 8.0,
+    "led": 24,
+    "prominent": 27,
+    "mid": 37,
+    "held": 13,
+    "up_with_pace": 51,
+    "fav": 41,
+    "mkt_top3": 82,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 37,
+    "field": 7.2,
+    "led": 32,
+    "prominent": 27,
+    "mid": 30,
+    "held": 11,
+    "up_with_pace": 59,
+    "fav": 49,
+    "mkt_top3": 89,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 34,
+    "field": 8.9,
+    "led": 15,
+    "prominent": 26,
+    "mid": 44,
+    "held": 15,
+    "up_with_pace": 41,
+    "fav": 32,
+    "mkt_top3": 74,
+    "median_sp": 4.4
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "different"
+   }
+  },
+  "sedgefield|hurdle": {
+   "course": "sedgefield",
+   "code": "hurdle",
+   "both": {
+    "races": 116,
+    "field": 7.5,
+    "led": 34,
+    "prominent": 28,
+    "mid": 23,
+    "held": 15,
+    "up_with_pace": 62,
+    "fav": 39,
+    "mkt_top3": 78,
+    "median_sp": 3.6
+   },
+   "s2425": {
+    "races": 51,
+    "field": 7.7,
+    "led": 37,
+    "prominent": 35,
+    "mid": 16,
+    "held": 12,
+    "up_with_pace": 73,
+    "fav": 41,
+    "mkt_top3": 82,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 65,
+    "field": 7.4,
+    "led": 32,
+    "prominent": 22,
+    "mid": 29,
+    "held": 17,
+    "up_with_pace": 54,
+    "fav": 37,
+    "mkt_top3": 75,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "sedgefield|all": {
+   "course": "sedgefield",
+   "code": "all",
+   "both": {
+    "races": 116,
+    "field": 7.5,
+    "led": 34,
+    "prominent": 28,
+    "mid": 23,
+    "held": 15,
+    "up_with_pace": 62,
+    "fav": 39,
+    "mkt_top3": 78,
+    "median_sp": 3.6
+   },
+   "s2425": {
+    "races": 51,
+    "field": 7.7,
+    "led": 37,
+    "prominent": 35,
+    "mid": 16,
+    "held": 12,
+    "up_with_pace": 73,
+    "fav": 41,
+    "mkt_top3": 82,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 65,
+    "field": 7.4,
+    "led": 32,
+    "prominent": 22,
+    "mid": 29,
+    "held": 17,
+    "up_with_pace": 54,
+    "fav": 37,
+    "mkt_top3": 75,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "plumpton|hurdle": {
+   "course": "plumpton",
+   "code": "hurdle",
+   "both": {
+    "races": 123,
+    "field": 6.7,
+    "led": 27,
+    "prominent": 27,
+    "mid": 30,
+    "held": 16,
+    "up_with_pace": 54,
+    "fav": 37,
+    "mkt_top3": 78,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 60,
+    "field": 6.8,
+    "led": 20,
+    "prominent": 32,
+    "mid": 38,
+    "held": 10,
+    "up_with_pace": 52,
+    "fav": 27,
+    "mkt_top3": 77,
+    "median_sp": 4.3
+   },
+   "s2526": {
+    "races": 63,
+    "field": 6.7,
+    "led": 33,
+    "prominent": 22,
+    "mid": 22,
+    "held": 22,
+    "up_with_pace": 56,
+    "fav": 46,
+    "mkt_top3": 79,
+    "median_sp": 3.2
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "plumpton|all": {
+   "course": "plumpton",
+   "code": "all",
+   "both": {
+    "races": 123,
+    "field": 6.7,
+    "led": 27,
+    "prominent": 27,
+    "mid": 30,
+    "held": 16,
+    "up_with_pace": 54,
+    "fav": 37,
+    "mkt_top3": 78,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 60,
+    "field": 6.8,
+    "led": 20,
+    "prominent": 32,
+    "mid": 38,
+    "held": 10,
+    "up_with_pace": 52,
+    "fav": 27,
+    "mkt_top3": 77,
+    "median_sp": 4.3
+   },
+   "s2526": {
+    "races": 63,
+    "field": 6.7,
+    "led": 33,
+    "prominent": 22,
+    "mid": 22,
+    "held": 22,
+    "up_with_pace": 56,
+    "fav": 46,
+    "mkt_top3": 79,
+    "median_sp": 3.2
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "exeter|hurdle": {
+   "course": "exeter",
+   "code": "hurdle",
+   "both": {
+    "races": 90,
+    "field": 8.6,
+    "led": 20,
+    "prominent": 27,
+    "mid": 26,
+    "held": 28,
+    "up_with_pace": 47,
+    "fav": 33,
+    "mkt_top3": 69,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 50,
+    "field": 7.8,
+    "led": 22,
+    "prominent": 24,
+    "mid": 26,
+    "held": 28,
+    "up_with_pace": 46,
+    "fav": 36,
+    "mkt_top3": 72,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 40,
+    "field": 9.5,
+    "led": 18,
+    "prominent": 30,
+    "mid": 25,
+    "held": 28,
+    "up_with_pace": 48,
+    "fav": 30,
+    "mkt_top3": 65,
+    "median_sp": 5.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "exeter|all": {
+   "course": "exeter",
+   "code": "all",
+   "both": {
+    "races": 90,
+    "field": 8.6,
+    "led": 20,
+    "prominent": 27,
+    "mid": 26,
+    "held": 28,
+    "up_with_pace": 47,
+    "fav": 33,
+    "mkt_top3": 69,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 50,
+    "field": 7.8,
+    "led": 22,
+    "prominent": 24,
+    "mid": 26,
+    "held": 28,
+    "up_with_pace": 46,
+    "fav": 36,
+    "mkt_top3": 72,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 40,
+    "field": 9.5,
+    "led": 18,
+    "prominent": 30,
+    "mid": 25,
+    "held": 28,
+    "up_with_pace": 48,
+    "fav": 30,
+    "mkt_top3": 65,
+    "median_sp": 5.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "fontwell-park|hurdle": {
+   "course": "fontwell-park",
+   "code": "hurdle",
+   "both": {
+    "races": 155,
+    "field": 7.6,
+    "led": 26,
+    "prominent": 35,
+    "mid": 30,
+    "held": 10,
+    "up_with_pace": 61,
+    "fav": 39,
+    "mkt_top3": 83,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 76,
+    "field": 7.8,
+    "led": 24,
+    "prominent": 34,
+    "mid": 33,
+    "held": 9,
+    "up_with_pace": 58,
+    "fav": 39,
+    "mkt_top3": 87,
+    "median_sp": 3.6
+   },
+   "s2526": {
+    "races": 79,
+    "field": 7.4,
+    "led": 28,
+    "prominent": 35,
+    "mid": 27,
+    "held": 10,
+    "up_with_pace": 63,
+    "fav": 38,
+    "mkt_top3": 78,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "fontwell-park|all": {
+   "course": "fontwell-park",
+   "code": "all",
+   "both": {
+    "races": 155,
+    "field": 7.6,
+    "led": 26,
+    "prominent": 35,
+    "mid": 30,
+    "held": 10,
+    "up_with_pace": 61,
+    "fav": 39,
+    "mkt_top3": 83,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 76,
+    "field": 7.8,
+    "led": 24,
+    "prominent": 34,
+    "mid": 33,
+    "held": 9,
+    "up_with_pace": 58,
+    "fav": 39,
+    "mkt_top3": 87,
+    "median_sp": 3.6
+   },
+   "s2526": {
+    "races": 79,
+    "field": 7.4,
+    "led": 28,
+    "prominent": 35,
+    "mid": 27,
+    "held": 10,
+    "up_with_pace": 63,
+    "fav": 38,
+    "mkt_top3": 78,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "southwell|hurdle": {
+   "course": "southwell",
+   "code": "hurdle",
+   "both": {
+    "races": 116,
+    "field": 8.4,
+    "led": 29,
+    "prominent": 25,
+    "mid": 34,
+    "held": 11,
+    "up_with_pace": 54,
+    "fav": 38,
+    "mkt_top3": 71,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 67,
+    "field": 8.4,
+    "led": 30,
+    "prominent": 25,
+    "mid": 31,
+    "held": 13,
+    "up_with_pace": 55,
+    "fav": 40,
+    "mkt_top3": 76,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 49,
+    "field": 8.4,
+    "led": 29,
+    "prominent": 24,
+    "mid": 39,
+    "held": 8,
+    "up_with_pace": 53,
+    "fav": 35,
+    "mkt_top3": 63,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "southwell|all": {
+   "course": "southwell",
+   "code": "all",
+   "both": {
+    "races": 116,
+    "field": 8.4,
+    "led": 29,
+    "prominent": 25,
+    "mid": 34,
+    "held": 11,
+    "up_with_pace": 54,
+    "fav": 38,
+    "mkt_top3": 71,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 67,
+    "field": 8.4,
+    "led": 30,
+    "prominent": 25,
+    "mid": 31,
+    "held": 13,
+    "up_with_pace": 55,
+    "fav": 40,
+    "mkt_top3": 76,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 49,
+    "field": 8.4,
+    "led": 29,
+    "prominent": 24,
+    "mid": 39,
+    "held": 8,
+    "up_with_pace": 53,
+    "fav": 35,
+    "mkt_top3": 63,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "carlisle|hurdle": {
+   "course": "carlisle",
+   "code": "hurdle",
+   "both": {
+    "races": 83,
+    "field": 9.0,
+    "led": 19,
+    "prominent": 20,
+    "mid": 34,
+    "held": 27,
+    "up_with_pace": 40,
+    "fav": 43,
+    "mkt_top3": 80,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 48,
+    "field": 8.8,
+    "led": 27,
+    "prominent": 17,
+    "mid": 33,
+    "held": 23,
+    "up_with_pace": 44,
+    "fav": 38,
+    "mkt_top3": 77,
+    "median_sp": 3.9
+   },
+   "s2526": {
+    "races": 35,
+    "field": 9.3,
+    "led": 9,
+    "prominent": 26,
+    "mid": 34,
+    "held": 31,
+    "up_with_pace": 34,
+    "fav": 51,
+    "mkt_top3": 83,
+    "median_sp": 3.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "carlisle|all": {
+   "course": "carlisle",
+   "code": "all",
+   "both": {
+    "races": 83,
+    "field": 9.0,
+    "led": 19,
+    "prominent": 20,
+    "mid": 34,
+    "held": 27,
+    "up_with_pace": 40,
+    "fav": 43,
+    "mkt_top3": 80,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 48,
+    "field": 8.8,
+    "led": 27,
+    "prominent": 17,
+    "mid": 33,
+    "held": 23,
+    "up_with_pace": 44,
+    "fav": 38,
+    "mkt_top3": 77,
+    "median_sp": 3.9
+   },
+   "s2526": {
+    "races": 35,
+    "field": 9.3,
+    "led": 9,
+    "prominent": 26,
+    "mid": 34,
+    "held": 31,
+    "up_with_pace": 34,
+    "fav": 51,
+    "mkt_top3": 83,
+    "median_sp": 3.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "ludlow|hurdle": {
+   "course": "ludlow",
+   "code": "hurdle",
+   "both": {
+    "races": 94,
+    "field": 8.0,
+    "led": 27,
+    "prominent": 30,
+    "mid": 29,
+    "held": 15,
+    "up_with_pace": 56,
+    "fav": 44,
+    "mkt_top3": 78,
+    "median_sp": 3.6
+   },
+   "s2425": {
+    "races": 52,
+    "field": 7.6,
+    "led": 29,
+    "prominent": 21,
+    "mid": 31,
+    "held": 19,
+    "up_with_pace": 50,
+    "fav": 42,
+    "mkt_top3": 81,
+    "median_sp": 3.8
+   },
+   "s2526": {
+    "races": 42,
+    "field": 8.5,
+    "led": 24,
+    "prominent": 40,
+    "mid": 26,
+    "held": 10,
+    "up_with_pace": 64,
+    "fav": 45,
+    "mkt_top3": 74,
+    "median_sp": 3.4
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "ludlow|all": {
+   "course": "ludlow",
+   "code": "all",
+   "both": {
+    "races": 94,
+    "field": 8.0,
+    "led": 27,
+    "prominent": 30,
+    "mid": 29,
+    "held": 15,
+    "up_with_pace": 56,
+    "fav": 44,
+    "mkt_top3": 78,
+    "median_sp": 3.6
+   },
+   "s2425": {
+    "races": 52,
+    "field": 7.6,
+    "led": 29,
+    "prominent": 21,
+    "mid": 31,
+    "held": 19,
+    "up_with_pace": 50,
+    "fav": 42,
+    "mkt_top3": 81,
+    "median_sp": 3.8
+   },
+   "s2526": {
+    "races": 42,
+    "field": 8.5,
+    "led": 24,
+    "prominent": 40,
+    "mid": 26,
+    "held": 10,
+    "up_with_pace": 64,
+    "fav": 45,
+    "mkt_top3": 74,
+    "median_sp": 3.4
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "cheltenham|hurdle": {
+   "course": "cheltenham",
+   "code": "hurdle",
+   "both": {
+    "races": 89,
+    "field": 12.2,
+    "led": 15,
+    "prominent": 30,
+    "mid": 35,
+    "held": 20,
+    "up_with_pace": 45,
+    "fav": 31,
+    "mkt_top3": 67,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 48,
+    "field": 11.6,
+    "led": 15,
+    "prominent": 27,
+    "mid": 33,
+    "held": 25,
+    "up_with_pace": 42,
+    "fav": 40,
+    "mkt_top3": 75,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 41,
+    "field": 12.9,
+    "led": 15,
+    "prominent": 34,
+    "mid": 37,
+    "held": 15,
+    "up_with_pace": 49,
+    "fav": 22,
+    "mkt_top3": 59,
+    "median_sp": 6.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "cheltenham|all": {
+   "course": "cheltenham",
+   "code": "all",
+   "both": {
+    "races": 89,
+    "field": 12.2,
+    "led": 15,
+    "prominent": 30,
+    "mid": 35,
+    "held": 20,
+    "up_with_pace": 45,
+    "fav": 31,
+    "mkt_top3": 67,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 48,
+    "field": 11.6,
+    "led": 15,
+    "prominent": 27,
+    "mid": 33,
+    "held": 25,
+    "up_with_pace": 42,
+    "fav": 40,
+    "mkt_top3": 75,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 41,
+    "field": 12.9,
+    "led": 15,
+    "prominent": 34,
+    "mid": 37,
+    "held": 15,
+    "up_with_pace": 49,
+    "fav": 22,
+    "mkt_top3": 59,
+    "median_sp": 6.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "kelso|hurdle": {
+   "course": "kelso",
+   "code": "hurdle",
+   "both": {
+    "races": 98,
+    "field": 9.0,
+    "led": 21,
+    "prominent": 24,
+    "mid": 35,
+    "held": 19,
+    "up_with_pace": 46,
+    "fav": 37,
+    "mkt_top3": 69,
+    "median_sp": 4.2
+   },
+   "s2425": {
+    "races": 49,
+    "field": 9.0,
+    "led": 24,
+    "prominent": 18,
+    "mid": 37,
+    "held": 20,
+    "up_with_pace": 43,
+    "fav": 33,
+    "mkt_top3": 61,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 49,
+    "field": 9.0,
+    "led": 18,
+    "prominent": 31,
+    "mid": 33,
+    "held": 18,
+    "up_with_pace": 49,
+    "fav": 41,
+    "mkt_top3": 78,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "kelso|all": {
+   "course": "kelso",
+   "code": "all",
+   "both": {
+    "races": 98,
+    "field": 9.0,
+    "led": 21,
+    "prominent": 24,
+    "mid": 35,
+    "held": 19,
+    "up_with_pace": 46,
+    "fav": 37,
+    "mkt_top3": 69,
+    "median_sp": 4.2
+   },
+   "s2425": {
+    "races": 49,
+    "field": 9.0,
+    "led": 24,
+    "prominent": 18,
+    "mid": 37,
+    "held": 20,
+    "up_with_pace": 43,
+    "fav": 33,
+    "mkt_top3": 61,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 49,
+    "field": 9.0,
+    "led": 18,
+    "prominent": 31,
+    "mid": 33,
+    "held": 18,
+    "up_with_pace": 49,
+    "fav": 41,
+    "mkt_top3": 78,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "aintree|hurdle": {
+   "course": "aintree",
+   "code": "hurdle",
+   "both": {
+    "races": 48,
+    "field": 10.0,
+    "led": 21,
+    "prominent": 23,
+    "mid": 44,
+    "held": 12,
+    "up_with_pace": 44,
+    "fav": 27,
+    "mkt_top3": 62,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 22,
+    "field": 10.0,
+    "led": 18,
+    "prominent": 23,
+    "mid": 45,
+    "held": 14,
+    "up_with_pace": 41,
+    "fav": 18,
+    "mkt_top3": 59,
+    "median_sp": 4.8
+   },
+   "s2526": {
+    "races": 26,
+    "field": 10.0,
+    "led": 23,
+    "prominent": 23,
+    "mid": 42,
+    "held": 12,
+    "up_with_pace": 46,
+    "fav": 35,
+    "mkt_top3": 65,
+    "median_sp": 5.2
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "aintree|all": {
+   "course": "aintree",
+   "code": "all",
+   "both": {
+    "races": 48,
+    "field": 10.0,
+    "led": 21,
+    "prominent": 23,
+    "mid": 44,
+    "held": 12,
+    "up_with_pace": 44,
+    "fav": 27,
+    "mkt_top3": 62,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 22,
+    "field": 10.0,
+    "led": 18,
+    "prominent": 23,
+    "mid": 45,
+    "held": 14,
+    "up_with_pace": 41,
+    "fav": 18,
+    "mkt_top3": 59,
+    "median_sp": 4.8
+   },
+   "s2526": {
+    "races": 26,
+    "field": 10.0,
+    "led": 23,
+    "prominent": 23,
+    "mid": 42,
+    "held": 12,
+    "up_with_pace": 46,
+    "fav": 35,
+    "mkt_top3": 65,
+    "median_sp": 5.2
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "wincanton|hurdle": {
+   "course": "wincanton",
+   "code": "hurdle",
+   "both": {
+    "races": 92,
+    "field": 9.4,
+    "led": 22,
+    "prominent": 27,
+    "mid": 33,
+    "held": 18,
+    "up_with_pace": 49,
+    "fav": 45,
+    "mkt_top3": 77,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 44,
+    "field": 9.1,
+    "led": 27,
+    "prominent": 32,
+    "mid": 30,
+    "held": 11,
+    "up_with_pace": 59,
+    "fav": 52,
+    "mkt_top3": 80,
+    "median_sp": 3.6
+   },
+   "s2526": {
+    "races": 48,
+    "field": 9.6,
+    "led": 17,
+    "prominent": 23,
+    "mid": 35,
+    "held": 25,
+    "up_with_pace": 40,
+    "fav": 38,
+    "mkt_top3": 75,
+    "median_sp": 4.2
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "different"
+   }
+  },
+  "wincanton|all": {
+   "course": "wincanton",
+   "code": "all",
+   "both": {
+    "races": 92,
+    "field": 9.4,
+    "led": 22,
+    "prominent": 27,
+    "mid": 33,
+    "held": 18,
+    "up_with_pace": 49,
+    "fav": 45,
+    "mkt_top3": 77,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 44,
+    "field": 9.1,
+    "led": 27,
+    "prominent": 32,
+    "mid": 30,
+    "held": 11,
+    "up_with_pace": 59,
+    "fav": 52,
+    "mkt_top3": 80,
+    "median_sp": 3.6
+   },
+   "s2526": {
+    "races": 48,
+    "field": 9.6,
+    "led": 17,
+    "prominent": 23,
+    "mid": 35,
+    "held": 25,
+    "up_with_pace": 40,
+    "fav": 38,
+    "mkt_top3": 75,
+    "median_sp": 4.2
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "different"
+   }
+  },
+  "ayr|hurdle": {
+   "course": "ayr",
+   "code": "hurdle",
+   "both": {
+    "races": 94,
+    "field": 9.4,
+    "led": 23,
+    "prominent": 26,
+    "mid": 33,
+    "held": 18,
+    "up_with_pace": 49,
+    "fav": 33,
+    "mkt_top3": 64,
+    "median_sp": 4.8
+   },
+   "s2425": {
+    "races": 49,
+    "field": 9.2,
+    "led": 27,
+    "prominent": 27,
+    "mid": 27,
+    "held": 20,
+    "up_with_pace": 53,
+    "fav": 29,
+    "mkt_top3": 61,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 45,
+    "field": 9.6,
+    "led": 20,
+    "prominent": 24,
+    "mid": 40,
+    "held": 16,
+    "up_with_pace": 44,
+    "fav": 38,
+    "mkt_top3": 67,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "ayr|all": {
+   "course": "ayr",
+   "code": "all",
+   "both": {
+    "races": 94,
+    "field": 9.4,
+    "led": 23,
+    "prominent": 26,
+    "mid": 33,
+    "held": 18,
+    "up_with_pace": 49,
+    "fav": 33,
+    "mkt_top3": 64,
+    "median_sp": 4.8
+   },
+   "s2425": {
+    "races": 49,
+    "field": 9.2,
+    "led": 27,
+    "prominent": 27,
+    "mid": 27,
+    "held": 20,
+    "up_with_pace": 53,
+    "fav": 29,
+    "mkt_top3": 61,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 45,
+    "field": 9.6,
+    "led": 20,
+    "prominent": 24,
+    "mid": 40,
+    "held": 16,
+    "up_with_pace": 44,
+    "fav": 38,
+    "mkt_top3": 67,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "bangor-on-dee|hurdle": {
+   "course": "bangor-on-dee",
+   "code": "hurdle",
+   "both": {
+    "races": 100,
+    "field": 7.7,
+    "led": 35,
+    "prominent": 26,
+    "mid": 27,
+    "held": 12,
+    "up_with_pace": 61,
+    "fav": 41,
+    "mkt_top3": 78,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 54,
+    "field": 7.5,
+    "led": 33,
+    "prominent": 24,
+    "mid": 31,
+    "held": 11,
+    "up_with_pace": 57,
+    "fav": 31,
+    "mkt_top3": 76,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 46,
+    "field": 7.9,
+    "led": 37,
+    "prominent": 28,
+    "mid": 22,
+    "held": 13,
+    "up_with_pace": 65,
+    "fav": 52,
+    "mkt_top3": 80,
+    "median_sp": 3.4
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "bangor-on-dee|all": {
+   "course": "bangor-on-dee",
+   "code": "all",
+   "both": {
+    "races": 100,
+    "field": 7.7,
+    "led": 35,
+    "prominent": 26,
+    "mid": 27,
+    "held": 12,
+    "up_with_pace": 61,
+    "fav": 41,
+    "mkt_top3": 78,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 54,
+    "field": 7.5,
+    "led": 33,
+    "prominent": 24,
+    "mid": 31,
+    "held": 11,
+    "up_with_pace": 57,
+    "fav": 31,
+    "mkt_top3": 76,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 46,
+    "field": 7.9,
+    "led": 37,
+    "prominent": 28,
+    "mid": 22,
+    "held": 13,
+    "up_with_pace": 65,
+    "fav": 52,
+    "mkt_top3": 80,
+    "median_sp": 3.4
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "chepstow|hurdle": {
+   "course": "chepstow",
+   "code": "hurdle",
+   "both": {
+    "races": 124,
+    "field": 10.4,
+    "led": 29,
+    "prominent": 27,
+    "mid": 32,
+    "held": 12,
+    "up_with_pace": 56,
+    "fav": 43,
+    "mkt_top3": 75,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 54,
+    "field": 10.6,
+    "led": 26,
+    "prominent": 28,
+    "mid": 31,
+    "held": 15,
+    "up_with_pace": 54,
+    "fav": 46,
+    "mkt_top3": 80,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 70,
+    "field": 10.2,
+    "led": 31,
+    "prominent": 26,
+    "mid": 33,
+    "held": 10,
+    "up_with_pace": 57,
+    "fav": 40,
+    "mkt_top3": 71,
+    "median_sp": 4.2
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "chepstow|all": {
+   "course": "chepstow",
+   "code": "all",
+   "both": {
+    "races": 124,
+    "field": 10.4,
+    "led": 29,
+    "prominent": 27,
+    "mid": 32,
+    "held": 12,
+    "up_with_pace": 56,
+    "fav": 43,
+    "mkt_top3": 75,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 54,
+    "field": 10.6,
+    "led": 26,
+    "prominent": 28,
+    "mid": 31,
+    "held": 15,
+    "up_with_pace": 54,
+    "fav": 46,
+    "mkt_top3": 80,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 70,
+    "field": 10.2,
+    "led": 31,
+    "prominent": 26,
+    "mid": 33,
+    "held": 10,
+    "up_with_pace": 57,
+    "fav": 40,
+    "mkt_top3": 71,
+    "median_sp": 4.2
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "fakenham|hurdle": {
+   "course": "fakenham",
+   "code": "hurdle",
+   "both": {
+    "races": 75,
+    "field": 6.1,
+    "led": 36,
+    "prominent": 21,
+    "mid": 17,
+    "held": 25,
+    "up_with_pace": 57,
+    "fav": 49,
+    "mkt_top3": 88,
+    "median_sp": 3.0
+   },
+   "s2425": {
+    "races": 42,
+    "field": 6.3,
+    "led": 33,
+    "prominent": 14,
+    "mid": 26,
+    "held": 26,
+    "up_with_pace": 48,
+    "fav": 50,
+    "mkt_top3": 90,
+    "median_sp": 3.1
+   },
+   "s2526": {
+    "races": 33,
+    "field": 5.9,
+    "led": 39,
+    "prominent": 30,
+    "mid": 6,
+    "held": 24,
+    "up_with_pace": 70,
+    "fav": 48,
+    "mkt_top3": 85,
+    "median_sp": 3.0
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "fakenham|all": {
+   "course": "fakenham",
+   "code": "all",
+   "both": {
+    "races": 75,
+    "field": 6.1,
+    "led": 36,
+    "prominent": 21,
+    "mid": 17,
+    "held": 25,
+    "up_with_pace": 57,
+    "fav": 49,
+    "mkt_top3": 88,
+    "median_sp": 3.0
+   },
+   "s2425": {
+    "races": 42,
+    "field": 6.3,
+    "led": 33,
+    "prominent": 14,
+    "mid": 26,
+    "held": 26,
+    "up_with_pace": 48,
+    "fav": 50,
+    "mkt_top3": 90,
+    "median_sp": 3.1
+   },
+   "s2526": {
+    "races": 33,
+    "field": 5.9,
+    "led": 39,
+    "prominent": 30,
+    "mid": 6,
+    "held": 24,
+    "up_with_pace": 70,
+    "fav": 48,
+    "mkt_top3": 85,
+    "median_sp": 3.0
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "newton-abbot|hurdle": {
+   "course": "newton-abbot",
+   "code": "hurdle",
+   "both": {
+    "races": 124,
+    "field": 6.9,
+    "led": 25,
+    "prominent": 23,
+    "mid": 34,
+    "held": 18,
+    "up_with_pace": 48,
+    "fav": 48,
+    "mkt_top3": 80,
+    "median_sp": 3.2
+   },
+   "s2425": {
+    "races": 62,
+    "field": 6.9,
+    "led": 23,
+    "prominent": 27,
+    "mid": 34,
+    "held": 16,
+    "up_with_pace": 50,
+    "fav": 53,
+    "mkt_top3": 79,
+    "median_sp": 3.2
+   },
+   "s2526": {
+    "races": 62,
+    "field": 7.0,
+    "led": 27,
+    "prominent": 19,
+    "mid": 34,
+    "held": 19,
+    "up_with_pace": 47,
+    "fav": 42,
+    "mkt_top3": 81,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "newton-abbot|all": {
+   "course": "newton-abbot",
+   "code": "all",
+   "both": {
+    "races": 124,
+    "field": 6.9,
+    "led": 25,
+    "prominent": 23,
+    "mid": 34,
+    "held": 18,
+    "up_with_pace": 48,
+    "fav": 48,
+    "mkt_top3": 80,
+    "median_sp": 3.2
+   },
+   "s2425": {
+    "races": 62,
+    "field": 6.9,
+    "led": 23,
+    "prominent": 27,
+    "mid": 34,
+    "held": 16,
+    "up_with_pace": 50,
+    "fav": 53,
+    "mkt_top3": 79,
+    "median_sp": 3.2
+   },
+   "s2526": {
+    "races": 62,
+    "field": 7.0,
+    "led": 27,
+    "prominent": 19,
+    "mid": 34,
+    "held": 19,
+    "up_with_pace": 47,
+    "fav": 42,
+    "mkt_top3": 81,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "newcastle|hurdle": {
+   "course": "newcastle",
+   "code": "hurdle",
+   "both": {
+    "races": 87,
+    "field": 8.8,
+    "led": 28,
+    "prominent": 22,
+    "mid": 32,
+    "held": 18,
+    "up_with_pace": 49,
+    "fav": 39,
+    "mkt_top3": 75,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 46,
+    "field": 8.4,
+    "led": 30,
+    "prominent": 17,
+    "mid": 30,
+    "held": 22,
+    "up_with_pace": 48,
+    "fav": 37,
+    "mkt_top3": 67,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 41,
+    "field": 9.2,
+    "led": 24,
+    "prominent": 27,
+    "mid": 34,
+    "held": 15,
+    "up_with_pace": 51,
+    "fav": 41,
+    "mkt_top3": 83,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "newcastle|all": {
+   "course": "newcastle",
+   "code": "all",
+   "both": {
+    "races": 87,
+    "field": 8.8,
+    "led": 28,
+    "prominent": 22,
+    "mid": 32,
+    "held": 18,
+    "up_with_pace": 49,
+    "fav": 39,
+    "mkt_top3": 75,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 46,
+    "field": 8.4,
+    "led": 30,
+    "prominent": 17,
+    "mid": 30,
+    "held": 22,
+    "up_with_pace": 48,
+    "fav": 37,
+    "mkt_top3": 67,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 41,
+    "field": 9.2,
+    "led": 24,
+    "prominent": 27,
+    "mid": 34,
+    "held": 15,
+    "up_with_pace": 51,
+    "fav": 41,
+    "mkt_top3": 83,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "stratford-on-avon|hurdle": {
+   "course": "stratford-on-avon",
+   "code": "hurdle",
+   "both": {
+    "races": 122,
+    "field": 7.7,
+    "led": 20,
+    "prominent": 25,
+    "mid": 29,
+    "held": 25,
+    "up_with_pace": 46,
+    "fav": 48,
+    "mkt_top3": 80,
+    "median_sp": 3.5
+   },
+   "s2425": {
+    "races": 61,
+    "field": 7.6,
+    "led": 21,
+    "prominent": 33,
+    "mid": 21,
+    "held": 25,
+    "up_with_pace": 54,
+    "fav": 52,
+    "mkt_top3": 80,
+    "median_sp": 2.9
+   },
+   "s2526": {
+    "races": 61,
+    "field": 7.8,
+    "led": 20,
+    "prominent": 18,
+    "mid": 36,
+    "held": 26,
+    "up_with_pace": 38,
+    "fav": 43,
+    "mkt_top3": 79,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "stratford-on-avon|all": {
+   "course": "stratford-on-avon",
+   "code": "all",
+   "both": {
+    "races": 122,
+    "field": 7.7,
+    "led": 20,
+    "prominent": 25,
+    "mid": 29,
+    "held": 25,
+    "up_with_pace": 46,
+    "fav": 48,
+    "mkt_top3": 80,
+    "median_sp": 3.5
+   },
+   "s2425": {
+    "races": 61,
+    "field": 7.6,
+    "led": 21,
+    "prominent": 33,
+    "mid": 21,
+    "held": 25,
+    "up_with_pace": 54,
+    "fav": 52,
+    "mkt_top3": 80,
+    "median_sp": 2.9
+   },
+   "s2526": {
+    "races": 61,
+    "field": 7.8,
+    "led": 20,
+    "prominent": 18,
+    "mid": 36,
+    "held": 26,
+    "up_with_pace": 38,
+    "fav": 43,
+    "mkt_top3": 79,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "uttoxeter|hurdle": {
+   "course": "uttoxeter",
+   "code": "hurdle",
+   "both": {
+    "races": 183,
+    "field": 8.7,
+    "led": 21,
+    "prominent": 28,
+    "mid": 30,
+    "held": 21,
+    "up_with_pace": 49,
+    "fav": 36,
+    "mkt_top3": 72,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 91,
+    "field": 8.8,
+    "led": 20,
+    "prominent": 30,
+    "mid": 27,
+    "held": 23,
+    "up_with_pace": 49,
+    "fav": 41,
+    "mkt_top3": 75,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 92,
+    "field": 8.7,
+    "led": 23,
+    "prominent": 26,
+    "mid": 33,
+    "held": 18,
+    "up_with_pace": 49,
+    "fav": 32,
+    "mkt_top3": 70,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "uttoxeter|all": {
+   "course": "uttoxeter",
+   "code": "all",
+   "both": {
+    "races": 183,
+    "field": 8.7,
+    "led": 21,
+    "prominent": 28,
+    "mid": 30,
+    "held": 21,
+    "up_with_pace": 49,
+    "fav": 36,
+    "mkt_top3": 72,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 91,
+    "field": 8.8,
+    "led": 20,
+    "prominent": 30,
+    "mid": 27,
+    "held": 23,
+    "up_with_pace": 49,
+    "fav": 41,
+    "mkt_top3": 75,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 92,
+    "field": 8.7,
+    "led": 23,
+    "prominent": 26,
+    "mid": 33,
+    "held": 18,
+    "up_with_pace": 49,
+    "fav": 32,
+    "mkt_top3": 70,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "wetherby|hurdle": {
+   "course": "wetherby",
+   "code": "hurdle",
+   "both": {
+    "races": 97,
+    "field": 8.8,
+    "led": 34,
+    "prominent": 26,
+    "mid": 27,
+    "held": 13,
+    "up_with_pace": 60,
+    "fav": 47,
+    "mkt_top3": 81,
+    "median_sp": 3.2
+   },
+   "s2425": {
+    "races": 54,
+    "field": 8.4,
+    "led": 33,
+    "prominent": 24,
+    "mid": 30,
+    "held": 13,
+    "up_with_pace": 57,
+    "fav": 48,
+    "mkt_top3": 80,
+    "median_sp": 3.2
+   },
+   "s2526": {
+    "races": 43,
+    "field": 9.2,
+    "led": 35,
+    "prominent": 28,
+    "mid": 23,
+    "held": 14,
+    "up_with_pace": 63,
+    "fav": 47,
+    "mkt_top3": 84,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "wetherby|all": {
+   "course": "wetherby",
+   "code": "all",
+   "both": {
+    "races": 97,
+    "field": 8.8,
+    "led": 34,
+    "prominent": 26,
+    "mid": 27,
+    "held": 13,
+    "up_with_pace": 60,
+    "fav": 47,
+    "mkt_top3": 81,
+    "median_sp": 3.2
+   },
+   "s2425": {
+    "races": 54,
+    "field": 8.4,
+    "led": 33,
+    "prominent": 24,
+    "mid": 30,
+    "held": 13,
+    "up_with_pace": 57,
+    "fav": 48,
+    "mkt_top3": 80,
+    "median_sp": 3.2
+   },
+   "s2526": {
+    "races": 43,
+    "field": 9.2,
+    "led": 35,
+    "prominent": 28,
+    "mid": 23,
+    "held": 14,
+    "up_with_pace": 63,
+    "fav": 47,
+    "mkt_top3": 84,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "ascot|hurdle": {
+   "course": "ascot",
+   "code": "hurdle",
+   "both": {
+    "races": 52,
+    "field": 8.8,
+    "led": 21,
+    "prominent": 27,
+    "mid": 46,
+    "held": 6,
+    "up_with_pace": 48,
+    "fav": 42,
+    "mkt_top3": 67,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 27,
+    "field": 8.3,
+    "led": 26,
+    "prominent": 33,
+    "mid": 33,
+    "held": 7,
+    "up_with_pace": 59,
+    "fav": 41,
+    "mkt_top3": 67,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 25,
+    "field": 9.3,
+    "led": 16,
+    "prominent": 20,
+    "mid": 60,
+    "held": 4,
+    "up_with_pace": 36,
+    "fav": 44,
+    "mkt_top3": 68,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "ascot|all": {
+   "course": "ascot",
+   "code": "all",
+   "both": {
+    "races": 52,
+    "field": 8.8,
+    "led": 21,
+    "prominent": 27,
+    "mid": 46,
+    "held": 6,
+    "up_with_pace": 48,
+    "fav": 42,
+    "mkt_top3": 67,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 27,
+    "field": 8.3,
+    "led": 26,
+    "prominent": 33,
+    "mid": 33,
+    "held": 7,
+    "up_with_pace": 59,
+    "fav": 41,
+    "mkt_top3": 67,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 25,
+    "field": 9.3,
+    "led": 16,
+    "prominent": 20,
+    "mid": 60,
+    "held": 4,
+    "up_with_pace": 36,
+    "fav": 44,
+    "mkt_top3": 68,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "huntingdon|hurdle": {
+   "course": "huntingdon",
+   "code": "hurdle",
+   "both": {
+    "races": 120,
+    "field": 8.1,
+    "led": 18,
+    "prominent": 24,
+    "mid": 37,
+    "held": 21,
+    "up_with_pace": 42,
+    "fav": 50,
+    "mkt_top3": 79,
+    "median_sp": 3.5
+   },
+   "s2425": {
+    "races": 63,
+    "field": 7.7,
+    "led": 21,
+    "prominent": 21,
+    "mid": 37,
+    "held": 22,
+    "up_with_pace": 41,
+    "fav": 51,
+    "mkt_top3": 81,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 57,
+    "field": 8.5,
+    "led": 16,
+    "prominent": 28,
+    "mid": 37,
+    "held": 19,
+    "up_with_pace": 44,
+    "fav": 49,
+    "mkt_top3": 77,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "huntingdon|all": {
+   "course": "huntingdon",
+   "code": "all",
+   "both": {
+    "races": 122,
+    "field": 8.1,
+    "led": 18,
+    "prominent": 24,
+    "mid": 37,
+    "held": 21,
+    "up_with_pace": 42,
+    "fav": 51,
+    "mkt_top3": 80,
+    "median_sp": 3.5
+   },
+   "s2425": {
+    "races": 65,
+    "field": 7.7,
+    "led": 20,
+    "prominent": 20,
+    "mid": 37,
+    "held": 23,
+    "up_with_pace": 40,
+    "fav": 52,
+    "mkt_top3": 82,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 57,
+    "field": 8.5,
+    "led": 16,
+    "prominent": 28,
+    "mid": 37,
+    "held": 19,
+    "up_with_pace": 44,
+    "fav": 49,
+    "mkt_top3": 77,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "hereford|hurdle": {
+   "course": "hereford",
+   "code": "hurdle",
+   "both": {
+    "races": 115,
+    "field": 8.2,
+    "led": 29,
+    "prominent": 30,
+    "mid": 32,
+    "held": 10,
+    "up_with_pace": 58,
+    "fav": 47,
+    "mkt_top3": 79,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 49,
+    "field": 8.0,
+    "led": 31,
+    "prominent": 31,
+    "mid": 33,
+    "held": 6,
+    "up_with_pace": 61,
+    "fav": 49,
+    "mkt_top3": 86,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 66,
+    "field": 8.4,
+    "led": 27,
+    "prominent": 29,
+    "mid": 32,
+    "held": 12,
+    "up_with_pace": 56,
+    "fav": 45,
+    "mkt_top3": 74,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "hereford|all": {
+   "course": "hereford",
+   "code": "all",
+   "both": {
+    "races": 115,
+    "field": 8.2,
+    "led": 29,
+    "prominent": 30,
+    "mid": 32,
+    "held": 10,
+    "up_with_pace": 58,
+    "fav": 47,
+    "mkt_top3": 79,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 49,
+    "field": 8.0,
+    "led": 31,
+    "prominent": 31,
+    "mid": 33,
+    "held": 6,
+    "up_with_pace": 61,
+    "fav": 49,
+    "mkt_top3": 86,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 66,
+    "field": 8.4,
+    "led": 27,
+    "prominent": 29,
+    "mid": 32,
+    "held": 12,
+    "up_with_pace": 56,
+    "fav": 45,
+    "mkt_top3": 74,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "warwick|hurdle": {
+   "course": "warwick",
+   "code": "hurdle",
+   "both": {
+    "races": 125,
+    "field": 8.2,
+    "led": 26,
+    "prominent": 25,
+    "mid": 31,
+    "held": 18,
+    "up_with_pace": 50,
+    "fav": 38,
+    "mkt_top3": 76,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 67,
+    "field": 8.2,
+    "led": 25,
+    "prominent": 27,
+    "mid": 27,
+    "held": 21,
+    "up_with_pace": 52,
+    "fav": 37,
+    "mkt_top3": 79,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 58,
+    "field": 8.3,
+    "led": 26,
+    "prominent": 22,
+    "mid": 36,
+    "held": 16,
+    "up_with_pace": 48,
+    "fav": 38,
+    "mkt_top3": 72,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "warwick|all": {
+   "course": "warwick",
+   "code": "all",
+   "both": {
+    "races": 125,
+    "field": 8.2,
+    "led": 26,
+    "prominent": 25,
+    "mid": 31,
+    "held": 18,
+    "up_with_pace": 50,
+    "fav": 38,
+    "mkt_top3": 76,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 67,
+    "field": 8.2,
+    "led": 25,
+    "prominent": 27,
+    "mid": 27,
+    "held": 21,
+    "up_with_pace": 52,
+    "fav": 37,
+    "mkt_top3": 79,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 58,
+    "field": 8.3,
+    "led": 26,
+    "prominent": 22,
+    "mid": 36,
+    "held": 16,
+    "up_with_pace": 48,
+    "fav": 38,
+    "mkt_top3": 72,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "newbury|hurdle": {
+   "course": "newbury",
+   "code": "hurdle",
+   "both": {
+    "races": 85,
+    "field": 9.4,
+    "led": 28,
+    "prominent": 28,
+    "mid": 32,
+    "held": 12,
+    "up_with_pace": 56,
+    "fav": 44,
+    "mkt_top3": 80,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 40,
+    "field": 8.7,
+    "led": 18,
+    "prominent": 25,
+    "mid": 40,
+    "held": 18,
+    "up_with_pace": 42,
+    "fav": 42,
+    "mkt_top3": 82,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 45,
+    "field": 10.0,
+    "led": 38,
+    "prominent": 31,
+    "mid": 24,
+    "held": 7,
+    "up_with_pace": 69,
+    "fav": 44,
+    "mkt_top3": 78,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "newbury|all": {
+   "course": "newbury",
+   "code": "all",
+   "both": {
+    "races": 85,
+    "field": 9.4,
+    "led": 28,
+    "prominent": 28,
+    "mid": 32,
+    "held": 12,
+    "up_with_pace": 56,
+    "fav": 44,
+    "mkt_top3": 80,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 40,
+    "field": 8.7,
+    "led": 18,
+    "prominent": 25,
+    "mid": 40,
+    "held": 18,
+    "up_with_pace": 42,
+    "fav": 42,
+    "mkt_top3": 82,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 45,
+    "field": 10.0,
+    "led": 38,
+    "prominent": 31,
+    "mid": 24,
+    "held": 7,
+    "up_with_pace": 69,
+    "fav": 44,
+    "mkt_top3": 78,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "hexham|hurdle": {
+   "course": "hexham",
+   "code": "hurdle",
+   "both": {
+    "races": 93,
+    "field": 8.7,
+    "led": 20,
+    "prominent": 32,
+    "mid": 37,
+    "held": 11,
+    "up_with_pace": 53,
+    "fav": 41,
+    "mkt_top3": 72,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 50,
+    "field": 8.6,
+    "led": 16,
+    "prominent": 34,
+    "mid": 44,
+    "held": 6,
+    "up_with_pace": 50,
+    "fav": 46,
+    "mkt_top3": 70,
+    "median_sp": 3.8
+   },
+   "s2526": {
+    "races": 43,
+    "field": 8.7,
+    "led": 26,
+    "prominent": 30,
+    "mid": 28,
+    "held": 16,
+    "up_with_pace": 56,
+    "fav": 35,
+    "mkt_top3": 74,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "hexham|all": {
+   "course": "hexham",
+   "code": "all",
+   "both": {
+    "races": 93,
+    "field": 8.7,
+    "led": 20,
+    "prominent": 32,
+    "mid": 37,
+    "held": 11,
+    "up_with_pace": 53,
+    "fav": 41,
+    "mkt_top3": 72,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 50,
+    "field": 8.6,
+    "led": 16,
+    "prominent": 34,
+    "mid": 44,
+    "held": 6,
+    "up_with_pace": 50,
+    "fav": 46,
+    "mkt_top3": 70,
+    "median_sp": 3.8
+   },
+   "s2526": {
+    "races": 43,
+    "field": 8.7,
+    "led": 26,
+    "prominent": 30,
+    "mid": 28,
+    "held": 16,
+    "up_with_pace": 56,
+    "fav": 35,
+    "mkt_top3": 74,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "ffos-las|hurdle": {
+   "course": "ffos-las",
+   "code": "hurdle",
+   "both": {
+    "races": 105,
+    "field": 8.3,
+    "led": 29,
+    "prominent": 27,
+    "mid": 29,
+    "held": 16,
+    "up_with_pace": 55,
+    "fav": 40,
+    "mkt_top3": 76,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 54,
+    "field": 8.2,
+    "led": 37,
+    "prominent": 20,
+    "mid": 26,
+    "held": 17,
+    "up_with_pace": 57,
+    "fav": 43,
+    "mkt_top3": 78,
+    "median_sp": 3.9
+   },
+   "s2526": {
+    "races": 51,
+    "field": 8.4,
+    "led": 20,
+    "prominent": 33,
+    "mid": 31,
+    "held": 16,
+    "up_with_pace": 53,
+    "fav": 37,
+    "mkt_top3": 75,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "ffos-las|all": {
+   "course": "ffos-las",
+   "code": "all",
+   "both": {
+    "races": 105,
+    "field": 8.3,
+    "led": 29,
+    "prominent": 27,
+    "mid": 29,
+    "held": 16,
+    "up_with_pace": 55,
+    "fav": 40,
+    "mkt_top3": 76,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 54,
+    "field": 8.2,
+    "led": 37,
+    "prominent": 20,
+    "mid": 26,
+    "held": 17,
+    "up_with_pace": 57,
+    "fav": 43,
+    "mkt_top3": 78,
+    "median_sp": 3.9
+   },
+   "s2526": {
+    "races": 51,
+    "field": 8.4,
+    "led": 20,
+    "prominent": 33,
+    "mid": 31,
+    "held": 16,
+    "up_with_pace": 53,
+    "fav": 37,
+    "mkt_top3": 75,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "sandown-park|hurdle": {
+   "course": "sandown-park",
+   "code": "hurdle",
+   "both": {
+    "races": 51,
+    "field": 8.1,
+    "led": 27,
+    "prominent": 16,
+    "mid": 37,
+    "held": 20,
+    "up_with_pace": 43,
+    "fav": 47,
+    "mkt_top3": 80,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 27,
+    "field": 8.1,
+    "led": 30,
+    "prominent": 15,
+    "mid": 41,
+    "held": 15,
+    "up_with_pace": 44,
+    "fav": 33,
+    "mkt_top3": 74,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 24,
+    "field": 8.1,
+    "led": 25,
+    "prominent": 17,
+    "mid": 33,
+    "held": 25,
+    "up_with_pace": 42,
+    "fav": 62,
+    "mkt_top3": 88,
+    "median_sp": 3.4
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "sandown-park|all": {
+   "course": "sandown-park",
+   "code": "all",
+   "both": {
+    "races": 51,
+    "field": 8.1,
+    "led": 27,
+    "prominent": 16,
+    "mid": 37,
+    "held": 20,
+    "up_with_pace": 43,
+    "fav": 47,
+    "mkt_top3": 80,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 27,
+    "field": 8.1,
+    "led": 30,
+    "prominent": 15,
+    "mid": 41,
+    "held": 15,
+    "up_with_pace": 44,
+    "fav": 33,
+    "mkt_top3": 74,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 24,
+    "field": 8.1,
+    "led": 25,
+    "prominent": 17,
+    "mid": 33,
+    "held": 25,
+    "up_with_pace": 42,
+    "fav": 62,
+    "mkt_top3": 88,
+    "median_sp": 3.4
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "lingfield-park|hurdle": {
+   "course": "lingfield-park",
+   "code": "hurdle",
+   "both": {
+    "races": 54,
+    "field": 7.5,
+    "led": 31,
+    "prominent": 35,
+    "mid": 22,
+    "held": 11,
+    "up_with_pace": 67,
+    "fav": 50,
+    "mkt_top3": 83,
+    "median_sp": 2.6
+   },
+   "s2425": {
+    "races": 28,
+    "field": 7.5,
+    "led": 14,
+    "prominent": 32,
+    "mid": 43,
+    "held": 11,
+    "up_with_pace": 46,
+    "fav": 50,
+    "mkt_top3": 86,
+    "median_sp": 2.5
+   },
+   "s2526": {
+    "races": 26,
+    "field": 7.5,
+    "led": 50,
+    "prominent": 38,
+    "mid": 0,
+    "held": 12,
+    "up_with_pace": 88,
+    "fav": 50,
+    "mkt_top3": 81,
+    "median_sp": 2.9
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "lingfield-park|all": {
+   "course": "lingfield-park",
+   "code": "all",
+   "both": {
+    "races": 54,
+    "field": 7.5,
+    "led": 31,
+    "prominent": 35,
+    "mid": 22,
+    "held": 11,
+    "up_with_pace": 67,
+    "fav": 50,
+    "mkt_top3": 83,
+    "median_sp": 2.6
+   },
+   "s2425": {
+    "races": 28,
+    "field": 7.5,
+    "led": 14,
+    "prominent": 32,
+    "mid": 43,
+    "held": 11,
+    "up_with_pace": 46,
+    "fav": 50,
+    "mkt_top3": 86,
+    "median_sp": 2.5
+   },
+   "s2526": {
+    "races": 26,
+    "field": 7.5,
+    "led": 50,
+    "prominent": 38,
+    "mid": 0,
+    "held": 12,
+    "up_with_pace": 88,
+    "fav": 50,
+    "mkt_top3": 81,
+    "median_sp": 2.9
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "market-rasen|hurdle": {
+   "course": "market-rasen",
+   "code": "hurdle",
+   "both": {
+    "races": 146,
+    "field": 7.6,
+    "led": 23,
+    "prominent": 22,
+    "mid": 36,
+    "held": 19,
+    "up_with_pace": 45,
+    "fav": 42,
+    "mkt_top3": 82,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 71,
+    "field": 7.3,
+    "led": 30,
+    "prominent": 20,
+    "mid": 31,
+    "held": 20,
+    "up_with_pace": 49,
+    "fav": 48,
+    "mkt_top3": 77,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 75,
+    "field": 7.8,
+    "led": 16,
+    "prominent": 24,
+    "mid": 41,
+    "held": 19,
+    "up_with_pace": 40,
+    "fav": 36,
+    "mkt_top3": 85,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "market-rasen|all": {
+   "course": "market-rasen",
+   "code": "all",
+   "both": {
+    "races": 146,
+    "field": 7.6,
+    "led": 23,
+    "prominent": 22,
+    "mid": 36,
+    "held": 19,
+    "up_with_pace": 45,
+    "fav": 42,
+    "mkt_top3": 82,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 71,
+    "field": 7.3,
+    "led": 30,
+    "prominent": 20,
+    "mid": 31,
+    "held": 20,
+    "up_with_pace": 49,
+    "fav": 48,
+    "mkt_top3": 77,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 75,
+    "field": 7.8,
+    "led": 16,
+    "prominent": 24,
+    "mid": 41,
+    "held": 19,
+    "up_with_pace": 40,
+    "fav": 36,
+    "mkt_top3": 85,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "taunton|hurdle": {
+   "course": "taunton",
+   "code": "hurdle",
+   "both": {
+    "races": 112,
+    "field": 9.1,
+    "led": 19,
+    "prominent": 34,
+    "mid": 31,
+    "held": 16,
+    "up_with_pace": 53,
+    "fav": 40,
+    "mkt_top3": 79,
+    "median_sp": 3.5
+   },
+   "s2425": {
+    "races": 57,
+    "field": 9.2,
+    "led": 18,
+    "prominent": 40,
+    "mid": 30,
+    "held": 12,
+    "up_with_pace": 58,
+    "fav": 40,
+    "mkt_top3": 82,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 55,
+    "field": 9.0,
+    "led": 20,
+    "prominent": 27,
+    "mid": 33,
+    "held": 20,
+    "up_with_pace": 47,
+    "fav": 40,
+    "mkt_top3": 76,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "taunton|all": {
+   "course": "taunton",
+   "code": "all",
+   "both": {
+    "races": 112,
+    "field": 9.1,
+    "led": 19,
+    "prominent": 34,
+    "mid": 31,
+    "held": 16,
+    "up_with_pace": 53,
+    "fav": 40,
+    "mkt_top3": 79,
+    "median_sp": 3.5
+   },
+   "s2425": {
+    "races": 57,
+    "field": 9.2,
+    "led": 18,
+    "prominent": 40,
+    "mid": 30,
+    "held": 12,
+    "up_with_pace": 58,
+    "fav": 40,
+    "mkt_top3": 82,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 55,
+    "field": 9.0,
+    "led": 20,
+    "prominent": 27,
+    "mid": 33,
+    "held": 20,
+    "up_with_pace": 47,
+    "fav": 40,
+    "mkt_top3": 76,
+    "median_sp": 3.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "leicester|hurdle": {
+   "course": "leicester",
+   "code": "hurdle",
+   "both": {
+    "races": 46,
+    "field": 7.3,
+    "led": 20,
+    "prominent": 26,
+    "mid": 22,
+    "held": 33,
+    "up_with_pace": 46,
+    "fav": 48,
+    "mkt_top3": 85,
+    "median_sp": 3.1
+   },
+   "s2425": {
+    "races": 18,
+    "field": 8.1,
+    "led": 22,
+    "prominent": 28,
+    "mid": 17,
+    "held": 33,
+    "up_with_pace": 50,
+    "fav": 50,
+    "mkt_top3": 72,
+    "median_sp": 2.9
+   },
+   "s2526": {
+    "races": 28,
+    "field": 6.9,
+    "led": 18,
+    "prominent": 25,
+    "mid": 25,
+    "held": 32,
+    "up_with_pace": 43,
+    "fav": 46,
+    "mkt_top3": 93,
+    "median_sp": 3.2
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "leicester|all": {
+   "course": "leicester",
+   "code": "all",
+   "both": {
+    "races": 46,
+    "field": 7.3,
+    "led": 20,
+    "prominent": 26,
+    "mid": 22,
+    "held": 33,
+    "up_with_pace": 46,
+    "fav": 48,
+    "mkt_top3": 85,
+    "median_sp": 3.1
+   },
+   "s2425": {
+    "races": 18,
+    "field": 8.1,
+    "led": 22,
+    "prominent": 28,
+    "mid": 17,
+    "held": 33,
+    "up_with_pace": 50,
+    "fav": 50,
+    "mkt_top3": 72,
+    "median_sp": 2.9
+   },
+   "s2526": {
+    "races": 28,
+    "field": 6.9,
+    "led": 18,
+    "prominent": 25,
+    "mid": 25,
+    "held": 32,
+    "up_with_pace": 43,
+    "fav": 46,
+    "mkt_top3": 93,
+    "median_sp": 3.2
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "catterick-bridge|hurdle": {
+   "course": "catterick-bridge",
+   "code": "hurdle",
+   "both": {
+    "races": 62,
+    "field": 8.3,
+    "led": 26,
+    "prominent": 34,
+    "mid": 23,
+    "held": 18,
+    "up_with_pace": 60,
+    "fav": 45,
+    "mkt_top3": 74,
+    "median_sp": 3.6
+   },
+   "s2425": {
+    "races": 30,
+    "field": 8.1,
+    "led": 17,
+    "prominent": 33,
+    "mid": 30,
+    "held": 20,
+    "up_with_pace": 50,
+    "fav": 43,
+    "mkt_top3": 73,
+    "median_sp": 3.6
+   },
+   "s2526": {
+    "races": 32,
+    "field": 8.6,
+    "led": 34,
+    "prominent": 34,
+    "mid": 16,
+    "held": 16,
+    "up_with_pace": 69,
+    "fav": 47,
+    "mkt_top3": 75,
+    "median_sp": 3.6
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "catterick-bridge|all": {
+   "course": "catterick-bridge",
+   "code": "all",
+   "both": {
+    "races": 62,
+    "field": 8.3,
+    "led": 26,
+    "prominent": 34,
+    "mid": 23,
+    "held": 18,
+    "up_with_pace": 60,
+    "fav": 45,
+    "mkt_top3": 74,
+    "median_sp": 3.6
+   },
+   "s2425": {
+    "races": 30,
+    "field": 8.1,
+    "led": 17,
+    "prominent": 33,
+    "mid": 30,
+    "held": 20,
+    "up_with_pace": 50,
+    "fav": 43,
+    "mkt_top3": 73,
+    "median_sp": 3.6
+   },
+   "s2526": {
+    "races": 32,
+    "field": 8.6,
+    "led": 34,
+    "prominent": 34,
+    "mid": 16,
+    "held": 16,
+    "up_with_pace": 69,
+    "fav": 47,
+    "mkt_top3": 75,
+    "median_sp": 3.6
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "haydock-park|hurdle": {
+   "course": "haydock-park",
+   "code": "hurdle",
+   "both": {
+    "races": 71,
+    "field": 8.5,
+    "led": 28,
+    "prominent": 21,
+    "mid": 35,
+    "held": 15,
+    "up_with_pace": 49,
+    "fav": 31,
+    "mkt_top3": 68,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 34,
+    "field": 7.9,
+    "led": 35,
+    "prominent": 21,
+    "mid": 32,
+    "held": 12,
+    "up_with_pace": 56,
+    "fav": 26,
+    "mkt_top3": 68,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 37,
+    "field": 9.1,
+    "led": 22,
+    "prominent": 22,
+    "mid": 38,
+    "held": 19,
+    "up_with_pace": 43,
+    "fav": 35,
+    "mkt_top3": 68,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "haydock-park|all": {
+   "course": "haydock-park",
+   "code": "all",
+   "both": {
+    "races": 71,
+    "field": 8.5,
+    "led": 28,
+    "prominent": 21,
+    "mid": 35,
+    "held": 15,
+    "up_with_pace": 49,
+    "fav": 31,
+    "mkt_top3": 68,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 34,
+    "field": 7.9,
+    "led": 35,
+    "prominent": 21,
+    "mid": 32,
+    "held": 12,
+    "up_with_pace": 56,
+    "fav": 26,
+    "mkt_top3": 68,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 37,
+    "field": 9.1,
+    "led": 22,
+    "prominent": 22,
+    "mid": 38,
+    "held": 19,
+    "up_with_pace": 43,
+    "fav": 35,
+    "mkt_top3": 68,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "musselburgh|hurdle": {
+   "course": "musselburgh",
+   "code": "hurdle",
+   "both": {
+    "races": 69,
+    "field": 8.9,
+    "led": 20,
+    "prominent": 20,
+    "mid": 36,
+    "held": 23,
+    "up_with_pace": 41,
+    "fav": 35,
+    "mkt_top3": 71,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 35,
+    "field": 8.9,
+    "led": 26,
+    "prominent": 20,
+    "mid": 29,
+    "held": 26,
+    "up_with_pace": 46,
+    "fav": 43,
+    "mkt_top3": 69,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 34,
+    "field": 8.9,
+    "led": 15,
+    "prominent": 21,
+    "mid": 44,
+    "held": 21,
+    "up_with_pace": 35,
+    "fav": 26,
+    "mkt_top3": 74,
+    "median_sp": 4.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "musselburgh|all": {
+   "course": "musselburgh",
+   "code": "all",
+   "both": {
+    "races": 69,
+    "field": 8.9,
+    "led": 20,
+    "prominent": 20,
+    "mid": 36,
+    "held": 23,
+    "up_with_pace": 41,
+    "fav": 35,
+    "mkt_top3": 71,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 35,
+    "field": 8.9,
+    "led": 26,
+    "prominent": 20,
+    "mid": 29,
+    "held": 26,
+    "up_with_pace": 46,
+    "fav": 43,
+    "mkt_top3": 69,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 34,
+    "field": 8.9,
+    "led": 15,
+    "prominent": 21,
+    "mid": 44,
+    "held": 21,
+    "up_with_pace": 35,
+    "fav": 26,
+    "mkt_top3": 74,
+    "median_sp": 4.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "doncaster|hurdle": {
+   "course": "doncaster",
+   "code": "hurdle",
+   "both": {
+    "races": 89,
+    "field": 7.9,
+    "led": 27,
+    "prominent": 22,
+    "mid": 37,
+    "held": 13,
+    "up_with_pace": 49,
+    "fav": 36,
+    "mkt_top3": 76,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 43,
+    "field": 8.3,
+    "led": 26,
+    "prominent": 19,
+    "mid": 37,
+    "held": 19,
+    "up_with_pace": 44,
+    "fav": 33,
+    "mkt_top3": 72,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 46,
+    "field": 7.5,
+    "led": 28,
+    "prominent": 26,
+    "mid": 37,
+    "held": 9,
+    "up_with_pace": 54,
+    "fav": 39,
+    "mkt_top3": 80,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "doncaster|all": {
+   "course": "doncaster",
+   "code": "all",
+   "both": {
+    "races": 89,
+    "field": 7.9,
+    "led": 27,
+    "prominent": 22,
+    "mid": 37,
+    "held": 13,
+    "up_with_pace": 49,
+    "fav": 36,
+    "mkt_top3": 76,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 43,
+    "field": 8.3,
+    "led": 26,
+    "prominent": 19,
+    "mid": 37,
+    "held": 19,
+    "up_with_pace": 44,
+    "fav": 33,
+    "mkt_top3": 72,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 46,
+    "field": 7.5,
+    "led": 28,
+    "prominent": 26,
+    "mid": 37,
+    "held": 9,
+    "up_with_pace": 54,
+    "fav": 39,
+    "mkt_top3": 80,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "windsor|hurdle": {
+   "course": "windsor",
+   "code": "hurdle",
+   "both": {
+    "races": 25,
+    "field": 8.7,
+    "led": 16,
+    "prominent": 28,
+    "mid": 36,
+    "held": 20,
+    "up_with_pace": 44,
+    "fav": 36,
+    "mkt_top3": 76,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 10,
+    "field": 8.7,
+    "led": 10,
+    "prominent": 30,
+    "mid": 30,
+    "held": 30,
+    "up_with_pace": 40,
+    "fav": 50,
+    "mkt_top3": 90,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 15,
+    "field": 8.7,
+    "led": 20,
+    "prominent": 27,
+    "mid": 40,
+    "held": 13,
+    "up_with_pace": 47,
+    "fav": 27,
+    "mkt_top3": 67,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "windsor|all": {
+   "course": "windsor",
+   "code": "all",
+   "both": {
+    "races": 25,
+    "field": 8.7,
+    "led": 16,
+    "prominent": 28,
+    "mid": 36,
+    "held": 20,
+    "up_with_pace": 44,
+    "fav": 36,
+    "mkt_top3": 76,
+    "median_sp": 3.8
+   },
+   "s2425": {
+    "races": 10,
+    "field": 8.7,
+    "led": 10,
+    "prominent": 30,
+    "mid": 30,
+    "held": 30,
+    "up_with_pace": 40,
+    "fav": 50,
+    "mkt_top3": 90,
+    "median_sp": 3.5
+   },
+   "s2526": {
+    "races": 15,
+    "field": 8.7,
+    "led": 20,
+    "prominent": 27,
+    "mid": 40,
+    "held": 13,
+    "up_with_pace": 47,
+    "fav": 27,
+    "mkt_top3": 67,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "fairyhouse|hurdle": {
+   "course": "fairyhouse",
+   "code": "hurdle",
+   "both": {
+    "races": 112,
+    "field": 13.0,
+    "led": 22,
+    "prominent": 38,
+    "mid": 20,
+    "held": 20,
+    "up_with_pace": 61,
+    "fav": 40,
+    "mkt_top3": 64,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 45,
+    "field": 13,
+    "led": 20,
+    "prominent": 42,
+    "mid": 18,
+    "held": 20,
+    "up_with_pace": 62,
+    "fav": 33,
+    "mkt_top3": 64,
+    "median_sp": 6.0
+   },
+   "s2526": {
+    "races": 67,
+    "field": 13.0,
+    "led": 24,
+    "prominent": 36,
+    "mid": 21,
+    "held": 19,
+    "up_with_pace": 60,
+    "fav": 45,
+    "mkt_top3": 64,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "fairyhouse|all": {
+   "course": "fairyhouse",
+   "code": "all",
+   "both": {
+    "races": 112,
+    "field": 13.0,
+    "led": 22,
+    "prominent": 38,
+    "mid": 20,
+    "held": 20,
+    "up_with_pace": 61,
+    "fav": 40,
+    "mkt_top3": 64,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 45,
+    "field": 13,
+    "led": 20,
+    "prominent": 42,
+    "mid": 18,
+    "held": 20,
+    "up_with_pace": 62,
+    "fav": 33,
+    "mkt_top3": 64,
+    "median_sp": 6.0
+   },
+   "s2526": {
+    "races": 67,
+    "field": 13.0,
+    "led": 24,
+    "prominent": 36,
+    "mid": 21,
+    "held": 19,
+    "up_with_pace": 60,
+    "fav": 45,
+    "mkt_top3": 64,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "tramore|hurdle": {
+   "course": "tramore",
+   "code": "hurdle",
+   "both": {
+    "races": 71,
+    "field": 10.7,
+    "led": 28,
+    "prominent": 31,
+    "mid": 21,
+    "held": 20,
+    "up_with_pace": 59,
+    "fav": 45,
+    "mkt_top3": 76,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 33,
+    "field": 9.9,
+    "led": 27,
+    "prominent": 24,
+    "mid": 30,
+    "held": 18,
+    "up_with_pace": 52,
+    "fav": 52,
+    "mkt_top3": 85,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 38,
+    "field": 11.3,
+    "led": 29,
+    "prominent": 37,
+    "mid": 13,
+    "held": 21,
+    "up_with_pace": 66,
+    "fav": 39,
+    "mkt_top3": 68,
+    "median_sp": 4.4
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "different"
+   }
+  },
+  "tramore|all": {
+   "course": "tramore",
+   "code": "all",
+   "both": {
+    "races": 71,
+    "field": 10.7,
+    "led": 28,
+    "prominent": 31,
+    "mid": 21,
+    "held": 20,
+    "up_with_pace": 59,
+    "fav": 45,
+    "mkt_top3": 76,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 33,
+    "field": 9.9,
+    "led": 27,
+    "prominent": 24,
+    "mid": 30,
+    "held": 18,
+    "up_with_pace": 52,
+    "fav": 52,
+    "mkt_top3": 85,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 38,
+    "field": 11.3,
+    "led": 29,
+    "prominent": 37,
+    "mid": 13,
+    "held": 21,
+    "up_with_pace": 66,
+    "fav": 39,
+    "mkt_top3": 68,
+    "median_sp": 4.4
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "different"
+   }
+  },
+  "naas|hurdle": {
+   "course": "naas",
+   "code": "hurdle",
+   "both": {
+    "races": 62,
+    "field": 13.2,
+    "led": 34,
+    "prominent": 32,
+    "mid": 19,
+    "held": 15,
+    "up_with_pace": 66,
+    "fav": 31,
+    "mkt_top3": 65,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 27,
+    "field": 14,
+    "led": 22,
+    "prominent": 37,
+    "mid": 26,
+    "held": 15,
+    "up_with_pace": 59,
+    "fav": 33,
+    "mkt_top3": 67,
+    "median_sp": 5.5
+   },
+   "s2526": {
+    "races": 35,
+    "field": 12.5,
+    "led": 43,
+    "prominent": 29,
+    "mid": 14,
+    "held": 14,
+    "up_with_pace": 71,
+    "fav": 29,
+    "mkt_top3": 63,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "naas|all": {
+   "course": "naas",
+   "code": "all",
+   "both": {
+    "races": 62,
+    "field": 13.2,
+    "led": 34,
+    "prominent": 32,
+    "mid": 19,
+    "held": 15,
+    "up_with_pace": 66,
+    "fav": 31,
+    "mkt_top3": 65,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 27,
+    "field": 14,
+    "led": 22,
+    "prominent": 37,
+    "mid": 26,
+    "held": 15,
+    "up_with_pace": 59,
+    "fav": 33,
+    "mkt_top3": 67,
+    "median_sp": 5.5
+   },
+   "s2526": {
+    "races": 35,
+    "field": 12.5,
+    "led": 43,
+    "prominent": 29,
+    "mid": 14,
+    "held": 14,
+    "up_with_pace": 71,
+    "fav": 29,
+    "mkt_top3": 63,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "punchestown|hurdle": {
+   "course": "punchestown",
+   "code": "hurdle",
+   "both": {
+    "races": 162,
+    "field": 12.7,
+    "led": 27,
+    "prominent": 33,
+    "mid": 26,
+    "held": 15,
+    "up_with_pace": 59,
+    "fav": 41,
+    "mkt_top3": 69,
+    "median_sp": 4.4
+   },
+   "s2425": {
+    "races": 67,
+    "field": 13.1,
+    "led": 33,
+    "prominent": 24,
+    "mid": 25,
+    "held": 18,
+    "up_with_pace": 57,
+    "fav": 46,
+    "mkt_top3": 72,
+    "median_sp": 4.3
+   },
+   "s2526": {
+    "races": 95,
+    "field": 12.4,
+    "led": 22,
+    "prominent": 39,
+    "mid": 26,
+    "held": 13,
+    "up_with_pace": 61,
+    "fav": 37,
+    "mkt_top3": 66,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "punchestown|all": {
+   "course": "punchestown",
+   "code": "all",
+   "both": {
+    "races": 162,
+    "field": 12.7,
+    "led": 27,
+    "prominent": 33,
+    "mid": 26,
+    "held": 15,
+    "up_with_pace": 59,
+    "fav": 41,
+    "mkt_top3": 69,
+    "median_sp": 4.4
+   },
+   "s2425": {
+    "races": 67,
+    "field": 13.1,
+    "led": 33,
+    "prominent": 24,
+    "mid": 25,
+    "held": 18,
+    "up_with_pace": 57,
+    "fav": 46,
+    "mkt_top3": 72,
+    "median_sp": 4.3
+   },
+   "s2526": {
+    "races": 95,
+    "field": 12.4,
+    "led": 22,
+    "prominent": 39,
+    "mid": 26,
+    "held": 13,
+    "up_with_pace": 61,
+    "fav": 37,
+    "mkt_top3": 66,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "clonmel|hurdle": {
+   "course": "clonmel",
+   "code": "hurdle",
+   "both": {
+    "races": 88,
+    "field": 12.5,
+    "led": 26,
+    "prominent": 32,
+    "mid": 34,
+    "held": 8,
+    "up_with_pace": 58,
+    "fav": 39,
+    "mkt_top3": 66,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 43,
+    "field": 12.0,
+    "led": 21,
+    "prominent": 35,
+    "mid": 35,
+    "held": 9,
+    "up_with_pace": 56,
+    "fav": 44,
+    "mkt_top3": 67,
+    "median_sp": 5.5
+   },
+   "s2526": {
+    "races": 45,
+    "field": 13.0,
+    "led": 31,
+    "prominent": 29,
+    "mid": 33,
+    "held": 7,
+    "up_with_pace": 60,
+    "fav": 33,
+    "mkt_top3": 64,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "clonmel|all": {
+   "course": "clonmel",
+   "code": "all",
+   "both": {
+    "races": 88,
+    "field": 12.5,
+    "led": 26,
+    "prominent": 32,
+    "mid": 34,
+    "held": 8,
+    "up_with_pace": 58,
+    "fav": 39,
+    "mkt_top3": 66,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 43,
+    "field": 12.0,
+    "led": 21,
+    "prominent": 35,
+    "mid": 35,
+    "held": 9,
+    "up_with_pace": 56,
+    "fav": 44,
+    "mkt_top3": 67,
+    "median_sp": 5.5
+   },
+   "s2526": {
+    "races": 45,
+    "field": 13.0,
+    "led": 31,
+    "prominent": 29,
+    "mid": 33,
+    "held": 7,
+    "up_with_pace": 60,
+    "fav": 33,
+    "mkt_top3": 64,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "cork|hurdle": {
+   "course": "cork",
+   "code": "hurdle",
+   "both": {
+    "races": 98,
+    "field": 14.0,
+    "led": 22,
+    "prominent": 40,
+    "mid": 24,
+    "held": 13,
+    "up_with_pace": 62,
+    "fav": 39,
+    "mkt_top3": 76,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 41,
+    "field": 13.8,
+    "led": 27,
+    "prominent": 39,
+    "mid": 24,
+    "held": 10,
+    "up_with_pace": 66,
+    "fav": 39,
+    "mkt_top3": 78,
+    "median_sp": 4.3
+   },
+   "s2526": {
+    "races": 57,
+    "field": 14.2,
+    "led": 19,
+    "prominent": 40,
+    "mid": 25,
+    "held": 16,
+    "up_with_pace": 60,
+    "fav": 39,
+    "mkt_top3": 74,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "cork|all": {
+   "course": "cork",
+   "code": "all",
+   "both": {
+    "races": 98,
+    "field": 14.0,
+    "led": 22,
+    "prominent": 40,
+    "mid": 24,
+    "held": 13,
+    "up_with_pace": 62,
+    "fav": 39,
+    "mkt_top3": 76,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 41,
+    "field": 13.8,
+    "led": 27,
+    "prominent": 39,
+    "mid": 24,
+    "held": 10,
+    "up_with_pace": 66,
+    "fav": 39,
+    "mkt_top3": 78,
+    "median_sp": 4.3
+   },
+   "s2526": {
+    "races": 57,
+    "field": 14.2,
+    "led": 19,
+    "prominent": 40,
+    "mid": 25,
+    "held": 16,
+    "up_with_pace": 60,
+    "fav": 39,
+    "mkt_top3": 74,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "navan|hurdle": {
+   "course": "navan",
+   "code": "hurdle",
+   "both": {
+    "races": 62,
+    "field": 13.0,
+    "led": 24,
+    "prominent": 34,
+    "mid": 18,
+    "held": 24,
+    "up_with_pace": 58,
+    "fav": 34,
+    "mkt_top3": 61,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 24,
+    "field": 12.3,
+    "led": 21,
+    "prominent": 29,
+    "mid": 21,
+    "held": 29,
+    "up_with_pace": 50,
+    "fav": 29,
+    "mkt_top3": 58,
+    "median_sp": 5.5
+   },
+   "s2526": {
+    "races": 38,
+    "field": 13.3,
+    "led": 26,
+    "prominent": 37,
+    "mid": 16,
+    "held": 21,
+    "up_with_pace": 63,
+    "fav": 37,
+    "mkt_top3": 63,
+    "median_sp": 4.8
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "navan|all": {
+   "course": "navan",
+   "code": "all",
+   "both": {
+    "races": 62,
+    "field": 13.0,
+    "led": 24,
+    "prominent": 34,
+    "mid": 18,
+    "held": 24,
+    "up_with_pace": 58,
+    "fav": 34,
+    "mkt_top3": 61,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 24,
+    "field": 12.3,
+    "led": 21,
+    "prominent": 29,
+    "mid": 21,
+    "held": 29,
+    "up_with_pace": 50,
+    "fav": 29,
+    "mkt_top3": 58,
+    "median_sp": 5.5
+   },
+   "s2526": {
+    "races": 38,
+    "field": 13.3,
+    "led": 26,
+    "prominent": 37,
+    "mid": 16,
+    "held": 21,
+    "up_with_pace": 63,
+    "fav": 37,
+    "mkt_top3": 63,
+    "median_sp": 4.8
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "thurles|hurdle": {
+   "course": "thurles",
+   "code": "hurdle",
+   "both": {
+    "races": 53,
+    "field": 12.0,
+    "led": 23,
+    "prominent": 23,
+    "mid": 36,
+    "held": 19,
+    "up_with_pace": 45,
+    "fav": 36,
+    "mkt_top3": 74,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 16,
+    "field": 11.1,
+    "led": 25,
+    "prominent": 12,
+    "mid": 44,
+    "held": 19,
+    "up_with_pace": 38,
+    "fav": 31,
+    "mkt_top3": 69,
+    "median_sp": 4.9
+   },
+   "s2526": {
+    "races": 37,
+    "field": 12.4,
+    "led": 22,
+    "prominent": 27,
+    "mid": 32,
+    "held": 19,
+    "up_with_pace": 49,
+    "fav": 38,
+    "mkt_top3": 76,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "thurles|all": {
+   "course": "thurles",
+   "code": "all",
+   "both": {
+    "races": 53,
+    "field": 12.0,
+    "led": 23,
+    "prominent": 23,
+    "mid": 36,
+    "held": 19,
+    "up_with_pace": 45,
+    "fav": 36,
+    "mkt_top3": 74,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 16,
+    "field": 11.1,
+    "led": 25,
+    "prominent": 12,
+    "mid": 44,
+    "held": 19,
+    "up_with_pace": 38,
+    "fav": 31,
+    "mkt_top3": 69,
+    "median_sp": 4.9
+   },
+   "s2526": {
+    "races": 37,
+    "field": 12.4,
+    "led": 22,
+    "prominent": 27,
+    "mid": 32,
+    "held": 19,
+    "up_with_pace": 49,
+    "fav": 38,
+    "mkt_top3": 76,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "down-royal|hurdle": {
+   "course": "down-royal",
+   "code": "hurdle",
+   "both": {
+    "races": 48,
+    "field": 11.9,
+    "led": 25,
+    "prominent": 38,
+    "mid": 27,
+    "held": 10,
+    "up_with_pace": 62,
+    "fav": 27,
+    "mkt_top3": 60,
+    "median_sp": 6.2
+   },
+   "s2425": {
+    "races": 21,
+    "field": 10.8,
+    "led": 24,
+    "prominent": 33,
+    "mid": 33,
+    "held": 10,
+    "up_with_pace": 57,
+    "fav": 29,
+    "mkt_top3": 86,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 27,
+    "field": 12.8,
+    "led": 26,
+    "prominent": 41,
+    "mid": 22,
+    "held": 11,
+    "up_with_pace": 67,
+    "fav": 26,
+    "mkt_top3": 41,
+    "median_sp": 8.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "down-royal|all": {
+   "course": "down-royal",
+   "code": "all",
+   "both": {
+    "races": 48,
+    "field": 11.9,
+    "led": 25,
+    "prominent": 38,
+    "mid": 27,
+    "held": 10,
+    "up_with_pace": 62,
+    "fav": 27,
+    "mkt_top3": 60,
+    "median_sp": 6.2
+   },
+   "s2425": {
+    "races": 21,
+    "field": 10.8,
+    "led": 24,
+    "prominent": 33,
+    "mid": 33,
+    "held": 10,
+    "up_with_pace": 57,
+    "fav": 29,
+    "mkt_top3": 86,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 27,
+    "field": 12.8,
+    "led": 26,
+    "prominent": 41,
+    "mid": 22,
+    "held": 11,
+    "up_with_pace": 67,
+    "fav": 26,
+    "mkt_top3": 41,
+    "median_sp": 8.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "gowran-park|hurdle": {
+   "course": "gowran-park",
+   "code": "hurdle",
+   "both": {
+    "races": 49,
+    "field": 12.9,
+    "led": 18,
+    "prominent": 43,
+    "mid": 29,
+    "held": 10,
+    "up_with_pace": 61,
+    "fav": 35,
+    "mkt_top3": 76,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 22,
+    "field": 13.4,
+    "led": 14,
+    "prominent": 59,
+    "mid": 23,
+    "held": 5,
+    "up_with_pace": 73,
+    "fav": 36,
+    "mkt_top3": 73,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 27,
+    "field": 12.5,
+    "led": 22,
+    "prominent": 30,
+    "mid": 33,
+    "held": 15,
+    "up_with_pace": 52,
+    "fav": 33,
+    "mkt_top3": 78,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "gowran-park|all": {
+   "course": "gowran-park",
+   "code": "all",
+   "both": {
+    "races": 49,
+    "field": 12.9,
+    "led": 18,
+    "prominent": 43,
+    "mid": 29,
+    "held": 10,
+    "up_with_pace": 61,
+    "fav": 35,
+    "mkt_top3": 76,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 22,
+    "field": 13.4,
+    "led": 14,
+    "prominent": 59,
+    "mid": 23,
+    "held": 5,
+    "up_with_pace": 73,
+    "fav": 36,
+    "mkt_top3": 73,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 27,
+    "field": 12.5,
+    "led": 22,
+    "prominent": 30,
+    "mid": 33,
+    "held": 15,
+    "up_with_pace": 52,
+    "fav": 33,
+    "mkt_top3": 78,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "limerick|hurdle": {
+   "course": "limerick",
+   "code": "hurdle",
+   "both": {
+    "races": 101,
+    "field": 11.6,
+    "led": 23,
+    "prominent": 29,
+    "mid": 37,
+    "held": 12,
+    "up_with_pace": 51,
+    "fav": 32,
+    "mkt_top3": 63,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 40,
+    "field": 11.7,
+    "led": 25,
+    "prominent": 25,
+    "mid": 38,
+    "held": 12,
+    "up_with_pace": 50,
+    "fav": 30,
+    "mkt_top3": 60,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 61,
+    "field": 11.6,
+    "led": 21,
+    "prominent": 31,
+    "mid": 36,
+    "held": 11,
+    "up_with_pace": 52,
+    "fav": 33,
+    "mkt_top3": 66,
+    "median_sp": 4.2
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "limerick|all": {
+   "course": "limerick",
+   "code": "all",
+   "both": {
+    "races": 101,
+    "field": 11.6,
+    "led": 23,
+    "prominent": 29,
+    "mid": 37,
+    "held": 12,
+    "up_with_pace": 51,
+    "fav": 32,
+    "mkt_top3": 63,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 40,
+    "field": 11.7,
+    "led": 25,
+    "prominent": 25,
+    "mid": 38,
+    "held": 12,
+    "up_with_pace": 50,
+    "fav": 30,
+    "mkt_top3": 60,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 61,
+    "field": 11.6,
+    "led": 21,
+    "prominent": 31,
+    "mid": 36,
+    "held": 11,
+    "up_with_pace": 52,
+    "fav": 33,
+    "mkt_top3": 66,
+    "median_sp": 4.2
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "leopardstown|hurdle": {
+   "course": "leopardstown",
+   "code": "hurdle",
+   "both": {
+    "races": 47,
+    "field": 13.2,
+    "led": 13,
+    "prominent": 43,
+    "mid": 23,
+    "held": 21,
+    "up_with_pace": 55,
+    "fav": 40,
+    "mkt_top3": 70,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 15,
+    "field": 13.6,
+    "led": 0,
+    "prominent": 53,
+    "mid": 27,
+    "held": 20,
+    "up_with_pace": 53,
+    "fav": 40,
+    "mkt_top3": 73,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 32,
+    "field": 13.0,
+    "led": 19,
+    "prominent": 38,
+    "mid": 22,
+    "held": 22,
+    "up_with_pace": 56,
+    "fav": 41,
+    "mkt_top3": 69,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "leopardstown|all": {
+   "course": "leopardstown",
+   "code": "all",
+   "both": {
+    "races": 47,
+    "field": 13.2,
+    "led": 13,
+    "prominent": 43,
+    "mid": 23,
+    "held": 21,
+    "up_with_pace": 55,
+    "fav": 40,
+    "mkt_top3": 70,
+    "median_sp": 4.0
+   },
+   "s2425": {
+    "races": 15,
+    "field": 13.6,
+    "led": 0,
+    "prominent": 53,
+    "mid": 27,
+    "held": 20,
+    "up_with_pace": 53,
+    "fav": 40,
+    "mkt_top3": 73,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 32,
+    "field": 13.0,
+    "led": 19,
+    "prominent": 38,
+    "mid": 22,
+    "held": 22,
+    "up_with_pace": 56,
+    "fav": 41,
+    "mkt_top3": 69,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "wexford|hurdle": {
+   "course": "wexford",
+   "code": "hurdle",
+   "both": {
+    "races": 95,
+    "field": 11.9,
+    "led": 15,
+    "prominent": 33,
+    "mid": 31,
+    "held": 22,
+    "up_with_pace": 47,
+    "fav": 33,
+    "mkt_top3": 60,
+    "median_sp": 5.5
+   },
+   "s2425": {
+    "races": 42,
+    "field": 12.4,
+    "led": 14,
+    "prominent": 38,
+    "mid": 19,
+    "held": 29,
+    "up_with_pace": 52,
+    "fav": 40,
+    "mkt_top3": 69,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 53,
+    "field": 11.6,
+    "led": 15,
+    "prominent": 28,
+    "mid": 40,
+    "held": 17,
+    "up_with_pace": 43,
+    "fav": 26,
+    "mkt_top3": 53,
+    "median_sp": 6.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "wexford|all": {
+   "course": "wexford",
+   "code": "all",
+   "both": {
+    "races": 95,
+    "field": 11.9,
+    "led": 15,
+    "prominent": 33,
+    "mid": 31,
+    "held": 22,
+    "up_with_pace": 47,
+    "fav": 33,
+    "mkt_top3": 60,
+    "median_sp": 5.5
+   },
+   "s2425": {
+    "races": 42,
+    "field": 12.4,
+    "led": 14,
+    "prominent": 38,
+    "mid": 19,
+    "held": 29,
+    "up_with_pace": 52,
+    "fav": 40,
+    "mkt_top3": 69,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 53,
+    "field": 11.6,
+    "led": 15,
+    "prominent": 28,
+    "mid": 40,
+    "held": 17,
+    "up_with_pace": 43,
+    "fav": 26,
+    "mkt_top3": 53,
+    "median_sp": 6.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "downpatrick|hurdle": {
+   "course": "downpatrick",
+   "code": "hurdle",
+   "both": {
+    "races": 91,
+    "field": 9.9,
+    "led": 27,
+    "prominent": 29,
+    "mid": 34,
+    "held": 10,
+    "up_with_pace": 56,
+    "fav": 42,
+    "mkt_top3": 68,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 46,
+    "field": 9.2,
+    "led": 26,
+    "prominent": 28,
+    "mid": 37,
+    "held": 9,
+    "up_with_pace": 54,
+    "fav": 52,
+    "mkt_top3": 76,
+    "median_sp": 4.2
+   },
+   "s2526": {
+    "races": 45,
+    "field": 10.6,
+    "led": 29,
+    "prominent": 29,
+    "mid": 31,
+    "held": 11,
+    "up_with_pace": 58,
+    "fav": 31,
+    "mkt_top3": 60,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "downpatrick|all": {
+   "course": "downpatrick",
+   "code": "all",
+   "both": {
+    "races": 91,
+    "field": 9.9,
+    "led": 27,
+    "prominent": 29,
+    "mid": 34,
+    "held": 10,
+    "up_with_pace": 56,
+    "fav": 42,
+    "mkt_top3": 68,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 46,
+    "field": 9.2,
+    "led": 26,
+    "prominent": 28,
+    "mid": 37,
+    "held": 9,
+    "up_with_pace": 54,
+    "fav": 52,
+    "mkt_top3": 76,
+    "median_sp": 4.2
+   },
+   "s2526": {
+    "races": 45,
+    "field": 10.6,
+    "led": 29,
+    "prominent": 29,
+    "mid": 31,
+    "held": 11,
+    "up_with_pace": 58,
+    "fav": 31,
+    "mkt_top3": 60,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "ballinrobe|hurdle": {
+   "course": "ballinrobe",
+   "code": "hurdle",
+   "both": {
+    "races": 66,
+    "field": 11.9,
+    "led": 11,
+    "prominent": 41,
+    "mid": 32,
+    "held": 17,
+    "up_with_pace": 52,
+    "fav": 38,
+    "mkt_top3": 65,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 39,
+    "field": 11.5,
+    "led": 13,
+    "prominent": 36,
+    "mid": 31,
+    "held": 21,
+    "up_with_pace": 49,
+    "fav": 44,
+    "mkt_top3": 59,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 27,
+    "field": 12.3,
+    "led": 7,
+    "prominent": 48,
+    "mid": 33,
+    "held": 11,
+    "up_with_pace": 56,
+    "fav": 30,
+    "mkt_top3": 74,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "ballinrobe|all": {
+   "course": "ballinrobe",
+   "code": "all",
+   "both": {
+    "races": 66,
+    "field": 11.9,
+    "led": 11,
+    "prominent": 41,
+    "mid": 32,
+    "held": 17,
+    "up_with_pace": 52,
+    "fav": 38,
+    "mkt_top3": 65,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 39,
+    "field": 11.5,
+    "led": 13,
+    "prominent": 36,
+    "mid": 31,
+    "held": 21,
+    "up_with_pace": 49,
+    "fav": 44,
+    "mkt_top3": 59,
+    "median_sp": 4.5
+   },
+   "s2526": {
+    "races": 27,
+    "field": 12.3,
+    "led": 7,
+    "prominent": 48,
+    "mid": 33,
+    "held": 11,
+    "up_with_pace": 56,
+    "fav": 30,
+    "mkt_top3": 74,
+    "median_sp": 5.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "bellewstown|hurdle": {
+   "course": "bellewstown",
+   "code": "hurdle",
+   "both": {
+    "races": 36,
+    "field": 12.2,
+    "led": 14,
+    "prominent": 31,
+    "mid": 39,
+    "held": 17,
+    "up_with_pace": 44,
+    "fav": 33,
+    "mkt_top3": 72,
+    "median_sp": 5.5
+   },
+   "s2425": {
+    "races": 18,
+    "field": 11.2,
+    "led": 17,
+    "prominent": 33,
+    "mid": 33,
+    "held": 17,
+    "up_with_pace": 50,
+    "fav": 44,
+    "mkt_top3": 89,
+    "median_sp": 4.2
+   },
+   "s2526": {
+    "races": 18,
+    "field": 13.3,
+    "led": 11,
+    "prominent": 28,
+    "mid": 44,
+    "held": 17,
+    "up_with_pace": 39,
+    "fav": 22,
+    "mkt_top3": 56,
+    "median_sp": 6.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "bellewstown|all": {
+   "course": "bellewstown",
+   "code": "all",
+   "both": {
+    "races": 36,
+    "field": 12.2,
+    "led": 14,
+    "prominent": 31,
+    "mid": 39,
+    "held": 17,
+    "up_with_pace": 44,
+    "fav": 33,
+    "mkt_top3": 72,
+    "median_sp": 5.5
+   },
+   "s2425": {
+    "races": 18,
+    "field": 11.2,
+    "led": 17,
+    "prominent": 33,
+    "mid": 33,
+    "held": 17,
+    "up_with_pace": 50,
+    "fav": 44,
+    "mkt_top3": 89,
+    "median_sp": 4.2
+   },
+   "s2526": {
+    "races": 18,
+    "field": 13.3,
+    "led": 11,
+    "prominent": 28,
+    "mid": 44,
+    "held": 17,
+    "up_with_pace": 39,
+    "fav": 22,
+    "mkt_top3": 56,
+    "median_sp": 6.8
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "perth|hurdle": {
+   "course": "perth",
+   "code": "hurdle",
+   "both": {
+    "races": 108,
+    "field": 9.1,
+    "led": 19,
+    "prominent": 27,
+    "mid": 31,
+    "held": 23,
+    "up_with_pace": 45,
+    "fav": 35,
+    "mkt_top3": 68,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 57,
+    "field": 9.2,
+    "led": 18,
+    "prominent": 33,
+    "mid": 30,
+    "held": 19,
+    "up_with_pace": 51,
+    "fav": 46,
+    "mkt_top3": 74,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 51,
+    "field": 9.0,
+    "led": 20,
+    "prominent": 20,
+    "mid": 33,
+    "held": 27,
+    "up_with_pace": 39,
+    "fav": 24,
+    "mkt_top3": 61,
+    "median_sp": 5.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "perth|all": {
+   "course": "perth",
+   "code": "all",
+   "both": {
+    "races": 108,
+    "field": 9.1,
+    "led": 19,
+    "prominent": 27,
+    "mid": 31,
+    "held": 23,
+    "up_with_pace": 45,
+    "fav": 35,
+    "mkt_top3": 68,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 57,
+    "field": 9.2,
+    "led": 18,
+    "prominent": 33,
+    "mid": 30,
+    "held": 19,
+    "up_with_pace": 51,
+    "fav": 46,
+    "mkt_top3": 74,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 51,
+    "field": 9.0,
+    "led": 20,
+    "prominent": 20,
+    "mid": 33,
+    "held": 27,
+    "up_with_pace": 39,
+    "fav": 24,
+    "mkt_top3": 61,
+    "median_sp": 5.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "kilbeggan|hurdle": {
+   "course": "kilbeggan",
+   "code": "hurdle",
+   "both": {
+    "races": 93,
+    "field": 12.4,
+    "led": 22,
+    "prominent": 29,
+    "mid": 27,
+    "held": 23,
+    "up_with_pace": 51,
+    "fav": 35,
+    "mkt_top3": 67,
+    "median_sp": 5.5
+   },
+   "s2425": {
+    "races": 46,
+    "field": 12.3,
+    "led": 17,
+    "prominent": 30,
+    "mid": 22,
+    "held": 30,
+    "up_with_pace": 48,
+    "fav": 39,
+    "mkt_top3": 70,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 47,
+    "field": 12.4,
+    "led": 26,
+    "prominent": 28,
+    "mid": 32,
+    "held": 15,
+    "up_with_pace": 53,
+    "fav": 32,
+    "mkt_top3": 64,
+    "median_sp": 5.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "kilbeggan|all": {
+   "course": "kilbeggan",
+   "code": "all",
+   "both": {
+    "races": 93,
+    "field": 12.4,
+    "led": 22,
+    "prominent": 29,
+    "mid": 27,
+    "held": 23,
+    "up_with_pace": 51,
+    "fav": 35,
+    "mkt_top3": 67,
+    "median_sp": 5.5
+   },
+   "s2425": {
+    "races": 46,
+    "field": 12.3,
+    "led": 17,
+    "prominent": 30,
+    "mid": 22,
+    "held": 30,
+    "up_with_pace": 48,
+    "fav": 39,
+    "mkt_top3": 70,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 47,
+    "field": 12.4,
+    "led": 26,
+    "prominent": 28,
+    "mid": 32,
+    "held": 15,
+    "up_with_pace": 53,
+    "fav": 32,
+    "mkt_top3": 64,
+    "median_sp": 5.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "worcester|hurdle": {
+   "course": "worcester",
+   "code": "hurdle",
+   "both": {
+    "races": 141,
+    "field": 9.1,
+    "led": 24,
+    "prominent": 26,
+    "mid": 34,
+    "held": 16,
+    "up_with_pace": 50,
+    "fav": 38,
+    "mkt_top3": 77,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 75,
+    "field": 9.3,
+    "led": 21,
+    "prominent": 28,
+    "mid": 39,
+    "held": 12,
+    "up_with_pace": 49,
+    "fav": 36,
+    "mkt_top3": 76,
+    "median_sp": 4.3
+   },
+   "s2526": {
+    "races": 66,
+    "field": 8.9,
+    "led": 27,
+    "prominent": 23,
+    "mid": 29,
+    "held": 21,
+    "up_with_pace": 50,
+    "fav": 41,
+    "mkt_top3": 79,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "worcester|all": {
+   "course": "worcester",
+   "code": "all",
+   "both": {
+    "races": 141,
+    "field": 9.1,
+    "led": 24,
+    "prominent": 26,
+    "mid": 34,
+    "held": 16,
+    "up_with_pace": 50,
+    "fav": 38,
+    "mkt_top3": 77,
+    "median_sp": 4.3
+   },
+   "s2425": {
+    "races": 75,
+    "field": 9.3,
+    "led": 21,
+    "prominent": 28,
+    "mid": 39,
+    "held": 12,
+    "up_with_pace": 49,
+    "fav": 36,
+    "mkt_top3": 76,
+    "median_sp": 4.3
+   },
+   "s2526": {
+    "races": 66,
+    "field": 8.9,
+    "led": 27,
+    "prominent": 23,
+    "mid": 29,
+    "held": 21,
+    "up_with_pace": 50,
+    "fav": 41,
+    "mkt_top3": 79,
+    "median_sp": 4.3
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "killarney|hurdle": {
+   "course": "killarney",
+   "code": "hurdle",
+   "both": {
+    "races": 54,
+    "field": 11.4,
+    "led": 20,
+    "prominent": 39,
+    "mid": 26,
+    "held": 15,
+    "up_with_pace": 59,
+    "fav": 48,
+    "mkt_top3": 65,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 26,
+    "field": 10.8,
+    "led": 12,
+    "prominent": 35,
+    "mid": 31,
+    "held": 23,
+    "up_with_pace": 46,
+    "fav": 46,
+    "mkt_top3": 65,
+    "median_sp": 4.8
+   },
+   "s2526": {
+    "races": 28,
+    "field": 12,
+    "led": 29,
+    "prominent": 43,
+    "mid": 21,
+    "held": 7,
+    "up_with_pace": 71,
+    "fav": 50,
+    "mkt_top3": 64,
+    "median_sp": 4.4
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "killarney|all": {
+   "course": "killarney",
+   "code": "all",
+   "both": {
+    "races": 54,
+    "field": 11.4,
+    "led": 20,
+    "prominent": 39,
+    "mid": 26,
+    "held": 15,
+    "up_with_pace": 59,
+    "fav": 48,
+    "mkt_top3": 65,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 26,
+    "field": 10.8,
+    "led": 12,
+    "prominent": 35,
+    "mid": 31,
+    "held": 23,
+    "up_with_pace": 46,
+    "fav": 46,
+    "mkt_top3": 65,
+    "median_sp": 4.8
+   },
+   "s2526": {
+    "races": 28,
+    "field": 12,
+    "led": 29,
+    "prominent": 43,
+    "mid": 21,
+    "held": 7,
+    "up_with_pace": 71,
+    "fav": 50,
+    "mkt_top3": 64,
+    "median_sp": 4.4
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "sligo|hurdle": {
+   "course": "sligo",
+   "code": "hurdle",
+   "both": {
+    "races": 67,
+    "field": 11.5,
+    "led": 22,
+    "prominent": 27,
+    "mid": 36,
+    "held": 15,
+    "up_with_pace": 49,
+    "fav": 30,
+    "mkt_top3": 70,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 30,
+    "field": 11.4,
+    "led": 23,
+    "prominent": 27,
+    "mid": 43,
+    "held": 7,
+    "up_with_pace": 50,
+    "fav": 43,
+    "mkt_top3": 83,
+    "median_sp": 4.8
+   },
+   "s2526": {
+    "races": 37,
+    "field": 11.6,
+    "led": 22,
+    "prominent": 27,
+    "mid": 30,
+    "held": 22,
+    "up_with_pace": 49,
+    "fav": 19,
+    "mkt_top3": 59,
+    "median_sp": 6.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "sligo|all": {
+   "course": "sligo",
+   "code": "all",
+   "both": {
+    "races": 67,
+    "field": 11.5,
+    "led": 22,
+    "prominent": 27,
+    "mid": 36,
+    "held": 15,
+    "up_with_pace": 49,
+    "fav": 30,
+    "mkt_top3": 70,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 30,
+    "field": 11.4,
+    "led": 23,
+    "prominent": 27,
+    "mid": 43,
+    "held": 7,
+    "up_with_pace": 50,
+    "fav": 43,
+    "mkt_top3": 83,
+    "median_sp": 4.8
+   },
+   "s2526": {
+    "races": 37,
+    "field": 11.6,
+    "led": 22,
+    "prominent": 27,
+    "mid": 30,
+    "held": 22,
+    "up_with_pace": 49,
+    "fav": 19,
+    "mkt_top3": 59,
+    "median_sp": 6.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "different"
+   }
+  },
+  "cartmel|hurdle": {
+   "course": "cartmel",
+   "code": "hurdle",
+   "both": {
+    "races": 66,
+    "field": 9.1,
+    "led": 17,
+    "prominent": 21,
+    "mid": 42,
+    "held": 20,
+    "up_with_pace": 38,
+    "fav": 33,
+    "mkt_top3": 67,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 33,
+    "field": 9.2,
+    "led": 21,
+    "prominent": 24,
+    "mid": 33,
+    "held": 21,
+    "up_with_pace": 45,
+    "fav": 39,
+    "mkt_top3": 73,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 33,
+    "field": 9.0,
+    "led": 12,
+    "prominent": 18,
+    "mid": 52,
+    "held": 18,
+    "up_with_pace": 30,
+    "fav": 27,
+    "mkt_top3": 61,
+    "median_sp": 5.5
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "different"
+   }
+  },
+  "cartmel|all": {
+   "course": "cartmel",
+   "code": "all",
+   "both": {
+    "races": 66,
+    "field": 9.1,
+    "led": 17,
+    "prominent": 21,
+    "mid": 42,
+    "held": 20,
+    "up_with_pace": 38,
+    "fav": 33,
+    "mkt_top3": 67,
+    "median_sp": 5.0
+   },
+   "s2425": {
+    "races": 33,
+    "field": 9.2,
+    "led": 21,
+    "prominent": 24,
+    "mid": 33,
+    "held": 21,
+    "up_with_pace": 45,
+    "fav": 39,
+    "mkt_top3": 73,
+    "median_sp": 4.0
+   },
+   "s2526": {
+    "races": 33,
+    "field": 9.0,
+    "led": 12,
+    "prominent": 18,
+    "mid": 52,
+    "held": 18,
+    "up_with_pace": 30,
+    "fav": 27,
+    "mkt_top3": 61,
+    "median_sp": 5.5
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "different"
+   }
+  },
+  "listowel|hurdle": {
+   "course": "listowel",
+   "code": "hurdle",
+   "both": {
+    "races": 63,
+    "field": 13.2,
+    "led": 25,
+    "prominent": 32,
+    "mid": 32,
+    "held": 11,
+    "up_with_pace": 57,
+    "fav": 38,
+    "mkt_top3": 63,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 32,
+    "field": 13.6,
+    "led": 22,
+    "prominent": 34,
+    "mid": 38,
+    "held": 6,
+    "up_with_pace": 56,
+    "fav": 38,
+    "mkt_top3": 66,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 31,
+    "field": 12.8,
+    "led": 29,
+    "prominent": 29,
+    "mid": 26,
+    "held": 16,
+    "up_with_pace": 58,
+    "fav": 39,
+    "mkt_top3": 61,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "listowel|all": {
+   "course": "listowel",
+   "code": "all",
+   "both": {
+    "races": 63,
+    "field": 13.2,
+    "led": 25,
+    "prominent": 32,
+    "mid": 32,
+    "held": 11,
+    "up_with_pace": 57,
+    "fav": 38,
+    "mkt_top3": 63,
+    "median_sp": 4.5
+   },
+   "s2425": {
+    "races": 32,
+    "field": 13.6,
+    "led": 22,
+    "prominent": 34,
+    "mid": 38,
+    "held": 6,
+    "up_with_pace": 56,
+    "fav": 38,
+    "mkt_top3": 66,
+    "median_sp": 5.0
+   },
+   "s2526": {
+    "races": 31,
+    "field": 12.8,
+    "led": 29,
+    "prominent": 29,
+    "mid": 26,
+    "held": 16,
+    "up_with_pace": 58,
+    "fav": 39,
+    "mkt_top3": 61,
+    "median_sp": 4.0
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "roscommon|hurdle": {
+   "course": "roscommon",
+   "code": "hurdle",
+   "both": {
+    "races": 33,
+    "field": 13.4,
+    "led": 27,
+    "prominent": 42,
+    "mid": 18,
+    "held": 12,
+    "up_with_pace": 70,
+    "fav": 39,
+    "mkt_top3": 67,
+    "median_sp": 5.5
+   },
+   "s2425": {
+    "races": 16,
+    "field": 13.8,
+    "led": 38,
+    "prominent": 38,
+    "mid": 25,
+    "held": 0,
+    "up_with_pace": 75,
+    "fav": 38,
+    "mkt_top3": 75,
+    "median_sp": 5.2
+   },
+   "s2526": {
+    "races": 17,
+    "field": 13.1,
+    "led": 18,
+    "prominent": 47,
+    "mid": 12,
+    "held": 24,
+    "up_with_pace": 65,
+    "fav": 41,
+    "mkt_top3": 59,
+    "median_sp": 5.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "roscommon|all": {
+   "course": "roscommon",
+   "code": "all",
+   "both": {
+    "races": 33,
+    "field": 13.4,
+    "led": 27,
+    "prominent": 42,
+    "mid": 18,
+    "held": 12,
+    "up_with_pace": 70,
+    "fav": 39,
+    "mkt_top3": 67,
+    "median_sp": 5.5
+   },
+   "s2425": {
+    "races": 16,
+    "field": 13.8,
+    "led": 38,
+    "prominent": 38,
+    "mid": 25,
+    "held": 0,
+    "up_with_pace": 75,
+    "fav": 38,
+    "mkt_top3": 75,
+    "median_sp": 5.2
+   },
+   "s2526": {
+    "races": 17,
+    "field": 13.1,
+    "led": 18,
+    "prominent": 47,
+    "mid": 12,
+    "held": 24,
+    "up_with_pace": 65,
+    "fav": 41,
+    "mkt_top3": 59,
+    "median_sp": 5.5
+   },
+   "agree": {
+    "pace": "same",
+    "fav": "same"
+   }
+  },
+  "galway|hurdle": {
+   "course": "galway",
+   "code": "hurdle",
+   "both": {
+    "races": 49,
+    "field": 14.3,
+    "led": 22,
+    "prominent": 35,
+    "mid": 22,
+    "held": 20,
+    "up_with_pace": 57,
+    "fav": 37,
+    "mkt_top3": 59,
+    "median_sp": 5.5
+   },
+   "s2425": {
+    "races": 22,
+    "field": 14.3,
+    "led": 18,
+    "prominent": 27,
+    "mid": 23,
+    "held": 32,
+    "up_with_pace": 45,
+    "fav": 36,
+    "mkt_top3": 55,
+    "median_sp": 7.5
+   },
+   "s2526": {
+    "races": 27,
+    "field": 14.4,
+    "led": 26,
+    "prominent": 41,
+    "mid": 22,
+    "held": 11,
+    "up_with_pace": 67,
+    "fav": 37,
+    "mkt_top3": 63,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  },
+  "galway|all": {
+   "course": "galway",
+   "code": "all",
+   "both": {
+    "races": 49,
+    "field": 14.3,
+    "led": 22,
+    "prominent": 35,
+    "mid": 22,
+    "held": 20,
+    "up_with_pace": 57,
+    "fav": 37,
+    "mkt_top3": 59,
+    "median_sp": 5.5
+   },
+   "s2425": {
+    "races": 22,
+    "field": 14.3,
+    "led": 18,
+    "prominent": 27,
+    "mid": 23,
+    "held": 32,
+    "up_with_pace": 45,
+    "fav": 36,
+    "mkt_top3": 55,
+    "median_sp": 7.5
+   },
+   "s2526": {
+    "races": 27,
+    "field": 14.4,
+    "led": 26,
+    "prominent": 41,
+    "mid": 22,
+    "held": 11,
+    "up_with_pace": 67,
+    "fav": 37,
+    "mkt_top3": 63,
+    "median_sp": 4.5
+   },
+   "agree": {
+    "pace": "different",
+    "fav": "same"
+   }
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "checked": "2026-12-10 12:32",
+ "overall": "FAIL",
+ "checks": [
+  {
+   "area": "Lock",
+   "status": "FAIL",
+   "msg": "No locked card for 2026-12-10 yet"
+  },
+  {
+   "area": "Settle 12-09",
+   "status": "WARN",
+   "msg": "0/2 races settled, 2 not settled"
+  },
+  {
+   "area": "Settle 12-08",
+   "status": "OK",
+   "msg": "6/6 races settled"
+  },
+  {
+   "area": "Settle 12-07",
+   "status": "OK",
+   "msg": "5/5 races settled"
+  },
+  {
+   "area": "Settle 12-06",
+   "status": "OK",
+   "msg": "4/4 races settled"
+  },
+  {
+   "area": "Settle 12-05",
+   "status": "OK",
+   "msg": "14/14 races settled"
+  },
+  {
+   "area": "Odds model",
+   "status": "OK",
+   "msg": "rebuilt 19.6 hours ago"
+  },
+  {
+   "area": "What's working tables",
+   "status": "OK",
+   "msg": "rebuilt 0.0 hours ago"
+  },
+  {
+   "area": "Pages",
+   "status": "OK",
+   "msg": "All pages load"
+  }
+ ]
+}

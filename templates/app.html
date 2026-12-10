@@ -35,6 +35,7 @@ main{padding:10px 12px calc(var(--sb) + 84px)}
 .pill{display:inline-block;padding:1px 9px;border-radius:10px;font-size:12px;background:#243446;color:#c7d1db;white-space:nowrap}
 .v0{background:#1f5f33;color:#c9f5d3}.v1{background:#4a4210;color:#f5e9a8}.v2{background:#2a3340;color:#c7d1db}.v3{background:#5c1f1f;color:#ffc9c3}
 .ov{background:#1f5f33;color:#c9f5d3}.sh{background:#5c1f1f;color:#ffc9c3}
+.bd-g{background:transparent;border:1px solid #3fb950;color:#8ddb9b}.bd-a{background:transparent;border:1px solid #8a7a3a;color:#f0c060}.bd-r{background:transparent;border:1px solid #7d2f2f;color:#ff9a8f}.bd-n{background:transparent;border:1px solid #3a4a5c;color:#8aa0b4}
 .lab{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
 /* race head */
 .rh3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.rh3 div{background:var(--card2);border-radius:10px;padding:8px}
@@ -80,6 +81,7 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
 .sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.sg div{background:var(--card2);border-radius:10px;padding:8px}.sg span{display:block;font-size:11px;color:var(--mut)}.sg b{font-size:14px}
 .lane{margin:8px 0}.lane b{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}.lane span{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:9px;background:var(--card2);font-size:12.5px}
 .lane span.one{font-style:italic;opacity:.75}
+.evb2{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}.evb2 span{color:var(--mut)}.evb2 i{height:7px;background:var(--card2);border-radius:4px;overflow:hidden}.evb2 em{display:block;height:100%;background:var(--b)}.evb2 b{text-align:right}
 .cmp{width:100%;border-collapse:collapse;font-size:12.5px}.cmp th,.cmp td{padding:6px 5px;border-bottom:1px solid #1c2a39;text-align:left;white-space:nowrap}.cmp th{color:var(--mut);font-weight:600}
 .scr{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .empty{color:var(--mut);text-align:center;padding:40px 16px}
@@ -113,6 +115,8 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
   <nav class="seg">{% for d in dates %}<a href="/app/results?date={{ d }}" class="{{ 'on' if d == card_date }}">{{ 'Today' if d == today else d[5:] }}</a>{% endfor %}</nav>
  {% elif screen == 'perf' %}
   <div class="row"><h1>Model performance</h1></div><div class="sub">{{ P.races }} settled handicaps &middot; {{ P.first }} to {{ P.last }}</div>
+ {% elif screen == 'health' %}
+  <div class="row"><a class="back" href="/app/performance">&lsaquo; Performance</a><h1>System health</h1></div><div class="sub">{{ H.checked or 'not checked yet' }}</div>
  {% elif screen == 'shortlist' %}
   <div class="row"><h1>Shortlist</h1></div><div class="sub">Horses you've starred, and horse search</div>
  {% else %}
@@ -165,7 +169,7 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
   {% if r.summary %}<div class="sumry">{{ r.summary if r.summary is string else (r.summary|join(' ')) }}</div>{% endif %}
  </div>
 
- <div class="tabs2" id="tabs"><button class="on" data-p="run">Runners</button><button data-p="shape">Race shape</button><button data-p="cmp">Compare</button><button data-p="sect">Sectionals</button><button data-p="mkt">Market</button></div>
+ <div class="tabs2" id="tabs"><button class="on" data-p="run">Runners</button><button data-p="shape">Race shape</button><button data-p="cmp">Compare</button><button data-p="sect">Sectionals</button><button data-p="mkt">Market</button><button data-p="trend">Trends</button></div>
 
  <section id="p-run">
   <div class="flt" id="flt"><button class="on" data-f="all">All</button><button data-f="0">Leading</button><button data-f="1">Each-way</button><button data-f="3">Oppose</button><button data-f="ov">Overpriced</button><button data-f="star">&#9733; Starred</button></div>
@@ -176,7 +180,8 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
     <div class="no">{{ cd.saddle or '-' }}{% if cd.draw %}<small>({{ cd.draw }})</small>{% endif %}</div>
     <div><div class="n">{{ h.display_name or x.horse }}<button class="star" data-key="{{ hk }}" data-name="{{ x.horse }}" data-race="{{ r.time }} {{ r.course }}" data-rid="{{ r.race_id }}" data-date="{{ card_date }}" aria-label="Star">&#9733;</button></div>
      <div class="w">Form {{ C.form }}{% if h.age %} &middot; {{ h.age }}yo{% endif %} &middot; {{ C.wt_txt }}{% if cd.jockey %} &middot; {{ cd.jockey }}{% if cd.claim %} ({{ cd.claim }}){% endif %}{% endif %}</div>
-     {% if C.nr %}<span class="pill v3">Non-runner</span>{% elif x.verdict %}<span class="pill v{{ vmap.get(x.verdict,2) }}">{{ x.verdict }}</span>{% endif %}
+     {% set DC = A.decision or {} %}
+     {% if C.nr %}<span class="pill v3">Non-runner</span>{% elif x.verdict %}<span class="pill v{{ vmap.get(x.verdict,2) }}" title="Ability">{{ DC.ability or x.verdict }}</span>{% if DC.bet %}<span class="pill bd-{{ DC.bet_cls }}" title="Betting view">{{ DC.bet }}</span>{% endif %}{% endif %}
      {% for b in (cd.badges or []) %}<span class="pill">{{ b }}</span>{% endfor %}{% if cd.headgear %}<span class="pill">{{ cd.headgear }}{% if cd.first_time %}<sup>1</sup>{% endif %}</span>{% endif %}
     </div>
     <div class="px"><b>{{ x.price_txt or '-' }}</b><span>morning</span>{% if x.now_txt %}<span class="nw {{ 'dn' if x.move_lab == 'Shortened' else 'up' if x.move_lab == 'Drifted' else '' }}">now {{ x.now_txt }}</span>{% endif %}</div>
@@ -260,6 +265,26 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
   </div>
  </section>
 
+ <section id="p-trend" class="hide">
+  {% set TR = trend %}
+  <div class="card"><div class="lab">{{ r.course }} {{ (r.code or '')|capitalize }} trends &middot; two seasons</div>
+  {% if TR and TR.both %}{% set B = TR.both %}
+   <div class="sg">
+    <div><span>Races in sample</span><b>{{ B.races }}</b></div><div><span>Average field</span><b>{{ B.field }}</b></div>
+    <div><span>Favourites won</span><b>{{ B.fav }}%</b></div><div><span>Winner in market top 3</span><b>{{ B.mkt_top3 }}%</b></div>
+   </div>
+   <h4 class="lab" style="margin-top:12px">Where winners raced early</h4>
+   {% for lab, v in [('Led', B.led), ('Prominent', B.prominent), ('Mid-division', B.mid), ('Held up', B.held)] %}
+    <div class="evb2"><span>{{ lab }}</span><i><em style="width:{{ v }}%"></em></i><b>{{ v }}%</b></div>{% endfor %}
+   <table class="t" style="margin-top:10px"><tr><th></th><th>2024-25</th><th>2025-26</th><th>Same both seasons?</th></tr>
+    <tr><td>Winners up with the pace</td><td>{{ TR.s2425.up_with_pace if TR.s2425 else '-' }}%</td><td>{{ TR.s2526.up_with_pace if TR.s2526 else '-' }}%</td><td>{{ (TR.agree or {}).pace or '-' }}</td></tr>
+    <tr><td>Favourites won</td><td>{{ TR.s2425.fav if TR.s2425 else '-' }}%</td><td>{{ TR.s2526.fav if TR.s2526 else '-' }}%</td><td>{{ (TR.agree or {}).fav or '-' }}</td></tr>
+    <tr><td>Median winning SP</td><td>{{ TR.s2425.median_sp if TR.s2425 else '-' }}</td><td>{{ TR.s2526.median_sp if TR.s2526 else '-' }}</td><td></td></tr></table>
+   <p class="mutd" style="margin-top:8px">History only. Running position is taken a quarter of the way through the race. Across all courses, the share of winners up with the pace did not repeat reliably from one season to the next, so these figures are not used in the review.</p>
+  {% else %}<p class="mutd">No trend data for {{ r.course }} {{ r.code or '' }} races yet. Trends come from two seasons of hurdle sectionals; flat and chase trends are not collected.</p>{% endif %}
+  </div>
+ </section>
+
  <section id="p-mkt" class="hide">
   <div class="card scr"><table class="cmp"><tr><th>Horse</th><th>Morning</th><th>Now</th><th>Move</th><th>Market %</th><th>Ours %</th><th>Call</th></tr>
    {% for x in rl|sort(attribute='price_txt') %}{% set O = (x.h or {}).odds or {} %}
@@ -315,7 +340,28 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
  {{ gtab('Selection by confidence', P.by_conf, 'Confidence') }}
  {% if P.fw and P.fw.tests %}<div class="card"><div class="lab">Locked forward tests (from {{ P.fw.locked }}, new races only)</div>
   <table class="t pt">{% for t in P.fw.tests %}<tr><td><b>{{ t.id }}</b> {{ t.desc }}</td><td class="v">{{ t.runners }} &middot; {{ t.ae if t.ae is not none else '-' }}<br><span class="mutd">{{ t.verdict }}</span></td></tr>{% endfor %}</table></div>{% endif %}
+ <a class="rl" href="/app/health"><div class="t"><div class="ti"><div class="nm">System health, odds check and shadow rules</div><div class="mx">Is everything locking and settling? Do our chances come true? Is v2 better?</div></div><div class="chev">&rsaquo;</div></div></a>
  <p class="mutd">ROI is at starting price with &euro;10 level stakes and no commission. A/E compares winners with what the SPs implied after removing the bookmaker margin. Samples under about 200 bets are mostly noise.</p>
+
+{# ======================================================== HEALTH #}
+{% elif screen == 'health' %}
+ {% set ov = H.overall or 'WARN' %}
+ <div class="card" style="border-color:{{ '#2f7d46' if ov == 'OK' else '#8a7a3a' if ov == 'WARN' else '#7d2f2f' }}"><b style="font-size:18px">{{ {'OK':'All systems working','WARN':'Working, with warnings','FAIL':'Something needs fixing'}[ov] }}</b>
+  <div class="mutd">Checked after every morning lock and evening settle.</div></div>
+ <div class="card"><table class="t">{% for i in H.checks or [] %}<tr><td style="width:24px"><span class="pill {{ 'v0' if i.status == 'OK' else 'v1' if i.status == 'WARN' else 'v3' }}">{{ i.status }}</span></td><td><b>{{ i.area }}</b><br><span class="mutd">{{ i.msg }}</span></td></tr>{% else %}<tr><td class="mutd">No health report yet - it is written by the next lock or settle.</td></tr>{% endfor %}</table></div>
+ {% if CAL and CAL.bands %}<div class="card"><div class="lab">Odds check: do our chances come true?</div>
+  <table class="t"><tr><th>We said</th><th>Runners</th><th>Avg chance</th><th>Won</th><th>Market said</th></tr>
+  {% for b in CAL.bands %}<tr><td>{{ b.band }}</td><td>{{ b.runners }}</td><td>{{ b.said }}%</td><td class="{{ 'pos' if b.actual >= b.said else 'neg' }}">{{ b.actual }}%</td><td class="mutd">{{ b.market }}%</td></tr>{% endfor %}</table>
+  <div class="mutd" style="margin-top:6px">{{ CAL.runners }} runners whose locked card had our odds. Overall our chances are {{ 'closer to the results than' if CAL.better_than_market else 'not yet better than' }} the market's.</div></div>{% endif %}
+ {% if SC and SC.all %}<div class="card"><div class="lab">Shadow rules (v2) vs live rules (v1)</div>
+  <table class="t"><tr><th></th><th>Live v1</th><th>Shadow v2</th></tr>
+  <tr><td>Selection won</td><td>{{ SC.all.v1.won }}/{{ SC.all.v1.n }}</td><td>{{ SC.all.v2.won }}/{{ SC.all.v2.n }}</td></tr>
+  <tr><td>Selection A/E</td><td>{{ SC.all.v1.ae }}</td><td>{{ SC.all.v2.ae }}</td></tr>
+  <tr><td>Selection ROI</td><td>{{ SC.all.v1.roi }}%</td><td>{{ SC.all.v2.roi }}%</td></tr>
+  <tr><td>Winner in top 3</td><td>{{ SC.all.v1.top3 }}</td><td>{{ SC.all.v2.top3 }}</td></tr>
+  <tr><td>Leading claims A/E</td><td>{{ SC.all.v1.lc_ae }}</td><td>{{ SC.all.v2.lc_ae }}</td></tr>
+  {% if SC.from_10_dec %}<tr><td><b>From 10 Dec (fair test)</b></td><td>{{ SC.from_10_dec.v1.won }}/{{ SC.from_10_dec.v1.n }} &middot; A/E {{ SC.from_10_dec.v1.ae or '-' }}</td><td>{{ SC.from_10_dec.v2.won }}/{{ SC.from_10_dec.v2.n }} &middot; A/E {{ SC.from_10_dec.v2.ae or '-' }}</td></tr>{% endif %}</table>
+  <div class="mutd" style="margin-top:6px">{{ SC.note }}</div></div>{% endif %}
 
 {# ======================================================== SHORTLIST #}
 {% elif screen == 'shortlist' %}
@@ -365,7 +411,7 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
  if(tabs){
   tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
    tabs.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
-   ['run','shape','cmp','sect','mkt'].forEach(function(p){var s=document.getElementById('p-'+p);if(s)s.classList.toggle('hide',p!==b.dataset.p)});
+   ['run','shape','cmp','sect','mkt','trend'].forEach(function(p){var s=document.getElementById('p-'+p);if(s)s.classList.toggle('hide',p!==b.dataset.p)});
    window.scrollTo({top:0});
   });
   var flt=document.getElementById('flt');

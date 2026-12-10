@@ -1,0 +1,15 @@
+name: 5 Keep site awake
+
+# Pings the site every 10 minutes from 06:00 to 23:00 UK so the free Render server doesn't fall asleep
+# (otherwise the first visit after a quiet spell takes 30-50 seconds).
+on:
+  schedule:
+    - cron: "*/10 6-22 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS -m 60 https://findthegap.onrender.com/ping || true

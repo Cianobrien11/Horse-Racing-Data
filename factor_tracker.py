@@ -115,7 +115,7 @@ def runner_rows(races, cards):
             if h.get("verdict"): tags.add("verdict: " + h["verdict"])
             _od = (x.get("odds") or {}) if x else {}
             if _od.get("label"): tags.add("o: " + _od["label"])
-            rows.append(dict(code=r.get("code"), date=r["race_id"][:10], sp=h["sp"], fp=_fp(h), p=(1 / h["sp"]) / book,
+            rows.append(dict(ours=(_od.get("chance") / 100) if _od.get("chance") else None, mkt=(_od.get("market") / 100) if _od.get("market") else None, code=r.get("code"), date=r["race_id"][:10], sp=h["sp"], fp=_fp(h), p=(1 / h["sp"]) / book,
                              rank=h.get("rank"), verdict=h.get("verdict"), tags=tags, race_id=r["race_id"],
                              conf=r.get("confidence"), sel=h["horse"] == r.get("top")))
     return rows
@@ -211,6 +211,28 @@ def group(t):
     if "class" in t: return "Class"
     if "franked" in t or "form" in t or "comment" in t or "winner" in t or "losing" in t or "nonfin" in t or "placed" in t: return "Form"
     return "Other"
+
+
+# ---------------------------------------------------------------- predicted-odds calibration (10 Dec 2026)
+BANDS = [(0, .05, "under 5%"), (.05, .10, "5-10%"), (.10, .15, "10-15%"), (.15, .20, "15-20%"), (.20, .30, "20-30%"), (.30, 1.01, "30%+")]
+
+
+def calibration(rows):
+    """Do horses we give X% win about X% of the time? Only runners whose LOCKED card had our odds."""
+    rs = [x for x in rows if x.get("ours")]
+    out = []
+    for lo, hi, lab in BANDS:
+        b = [x for x in rs if lo <= x["ours"] < hi]
+        if not b: continue
+        n = len(b); w = sum(1 for x in b if x["fp"] == 1)
+        exp = sum(x["ours"] for x in b); mexp = sum(x["mkt"] or x["p"] for x in b)
+        out.append(dict(band=lab, runners=n, winners=w, said=round(100 * exp / n, 1), actual=round(100 * w / n, 1),
+                        market=round(100 * mexp / n, 1), ratio=round(w / exp, 2) if exp else None))
+    import math
+    ll_us = sum(math.log(max(x["ours"] if x["fp"] == 1 else 1 - x["ours"], 1e-6)) for x in rs)
+    ll_mk = sum(math.log(max((x["mkt"] or x["p"]) if x["fp"] == 1 else 1 - (x["mkt"] or x["p"]), 1e-6)) for x in rs)
+    return dict(runners=len(rs), races=len({x["race_id"] for x in rs}), bands=out,
+                better_than_market=(ll_us > ll_mk) if rs else None, ll_us=round(ll_us, 1), ll_mk=round(ll_mk, 1))
 
 
 # ---------------------------------------------------------------- pre-declared forward tests
@@ -336,6 +358,7 @@ def build(combos=True):
     ft = factor_table(rows); fw = forward_tests(rows)
     json.dump(ft, open(os.path.join(HERE, "factor_table.json"), "w", encoding="utf-8"), indent=1, default=list)
     json.dump(fw, open(os.path.join(HERE, "forward_tests.json"), "w", encoding="utf-8"), indent=1)
+    json.dump(calibration(rows), open(os.path.join(HERE, "odds_calibration.json"), "w", encoding="utf-8"), indent=1)
     if combos:
         import datetime as _dt
         ct = combo_table(rows)

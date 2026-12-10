@@ -2,7 +2,7 @@
 # ci_save.sh "<label>" - commit whatever the job has produced so far and push it. Safe to call after every step.
 set +e
 label="$1"
-OUT="predictions handicap_forward_log.jsonl scorecard_forward_log.jsonl handicap_lessons.json style_history_live.json connections_log.jsonl hurdle_data/raceiq_history.json hurdle_data/style_history.json factor_table.json forward_tests.json combo_table.json odds_model.json"
+OUT="predictions handicap_forward_log.jsonl scorecard_forward_log.jsonl handicap_lessons.json style_history_live.json connections_log.jsonl hurdle_data/raceiq_history.json hurdle_data/style_history.json factor_table.json forward_tests.json combo_table.json odds_model.json odds_calibration.json shadow_compare.json"
 git config user.name "scorecard-bot"
 git config user.email "actions@users.noreply.github.com"
 git config core.autocrlf false

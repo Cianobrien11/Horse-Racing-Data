@@ -195,7 +195,7 @@ def extract_runners(text: str) -> list[dict]:
             if not ln:
                 continue
             if re.match(r"^(\d+(\s+\d+/\d+)?|\d+/\d+)\s*l?$", ln, re.I) or \
-               ln.lower() in ("short head", "head", "nose", "dist", "distance", "nk", "neck", "sh", "hd", "dht"):
+               ln.lower() in ("short head", "head", "nose", "dist", "distance", "nk", "neck", "sh", "hd", "dht", "dead heat", "dead-heat"):
                 continue
             if re.match(r"^\(\d{1,2}\)$", ln):        # flat draw, e.g. '(8)'
                 continue
@@ -218,8 +218,17 @@ def extract_runners(text: str) -> list[dict]:
                         "finish_pos": int(_MARK.match(tok).group(1)) if is_pos else None,
                         "completed": is_pos, "weight_lbs": weight_lbs,
                         "sp_dec": _parse_sp_decimal(row_lines)})
-    for idx, r in enumerate(runners):
-        r["profile_path"] = paths[idx] if idx < len(paths) else None
+    # match profiles by name slug first (robust to NR rows / ordering), position only as a fallback
+    _slug = lambda s: re.sub(r"[^a-z0-9]+", "-", re.sub(r"\s*\([a-z]{2,3}\)\s*$", "", str(s or "").lower())).strip("-")
+    _paths_u = list(dict.fromkeys(paths)); _used = set()
+    for r in runners:
+        sl = _slug(r.get("horse"))
+        hit = next((pp for pp in _paths_u if pp not in _used and sl and (pp.rsplit("/", 1)[-1] == sl or pp.rsplit("/", 1)[-1].startswith(sl + "-"))), None)
+        r["profile_path"] = hit
+        if hit: _used.add(hit)
+    _left = [pp for pp in _paths_u if pp not in _used]
+    for r in runners:
+        if not r.get("profile_path") and _left: r["profile_path"] = _left.pop(0)
     # weight vs top weight (within race), in lbs
     weights = [r["weight_lbs"] for r in runners if r["weight_lbs"] is not None]
     top_w = max(weights) if weights else None
