@@ -2783,3 +2783,38 @@
 {"race_id": "2026-12-10|warwick|1455", "date": "2026-12-10", "code": "chase", "horse": "Gustoso", "fp": null, "sp": 6.0, "jockey": "Sam Twiston-Davies", "trainer": "H D Daly"}
 {"race_id": "2026-12-10|warwick|1455", "date": "2026-12-10", "code": "chase", "horse": "Girls Best Friend (IRE)", "fp": null, "sp": 4.5, "jockey": "Ned Fox", "trainer": "Miss V Williams"}
 {"race_id": "2026-12-10|warwick|1455", "date": "2026-12-10", "code": "chase", "horse": "John W Creasy (IRE)", "fp": null, "sp": 67.0, "jockey": "David Noonan", "trainer": "C Honour"}
+{"race_id": "2026-12-11|bangor-on-dee|1120", "date": "2026-12-11", "code": "hurdle", "horse": "Tails Of Gold", "fp": 1, "sp": 29.0, "jockey": "Mr J J Murphy-Knight", "trainer": "Christian Williams"}
+{"race_id": "2026-12-11|bangor-on-dee|1120", "date": "2026-12-11", "code": "hurdle", "horse": "Thesoldiersminit", "fp": 2, "sp": 3.25, "jockey": "T Walsh", "trainer": "S Allwood"}
+{"race_id": "2026-12-11|bangor-on-dee|1120", "date": "2026-12-11", "code": "hurdle", "horse": "Soldier In Mayo", "fp": 3, "sp": 4.0, "jockey": "Harry Brown", "trainer": "D McCain Jnr"}
+{"race_id": "2026-12-11|bangor-on-dee|1150", "date": "2026-12-11", "code": "hurdle", "horse": "Rices Pool", "fp": 1, "sp": 1.73, "jockey": "Ben Jones", "trainer": "B Pauling"}
+{"race_id": "2026-12-11|bangor-on-dee|1150", "date": "2026-12-11", "code": "hurdle", "horse": "Turbocharged", "fp": 2, "sp": 2.38, "jockey": "Tristan Durrell", "trainer": "D Skelton"}
+{"race_id": "2026-12-11|bangor-on-dee|1150", "date": "2026-12-11", "code": "hurdle", "horse": "Ercall Fox", "fp": 3, "sp": 26.0, "jockey": "Tom Cannon", "trainer": "Kerry Lee"}
+{"race_id": "2026-12-11|bangor-on-dee|1225", "date": "2026-12-11", "code": "hurdle", "horse": "Oatsoeasy", "fp": 1, "sp": 1.67, "jockey": "Ben Jones", "trainer": "B Pauling"}
+{"race_id": "2026-12-11|bangor-on-dee|1225", "date": "2026-12-11", "code": "hurdle", "horse": "Eastern Fire", "fp": 2, "sp": 2.62, "jockey": "Tristan Durrell", "trainer": "D Skelton"}
+{"race_id": "2026-12-11|bangor-on-dee|1445", "date": "2026-12-11", "code": "hurdle", "horse": "Eddie My Eagle", "fp": 1, "sp": 5.5, "jockey": "Ben Jones", "trainer": "Dan Horsford"}
+{"race_id": "2026-12-11|bangor-on-dee|1445", "date": "2026-12-11", "code": "hurdle", "horse": "Lancelot Allen", "fp": 2, "sp": 4.5, "jockey": "C Gethings", "trainer": "Mrs J Williams"}
+{"race_id": "2026-12-11|bangor-on-dee|1445", "date": "2026-12-11", "code": "hurdle", "horse": "Hurlyburly", "fp": 3, "sp": 9.0, "jockey": "Sean Quinlan", "trainer": "Jedd O'Keeffe"}
+{"race_id": "2026-12-11|cheltenham|1205", "date": "2026-12-11", "code": "hurdle", "horse": "Roccontier", "fp": 1, "sp": 2.2, "jockey": "N de Boinville", "trainer": "N J Henderson"}
+{"race_id": "2026-12-11|cheltenham|1205", "date": "2026-12-11", "code": "hurdle", "horse": "Cooltobecareless", "fp": 2, "sp": 3.25, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-11|cheltenham|1205", "date": "2026-12-11", "code": "hurdle", "horse": "Lion Rose Sivola", "fp": 3, "sp": 3.5, "jockey": "Jonjo O'Neill Jr.", "trainer": "J & A O'Neill"}
+{"race_id": "2026-12-11|cheltenham|1315", "date": "2026-12-11", "code": "hurdle", "horse": "Gibbs Island", "fp": 1, "sp": 8.5, "jockey": "Stan Sheppard", "trainer": "T Lacey"}
+{"race_id": "2026-12-11|cheltenham|1315", "date": "2026-12-11", "code": "hurdle", "horse": "Made In Reugny", "fp": 2, "sp": 2.62, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-11|cheltenham|1315", "date": "2026-12-11", "code": "hurdle", "horse": "Continuance", "fp": 3, "sp": 4.2, "jockey": "Freddie Keighley", "trainer": "M Keighley"}
+{"race_id": "2026-12-11|cheltenham|1535", "date": "2026-12-11", "code": "hurdle", "horse": "Glancing Jack", "fp": 1, "sp": 2.5, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-11|cheltenham|1535", "date": "2026-12-11", "code": "hurdle", "horse": "Walden", "fp": 2, "sp": 5.5, "jockey": "Stan Sheppard", "trainer": "T Lacey"}
+{"race_id": "2026-12-11|cheltenham|1535", "date": "2026-12-11", "code": "hurdle", "horse": "Lucky Lyreen", "fp": 3, "sp": 8.5, "jockey": "Freddie Keighley", "trainer": "M Keighley"}
+{"race_id": "2026-12-11|doncaster|1140", "date": "2026-12-11", "code": "hurdle", "horse": "Kelly Burn", "fp": 1, "sp": 6.5, "jockey": "Liam Harrison", "trainer": "D Skelton"}
+{"race_id": "2026-12-11|doncaster|1140", "date": "2026-12-11", "code": "hurdle", "horse": "Darius Dark", "fp": 2, "sp": 3.5, "jockey": "R T Dunne", "trainer": "James Owen"}
+{"race_id": "2026-12-11|doncaster|1140", "date": "2026-12-11", "code": "hurdle", "horse": "Adel", "fp": 3, "sp": 5.5, "jockey": "Danny McMenamin", "trainer": "C E Longsdon"}
+{"race_id": "2026-12-11|doncaster|1215", "date": "2026-12-11", "code": "hurdle", "horse": "Gone Country", "fp": 1, "sp": 4.5, "jockey": "Tabitha Worsley", "trainer": "N J Gifford"}
+{"race_id": "2026-12-11|doncaster|1215", "date": "2026-12-11", "code": "hurdle", "horse": "Drumlee Orders", "fp": 2, "sp": 5.0, "jockey": "C O'Farrell", "trainer": "Kerry Lee"}
+{"race_id": "2026-12-11|doncaster|1215", "date": "2026-12-11", "code": "hurdle", "horse": "Luckie Devil", "fp": 3, "sp": 3.25, "jockey": "Ella McGarry", "trainer": "N G Richards"}
+{"race_id": "2026-12-11|doncaster|1400", "date": "2026-12-11", "code": "hurdle", "horse": "Hillberry Hill", "fp": 1, "sp": 1.91, "jockey": "G Sheehan", "trainer": "K Bailey & M Nicholls"}
+{"race_id": "2026-12-11|doncaster|1400", "date": "2026-12-11", "code": "hurdle", "horse": "Cuban Court", "fp": 2, "sp": 9.0, "jockey": "J M Quinlan", "trainer": "N B King"}
+{"race_id": "2026-12-11|doncaster|1400", "date": "2026-12-11", "code": "hurdle", "horse": "Cavalier Du Luy", "fp": 3, "sp": 5.5, "jockey": "Bruce Lynn", "trainer": "N W Alexander"}
+{"race_id": "2026-12-11|doncaster|1435", "date": "2026-12-11", "code": "hurdle", "horse": "Nobody Told Me", "fp": 1, "sp": 1.62, "jockey": "Harry Atkins", "trainer": "D Skelton"}
+{"race_id": "2026-12-11|doncaster|1435", "date": "2026-12-11", "code": "hurdle", "horse": "Aeroplane Blonde", "fp": 2, "sp": 7.0, "jockey": "R T Dunne", "trainer": "S Drinkwater"}
+{"race_id": "2026-12-11|doncaster|1435", "date": "2026-12-11", "code": "hurdle", "horse": "Ez Tiger", "fp": 3, "sp": 13.0, "jockey": "Toby McCain-Mitchell", "trainer": "A M Hales"}
+{"race_id": "2026-12-11|doncaster|1510", "date": "2026-12-11", "code": "hurdle", "horse": "Sevarana", "fp": 1, "sp": 5.0, "jockey": "J M Quinlan", "trainer": "R Bandey"}
+{"race_id": "2026-12-11|doncaster|1510", "date": "2026-12-11", "code": "hurdle", "horse": "Keep On Cobbling", "fp": 2, "sp": 3.75, "jockey": "G Sheehan", "trainer": "H D Daly"}
+{"race_id": "2026-12-11|doncaster|1510", "date": "2026-12-11", "code": "hurdle", "horse": "Frisky Whiskey", "fp": 3, "sp": 4.5, "jockey": "B S Hughes", "trainer": "B Ellison"}
