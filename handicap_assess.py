@@ -1939,9 +1939,11 @@ def opportunities(races):
         if A.get("severe") or (A.get("evid") or {}).get("label") == "Very low": continue
         if R.get("call") not in ("Stronger than the result suggests", "Form well confirmed"): continue
         P = R.get("perf") or {}; Hc = R.get("hcap") or {}
+        if isinstance(Hc.get("mean"), (int, float)) and Hc["mean"] < -1: continue   # rivals' marks dropped: race likely weaker than it looked
+        if (P.get("runs") or 0) >= 10: continue   # rivals have run 10+ times since: old form, edge gone in the 2-week review
         me = "won" if R.get("my_pos") == 1 else f"finished {R.get('my_pos')}" + (f", btn {R.get('my_beaten')} l" if R.get("my_beaten") else "")
         why = (f"Last time it {me}; {P.get('win_behind', 0)} horse{'s' if P.get('win_behind', 0) != 1 else ''} it beat "
-               f"{'have' if P.get('win_behind', 0) != 1 else 'has'} won since"
+               f"{'have' if P.get('win_behind', 0) != 1 else 'has'} won since (from {P.get('runs', 0)} run{'s' if P.get('runs', 0) != 1 else ''} by its rivals)"
                + (f", {P.get('plc_behind')} placed" if P.get("plc_behind") else "")
                + (f"; rivals' marks {Hc['mean']:+.1f} lb" if isinstance(Hc.get("mean"), (int, float)) else ""))
         key = (P.get("win_behind", 0), P.get("plc_behind", 0), Hc.get("mean") or 0)
