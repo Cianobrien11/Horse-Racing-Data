@@ -98,6 +98,30 @@ def load():
     return races, cards
 
 
+_BOX_CACHE = {}
+
+
+def box_tags(card_races):
+    """Which 'Best betting opportunities' box each horse appeared in, rebuilt from the LOCKED card of that day."""
+    key = tuple(sorted(r["race_id"] for r in card_races))
+    if key in _BOX_CACHE: return _BOX_CACHE[key]
+    out = {}
+    try:
+        import copy
+        import handicap_assess as HA
+        rs = []
+        for r in copy.deepcopy(card_races):
+            try: HA.enrich_race(r); rs.append(r)
+            except Exception: pass
+        for box, items in (HA.opportunities(rs) or {}).items():
+            for it in items or []:
+                out.setdefault((it.get("rid", "").replace("-", "|", 2), it.get("horse")), []).append(box)
+    except Exception:
+        pass
+    _BOX_CACHE[key] = out
+    return out
+
+
 def runner_rows(races, cards):
     """One row per settled runner: code, date, sp, fp, full tag set (logged + new + market)."""
     rows = []
@@ -115,6 +139,9 @@ def runner_rows(races, cards):
             if h.get("verdict"): tags.add("verdict: " + h["verdict"])
             _od = (x.get("odds") or {}) if x else {}
             if _od.get("label"): tags.add("o: " + _od["label"])
+            if r["race_id"][:10] >= "2026-12-12":
+                day = [c_ for k_, c_ in cards.items() if k_[:10] == r["race_id"][:10]]
+                for b_ in box_tags(day).get((r["race_id"], h["horse"]), []): tags.add("box: " + b_)
             rows.append(dict(ours=(_od.get("chance") / 100) if _od.get("chance") else None, mkt=(_od.get("market") / 100) if _od.get("market") else None, code=r.get("code"), date=r["race_id"][:10], sp=h["sp"], fp=_fp(h), p=(1 / h["sp"]) / book,
                              rank=h.get("rank"), verdict=h.get("verdict"), tags=tags, race_id=r["race_id"],
                              conf=r.get("confidence"), sel=h["horse"] == r.get("top")))
@@ -260,15 +287,21 @@ TESTS = [
     # predicted odds (predicted_odds.py, odds-v1), locked 2026-12-08: judged on the label frozen at lock time
     dict(id="T19", code="all", tag="o: Looks overpriced", desc="Predicted odds: 'Looks overpriced' (our chance 1.15-1.4x market, 4/1-10/1, not hurdles)", was="walk-forward 4/1-10/1 overpriced: A/E 1.45, +18% at morning price (44)", price="morning"),
     dict(id="T20", code="all", tag="o: Shorter than it should be", desc="Predicted odds: 'Shorter than it should be' (expected NEGATIVE)", was="walk-forward: 7 wins from 215, A/E 0.46", expect="neg"),
+    # boxes (layout v2, locked 2026-12-12): judged on the box each horse appeared in on its LOCKED card
+    dict(id="T21", code="all", tag="box: Best handicap position", desc="Box: Best handicap position", was="16-day review: 80 picks, A/E 1.51, +65%", price="sp"),
+    dict(id="T22", code="flat", tag="box: Short-priced horses to oppose (flat)", desc="Box: flat short-priced horses to oppose (expected NEGATIVE)", was="30 picks, 3 won, A/E 0.32", expect="neg"),
+    dict(id="T23", code="all", tag="box: Short-priced horses we fancy", desc="Box: short-priced horses we fancy", was="66 picks, 27 won, A/E 1.47, +30%"),
 ]
 TARGET = 300   # runners per test before it is judged
 
 
 def forward_tests(rows):
     new = [x for x in rows if x["date"] >= LOCK_DATE]
+    new12 = [x for x in rows if x["date"] >= "2026-12-12"]
     out = []
     for t in TESTS:
-        sub = [x for x in new if t["code"] == "all" or x["code"] == t["code"]
+        src_ = new12 if t["id"] in ("T21", "T22", "T23") else new
+        sub = [x for x in src_ if t["code"] == "all" or x["code"] == t["code"]
                or (t["code"] == "jumps" and x["code"] in ("hurdle", "chase"))]
         if t["tag"] == "sel": rs = [x for x in sub if x["sel"]]
         elif t["tag"] == "selband_8_16": rs = [x for x in sub if x["sel"] and 9 <= x["sp"] < 17]
@@ -278,19 +311,21 @@ def forward_tests(rows):
         ae = round(w / e, 2) if e else None
         neg = t.get("expect") == "neg"
         need = 100 if isinstance(t["tag"], (tuple, list)) else 30
-        if n < need: verdict = "Collecting"
-        elif n >= TARGET and w >= 20:
+        tgt = 100 if t["id"] in ("T21", "T22", "T23") else TARGET
+        if n < need and t["id"] not in ("T21", "T22", "T23"): verdict = "Collecting"
+        elif n < 30: verdict = "Collecting"
+        elif n >= tgt and w >= (10 if tgt == 100 else 20):
             verdict = ("Confirmed" if (ae <= 0.85 if neg else ae >= 1.10) else "Not confirmed")
         else:
             verdict = "On track" if (ae is not None and (ae < 1.0 if neg else ae > 1.0)) else "Behind"
         out.append(dict(t, runners=n, winners=w, ae=ae, roi=round(100 * pl / n, 1) if n else None,
-                        win=round(100 * w / n, 1) if n else None, verdict=verdict, target=TARGET))
+                        win=round(100 * w / n, 1) if n else None, verdict=verdict, target=(100 if t["id"] in ("T21", "T22", "T23") else TARGET)))
     return dict(locked=LOCK_DATE, tests=out, races=len({x["race_id"] for x in new}))
 
 
 # ---------------------------------------------------------------- combinations (pairs) + chance control
 COMBO_MIN = 40          # runners with both factors
-COMBO_SKIP = ("m: ", "verdict: ", "reliability", "o: ")
+COMBO_SKIP = ("m: ", "verdict: ", "reliability", "o: ", "box: ")
 
 
 def _pair_scan(sub, fpkey, mid):

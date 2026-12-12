@@ -1904,3 +1904,32 @@ def enrich_race(race, amap=None):
         try: A["decision"] = _HN.bet_decision(h, race); A["pos_plain"] = [_HN.plain(x) for x in (A.get("pos") or [])]; A["neg_plain"] = [_HN.plain(x) for x in (A.get("neg") or [])]
         except Exception: A["decision"] = None
     return race
+
+# ------------------------------------------------------------------ box layout v2 (12 Dec 2026, from the 16-day box review)
+_opps_v1 = opportunities
+def opportunities(races):
+    old = _opps_v1(races)
+    allh = [(r, h) for r in races for h in r.get("runners") or [] if h.get("assess")]
+    def item(r, h, why):
+        return dict(horse=h["horse"], race=f"{r.get('time')} {r.get('course')}", rid=(r.get("race_id") or "").replace("|", "-"),
+                    price=h["assess"]["bet"]["price"], why=why, ok=True)
+    code_of = {(r.get("race_id") or "").replace("|", "-"): r.get("code") for r in races}
+    flat_only = lambda items: [x for x in (items or []) if code_of.get(x.get("rid")) == "flat"]
+    # NEW: short-priced horses we fancy = Leading claims, morning 4/1 or shorter, no warning flag
+    fan = []
+    for r, h in allh:
+        A = h["assess"]; mp = h.get("morning_price") or 99
+        if mp > 5.0 or h.get("verdict") != "Leading claims" or A.get("severe"): continue
+        if (A.get("hcap") or {}).get("cat_cls") == "r" or (A.get("suit") or {}).get("label") == "Questionable": continue
+        bits = [(A.get("hcap") or {}).get("cat", "").lower(), (A.get("suit") or {}).get("label", "").lower()]
+        why = "Leading claims, no warning flags" + (": " + "; ".join(b for b in bits if b and "unknown" not in b) if any(bits) else "")
+        if r.get("code") == "chase": why += " (chases: weaker so far)"
+        fan.append((mp, item(r, h, why)))
+    fan.sort(key=lambda x: x[0])
+    out = {}
+    out["Best handicap position"] = old.get("Best handicap position") or []
+    out["Short-priced horses we fancy"] = [x for _, x in fan[:6]]
+    out["Short-priced horses to oppose (flat)"] = flat_only(old.get("Short-priced horses to oppose"))
+    out["Each-way candidates (flat, 6/1+)"] = flat_only(old.get("Each-way candidates (6/1+)"))
+    out["Worth watching (not a bet)"] = old.get("Potential improvers") or []
+    return out
