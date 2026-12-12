@@ -2988,3 +2988,48 @@
 {"race_id": "2026-12-11|southwell|2030", "date": "2026-12-11", "code": "flat", "horse": "Glorious Kitty (IRE)", "fp": 8, "sp": 5.5, "jockey": "Joanna Mason", "trainer": "M & D Easterby"}
 {"race_id": "2026-12-11|southwell|2030", "date": "2026-12-11", "code": "flat", "horse": "Sweet Lord (FR)", "fp": 9, "sp": 67.0, "jockey": "Taylor Fisher", "trainer": "Billy Aprahamian"}
 {"race_id": "2026-12-11|southwell|2030", "date": "2026-12-11", "code": "flat", "horse": "Beatrice Briannie", "fp": 10, "sp": 34.0, "jockey": "Jason Watson", "trainer": "M Appleby"}
+{"race_id": "2026-12-12|cheltenham|1205", "date": "2026-12-12", "code": "hurdle", "horse": "Television", "fp": 1, "sp": 1.8, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-12|cheltenham|1205", "date": "2026-12-12", "code": "hurdle", "horse": "Don Dandy", "fp": 2, "sp": 2.88, "jockey": "S Bowen", "trainer": "O Murphy"}
+{"race_id": "2026-12-12|cheltenham|1205", "date": "2026-12-12", "code": "hurdle", "horse": "Pantile's Gift", "fp": 3, "sp": 6.0, "jockey": "Paul O'Brien", "trainer": "Harry Derham"}
+{"race_id": "2026-12-12|cheltenham|1500", "date": "2026-12-12", "code": "hurdle", "horse": "Hitintheheadlines", "fp": 1, "sp": 2.5, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-12|cheltenham|1500", "date": "2026-12-12", "code": "hurdle", "horse": "Lock Stock", "fp": 2, "sp": 4.35, "jockey": "S Bowen", "trainer": "S Edmunds"}
+{"race_id": "2026-12-12|cheltenham|1500", "date": "2026-12-12", "code": "hurdle", "horse": "Lord Byron", "fp": 3, "sp": 5.0, "jockey": "Harry Cobden", "trainer": "Faye Bramley"}
+{"race_id": "2026-12-12|cheltenham|1535", "date": "2026-12-12", "code": "hurdle", "horse": "Siog Geal", "fp": 1, "sp": 7.5, "jockey": "Fern O'Brien", "trainer": "F O'Brien"}
+{"race_id": "2026-12-12|cheltenham|1535", "date": "2026-12-12", "code": "hurdle", "horse": "Analiese", "fp": 2, "sp": 10.0, "jockey": "Toby Wynne", "trainer": "Mrs M Rowley"}
+{"race_id": "2026-12-12|cheltenham|1535", "date": "2026-12-12", "code": "hurdle", "horse": "Rialannah", "fp": 3, "sp": 7.5, "jockey": "G Sheehan", "trainer": "L Wadham"}
+{"race_id": "2026-12-12|fairyhouse|1130", "date": "2026-12-12", "code": "hurdle", "horse": "Talk The Talk", "fp": 1, "sp": 2.38, "jockey": "J J Slevin", "trainer": "J P O'Brien"}
+{"race_id": "2026-12-12|fairyhouse|1130", "date": "2026-12-12", "code": "hurdle", "horse": "Apolon De Charnie", "fp": 2, "sp": 3.25, "jockey": "Paul Townend", "trainer": "W P Mullins"}
+{"race_id": "2026-12-12|fairyhouse|1130", "date": "2026-12-12", "code": "hurdle", "horse": "Kel Histoire", "fp": 3, "sp": 4.33, "jockey": "Simon Torrens", "trainer": "W P Mullins"}
+{"race_id": "2026-12-12|fairyhouse|1200", "date": "2026-12-12", "code": "hurdle", "horse": "Port Authority", "fp": 1, "sp": 2.88, "jockey": "Jack Kennedy", "trainer": "G Elliott"}
+{"race_id": "2026-12-12|fairyhouse|1200", "date": "2026-12-12", "code": "hurdle", "horse": "Vicar Street", "fp": 2, "sp": 3.75, "jockey": "Mark Walsh", "trainer": "W P Mullins"}
+{"race_id": "2026-12-12|fairyhouse|1200", "date": "2026-12-12", "code": "hurdle", "horse": "Look Sport", "fp": 3, "sp": 2.5, "jockey": "Sean Flanagan", "trainer": "P Nolan"}
+{"race_id": "2026-12-12|fairyhouse|1230", "date": "2026-12-12", "code": "hurdle", "horse": "No Tears", "fp": 1, "sp": 1.8, "jockey": "Paul Townend", "trainer": "W P Mullins"}
+{"race_id": "2026-12-12|fairyhouse|1230", "date": "2026-12-12", "code": "hurdle", "horse": "Glen Echo", "fp": 2, "sp": 9.0, "jockey": "Kieren Buckley", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-12|fairyhouse|1230", "date": "2026-12-12", "code": "hurdle", "horse": "Blissful Bonita", "fp": 3, "sp": 2.75, "jockey": "Conor Stone-Walsh", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-12|fairyhouse|1305", "date": "2026-12-12", "code": "hurdle", "horse": "Telnobody", "fp": 1, "sp": 21.0, "jockey": "Shane O'Callaghan", "trainer": "R O'Sullivan"}
+{"race_id": "2026-12-12|fairyhouse|1305", "date": "2026-12-12", "code": "hurdle", "horse": "Arctic Piper", "fp": 2, "sp": 7.0, "jockey": "Michael Kenneally", "trainer": "R Donohoe"}
+{"race_id": "2026-12-12|fairyhouse|1305", "date": "2026-12-12", "code": "hurdle", "horse": "Frontier Rose", "fp": 3, "sp": 2.75, "jockey": "Alex Harvey", "trainer": "Thomas Coyle"}
+{"race_id": "2026-12-12|fairyhouse|1337", "date": "2026-12-12", "code": "hurdle", "horse": "Too Hot To Trot", "fp": 1, "sp": 2.75, "jockey": "Jordan Gainford", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-12|fairyhouse|1337", "date": "2026-12-12", "code": "hurdle", "horse": "Heldam", "fp": 2, "sp": 3.0, "jockey": "Paul Townend", "trainer": "W P Mullins"}
+{"race_id": "2026-12-12|fairyhouse|1337", "date": "2026-12-12", "code": "hurdle", "horse": "Water Mill", "fp": 3, "sp": 4.33, "jockey": "Jack Kennedy", "trainer": "G Elliott"}
+{"race_id": "2026-12-12|fairyhouse|1410", "date": "2026-12-12", "code": "hurdle", "horse": "Jolly Potter", "fp": 1, "sp": 5.5, "jockey": "Alan O'Sullivan", "trainer": "J Fahey"}
+{"race_id": "2026-12-12|fairyhouse|1410", "date": "2026-12-12", "code": "hurdle", "horse": "Juke Box Rock", "fp": 2, "sp": 4.0, "jockey": "Keith Donoghue", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-12|fairyhouse|1410", "date": "2026-12-12", "code": "hurdle", "horse": "Miss Mini Bee", "fp": 3, "sp": 4.33, "jockey": "Eoghan Finegan", "trainer": "P T Foley"}
+{"race_id": "2026-12-12|fairyhouse|1447", "date": "2026-12-12", "code": "hurdle", "horse": "G N Jefferson", "fp": 1, "sp": 17.0, "jockey": "Alex Harvey", "trainer": "J C McConnell"}
+{"race_id": "2026-12-12|fairyhouse|1447", "date": "2026-12-12", "code": "hurdle", "horse": "Johnny Cakes", "fp": 2, "sp": 8.0, "jockey": "Ross Sugrue", "trainer": "P J Rothwell"}
+{"race_id": "2026-12-12|fairyhouse|1447", "date": "2026-12-12", "code": "hurdle", "horse": "Sheer Raz", "fp": 3, "sp": 4.5, "jockey": "Keith Donoghue", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-12|fairyhouse|1522", "date": "2026-12-12", "code": "hurdle", "horse": "Fleur Dino", "fp": 1, "sp": 1.67, "jockey": "Mr P W Mullins", "trainer": "W P Mullins"}
+{"race_id": "2026-12-12|fairyhouse|1522", "date": "2026-12-12", "code": "hurdle", "horse": "Inner Bloom", "fp": 2, "sp": 6.0, "jockey": "Mr F Maguire", "trainer": "M P Fogarty"}
+{"race_id": "2026-12-12|fairyhouse|1522", "date": "2026-12-12", "code": "hurdle", "horse": "Bride Of Arainn", "fp": 3, "sp": 4.5, "jockey": "Mr H C Swan", "trainer": "Ian Donoghue"}
+{"race_id": "2026-12-12|lingfield-park|1212", "date": "2026-12-12", "code": "hurdle", "horse": "Lord Melbourne", "fp": 1, "sp": 2.62, "jockey": "Stan Sheppard", "trainer": "R M Beckett"}
+{"race_id": "2026-12-12|lingfield-park|1212", "date": "2026-12-12", "code": "hurdle", "horse": "Tiger", "fp": 2, "sp": 10.0, "jockey": "Tom Cannon", "trainer": "L Wadham"}
+{"race_id": "2026-12-12|lingfield-park|1212", "date": "2026-12-12", "code": "hurdle", "horse": "Carnival Day", "fp": 3, "sp": 3.25, "jockey": "Sean Houlihan", "trainer": "J R Boyle"}
+{"race_id": "2026-12-12|lingfield-park|1247", "date": "2026-12-12", "code": "hurdle", "horse": "Ferocimo", "fp": 1, "sp": 1.2, "jockey": "Toby McCain-Mitchell", "trainer": "N & W Twiston-Davies"}
+{"race_id": "2026-12-12|lingfield-park|1247", "date": "2026-12-12", "code": "hurdle", "horse": "Cobbler's Lad", "fp": 2, "sp": 6.5, "jockey": "Stan Sheppard", "trainer": "H D Daly"}
+{"race_id": "2026-12-12|lingfield-park|1247", "date": "2026-12-12", "code": "hurdle", "horse": "Tyrrhenus", "fp": 3, "sp": 1.07, "jockey": "Liam Harrison", "trainer": "D Skelton"}
+{"race_id": "2026-12-12|lingfield-park|1322", "date": "2026-12-12", "code": "hurdle", "horse": "Ventara", "fp": 1, "sp": 5.5, "jockey": "Lorcan Williams", "trainer": "J Tizzard"}
+{"race_id": "2026-12-12|lingfield-park|1322", "date": "2026-12-12", "code": "hurdle", "horse": "Winston's Oath", "fp": 2, "sp": 3.5, "jockey": "Amber Jackson-Fennell", "trainer": "James Owen"}
+{"race_id": "2026-12-12|lingfield-park|1322", "date": "2026-12-12", "code": "hurdle", "horse": "Ol Parson", "fp": 3, "sp": 2.62, "jockey": "Toby McCain-Mitchell", "trainer": "Jack Jones"}
+{"race_id": "2026-12-12|lingfield-park|1432", "date": "2026-12-12", "code": "hurdle", "horse": "Kildinan Prince", "fp": 1, "sp": 1.91, "jockey": "Adam Wedge", "trainer": "Miss E C Lavelle"}
+{"race_id": "2026-12-12|lingfield-park|1432", "date": "2026-12-12", "code": "hurdle", "horse": "Spike Jones", "fp": 2, "sp": 5.0, "jockey": "Benjamin Macey", "trainer": "S Drinkwater"}
+{"race_id": "2026-12-12|lingfield-park|1432", "date": "2026-12-12", "code": "hurdle", "horse": "Gold In The Rivers", "fp": 3, "sp": 1.83, "jockey": "David Noonan", "trainer": "D Pipe"}
