@@ -10,10 +10,10 @@
   "races": null
  },
  "lock-handicaps": {
-  "at": "2026-12-12 04:09",
-  "run": "76",
-  "file": null,
-  "races": null
+  "at": "2026-12-12 08:14",
+  "run": "77",
+  "file": "handicap_2026-12-12.json",
+  "races": 31
  },
  "price-check": {
   "at": "2026-12-12 04:28",
