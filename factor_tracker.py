@@ -291,6 +291,7 @@ TESTS = [
     dict(id="T21", code="all", tag="box: Best handicap position", desc="Box: Best handicap position", was="16-day review: 80 picks, A/E 1.51, +65%", price="sp"),
     dict(id="T22", code="flat", tag="box: Short-priced horses to oppose (flat)", desc="Box: flat short-priced horses to oppose (expected NEGATIVE)", was="30 picks, 3 won, A/E 0.32", expect="neg"),
     dict(id="T23", code="all", tag="box: Short-priced horses we fancy", desc="Box: short-priced horses we fancy", was="66 picks, 27 won, A/E 1.47, +30%"),
+    dict(id="T24", code="all", tag="box: Form franked: beat horses that have won since", desc="Box: form franked - beat horses that have won since", was="last-race call Stronger/Well confirmed: 158 runners, A/E about 1.45; winner-from-behind 176 runners A/E 1.33"),
 ]
 TARGET = 300   # runners per test before it is judged
 
@@ -300,7 +301,7 @@ def forward_tests(rows):
     new12 = [x for x in rows if x["date"] >= "2026-12-12"]
     out = []
     for t in TESTS:
-        src_ = new12 if t["id"] in ("T21", "T22", "T23") else new
+        src_ = new12 if t["id"] in ("T21", "T22", "T23", "T24") else new
         sub = [x for x in src_ if t["code"] == "all" or x["code"] == t["code"]
                or (t["code"] == "jumps" and x["code"] in ("hurdle", "chase"))]
         if t["tag"] == "sel": rs = [x for x in sub if x["sel"]]
@@ -311,7 +312,7 @@ def forward_tests(rows):
         ae = round(w / e, 2) if e else None
         neg = t.get("expect") == "neg"
         need = 100 if isinstance(t["tag"], (tuple, list)) else 30
-        tgt = 100 if t["id"] in ("T21", "T22", "T23") else TARGET
+        tgt = 100 if t["id"] in ("T21", "T22", "T23", "T24") else TARGET
         if n < need and t["id"] not in ("T21", "T22", "T23"): verdict = "Collecting"
         elif n < 30: verdict = "Collecting"
         elif n >= tgt and w >= (10 if tgt == 100 else 20):
@@ -319,7 +320,7 @@ def forward_tests(rows):
         else:
             verdict = "On track" if (ae is not None and (ae < 1.0 if neg else ae > 1.0)) else "Behind"
         out.append(dict(t, runners=n, winners=w, ae=ae, roi=round(100 * pl / n, 1) if n else None,
-                        win=round(100 * w / n, 1) if n else None, verdict=verdict, target=(100 if t["id"] in ("T21", "T22", "T23") else TARGET)))
+                        win=round(100 * w / n, 1) if n else None, verdict=verdict, target=(100 if t["id"] in ("T21", "T22", "T23", "T24") else TARGET)))
     return dict(locked=LOCK_DATE, tests=out, races=len({x["race_id"] for x in new}))
 
 

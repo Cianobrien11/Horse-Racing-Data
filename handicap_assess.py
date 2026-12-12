@@ -1932,4 +1932,20 @@ def opportunities(races):
     out["Short-priced horses to oppose (flat)"] = flat_only(old.get("Short-priced horses to oppose"))
     out["Each-way candidates (flat, 6/1+)"] = flat_only(old.get("Each-way candidates (6/1+)"))
     out["Worth watching (not a bet)"] = old.get("Potential improvers") or []
+    # NEW (12 Dec): form franked - its last race has since been proved strong by horses it finished AHEAD of
+    fr = []
+    for r, h in allh:
+        A = h["assess"]; R = A.get("rs1") or {}
+        if A.get("severe") or (A.get("evid") or {}).get("label") == "Very low": continue
+        if R.get("call") not in ("Stronger than the result suggests", "Form well confirmed"): continue
+        P = R.get("perf") or {}; Hc = R.get("hcap") or {}
+        me = "won" if R.get("my_pos") == 1 else f"finished {R.get('my_pos')}" + (f", btn {R.get('my_beaten')} l" if R.get("my_beaten") else "")
+        why = (f"Last time it {me}; {P.get('win_behind', 0)} horse{'s' if P.get('win_behind', 0) != 1 else ''} it beat "
+               f"{'have' if P.get('win_behind', 0) != 1 else 'has'} won since"
+               + (f", {P.get('plc_behind')} placed" if P.get("plc_behind") else "")
+               + (f"; rivals' marks {Hc['mean']:+.1f} lb" if isinstance(Hc.get("mean"), (int, float)) else ""))
+        key = (P.get("win_behind", 0), P.get("plc_behind", 0), Hc.get("mean") or 0)
+        fr.append((key, item(r, h, why)))
+    fr.sort(key=lambda x: x[0], reverse=True)
+    out["Form franked: beat horses that have won since"] = [x for _, x in fr[:6]]
     return out
