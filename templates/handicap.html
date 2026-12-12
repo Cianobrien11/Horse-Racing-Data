@@ -387,13 +387,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 {% if record %}<div class="rec"><b>Forward test so far</b> <span class="fl">(top-rated horse, EUR10 at SP)</span><br>
 {% for g in record %}<span class="fl">{{ g.label }}:</span> {{ g.races }} races, selection won {{ g.win }}% (random {{ g.rand }}%), placed {{ g.placed }}%, ROI {{ g.roi }}% &middot; favourite won {{ g.fav }}%<br>{% endfor %}
 {% for g in conf %}<span class="fl">Confidence "{{ g.label }}":</span> {{ g.races }} races, won {{ g.win }}%, placed {{ g.placed }}%, ROI {{ g.roi }}%<br>{% endfor %}</div>{% endif %}
-{% if fwd %}<div class="rec"><b>Forward test: selection vs the market</b> <span class="fl">(EUR10 at SP; each-way = EUR5 win + EUR5 place at standard terms)</span>
-<table class="ls" style="margin-top:6px"><tr><th></th><th>Races</th><th>Win %</th><th>Place %</th><th>Win ROI</th><th>Each-way ROI</th></tr>
-<tr><td>Our selection</td><td>{{ fwd.sel.n }}</td><td>{{ fwd.sel.win }}</td><td>{{ fwd.sel.place }}</td><td class="{{ 'tg' if fwd.sel.roi_win >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.sel.roi_win) }}%</td><td class="{{ 'tg' if fwd.sel.roi_ew >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.sel.roi_ew) }}%</td></tr>
-<tr><td>SP favourite</td><td>{{ fwd.fav.n }}</td><td>{{ fwd.fav.win }}</td><td>{{ fwd.fav.place }}</td><td class="{{ 'tg' if fwd.fav.roi_win >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.fav.roi_win) }}%</td><td class="{{ 'tg' if fwd.fav.roi_ew >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.fav.roi_ew) }}%</td></tr></table>
-<div class="fl">Market top 3 contained the winner {{ fwd.top3_win }}% of the time &middot; selection finished ahead of the favourite {{ fwd.beat_fav }}% &middot; selection was the favourite {{ fwd.same_as_fav }}%
-{% if fwd.clv_n %} &middot; price move morning &rarr; SP: shortened in {{ fwd.shortened }}% of {{ fwd.clv_n }} bets, average {{ '%+.1f'|format(fwd.avg_move) }} pts of implied chance{% endif %}.
-Betfair SP is not collected, so the price move uses SP; a true closing-line value needs BSP.</div></div>{% endif %}
+
 {% if show_lessons %}
 <div class="rec"><b>What's working</b> <span class="fl">- every settled runner, grouped by the evidence in its review. "Edge" = actual win % minus the win % its SP implied (positive = the market under-rated that evidence). Small samples mean nothing yet; this table is what the prediction rules will be revised from.</span>
 {% if lessons and lessons.table %}<p class="fl">{{ lessons.races }} races, {{ lessons.settled_runners }} runners, rules {{ lessons.version }}</p>
@@ -660,6 +654,13 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
 <p class="fl">BSP and closing-line value are not available (no Betfair data). Samples under ~200 bets are noise; the 95% range shows how wide the uncertainty is.</p>
 {% else %}<p class="fl" style="margin-top:8px">No settled races yet. After each evening settle this shows win rate with its 95% range, ROI, actual vs expected winners, drawdown, and breakdowns by code, country, confidence, price band and field size, plus calibration.</p>{% endif %}
 </details>
+{% if fwd %}<div class="rec"><b>Forward test: selection vs the market</b> <span class="fl">(EUR10 at SP; each-way = EUR5 win + EUR5 place at standard terms)</span>
+<table class="ls" style="margin-top:6px"><tr><th></th><th>Races</th><th>Win %</th><th>Place %</th><th>Win ROI</th><th>Each-way ROI</th></tr>
+<tr><td>Our selection</td><td>{{ fwd.sel.n }}</td><td>{{ fwd.sel.win }}</td><td>{{ fwd.sel.place }}</td><td class="{{ 'tg' if fwd.sel.roi_win >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.sel.roi_win) }}%</td><td class="{{ 'tg' if fwd.sel.roi_ew >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.sel.roi_ew) }}%</td></tr>
+<tr><td>SP favourite</td><td>{{ fwd.fav.n }}</td><td>{{ fwd.fav.win }}</td><td>{{ fwd.fav.place }}</td><td class="{{ 'tg' if fwd.fav.roi_win >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.fav.roi_win) }}%</td><td class="{{ 'tg' if fwd.fav.roi_ew >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.fav.roi_ew) }}%</td></tr></table>
+<div class="fl">Market top 3 contained the winner {{ fwd.top3_win }}% of the time &middot; selection finished ahead of the favourite {{ fwd.beat_fav }}% &middot; selection was the favourite {{ fwd.same_as_fav }}%
+{% if fwd.clv_n %} &middot; price move morning &rarr; SP: shortened in {{ fwd.shortened }}% of {{ fwd.clv_n }} bets, average {{ '%+.1f'|format(fwd.avg_move) }} pts of implied chance{% endif %}.
+Betfair SP is not collected, so the price move uses SP; a true closing-line value needs BSP.</div></div>{% endif %}
 <div class="note"><b>How this works:</b> every horse gets a written review from its evidence - form in this code, record on today's going,
 at this track and trip, handicap mark against its winning and placed marks, the last-run comment and whether that form has been franked since.
 The review sorts it into Leading claims, Each-way claims, Needs to improve or Opposable, and the prediction comes from those verdicts.
