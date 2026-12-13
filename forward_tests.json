@@ -357,6 +357,20 @@
    "win": null,
    "verdict": "Collecting",
    "target": 100
+  },
+  {
+   "id": "T25",
+   "code": "flat",
+   "tag": "m: 2nd favourite",
+   "desc": "Flat: the SP 2nd favourite (market angle - known at the off)",
+   "was": "deep breakdown 141 flat races: A/E 1.41 both halves; flat favourite A/E 0.83",
+   "runners": 0,
+   "winners": 0,
+   "ae": null,
+   "roi": null,
+   "win": null,
+   "verdict": "Collecting",
+   "target": 100
   }
  ],
  "races": 74

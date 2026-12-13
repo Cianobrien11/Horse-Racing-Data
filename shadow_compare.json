@@ -23,6 +23,17 @@
    "lc_n": 592,
    "lc_won": 82,
    "lc_ae": 1.08
+  },
+  "v3": {
+   "n": 300,
+   "won": 44,
+   "win": 14.7,
+   "ae": 1.09,
+   "roi": -2.6,
+   "top3": 137,
+   "lc_n": 597,
+   "lc_won": 92,
+   "lc_ae": 1.18
   }
  },
  "from_10_dec": {
@@ -39,8 +50,39 @@
    "win": 4.8,
    "ae": 0.37,
    "roi": -82.0
+  },
+  "v3": {
+   "n": 64,
+   "won": 3,
+   "win": 4.7,
+   "ae": 0.37,
+   "roi": -82.3
   }
  },
+ "from_13_dec": {
+  "v1": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v2": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v3": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  }
+ },
+ "note_v3": "v3 (improving horses not marked down) was designed on races up to 11 Dec, so only the 'from 13 Dec' rows are a fair test of it.",
  "by_code": {
   "flat|v1": {
    "n": 154,
@@ -56,6 +98,13 @@
    "ae": 1.11,
    "roi": 2.3
   },
+  "flat|v3": {
+   "n": 147,
+   "won": 20,
+   "win": 13.6,
+   "ae": 1.05,
+   "roi": 0.9
+  },
   "chase|v1": {
    "n": 72,
    "won": 11,
@@ -70,6 +119,13 @@
    "ae": 1.06,
    "roi": -23.8
   },
+  "chase|v3": {
+   "n": 71,
+   "won": 11,
+   "win": 15.5,
+   "ae": 1.09,
+   "roi": -18.9
+  },
   "hurdle|v1": {
    "n": 86,
    "won": 14,
@@ -83,6 +139,13 @@
    "win": 14.6,
    "ae": 1.04,
    "roi": 0.6
+  },
+  "hurdle|v3": {
+   "n": 82,
+   "won": 13,
+   "win": 15.9,
+   "ae": 1.16,
+   "roi": 5.1
   }
  }
 }

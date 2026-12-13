@@ -90,6 +90,20 @@
     "status": "Exploratory"
    },
    {
+    "tag": "m: 2nd favourite",
+    "label": "2nd favourite",
+    "group": "Market (after the off)",
+    "runners": 248,
+    "winners": 69,
+    "win": 27.8,
+    "implied": 19.8,
+    "ae": 1.4,
+    "roi": 18.0,
+    "ae1": 1.23,
+    "ae2": 1.69,
+    "status": "Established"
+   },
+   {
     "tag": "extra: m_big_softer_switch",
     "label": "Big switch to softer ground",
     "group": "Other",
@@ -1714,7 +1728,7 @@
     "status": "Too few"
    }
   ],
-  "n_tests": 122,
+  "n_tests": 123,
   "mid": "2026-12-04"
  },
  "flat": {
@@ -1791,6 +1805,20 @@
     "roi": 67.2,
     "ae1": 1.8,
     "ae2": 1.2,
+    "status": "Exploratory"
+   },
+   {
+    "tag": "m: 2nd favourite",
+    "label": "2nd favourite",
+    "group": "Market (after the off)",
+    "runners": 124,
+    "winners": 36,
+    "win": 29.0,
+    "implied": 19.3,
+    "ae": 1.5,
+    "roi": 25.2,
+    "ae1": 1.43,
+    "ae2": 1.62,
     "status": "Exploratory"
    },
    {
@@ -3236,7 +3264,7 @@
     "status": "Too few"
    }
   ],
-  "n_tests": 108,
+  "n_tests": 109,
   "mid": "2026-12-04"
  },
  "hurdle": {
@@ -3538,6 +3566,20 @@
     "ae1": 0.0,
     "ae2": 1.75,
     "status": "Too few"
+   },
+   {
+    "tag": "m: 2nd favourite",
+    "label": "2nd favourite",
+    "group": "Market (after the off)",
+    "runners": 68,
+    "winners": 17,
+    "win": 25.0,
+    "implied": 20.3,
+    "ae": 1.23,
+    "roi": 2.5,
+    "ae1": 1.05,
+    "ae2": 1.61,
+    "status": "Exploratory"
    },
    {
     "tag": "extra: m_big_softer_switch",
@@ -4674,7 +4716,7 @@
     "status": "Too few"
    }
   ],
-  "n_tests": 102,
+  "n_tests": 103,
   "mid": "2026-12-04"
  },
  "chase": {
@@ -4793,6 +4835,20 @@
     "roi": 7.9,
     "ae1": 1.6,
     "ae2": 1.18,
+    "status": "Exploratory"
+   },
+   {
+    "tag": "m: 2nd favourite",
+    "label": "2nd favourite",
+    "group": "Market (after the off)",
+    "runners": 56,
+    "winners": 16,
+    "win": 28.6,
+    "implied": 20.4,
+    "ae": 1.4,
+    "roi": 20.8,
+    "ae1": 1.04,
+    "ae2": 1.92,
     "status": "Exploratory"
    },
    {
@@ -6084,7 +6140,7 @@
     "status": "Too few"
    }
   ],
-  "n_tests": 100,
+  "n_tests": 101,
   "mid": "2026-12-04"
  }
 }
