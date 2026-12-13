@@ -3209,3 +3209,65 @@
 {"race_id": "2026-12-12|wolverhampton|1830", "date": "2026-12-12", "code": "flat", "horse": "Zipwire (IRE)", "fp": 7, "sp": 15.0, "jockey": "S C Cronin", "trainer": "J S Moore"}
 {"race_id": "2026-12-12|wolverhampton|1830", "date": "2026-12-12", "code": "flat", "horse": "Akrivos (IRE)", "fp": 8, "sp": 23.0, "jockey": "Tyler Heard", "trainer": "Ian Williams"}
 {"race_id": "2026-12-12|wolverhampton|1830", "date": "2026-12-12", "code": "flat", "horse": "Amber Hamur (IRE)", "fp": 9, "sp": 21.0, "jockey": "Jason Watson", "trainer": "E Bethell"}
+{"race_id": "2026-12-13|carlisle|1202", "date": "2026-12-13", "code": "hurdle", "horse": "Rattlin Home", "fp": 1, "sp": 1.3, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-13|carlisle|1202", "date": "2026-12-13", "code": "hurdle", "horse": "Majordomo", "fp": 2, "sp": 4.5, "jockey": "Jack Power", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2026-12-13|carlisle|1202", "date": "2026-12-13", "code": "hurdle", "horse": "Onehellofalaugh", "fp": 3, "sp": 1.07, "jockey": "Jack Tudor", "trainer": "O Greenall & J Guerriero"}
+{"race_id": "2026-12-13|carlisle|1302", "date": "2026-12-13", "code": "hurdle", "horse": "Nab Wood", "fp": 1, "sp": 6.0, "jockey": "Danny McMenamin", "trainer": "N G Richards"}
+{"race_id": "2026-12-13|carlisle|1302", "date": "2026-12-13", "code": "hurdle", "horse": "Sanilam", "fp": 2, "sp": 4.5, "jockey": "B S Hughes", "trainer": "A M Thomson"}
+{"race_id": "2026-12-13|carlisle|1302", "date": "2026-12-13", "code": "hurdle", "horse": "Tashkhan", "fp": 3, "sp": 3.0, "jockey": "Sean Quinlan", "trainer": "B Ellison"}
+{"race_id": "2026-12-13|carlisle|1408", "date": "2026-12-13", "code": "hurdle", "horse": "Rickety Gate", "fp": 1, "sp": 7.0, "jockey": "Danny McMenamin", "trainer": "N G Richards"}
+{"race_id": "2026-12-13|carlisle|1408", "date": "2026-12-13", "code": "hurdle", "horse": "Jack Dempsey", "fp": 2, "sp": 5.0, "jockey": "Ryan Mania", "trainer": "I A Duncan"}
+{"race_id": "2026-12-13|carlisle|1408", "date": "2026-12-13", "code": "hurdle", "horse": "Knockeranna Rose", "fp": 3, "sp": 4.33, "jockey": "Conor Rabbitt", "trainer": "S Corbett"}
+{"race_id": "2026-12-13|navan|1210", "date": "2026-12-13", "code": "hurdle", "horse": "Radiator Springs", "fp": 1, "sp": 6.0, "jockey": "Alan O'Sullivan", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-13|navan|1210", "date": "2026-12-13", "code": "hurdle", "horse": "Young Rebel", "fp": 2, "sp": 3.5, "jockey": "Mark Walsh", "trainer": "E Mullins"}
+{"race_id": "2026-12-13|navan|1210", "date": "2026-12-13", "code": "hurdle", "horse": "Theflyingbee", "fp": 3, "sp": 3.75, "jockey": "Mr J R Martin", "trainer": "F G Hand"}
+{"race_id": "2026-12-13|navan|1240", "date": "2026-12-13", "code": "hurdle", "horse": "Who's Going", "fp": 1, "sp": 4.0, "jockey": "Jack Kennedy", "trainer": "G Elliott"}
+{"race_id": "2026-12-13|navan|1240", "date": "2026-12-13", "code": "hurdle", "horse": "Nelson County", "fp": 2, "sp": 15.0, "jockey": "Shane Markey", "trainer": "R O'Sullivan"}
+{"race_id": "2026-12-13|navan|1240", "date": "2026-12-13", "code": "hurdle", "horse": "Tutu Twist", "fp": 3, "sp": 7.0, "jockey": "Jordan Gainford", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-13|navan|1310", "date": "2026-12-13", "code": "hurdle", "horse": "Drumconnor Hill", "fp": 1, "sp": 5.5, "jockey": "Jordan Gainford", "trainer": "C Collins"}
+{"race_id": "2026-12-13|navan|1310", "date": "2026-12-13", "code": "hurdle", "horse": "Dolly Watkins", "fp": 2, "sp": 12.0, "jockey": "Simon Torrens", "trainer": "A A Howard"}
+{"race_id": "2026-12-13|navan|1310", "date": "2026-12-13", "code": "hurdle", "horse": "Fuusland", "fp": 3, "sp": 6.5, "jockey": "Jack Kennedy", "trainer": "G Elliott"}
+{"race_id": "2026-12-13|navan|1342", "date": "2026-12-13", "code": "hurdle", "horse": "Stoneyford Lady", "fp": 1, "sp": 4.5, "jockey": "Jordan Gainford", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-13|navan|1342", "date": "2026-12-13", "code": "hurdle", "horse": "Champagne Jury", "fp": 2, "sp": 4.35, "jockey": "Keith Donoghue", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-13|navan|1342", "date": "2026-12-13", "code": "hurdle", "horse": "Park That", "fp": 3, "sp": 7.0, "jockey": "Mark Walsh", "trainer": "E Bolger"}
+{"race_id": "2026-12-13|navan|1417", "date": "2026-12-13", "code": "hurdle", "horse": "Prince Palace", "fp": 1, "sp": 7.0, "jockey": "Ross Sugrue", "trainer": "P J Rothwell"}
+{"race_id": "2026-12-13|navan|1417", "date": "2026-12-13", "code": "hurdle", "horse": "Takenasred", "fp": 2, "sp": 4.5, "jockey": "Sam Ewing", "trainer": "S R B Crawford"}
+{"race_id": "2026-12-13|navan|1417", "date": "2026-12-13", "code": "hurdle", "horse": "Potters Pal", "fp": 3, "sp": 23.0, "jockey": "Daniel King", "trainer": "G Mangan"}
+{"race_id": "2026-12-13|navan|1452", "date": "2026-12-13", "code": "hurdle", "horse": "Maxi Mac Gold", "fp": 1, "sp": 7.5, "jockey": "Eoin Staples", "trainer": "P Nolan"}
+{"race_id": "2026-12-13|navan|1452", "date": "2026-12-13", "code": "hurdle", "horse": "Clonmeen", "fp": 2, "sp": 29.0, "jockey": "Brian Hayes", "trainer": "William P Murphy"}
+{"race_id": "2026-12-13|navan|1452", "date": "2026-12-13", "code": "hurdle", "horse": "Daydream Nation", "fp": 3, "sp": 6.0, "jockey": "Alan O'Sullivan", "trainer": "William Harvey"}
+{"race_id": "2026-12-13|navan|1527", "date": "2026-12-13", "code": "hurdle", "horse": "Oh My Word", "fp": 1, "sp": 3.25, "jockey": "Mr F Maguire", "trainer": "A J Martin"}
+{"race_id": "2026-12-13|navan|1527", "date": "2026-12-13", "code": "hurdle", "horse": "Ifuknowuknow", "fp": 2, "sp": 6.5, "jockey": "Miss A B O'Connor", "trainer": "S G Carey"}
+{"race_id": "2026-12-13|navan|1527", "date": "2026-12-13", "code": "hurdle", "horse": "Ealu", "fp": 3, "sp": 3.75, "jockey": "Mr J L Gleeson", "trainer": "S Curling"}
+{"race_id": "2026-12-13|southwell|1255", "date": "2026-12-13", "code": "hurdle", "horse": "County Prospect", "fp": 1, "sp": 1.44, "jockey": "G Sheehan", "trainer": "Jamie Snowden"}
+{"race_id": "2026-12-13|southwell|1255", "date": "2026-12-13", "code": "hurdle", "horse": "Pride Hill", "fp": 2, "sp": 3.25, "jockey": "S Bowen", "trainer": "O Murphy"}
+{"race_id": "2026-12-13|southwell|1255", "date": "2026-12-13", "code": "hurdle", "horse": "Micky Haller", "fp": 3, "sp": 26.0, "jockey": "Kielan Woods", "trainer": "D Skelton"}
+{"race_id": "2026-12-13|southwell|1325", "date": "2026-12-13", "code": "hurdle", "horse": "Sapphos Word", "fp": 1, "sp": 1.67, "jockey": "G Sheehan", "trainer": "Jamie Snowden"}
+{"race_id": "2026-12-13|southwell|1325", "date": "2026-12-13", "code": "hurdle", "horse": "Blue Skies Ahead", "fp": 2, "sp": 6.5, "jockey": "S Bowen", "trainer": "D Killahena & G McPherson"}
+{"race_id": "2026-12-13|southwell|1325", "date": "2026-12-13", "code": "hurdle", "horse": "Music Maker", "fp": 3, "sp": 1.53, "jockey": "Bryan Carver", "trainer": "A M Hales"}
+{"race_id": "2026-12-13|southwell|1359", "date": "2026-12-13", "code": "hurdle", "horse": "Hijo De La Luna", "fp": 1, "sp": 5.5, "jockey": "J M Quinlan", "trainer": "S G West"}
+{"race_id": "2026-12-13|southwell|1359", "date": "2026-12-13", "code": "hurdle", "horse": "Mayday Games", "fp": 2, "sp": 3.25, "jockey": "Kielan Woods", "trainer": "S Lycett"}
+{"race_id": "2026-12-13|southwell|1359", "date": "2026-12-13", "code": "hurdle", "horse": "One More Chrome", "fp": 3, "sp": 1.67, "jockey": "Tristan Durrell", "trainer": "D Skelton"}
+{"race_id": "2026-12-13|southwell|1434", "date": "2026-12-13", "code": "hurdle", "horse": "I Love You Sivola", "fp": 1, "sp": 2.38, "jockey": "David Bass", "trainer": "M Comley"}
+{"race_id": "2026-12-13|southwell|1434", "date": "2026-12-13", "code": "hurdle", "horse": "Smart Bucks", "fp": 2, "sp": 4.5, "jockey": "Miss Natasha Cookson", "trainer": "P A Kirby"}
+{"race_id": "2026-12-13|southwell|1434", "date": "2026-12-13", "code": "hurdle", "horse": "Moorhead", "fp": 3, "sp": 5.5, "jockey": "Tom Midgley", "trainer": "M Walford"}
+{"race_id": "2026-12-13|southwell|1509", "date": "2026-12-13", "code": "hurdle", "horse": "Mulinas", "fp": 1, "sp": 4.5, "jockey": "Jay Tidball", "trainer": "P F Nicholls"}
+{"race_id": "2026-12-13|southwell|1509", "date": "2026-12-13", "code": "hurdle", "horse": "The Boss Bear", "fp": 2, "sp": 2.38, "jockey": "Toby McCain-Mitchell", "trainer": "James Owen"}
+{"race_id": "2026-12-13|southwell|1509", "date": "2026-12-13", "code": "hurdle", "horse": "Glance Of Glory", "fp": 3, "sp": 8.0, "jockey": "Beau Morgan", "trainer": "M Keighley"}
+{"race_id": "2026-12-13|wincanton|1248", "date": "2026-12-13", "code": "hurdle", "horse": "Premiere Ligne", "fp": 1, "sp": 3.75, "jockey": "J J Burke", "trainer": "H Morrison"}
+{"race_id": "2026-12-13|wincanton|1248", "date": "2026-12-13", "code": "hurdle", "horse": "Handmedownastar", "fp": 2, "sp": 2.75, "jockey": "Nathan Andrews", "trainer": "Nick Scholfield"}
+{"race_id": "2026-12-13|wincanton|1248", "date": "2026-12-13", "code": "hurdle", "horse": "Skeeter Rock", "fp": 3, "sp": 3.75, "jockey": "Isabelle Ryder", "trainer": "Jamie Snowden"}
+{"race_id": "2026-12-13|wincanton|1318", "date": "2026-12-13", "code": "hurdle", "horse": "Lilly Lux", "fp": 1, "sp": 6.0, "jockey": "J J Burke", "trainer": "George Baker"}
+{"race_id": "2026-12-13|wincanton|1318", "date": "2026-12-13", "code": "hurdle", "horse": "The Green Mile", "fp": 2, "sp": 3.0, "jockey": "C O'Farrell", "trainer": "N P Mulholland"}
+{"race_id": "2026-12-13|wincanton|1318", "date": "2026-12-13", "code": "hurdle", "horse": "Graceful Glance", "fp": 3, "sp": 2.2, "jockey": "C Gethings", "trainer": "Mrs J Williams"}
+{"race_id": "2026-12-13|wincanton|1351", "date": "2026-12-13", "code": "hurdle", "horse": "Kilnew Supreme", "fp": 1, "sp": 2.38, "jockey": "Sam Twiston-Davies", "trainer": "P F Nicholls"}
+{"race_id": "2026-12-13|wincanton|1351", "date": "2026-12-13", "code": "hurdle", "horse": "Snatch A Glance", "fp": 2, "sp": 8.5, "jockey": "Fern O'Brien", "trainer": "F O'Brien"}
+{"race_id": "2026-12-13|wincanton|1351", "date": "2026-12-13", "code": "hurdle", "horse": "Modern Style", "fp": 3, "sp": 10.0, "jockey": "James Best", "trainer": "N J Hawke"}
+{"race_id": "2026-12-13|wincanton|1426", "date": "2026-12-13", "code": "hurdle", "horse": "Poet Laureate", "fp": 1, "sp": 5.0, "jockey": "Freddie Gordon", "trainer": "C Gordon"}
+{"race_id": "2026-12-13|wincanton|1426", "date": "2026-12-13", "code": "hurdle", "horse": "Secret Sniper", "fp": 2, "sp": 2.75, "jockey": "J J Burke", "trainer": "H Morrison"}
+{"race_id": "2026-12-13|wincanton|1426", "date": "2026-12-13", "code": "hurdle", "horse": "Non Stop", "fp": 3, "sp": 6.0, "jockey": "Lorcan Williams", "trainer": "J Tizzard"}
+{"race_id": "2026-12-13|wincanton|1501", "date": "2026-12-13", "code": "hurdle", "horse": "That Is Blue", "fp": 1, "sp": 2.38, "jockey": "Charlie Bell", "trainer": "Miss H C Knight"}
+{"race_id": "2026-12-13|wincanton|1501", "date": "2026-12-13", "code": "hurdle", "horse": "Lady Litigator", "fp": 2, "sp": 2.75, "jockey": "Chad Bament", "trainer": "A J Honeyball"}
+{"race_id": "2026-12-13|wincanton|1501", "date": "2026-12-13", "code": "hurdle", "horse": "Basilette", "fp": 3, "sp": 11.0, "jockey": "Daniel Sansom", "trainer": "J W Mullins"}
+{"race_id": "2026-12-13|wincanton|1536", "date": "2026-12-13", "code": "hurdle", "horse": "Dublinofficecallin", "fp": 1, "sp": 2.75, "jockey": "C O'Farrell", "trainer": "Kerry Lee"}
+{"race_id": "2026-12-13|wincanton|1536", "date": "2026-12-13", "code": "hurdle", "horse": "Jpr Two", "fp": 2, "sp": 3.25, "jockey": "Sam Twiston-Davies", "trainer": "P F Nicholls"}
