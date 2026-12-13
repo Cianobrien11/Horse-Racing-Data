@@ -554,6 +554,13 @@ def freeze(date, preview=False):
         br.close()
     if not races:
         print(f"[freeze] {date}: 0 handicaps (all off or no cards) - nothing saved, a later run can retry"); return
+    try:   # running style saved on the locked card (12 Dec 2026) so course / pace checks can use it later
+        for _r in races:
+            for _h in _r.get("runners") or []:
+                try: _h["style_info"] = HR.running_style(_h)
+                except Exception: _h["style_info"] = None
+    except Exception as e:
+        print("  (style save failed:", e, ")")
     try:   # predicted odds + overpriced/short label, frozen with the card (fitted only on races already settled)
         import predicted_odds as PO
         _m = PO.load_model()

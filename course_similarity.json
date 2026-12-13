@@ -1,0 +1,1223 @@
+{
+ "aintree": {
+  "name": "Aintree",
+  "type": "Jumps",
+  "similar": [
+   "haydock",
+   "newbury",
+   "doncaster"
+  ],
+  "similar_names": [
+   "Haydock",
+   "Newbury",
+   "Doncaster"
+  ],
+  "suit": "Flat, speed-orientated fences; long run-in on Mildmay; suits fluent, fast jumpers and strong travellers."
+ },
+ "ascot": {
+  "name": "Ascot",
+  "type": "Flat & Jumps",
+  "similar": [
+   "newbury",
+   "sandown",
+   "york"
+  ],
+  "similar_names": [
+   "Newbury",
+   "Sandown",
+   "York"
+  ],
+  "suit": "Stiff, galloping, uphill finish; suits strong stayers and resolute gallopers; jumps track rewards accurate jumping."
+ },
+ "ayr": {
+  "name": "Ayr",
+  "type": "Flat & Jumps",
+  "similar": [
+   "haydock",
+   "doncaster",
+   "newbury"
+  ],
+  "similar_names": [
+   "Haydock",
+   "Doncaster",
+   "Newbury"
+  ],
+  "suit": "Galloping, fair; long straights; suits handy gallopers with stamina; less emphasis on track position."
+ },
+ "bangor-on-dee": {
+  "name": "Bangor-on-Dee",
+  "type": "Jumps",
+  "similar": [
+   "stratford",
+   "market-rasen",
+   "ludlow"
+  ],
+  "similar_names": [
+   "Stratford",
+   "Market Rasen",
+   "Ludlow"
+  ],
+  "suit": "Sharp, left-handed; pace holds up; suits nimble, prominent jumpers with speed."
+ },
+ "bath": {
+  "name": "Bath",
+  "type": "Flat",
+  "similar": [
+   "brighton",
+   "epsom",
+   "salisbury"
+  ],
+  "similar_names": [
+   "Brighton",
+   "Epsom",
+   "Salisbury"
+  ],
+  "suit": "Undulating, right-handed, long uphill finish; suits hardy, balanced types with stamina over sprint trips."
+ },
+ "beverley": {
+  "name": "Beverley",
+  "type": "Flat",
+  "similar": [
+   "ripon",
+   "thirsk",
+   "catterick"
+  ],
+  "similar_names": [
+   "Ripon",
+   "Thirsk",
+   "Catterick"
+  ],
+  "suit": "Right-handed, uphill finish; low draw often handy at 5f; suits handy, pacey types who see it out."
+ },
+ "brighton": {
+  "name": "Brighton",
+  "type": "Flat",
+  "similar": [
+   "epsom",
+   "goodwood",
+   "bath"
+  ],
+  "similar_names": [
+   "Epsom",
+   "Goodwood",
+   "Bath"
+  ],
+  "suit": "Left-handed switchback, camber; suits agile, well-balanced, handy runners; draw/track position matter."
+ },
+ "carlisle": {
+  "name": "Carlisle",
+  "type": "Flat & Jumps",
+  "similar": [
+   "ayr",
+   "hexham",
+   "haydock"
+  ],
+  "similar_names": [
+   "Ayr",
+   "Hexham",
+   "Haydock"
+  ],
+  "suit": "Undulating, stiff; uphill finish; suits strong stayers; jumping demands accuracy late."
+ },
+ "cartmel": {
+  "name": "Cartmel",
+  "type": "Jumps",
+  "similar": [
+   "sedgefield",
+   "perth"
+  ],
+  "similar_names": [
+   "Sedgefield",
+   "Perth"
+  ],
+  "suit": "Tight, unique layout; sharp with short run-ins; suits nippy, prominent jumpers."
+ },
+ "catterick-bridge": {
+  "name": "Catterick Bridge",
+  "type": "Flat & Jumps",
+  "similar": [
+   "ripon",
+   "beverley",
+   "sedgefield"
+  ],
+  "similar_names": [
+   "Ripon",
+   "Beverley",
+   "Sedgefield"
+  ],
+  "suit": "Sharp, turning; pace favoured; suits speedy, handy types; jumping course sharp."
+ },
+ "chelmsford-city": {
+  "name": "Chelmsford City (AW)",
+  "type": "Flat (AW)",
+  "similar": [
+   "lingfield",
+   "kempton",
+   "wolverhampton"
+  ],
+  "similar_names": [
+   "Lingfield",
+   "Kempton",
+   "Wolverhampton"
+  ],
+  "suit": "Polytrack; speed-biased when riding quick; suits prominent, fast starters."
+ },
+ "cheltenham": {
+  "name": "Cheltenham",
+  "type": "Jumps",
+  "similar": [
+   "sandown",
+   "newbury",
+   "aintree"
+  ],
+  "similar_names": [
+   "Sandown",
+   "Newbury",
+   "Aintree"
+  ],
+  "suit": "Left-handed, undulating, stiff finish; suits strong-staying, fluent jumpers with gears."
+ },
+ "chepstow": {
+  "name": "Chepstow",
+  "type": "Flat & Jumps",
+  "similar": [
+   "ffos-las",
+   "exeter",
+   "newbury"
+  ],
+  "similar_names": [
+   "Ffos Las",
+   "Exeter",
+   "Newbury"
+  ],
+  "suit": "Stiff, galloping; testing when soft; suits relentless gallopers and sound jumpers."
+ },
+ "chester": {
+  "name": "Chester",
+  "type": "Flat",
+  "similar": [
+   "beverley",
+   "goodwood",
+   "lingfield"
+  ],
+  "similar_names": [
+   "Beverley",
+   "Goodwood",
+   "Lingfield"
+  ],
+  "suit": "Very tight, left-handed; short straight; suits speed, low draws, and front-runners."
+ },
+ "doncaster": {
+  "name": "Doncaster",
+  "type": "Flat & Jumps",
+  "similar": [
+   "newbury",
+   "york",
+   "haydock"
+  ],
+  "similar_names": [
+   "Newbury",
+   "York",
+   "Haydock"
+  ],
+  "suit": "Flat, galloping, fair; long straights; suits big-striding gallopers; minimal bias."
+ },
+ "epsom-downs": {
+  "name": "Epsom Downs",
+  "type": "Flat",
+  "similar": [
+   "goodwood",
+   "brighton",
+   "bath"
+  ],
+  "similar_names": [
+   "Goodwood",
+   "Brighton",
+   "Bath"
+  ],
+  "suit": "Severe undulations/camber; downhill then uphill; suits agile, handy, well-balanced types."
+ },
+ "exeter": {
+  "name": "Exeter",
+  "type": "Jumps",
+  "similar": [
+   "chepstow",
+   "newbury",
+   "sandown"
+  ],
+  "similar_names": [
+   "Chepstow",
+   "Newbury",
+   "Sandown"
+  ],
+  "suit": "Right-handed, galloping, stiff; long climbs; suits thorough stayers and sound jumpers."
+ },
+ "fakenham": {
+  "name": "Fakenham",
+  "type": "Jumps",
+  "similar": [
+   "plumpton",
+   "fontwell",
+   "huntingdon"
+  ],
+  "similar_names": [
+   "Plumpton",
+   "Fontwell",
+   "Huntingdon"
+  ],
+  "suit": "Tight, turns come fast; suits nimble, prominent jumpers; pace important."
+ },
+ "ffos-las": {
+  "name": "Ffos Las",
+  "type": "Flat & Jumps",
+  "similar": [
+   "newbury",
+   "haydock",
+   "chepstow"
+  ],
+  "similar_names": [
+   "Newbury",
+   "Haydock",
+   "Chepstow"
+  ],
+  "suit": "Flat, galloping; fair track; suits gallopers; can ride testing when soft."
+ },
+ "fontwell-park": {
+  "name": "Fontwell Park",
+  "type": "Jumps",
+  "similar": [
+   "plumpton",
+   "fakenham",
+   "huntingdon"
+  ],
+  "similar_names": [
+   "Plumpton",
+   "Fakenham",
+   "Huntingdon"
+  ],
+  "suit": "Tight figure-of-eight; emphasis on jumping rhythm; suits handy, nimble types."
+ },
+ "goodwood": {
+  "name": "Goodwood",
+  "type": "Flat",
+  "similar": [
+   "epsom",
+   "brighton",
+   "york"
+  ],
+  "similar_names": [
+   "Epsom",
+   "Brighton",
+   "York"
+  ],
+  "suit": "Right-handed undulations; downhill sections, short straight; suits pacey, well-balanced, handy runners."
+ },
+ "great-yarmouth": {
+  "name": "Great Yarmouth",
+  "type": "Flat",
+  "similar": [
+   "newmarket",
+   "redcar",
+   "nottingham"
+  ],
+  "similar_names": [
+   "Newmarket",
+   "Redcar",
+   "Nottingham"
+  ],
+  "suit": "Flat, galloping straight; fair; suits big-striding gallopers; pace less critical."
+ },
+ "hamilton-park": {
+  "name": "Hamilton Park",
+  "type": "Flat",
+  "similar": [
+   "ayr",
+   "musselburgh",
+   "ripon"
+  ],
+  "similar_names": [
+   "Ayr",
+   "Musselburgh",
+   "Ripon"
+  ],
+  "suit": "Right-handed, undulating; uphill finish; suits strong finishers with balance."
+ },
+ "haydock-park": {
+  "name": "Haydock Park",
+  "type": "Flat & Jumps",
+  "similar": [
+   "newbury",
+   "doncaster",
+   "ayr"
+  ],
+  "similar_names": [
+   "Newbury",
+   "Doncaster",
+   "Ayr"
+  ],
+  "suit": "Flat, galloping, usually fair; soft ground can be testing; suits strong gallopers."
+ },
+ "hereford": {
+  "name": "Hereford",
+  "type": "Jumps",
+  "similar": [
+   "ludlow",
+   "worcester",
+   "warwick"
+  ],
+  "similar_names": [
+   "Ludlow",
+   "Worcester",
+   "Warwick"
+  ],
+  "suit": "Right-handed, fair; suits handy jumpers with pace; emphasis on fluent jumping."
+ },
+ "hexham": {
+  "name": "Hexham",
+  "type": "Jumps",
+  "similar": [
+   "carlisle",
+   "kelso"
+  ],
+  "similar_names": [
+   "Carlisle",
+   "Kelso"
+  ],
+  "suit": "Left-handed, undulating with stiff finish; suits dour stayers; jumping late matters."
+ },
+ "huntingdon": {
+  "name": "Huntingdon",
+  "type": "Jumps",
+  "similar": [
+   "market-rasen",
+   "ludlow",
+   "stratford"
+  ],
+  "similar_names": [
+   "Market Rasen",
+   "Ludlow",
+   "Stratford"
+  ],
+  "suit": "Flat, speed-favouring; suits fluent, quick jumpers and strong travellers."
+ },
+ "kelso": {
+  "name": "Kelso",
+  "type": "Jumps",
+  "similar": [
+   "ayr",
+   "hexham",
+   "carlisle"
+  ],
+  "similar_names": [
+   "Ayr",
+   "Hexham",
+   "Carlisle"
+  ],
+  "suit": "Left-handed, galloping; fair but can be stiff; suits sound jumpers with stamina."
+ },
+ "kempton-park": {
+  "name": "Kempton Park",
+  "type": "Flat (AW) & Jumps",
+  "similar": [
+   "lingfield",
+   "chelmsford",
+   "sandown"
+  ],
+  "similar_names": [
+   "Lingfield",
+   "Chelmsford",
+   "Sandown"
+  ],
+  "suit": "AW Polytrack flat, speed/positional; Jumps right-handed, sharp-ish; suits pace and slick jumping."
+ },
+ "leicester": {
+  "name": "Leicester",
+  "type": "Flat & Jumps",
+  "similar": [
+   "nottingham",
+   "newbury",
+   "warwick"
+  ],
+  "similar_names": [
+   "Nottingham",
+   "Newbury",
+   "Warwick"
+  ],
+  "suit": "Undulating, stiff finishes; suits strong finishers; fair overall."
+ },
+ "lingfield-park": {
+  "name": "Lingfield Park",
+  "type": "Flat (AW & turf) & Jumps",
+  "similar": [
+   "kempton",
+   "chelmsford",
+   "epsom/goodwood"
+  ],
+  "similar_names": [
+   "Kempton",
+   "Chelmsford",
+   "Epsom/Goodwood"
+  ],
+  "suit": "AW Polytrack/straight; turf undulating with downhill; suits speed on AW, balance on turf."
+ },
+ "ludlow": {
+  "name": "Ludlow",
+  "type": "Jumps",
+  "similar": [
+   "huntingdon",
+   "market-rasen",
+   "stratford"
+  ],
+  "similar_names": [
+   "Huntingdon",
+   "Market Rasen",
+   "Stratford"
+  ],
+  "suit": "Right-handed, sharpish; good ground speed track; suits slick, prominent jumpers."
+ },
+ "market-rasen": {
+  "name": "Market Rasen",
+  "type": "Jumps",
+  "similar": [
+   "huntingdon",
+   "ludlow",
+   "stratford"
+  ],
+  "similar_names": [
+   "Huntingdon",
+   "Ludlow",
+   "Stratford"
+  ],
+  "suit": "Right-handed, sharp; pace-favouring; suits quick, accurate jumpers."
+ },
+ "musselburgh": {
+  "name": "Musselburgh",
+  "type": "Flat & Jumps",
+  "similar": [
+   "ayr",
+   "hamilton",
+   "kelso"
+  ],
+  "similar_names": [
+   "Ayr",
+   "Hamilton",
+   "Kelso"
+  ],
+  "suit": "Right-handed, flat and fast; suits handy, speedy types; jumping track fair/speedy."
+ },
+ "newbury": {
+  "name": "Newbury",
+  "type": "Flat & Jumps",
+  "similar": [
+   "ascot",
+   "doncaster",
+   "haydock"
+  ],
+  "similar_names": [
+   "Ascot",
+   "Doncaster",
+   "Haydock"
+  ],
+  "suit": "Left-handed, galloping, fair; long straight; suits class gallopers and fluent jumpers."
+ },
+ "newcastle": {
+  "name": "Newcastle",
+  "type": "Flat (AW & turf) & Jumps",
+  "similar": [
+   "wolverhampton",
+   "southwell",
+   "doncaster"
+  ],
+  "similar_names": [
+   "Wolverhampton",
+   "Southwell",
+   "Doncaster"
+  ],
+  "suit": "AW Tapeta straight mile; fair, stamina-sapping when headwind; jumps fair/galloping."
+ },
+ "newmarket": {
+  "name": "Newmarket",
+  "type": "Flat",
+  "similar": [
+   "ascot",
+   "york",
+   "yarmouth"
+  ],
+  "similar_names": [
+   "Ascot",
+   "York",
+   "Yarmouth"
+  ],
+  "suit": "Undulating, galloping straights; stiff finishes; suits big-striding, class gallopers."
+ },
+ "newton-abbot": {
+  "name": "Newton Abbot",
+  "type": "Jumps",
+  "similar": [
+   "worcester",
+   "taunton",
+   "stratford"
+  ],
+  "similar_names": [
+   "Worcester",
+   "Taunton",
+   "Stratford"
+  ],
+  "suit": "Left-handed, sharp; pace holds; suits nimble, prominent jumpers."
+ },
+ "nottingham": {
+  "name": "Nottingham",
+  "type": "Flat",
+  "similar": [
+   "leicester",
+   "newbury",
+   "doncaster"
+  ],
+  "similar_names": [
+   "Leicester",
+   "Newbury",
+   "Doncaster"
+  ],
+  "suit": "Flat, fair; long straights; suits gallopers; pace less decisive."
+ },
+ "perth": {
+  "name": "Perth",
+  "type": "Jumps",
+  "similar": [
+   "cartmel",
+   "market-rasen"
+  ],
+  "similar_names": [
+   "Cartmel",
+   "Market Rasen"
+  ],
+  "suit": "Right-handed, flat, speed track; suits fluent, prominent jumpers."
+ },
+ "plumpton": {
+  "name": "Plumpton",
+  "type": "Jumps",
+  "similar": [
+   "fontwell",
+   "fakenham"
+  ],
+  "similar_names": [
+   "Fontwell",
+   "Fakenham"
+  ],
+  "suit": "Left-handed, undulating and tight; suits nimble, handy types; stamina late."
+ },
+ "pontefract": {
+  "name": "Pontefract",
+  "type": "Flat",
+  "similar": [
+   "ripon",
+   "beverley",
+   "thirsk"
+  ],
+  "similar_names": [
+   "Ripon",
+   "Beverley",
+   "Thirsk"
+  ],
+  "suit": "Left-handed, uphill finish; suits strong finishers; pace can fold."
+ },
+ "redcar": {
+  "name": "Redcar",
+  "type": "Flat",
+  "similar": [
+   "yarmouth",
+   "nottingham"
+  ],
+  "similar_names": [
+   "Yarmouth",
+   "Nottingham"
+  ],
+  "suit": "Flat, straight; fair; suits gallopers; wind can matter."
+ },
+ "ripon": {
+  "name": "Ripon",
+  "type": "Flat",
+  "similar": [
+   "beverley",
+   "thirsk",
+   "catterick"
+  ],
+  "similar_names": [
+   "Beverley",
+   "Thirsk",
+   "Catterick"
+  ],
+  "suit": "Right-handed, undulating; front-runners do well; suits handy, speedy types."
+ },
+ "salisbury": {
+  "name": "Salisbury",
+  "type": "Flat",
+  "similar": [
+   "newbury",
+   "bath"
+  ],
+  "similar_names": [
+   "Newbury",
+   "Bath"
+  ],
+  "suit": "Right-handed, undulating with long uphill; suits classy, balanced gallopers."
+ },
+ "sandown-park": {
+  "name": "Sandown Park",
+  "type": "Flat & Jumps",
+  "similar": [
+   "ascot",
+   "newbury",
+   "kempton"
+  ],
+  "similar_names": [
+   "Ascot",
+   "Newbury",
+   "Kempton"
+  ],
+  "suit": "Right-handed, stiff uphill finish; seven-bar fence back straight; suits accurate, strong finishers."
+ },
+ "sedgefield": {
+  "name": "Sedgefield",
+  "type": "Jumps",
+  "similar": [
+   "cartmel",
+   "catterick",
+   "market-rasen"
+  ],
+  "similar_names": [
+   "Cartmel",
+   "Catterick",
+   "Market Rasen"
+  ],
+  "suit": "Left-handed, sharp; pace can dominate; suits nimble jumpers."
+ },
+ "southwell": {
+  "name": "Southwell",
+  "type": "Flat (AW) & Jumps",
+  "similar": [
+   "wolverhampton",
+   "newcastle",
+   "market-rasen"
+  ],
+  "similar_names": [
+   "Wolverhampton",
+   "Newcastle",
+   "Market Rasen"
+  ],
+  "suit": "AW Tapeta (previously fibresand) stamina-testing; suits grinders; jumps sharpish."
+ },
+ "stratford-on-avon": {
+  "name": "Stratford-on-Avon",
+  "type": "Jumps",
+  "similar": [
+   "huntingdon",
+   "ludlow",
+   "market-rasen"
+  ],
+  "similar_names": [
+   "Huntingdon",
+   "Ludlow",
+   "Market Rasen"
+  ],
+  "suit": "Left-handed, sharp and quick; suits bold, quick jumpers and pace."
+ },
+ "taunton": {
+  "name": "Taunton",
+  "type": "Jumps",
+  "similar": [
+   "wincanton",
+   "newton-abbot"
+  ],
+  "similar_names": [
+   "Wincanton",
+   "Newton Abbot"
+  ],
+  "suit": "Right-handed, sharp; pace track; suits handy, slick jumpers."
+ },
+ "thirsk": {
+  "name": "Thirsk",
+  "type": "Flat",
+  "similar": [
+   "ripon",
+   "beverley",
+   "catterick"
+  ],
+  "similar_names": [
+   "Ripon",
+   "Beverley",
+   "Catterick"
+  ],
+  "suit": "Left-handed oval & straight; generally quick; suits pacey, handy types."
+ },
+ "uttoxeter": {
+  "name": "Uttoxeter",
+  "type": "Jumps",
+  "similar": [
+   "worcester",
+   "warwick",
+   "stratford"
+  ],
+  "similar_names": [
+   "Worcester",
+   "Warwick",
+   "Stratford"
+  ],
+  "suit": "Left-handed, galloping with undulations; testing when soft; suits sound jumpers with stamina."
+ },
+ "warwick": {
+  "name": "Warwick",
+  "type": "Jumps",
+  "similar": [
+   "ludlow",
+   "stratford",
+   "market-rasen"
+  ],
+  "similar_names": [
+   "Ludlow",
+   "Stratford",
+   "Market Rasen"
+  ],
+  "suit": "Left-handed, sharpish; five quick fences in back straight; suits fast, accurate jumpers."
+ },
+ "wetherby": {
+  "name": "Wetherby",
+  "type": "Jumps",
+  "similar": [
+   "doncaster",
+   "haydock"
+  ],
+  "similar_names": [
+   "Doncaster",
+   "Haydock"
+  ],
+  "suit": "Left-handed, galloping, fair; stiff finish; suits fluent jumpers with stamina."
+ },
+ "wincanton": {
+  "name": "Wincanton",
+  "type": "Jumps",
+  "similar": [
+   "taunton",
+   "ludlow"
+  ],
+  "similar_names": [
+   "Taunton",
+   "Ludlow"
+  ],
+  "suit": "Right-handed, sharp and quick; pace-favouring; suits bold, accurate jumpers."
+ },
+ "windsor": {
+  "name": "Windsor",
+  "type": "Flat",
+  "similar": [
+   "lingfield",
+   "goodwood",
+   "newbury"
+  ],
+  "similar_names": [
+   "Lingfield",
+   "Goodwood",
+   "Newbury"
+  ],
+  "suit": "Figure-of-eight; often pace-favouring; suits handy, speedy types; draw can matter at 6f."
+ },
+ "wolverhampton": {
+  "name": "Wolverhampton (AW)",
+  "type": "Flat (AW)",
+  "similar": [
+   "newcastle",
+   "southwell",
+   "chelmsford"
+  ],
+  "similar_names": [
+   "Newcastle",
+   "Southwell",
+   "Chelmsford"
+  ],
+  "suit": "Tapeta; turns tight; pace/position important; suits speed and handy runners."
+ },
+ "worcester": {
+  "name": "Worcester",
+  "type": "Jumps",
+  "similar": [
+   "newton-abbot",
+   "uttoxeter"
+  ],
+  "similar_names": [
+   "Newton Abbot",
+   "Uttoxeter"
+  ],
+  "suit": "Left-handed, flat; summer jumping; suits travellers and fluent jumpers."
+ },
+ "york": {
+  "name": "York",
+  "type": "Flat",
+  "similar": [
+   "doncaster",
+   "ascot",
+   "newbury"
+  ],
+  "similar_names": [
+   "Doncaster",
+   "Ascot",
+   "Newbury"
+  ],
+  "suit": "Left-handed, flat, galloping; long straight; fair; suits class gallopers and strong finishers."
+ },
+ "ballinrobe": {
+  "name": "Ballinrobe",
+  "type": "Flat & Jumps",
+  "similar": [
+   "sligo",
+   "kilbeggan",
+   "galway"
+  ],
+  "similar_names": [
+   "Sligo",
+   "Kilbeggan",
+   "Galway"
+  ],
+  "suit": "Right-handed, undulating, tight; suits handy, nimble types; stamina late."
+ },
+ "bellewstown": {
+  "name": "Bellewstown",
+  "type": "Flat & Jumps",
+  "similar": [
+   "laytown",
+   "downpatrick"
+  ],
+  "similar_names": [
+   "Laytown",
+   "Downpatrick"
+  ],
+  "suit": "Left-handed, sharp; suits pacey, handy runners; summer ground often quick."
+ },
+ "clonmel": {
+  "name": "Clonmel",
+  "type": "Jumps",
+  "similar": [
+   "thurles",
+   "wexford"
+  ],
+  "similar_names": [
+   "Thurles",
+   "Wexford"
+  ],
+  "suit": "Right-handed, undulating; stiff uphill finish; suits strong stayers and sound jumpers."
+ },
+ "cork": {
+  "name": "Cork (Mallow)",
+  "type": "Flat & Jumps",
+  "similar": [
+   "limerick",
+   "naas",
+   "fairyhouse"
+  ],
+  "similar_names": [
+   "Limerick",
+   "Naas",
+   "Fairyhouse"
+  ],
+  "suit": "Right-handed, flat/galloping; fair; suits fluent types; testing when soft."
+ },
+ "curragh": {
+  "name": "Curragh",
+  "type": "Flat",
+  "similar": [
+   "naas",
+   "leopardstown",
+   "navan"
+  ],
+  "similar_names": [
+   "Naas",
+   "Leopardstown",
+   "Navan"
+  ],
+  "suit": "Right-handed with straight; galloping, stiff finishes; suits class gallopers and strong finishers."
+ },
+ "down-royal": {
+  "name": "Down Royal",
+  "type": "Flat & Jumps",
+  "similar": [
+   "navan",
+   "fairyhouse",
+   "naas"
+  ],
+  "similar_names": [
+   "Navan",
+   "Fairyhouse",
+   "Naas"
+  ],
+  "suit": "Right-handed, galloping; fair; suits strong travellers; winter can be testing."
+ },
+ "downpatrick": {
+  "name": "Downpatrick",
+  "type": "Jumps",
+  "similar": [
+   "kilbeggan",
+   "wexford"
+  ],
+  "similar_names": [
+   "Kilbeggan",
+   "Wexford"
+  ],
+  "suit": "Right-handed, undulating/tight; suits nimble, prominent jumpers; pace important."
+ },
+ "dundalk": {
+  "name": "Dundalk (AW)",
+  "type": "Flat (AW)",
+  "similar": [
+   "wolverhampton",
+   "newcastle",
+   "chelmsford"
+  ],
+  "similar_names": [
+   "Wolverhampton",
+   "Newcastle",
+   "Chelmsford"
+  ],
+  "suit": "Left-handed Tapeta (synthetic); speed/position key; suits handy, fast starters."
+ },
+ "fairyhouse": {
+  "name": "Fairyhouse",
+  "type": "Flat & Jumps",
+  "similar": [
+   "navan",
+   "naas",
+   "leopardstown"
+  ],
+  "similar_names": [
+   "Navan",
+   "Naas",
+   "Leopardstown"
+  ],
+  "suit": "Right-handed, galloping; fair; suits fluent jumpers and gallopers; fences stiff enough."
+ },
+ "galway": {
+  "name": "Galway (Ballybrit)",
+  "type": "Flat & Jumps",
+  "similar": [
+   "sligo",
+   "ballinrobe",
+   "killarney"
+  ],
+  "similar_names": [
+   "Sligo",
+   "Ballinrobe",
+   "Killarney"
+  ],
+  "suit": "Right-handed, undulating, tight with short straight; suits balanced, handy types; pace crucial."
+ },
+ "gowran-park": {
+  "name": "Gowran Park",
+  "type": "Flat & Jumps",
+  "similar": [
+   "naas",
+   "fairyhouse",
+   "leopardstown"
+  ],
+  "similar_names": [
+   "Naas",
+   "Fairyhouse",
+   "Leopardstown"
+  ],
+  "suit": "Right-handed, galloping with undulations; testing in winter; suits stayers and sound jumpers."
+ },
+ "kilbeggan": {
+  "name": "Kilbeggan",
+  "type": "Jumps",
+  "similar": [
+   "downpatrick",
+   "wexford"
+  ],
+  "similar_names": [
+   "Downpatrick",
+   "Wexford"
+  ],
+  "suit": "Right-handed, sharp; summer jumping; suits pacey, nimble jumpers."
+ },
+ "killarney": {
+  "name": "Killarney",
+  "type": "Flat & Jumps",
+  "similar": [
+   "listowel",
+   "galway"
+  ],
+  "similar_names": [
+   "Listowel",
+   "Galway"
+  ],
+  "suit": "Left-handed, fair with slight undulations; suits handy gallopers; summer ground."
+ },
+ "laytown": {
+  "name": "Laytown",
+  "type": "Flat (beach)",
+  "similar": [
+   "unique"
+  ],
+  "similar_names": [
+   "Unique"
+  ],
+  "suit": "Straight on beach; unique conditions; suits balanced, uncomplicated, pacey types."
+ },
+ "leopardstown": {
+  "name": "Leopardstown",
+  "type": "Flat & Jumps",
+  "similar": [
+   "curragh",
+   "fairyhouse",
+   "naas"
+  ],
+  "similar_names": [
+   "Curragh",
+   "Fairyhouse",
+   "Naas"
+  ],
+  "suit": "Left-handed, wide, galloping; fair; suits strong travellers and class gallopers."
+ },
+ "limerick": {
+  "name": "Limerick",
+  "type": "Flat & Jumps",
+  "similar": [
+   "cork",
+   "tipperary"
+  ],
+  "similar_names": [
+   "Cork",
+   "Tipperary"
+  ],
+  "suit": "Right-handed, undulating with uphill finish; suits strong stayers; jumps fair but testing late."
+ },
+ "listowel": {
+  "name": "Listowel",
+  "type": "Flat & Jumps",
+  "similar": [
+   "killarney",
+   "galway"
+  ],
+  "similar_names": [
+   "Killarney",
+   "Galway"
+  ],
+  "suit": "Left-handed, tight; suits handy, pacey types; soft ground can test stamina."
+ },
+ "naas": {
+  "name": "Naas",
+  "type": "Flat & Jumps",
+  "similar": [
+   "curragh",
+   "leopardstown"
+  ],
+  "similar_names": [
+   "Curragh",
+   "Leopardstown"
+  ],
+  "suit": "Left-handed, galloping with stiff finishes; suits strong finishers; fair overall."
+ },
+ "navan": {
+  "name": "Navan",
+  "type": "Flat & Jumps",
+  "similar": [
+   "naas",
+   "curragh"
+  ],
+  "similar_names": [
+   "Naas",
+   "Curragh"
+  ],
+  "suit": "Left-handed, galloping with stiff uphill finish; suits thorough stayers and class gallopers."
+ },
+ "punchestown": {
+  "name": "Punchestown",
+  "type": "Jumps",
+  "similar": [
+   "fairyhouse",
+   "leopardstown",
+   "gowran"
+  ],
+  "similar_names": [
+   "Fairyhouse",
+   "Leopardstown",
+   "Gowran"
+  ],
+  "suit": "Right-handed, galloping; fences fair but strategic; suits fluent, strong-staying jumpers."
+ },
+ "roscommon": {
+  "name": "Roscommon",
+  "type": "Flat & Jumps",
+  "similar": [
+   "sligo",
+   "ballinrobe"
+  ],
+  "similar_names": [
+   "Sligo",
+   "Ballinrobe"
+  ],
+  "suit": "Right-handed, tightish; suits handy types; can ride testing when soft."
+ },
+ "sligo": {
+  "name": "Sligo",
+  "type": "Flat & Jumps",
+  "similar": [
+   "ballinrobe",
+   "galway"
+  ],
+  "similar_names": [
+   "Ballinrobe",
+   "Galway"
+  ],
+  "suit": "Right-handed, sharp/undulating; suits agile, pacey types; stamina late."
+ },
+ "thurles": {
+  "name": "Thurles",
+  "type": "Jumps",
+  "similar": [
+   "clonmel",
+   "gowran-park"
+  ],
+  "similar_names": [
+   "Clonmel",
+   "Gowran Park"
+  ],
+  "suit": "Right-handed, undulating; fair but stiff finish; suits sound, relentless jumpers."
+ },
+ "tipperary": {
+  "name": "Tipperary",
+  "type": "Flat & Jumps",
+  "similar": [
+   "cork",
+   "limerick"
+  ],
+  "similar_names": [
+   "Cork",
+   "Limerick"
+  ],
+  "suit": "Right-handed, flat and fast; suits speed and handy types; fair fences."
+ },
+ "tramore": {
+  "name": "Tramore",
+  "type": "Flat & Jumps",
+  "similar": [
+   "wexford",
+   "sligo"
+  ],
+  "similar_names": [
+   "Wexford",
+   "Sligo"
+  ],
+  "suit": "Right-handed, tight with gradients; suits balanced, pacey types; stamina late."
+ },
+ "wexford": {
+  "name": "Wexford",
+  "type": "Jumps",
+  "similar": [
+   "downpatrick",
+   "kilbeggan"
+  ],
+  "similar_names": [
+   "Downpatrick",
+   "Kilbeggan"
+  ],
+  "suit": "Right-handed, turning; suits handy, accurate jumpers; pace helps."
+ }
+}

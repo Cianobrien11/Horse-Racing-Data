@@ -142,6 +142,8 @@ def runner_rows(races, cards):
             if r["race_id"][:10] >= "2026-12-12":
                 day = [c_ for k_, c_ in cards.items() if k_[:10] == r["race_id"][:10]]
                 for b_ in box_tags(day).get((r["race_id"], h["horse"]), []): tags.add("box: " + b_)
+            _ord = sorted([q["sp"] for q in r.get("runners", []) if isinstance(q.get("sp"), (int, float)) and q["sp"] > 1])
+            if len(_ord) >= 3 and h["sp"] == _ord[1] and _ord[0] != _ord[1] and _ord[1] != _ord[2]: tags.add("m: 2nd favourite")
             rows.append(dict(ours=(_od.get("chance") / 100) if _od.get("chance") else None, mkt=(_od.get("market") / 100) if _od.get("market") else None, code=r.get("code"), date=r["race_id"][:10], sp=h["sp"], fp=_fp(h), p=(1 / h["sp"]) / book,
                              rank=h.get("rank"), verdict=h.get("verdict"), tags=tags, race_id=r["race_id"],
                              conf=r.get("confidence"), sel=h["horse"] == r.get("top")))
@@ -292,6 +294,7 @@ TESTS = [
     dict(id="T22", code="flat", tag="box: Short-priced horses to oppose (flat)", desc="Box: flat short-priced horses to oppose (expected NEGATIVE)", was="30 picks, 3 won, A/E 0.32", expect="neg"),
     dict(id="T23", code="all", tag="box: Short-priced horses we fancy", desc="Box: short-priced horses we fancy", was="66 picks, 27 won, A/E 1.47, +30%"),
     dict(id="T24", code="all", tag="box: Form franked: beat horses that have won since", desc="Box: form franked - beat horses that have won since (rivals' marks not down 1+ lb, rivals under 10 runs since)", was="last-race call Stronger/Well confirmed: 158 runners, A/E about 1.45; winner-from-behind 176 runners A/E 1.33"),
+    dict(id="T25", code="flat", tag="m: 2nd favourite", desc="Flat: the SP 2nd favourite (market angle - known at the off)", was="deep breakdown 141 flat races: A/E 1.41 both halves; flat favourite A/E 0.83"),
 ]
 TARGET = 300   # runners per test before it is judged
 
@@ -299,9 +302,10 @@ TARGET = 300   # runners per test before it is judged
 def forward_tests(rows):
     new = [x for x in rows if x["date"] >= LOCK_DATE]
     new12 = [x for x in rows if x["date"] >= "2026-12-12"]
+    new13 = [x for x in rows if x["date"] >= "2026-12-13"]
     out = []
     for t in TESTS:
-        src_ = new12 if t["id"] in ("T21", "T22", "T23", "T24", "T25") else new
+        src_ = new13 if t["id"] == "T25" else new12 if t["id"] in ("T21", "T22", "T23", "T24") else new
         sub = [x for x in src_ if t["code"] == "all" or x["code"] == t["code"]
                or (t["code"] == "jumps" and x["code"] in ("hurdle", "chase"))]
         if t["tag"] == "sel": rs = [x for x in sub if x["sel"]]
