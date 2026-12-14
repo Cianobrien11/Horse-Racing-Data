@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14 06:31",
+ "checked": "2026-12-14 08:53",
  "overall": "FAIL",
  "checks": [
   {
@@ -55,12 +55,12 @@
   {
    "area": "Odds model",
    "status": "OK",
-   "msg": "rebuilt 1.4 hours ago"
+   "msg": "rebuilt 0.0 hours ago"
   },
   {
    "area": "What's working tables",
    "status": "OK",
-   "msg": "rebuilt 1.4 hours ago"
+   "msg": "rebuilt 0.0 hours ago"
   },
   {
    "area": "Odds check",
