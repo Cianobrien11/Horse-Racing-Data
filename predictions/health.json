@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-16 09:38",
- "overall": "FAIL",
+ "checked": "2026-12-16 15:55",
+ "overall": "WARN",
  "checks": [
   {
    "area": "Lock",
@@ -69,8 +69,8 @@
   },
   {
    "area": "Pages",
-   "status": "FAIL",
-   "msg": "App would not start: No module named 'numpy'"
+   "status": "OK",
+   "msg": "All pages load"
   }
  ]
 }
