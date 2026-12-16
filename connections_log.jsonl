@@ -3531,3 +3531,24 @@
 {"race_id": "2026-12-15|wolverhampton|2030", "date": "2026-12-15", "code": "flat", "horse": "Blazing Gaden", "fp": 8, "sp": 101.0, "jockey": "Alice Bond", "trainer": "D J Jeffreys"}
 {"race_id": "2026-12-15|wolverhampton|2030", "date": "2026-12-15", "code": "flat", "horse": "Pseudonym (IRE)", "fp": 9, "sp": 13.0, "jockey": "Harry Vigors", "trainer": "Ollie Sangster"}
 {"race_id": "2026-12-15|wolverhampton|2030", "date": "2026-12-15", "code": "flat", "horse": "Bluenose Belle (USA)", "fp": 10, "sp": 151.0, "jockey": "S C Cronin", "trainer": "R T Phillips"}
+{"race_id": "2026-12-16|ayr|1215", "date": "2026-12-16", "code": "hurdle", "horse": "Nathan Du Chenet", "fp": 1, "sp": 1.73, "jockey": "D R Fox", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2026-12-16|ayr|1215", "date": "2026-12-16", "code": "hurdle", "horse": "Nouvelle Histoire", "fp": 2, "sp": 10.0, "jockey": "Jamie Hamilton", "trainer": "Ruth Jefferson"}
+{"race_id": "2026-12-16|ayr|1215", "date": "2026-12-16", "code": "hurdle", "horse": "Navy Seals", "fp": 3, "sp": 6.0, "jockey": "Toby Wynne", "trainer": "O Greenall & J Guerriero"}
+{"race_id": "2026-12-16|ayr|1245", "date": "2026-12-16", "code": "hurdle", "horse": "Watery Borren", "fp": 1, "sp": 1.84, "jockey": "D R Fox", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2026-12-16|ayr|1245", "date": "2026-12-16", "code": "hurdle", "horse": "Stroke Play", "fp": 2, "sp": 3.5, "jockey": "Jamie Hamilton", "trainer": "Ruth Jefferson"}
+{"race_id": "2026-12-16|ayr|1245", "date": "2026-12-16", "code": "hurdle", "horse": "Fiyero", "fp": 3, "sp": 7.0, "jockey": "Ryan Mania", "trainer": "A M Thomson"}
+{"race_id": "2026-12-16|ayr|1348", "date": "2026-12-16", "code": "hurdle", "horse": "Galatrona", "fp": 1, "sp": 1.11, "jockey": "B S Hughes", "trainer": "C E Longsdon"}
+{"race_id": "2026-12-16|ayr|1348", "date": "2026-12-16", "code": "hurdle", "horse": "Loveatfirstglance", "fp": 2, "sp": 10.0, "jockey": "Jamie Hamilton", "trainer": "Ruth Jefferson"}
+{"race_id": "2026-12-16|ayr|1348", "date": "2026-12-16", "code": "hurdle", "horse": "Miss Mac", "fp": 3, "sp": 19.0, "jockey": "Sean Quinlan", "trainer": "I Jardine"}
+{"race_id": "2026-12-16|ayr|1423", "date": "2026-12-16", "code": "hurdle", "horse": "Captain Butler", "fp": 1, "sp": 4.33, "jockey": "Danny McMenamin", "trainer": "Ruth Jefferson"}
+{"race_id": "2026-12-16|ayr|1423", "date": "2026-12-16", "code": "hurdle", "horse": "Hay Meadow", "fp": 2, "sp": 15.0, "jockey": "Gregor Walkingshaw", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2026-12-16|ayr|1423", "date": "2026-12-16", "code": "hurdle", "horse": "Allfor", "fp": 3, "sp": 5.5, "jockey": "P W Wadge", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2026-12-16|newbury|1200", "date": "2026-12-16", "code": "hurdle", "horse": "Mature", "fp": 1, "sp": 2.0, "jockey": "S Bowen", "trainer": "James Owen"}
+{"race_id": "2026-12-16|newbury|1200", "date": "2026-12-16", "code": "hurdle", "horse": "Spyce", "fp": 2, "sp": 2.75, "jockey": "Harry Cobden", "trainer": "A King"}
+{"race_id": "2026-12-16|newbury|1200", "date": "2026-12-16", "code": "hurdle", "horse": "Pass The Buck", "fp": 3, "sp": 7.0, "jockey": "Paul O'Brien", "trainer": "Harry Derham"}
+{"race_id": "2026-12-16|newbury|1230", "date": "2026-12-16", "code": "hurdle", "horse": "Friendly Glance", "fp": 1, "sp": 4.5, "jockey": "Tom Cannon", "trainer": "A King"}
+{"race_id": "2026-12-16|newbury|1230", "date": "2026-12-16", "code": "hurdle", "horse": "Tally Ho Back", "fp": 2, "sp": 7.5, "jockey": "Toby McCain-Mitchell", "trainer": "N & W Twiston-Davies"}
+{"race_id": "2026-12-16|newbury|1230", "date": "2026-12-16", "code": "hurdle", "horse": "Percy De Courcy", "fp": 3, "sp": 1.22, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-16|newbury|1335", "date": "2026-12-16", "code": "hurdle", "horse": "The Walk", "fp": 1, "sp": 4.5, "jockey": "Brendan Powell", "trainer": "J Tizzard"}
+{"race_id": "2026-12-16|newbury|1335", "date": "2026-12-16", "code": "hurdle", "horse": "Moulins Rouge", "fp": 2, "sp": 1.91, "jockey": "N de Boinville", "trainer": "N J Henderson"}
+{"race_id": "2026-12-16|newbury|1335", "date": "2026-12-16", "code": "hurdle", "horse": "Eastern Rock", "fp": 3, "sp": 2.2, "jockey": "Ben Jones", "trainer": "Miss E C Lavelle"}
