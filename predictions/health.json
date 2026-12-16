@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16 02:35",
+ "checked": "2026-12-16 03:08",
  "overall": "FAIL",
  "checks": [
   {
@@ -9,8 +9,8 @@
   },
   {
    "area": "Settle 12-15",
-   "status": "WARN",
-   "msg": "0/7 races settled, 7 not settled"
+   "status": "OK",
+   "msg": "7/7 races settled"
   },
   {
    "area": "Settle 12-14",
@@ -44,8 +44,8 @@
   },
   {
    "area": "Odds check",
-   "status": "WARN",
-   "msg": "996 runners with locked odds - our chances are not yet better than the market's"
+   "status": "OK",
+   "msg": "1067 runners with locked odds - our chances are closer to results than the market's"
   },
   {
    "area": "Pages",
