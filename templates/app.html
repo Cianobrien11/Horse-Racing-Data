@@ -354,15 +354,16 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
   {% for b in CAL.bands %}<tr><td>{{ b.band }}</td><td>{{ b.runners }}</td><td>{{ b.said }}%</td><td class="{{ 'pos' if b.actual >= b.said else 'neg' }}">{{ b.actual }}%</td><td class="mutd">{{ b.market }}%</td></tr>{% endfor %}</table>
   <div class="mutd" style="margin-top:6px">{{ CAL.runners }} runners whose locked card had our odds. Overall our chances are {{ 'closer to the results than' if CAL.better_than_market else 'not yet better than' }} the market's.</div></div>{% endif %}
  {% if SC and SC.all %}<div class="card"><div class="lab">Shadow rules (v2) vs live rules (v1)</div>
-  <table class="t"><tr><th></th><th>Live v1</th><th>Shadow v2</th><th>Shadow v3</th></tr>
-  <tr><td>Selection won</td><td>{{ SC.all.v1.won }}/{{ SC.all.v1.n }}</td><td>{{ SC.all.v2.won }}/{{ SC.all.v2.n }}</td><td>{{ (SC.all.v3 or {}).won }}/{{ (SC.all.v3 or {}).n }}</td></tr>
-  <tr><td>Selection A/E</td><td>{{ SC.all.v1.ae }}</td><td>{{ SC.all.v2.ae }}</td><td>{{ (SC.all.v3 or {}).ae }}</td></tr>
-  <tr><td>Selection ROI</td><td>{{ SC.all.v1.roi }}%</td><td>{{ SC.all.v2.roi }}%</td><td>{{ (SC.all.v3 or {}).roi }}%</td></tr>
-  <tr><td>Winner in top 3</td><td>{{ SC.all.v1.top3 }}</td><td>{{ SC.all.v2.top3 }}</td><td>{{ (SC.all.v3 or {}).top3 }}</td></tr>
-  <tr><td>Leading claims A/E</td><td>{{ SC.all.v1.lc_ae }}</td><td>{{ SC.all.v2.lc_ae }}</td><td>{{ (SC.all.v3 or {}).lc_ae }}</td></tr>
+  <table class="t"><tr><th></th><th>Live v1</th><th>Shadow v2</th><th>Shadow v3</th><th>Shadow v4</th></tr>
+  <tr><td>Selection won</td><td>{{ SC.all.v1.won }}/{{ SC.all.v1.n }}</td><td>{{ SC.all.v2.won }}/{{ SC.all.v2.n }}</td><td>{{ (SC.all.v3 or {}).won }}/{{ (SC.all.v3 or {}).n }}</td><td>{{ (SC.all.v4 or {}).won }}/{{ (SC.all.v4 or {}).n }}</td></tr>
+  <tr><td>Selection A/E</td><td>{{ SC.all.v1.ae }}</td><td>{{ SC.all.v2.ae }}</td><td>{{ (SC.all.v3 or {}).ae }}</td><td>{{ (SC.all.v4 or {}).ae }}</td></tr>
+  <tr><td>Selection ROI</td><td>{{ SC.all.v1.roi }}%</td><td>{{ SC.all.v2.roi }}%</td><td>{{ (SC.all.v3 or {}).roi }}%</td><td>{{ (SC.all.v4 or {}).roi }}%</td></tr>
+  <tr><td>Winner in top 3</td><td>{{ SC.all.v1.top3 }}</td><td>{{ SC.all.v2.top3 }}</td><td>{{ (SC.all.v3 or {}).top3 }}</td><td>{{ (SC.all.v4 or {}).top3 }}</td></tr>
+  <tr><td>Leading claims A/E</td><td>{{ SC.all.v1.lc_ae }}</td><td>{{ SC.all.v2.lc_ae }}</td><td>{{ (SC.all.v3 or {}).lc_ae }}</td><td>{{ (SC.all.v4 or {}).lc_ae }}</td></tr>
   {% if SC.from_10_dec %}<tr><td><b>From 10 Dec (fair test)</b></td><td>{{ SC.from_10_dec.v1.won }}/{{ SC.from_10_dec.v1.n }} &middot; A/E {{ SC.from_10_dec.v1.ae or '-' }}</td><td>{{ SC.from_10_dec.v2.won }}/{{ SC.from_10_dec.v2.n }} &middot; A/E {{ SC.from_10_dec.v2.ae or '-' }}</td><td class="mutd">from 13 Dec</td></tr>{% endif %}
-  {% if SC.from_13_dec %}<tr><td><b>From 13 Dec (fair test of v3)</b></td>{% for v in ('v1','v2','v3') %}<td>{{ SC.from_13_dec[v].won }}/{{ SC.from_13_dec[v].n }} &middot; A/E {{ SC.from_13_dec[v].ae or '-' }}</td>{% endfor %}</tr>{% endif %}</table>
-  <div class="mutd" style="margin-top:6px">{{ SC.note }} {{ SC.note_v3 or '' }}</div></div>{% endif %}
+  {% if SC.from_13_dec %}<tr><td><b>From 13 Dec (fair test of v3)</b></td>{% for v in ('v1','v2','v3','v4') %}<td>{{ (SC.from_13_dec[v] or {}).won }}/{{ (SC.from_13_dec[v] or {}).n }} &middot; A/E {{ (SC.from_13_dec[v] or {}).ae or '-' }}</td>{% endfor %}</tr>{% endif %}
+  {% if SC.from_17_dec %}<tr><td><b>From 17 Dec (fair test of v4)</b></td>{% for v in ('v1','v2','v3','v4') %}<td>{{ (SC.from_17_dec[v] or {}).won }}/{{ (SC.from_17_dec[v] or {}).n }} &middot; A/E {{ (SC.from_17_dec[v] or {}).ae or '-' }}</td>{% endfor %}</tr>{% endif %}</table>
+  <div class="mutd" style="margin-top:6px">{{ SC.note }} {{ SC.note_v3 or '' }} {{ SC.note_v4 or '' }}</div></div>{% endif %}
 
 {# ======================================================== SHORTLIST #}
 {% elif screen == 'shortlist' %}
