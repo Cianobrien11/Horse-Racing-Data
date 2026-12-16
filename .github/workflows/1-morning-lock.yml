@@ -68,7 +68,7 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
-          pip install -q flask
+          pip install -q flask numpy pandas
           python health_check.py --pages
       - name: Save handicap reviews
         if: always()
