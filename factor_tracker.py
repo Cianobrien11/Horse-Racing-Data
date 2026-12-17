@@ -60,6 +60,11 @@ def new_tags(h, race):
     if code == "flat" and isinstance(d, int) and n >= 6:
         third = d / n
         out.append("n: low draw" if third <= 1 / 3 else "n: high draw" if third > 2 / 3 else "n: middle draw")
+    # flat surface: all-weather vs turf (from today's going / course)
+    if code == "flat":
+        g_ = (race.get("going") or "").lower(); slug_ = (race.get("race_id") or "").split("|")[1] if race.get("race_id") else ""
+        aw_ = slug_ in ("chelmsford-city", "wolverhampton", "dundalk") or (any(k in g_ for k in ("standard", "slow")) and not any(k in g_ for k in ("good", "soft", "firm", "heavy", "yielding")))
+        out.append("n: flat all-weather" if aw_ else "n: flat turf")
     # last-furlong speed last time vs that field (from the locked card's sectionals; same race as last_run only)
     sec = (h.get("sectionals") or [None])[0] or {}
     if sec and sec.get("date") == (h.get("last_run") or {}).get("date") and sec.get("last1_rank") and (sec.get("n") or 0) >= 5:
