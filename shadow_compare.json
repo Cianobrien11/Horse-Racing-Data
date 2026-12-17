@@ -3,226 +3,226 @@
  "note": "Both versions scored on the same locked cards. Races before 10 Dec were used to design v2, so only the 'from 10 Dec' rows are a fair test.",
  "all": {
   "v1": {
-   "n": 380,
-   "won": 66,
-   "win": 17.4,
-   "ae": 1.12,
-   "roi": -10.2,
-   "top3": 170,
-   "lc_n": 524,
-   "lc_won": 92,
-   "lc_ae": 1.19
+   "n": 405,
+   "won": 68,
+   "win": 16.8,
+   "ae": 1.1,
+   "roi": -11.4,
+   "top3": 184,
+   "lc_n": 556,
+   "lc_won": 96,
+   "lc_ae": 1.18
   },
   "v2": {
-   "n": 365,
-   "won": 53,
-   "win": 14.5,
-   "ae": 1.09,
-   "roi": -2.9,
-   "top3": 156,
-   "lc_n": 736,
-   "lc_won": 99,
+   "n": 389,
+   "won": 57,
+   "win": 14.7,
+   "ae": 1.11,
+   "roi": 0.5,
+   "top3": 163,
+   "lc_n": 774,
+   "lc_won": 104,
    "lc_ae": 1.06
   },
   "v3": {
-   "n": 367,
-   "won": 57,
-   "win": 15.5,
-   "ae": 1.14,
-   "roi": 0.3,
-   "top3": 164,
-   "lc_n": 743,
-   "lc_won": 109,
-   "lc_ae": 1.13
+   "n": 391,
+   "won": 61,
+   "win": 15.6,
+   "ae": 1.15,
+   "roi": 3.4,
+   "top3": 173,
+   "lc_n": 785,
+   "lc_won": 117,
+   "lc_ae": 1.15
   },
   "v4": {
-   "n": 363,
-   "won": 61,
-   "win": 16.8,
-   "ae": 1.2,
-   "roi": 6.5,
-   "top3": 169,
-   "lc_n": 784,
-   "lc_won": 114,
+   "n": 387,
+   "won": 66,
+   "win": 17.1,
+   "ae": 1.23,
+   "roi": 9.9,
+   "top3": 180,
+   "lc_n": 832,
+   "lc_won": 122,
    "lc_ae": 1.15
   }
  },
  "from_10_dec": {
   "v1": {
-   "n": 134,
-   "won": 25,
-   "win": 18.7,
-   "ae": 1.14,
-   "roi": -8.0
+   "n": 159,
+   "won": 27,
+   "win": 17.0,
+   "ae": 1.08,
+   "roi": -11.5
   },
   "v2": {
-   "n": 130,
-   "won": 14,
-   "win": 10.8,
-   "ae": 0.78,
-   "roi": -37.7
+   "n": 154,
+   "won": 18,
+   "win": 11.7,
+   "ae": 0.88,
+   "roi": -23.9
   },
   "v3": {
-   "n": 131,
-   "won": 16,
-   "win": 12.2,
-   "ae": 0.89,
-   "roi": -33.3
+   "n": 155,
+   "won": 20,
+   "win": 12.9,
+   "ae": 0.96,
+   "roi": -20.2
   },
   "v4": {
-   "n": 129,
-   "won": 16,
-   "win": 12.4,
-   "ae": 0.87,
-   "roi": -38.2
+   "n": 153,
+   "won": 21,
+   "win": 13.7,
+   "ae": 0.99,
+   "roi": -22.4
   }
  },
  "from_13_dec": {
   "v1": {
-   "n": 68,
-   "won": 12,
-   "win": 17.6,
-   "ae": 1.12,
-   "roi": 7.3
+   "n": 93,
+   "won": 14,
+   "win": 15.1,
+   "ae": 1.02,
+   "roi": -2.8
   },
   "v2": {
-   "n": 67,
-   "won": 11,
-   "win": 16.4,
-   "ae": 1.12,
-   "roi": 4.0
+   "n": 91,
+   "won": 15,
+   "win": 16.5,
+   "ae": 1.2,
+   "roi": 16.4
   },
   "v3": {
-   "n": 67,
-   "won": 13,
-   "win": 19.4,
-   "ae": 1.32,
-   "roi": 13.5
+   "n": 91,
+   "won": 17,
+   "win": 18.7,
+   "ae": 1.35,
+   "roi": 23.4
   },
   "v4": {
-   "n": 66,
-   "won": 11,
-   "win": 16.7,
-   "ae": 1.11,
-   "roi": -13.6
+   "n": 90,
+   "won": 16,
+   "win": 17.8,
+   "ae": 1.25,
+   "roi": 6.7
   }
  },
  "from_17_dec": {
   "v1": {
-   "n": 0,
-   "won": 0,
-   "win": null,
-   "ae": null,
-   "roi": null
+   "n": 25,
+   "won": 2,
+   "win": 8.0,
+   "ae": 0.68,
+   "roi": -30.0
   },
   "v2": {
-   "n": 0,
-   "won": 0,
-   "win": null,
-   "ae": null,
-   "roi": null
+   "n": 24,
+   "won": 4,
+   "win": 16.7,
+   "ae": 1.48,
+   "roi": 51.0
   },
   "v3": {
-   "n": 0,
-   "won": 0,
-   "win": null,
-   "ae": null,
-   "roi": null
+   "n": 24,
+   "won": 4,
+   "win": 16.7,
+   "ae": 1.48,
+   "roi": 51.0
   },
   "v4": {
-   "n": 0,
-   "won": 0,
-   "win": null,
-   "ae": null,
-   "roi": null
+   "n": 24,
+   "won": 5,
+   "win": 20.8,
+   "ae": 1.75,
+   "roi": 62.5
   }
  },
  "note_v4": "v4 (4-6 lb drop negative, no trouble-in-running credit, flat trip change and hurdle jumping-error credit) was designed on races up to 12 Dec, so only the 'from 17 Dec' rows test it fairly.",
  "note_v3": "v3 (improving horses not marked down) was designed on races up to 11 Dec, so only the 'from 13 Dec' rows are a fair test of it.",
  "by_code": {
   "flat|v1": {
-   "n": 192,
-   "won": 36,
-   "win": 18.8,
-   "ae": 1.18,
-   "roi": -2.8
+   "n": 202,
+   "won": 37,
+   "win": 18.3,
+   "ae": 1.16,
+   "roi": -4.9
   },
   "flat|v2": {
-   "n": 182,
-   "won": 25,
-   "win": 13.7,
-   "ae": 1.07,
-   "roi": 1.7
+   "n": 192,
+   "won": 27,
+   "win": 14.1,
+   "ae": 1.11,
+   "roi": 7.1
   },
   "flat|v3": {
-   "n": 184,
-   "won": 25,
-   "win": 13.6,
-   "ae": 1.03,
-   "roi": 0.6
+   "n": 194,
+   "won": 27,
+   "win": 13.9,
+   "ae": 1.06,
+   "roi": 6.0
   },
   "flat|v4": {
-   "n": 181,
-   "won": 29,
-   "win": 16.0,
-   "ae": 1.16,
-   "roi": 15.1
+   "n": 191,
+   "won": 31,
+   "win": 16.2,
+   "ae": 1.19,
+   "roi": 19.8
   },
   "chase|v1": {
-   "n": 87,
-   "won": 13,
-   "win": 14.9,
-   "ae": 1.08,
-   "roi": -15.6
+   "n": 93,
+   "won": 14,
+   "win": 15.1,
+   "ae": 1.1,
+   "roi": -8.2
   },
   "chase|v2": {
-   "n": 86,
-   "won": 13,
-   "win": 15.1,
-   "ae": 1.15,
-   "roi": -15.6
+   "n": 92,
+   "won": 14,
+   "win": 15.2,
+   "ae": 1.17,
+   "roi": -8.0
   },
   "chase|v3": {
-   "n": 86,
-   "won": 16,
-   "win": 18.6,
-   "ae": 1.32,
-   "roi": -0.8
+   "n": 92,
+   "won": 17,
+   "win": 18.5,
+   "ae": 1.33,
+   "roi": 5.8
   },
   "chase|v4": {
-   "n": 85,
-   "won": 16,
-   "win": 18.8,
+   "n": 91,
+   "won": 17,
+   "win": 18.7,
    "ae": 1.35,
-   "roi": 3.1
+   "roi": 9.5
   },
   "hurdle|v1": {
-   "n": 101,
+   "n": 110,
    "won": 17,
-   "win": 16.8,
-   "ae": 1.05,
-   "roi": -19.5
+   "win": 15.5,
+   "ae": 0.98,
+   "roi": -26.1
   },
   "hurdle|v2": {
-   "n": 97,
-   "won": 15,
-   "win": 15.5,
-   "ae": 1.06,
-   "roi": -0.2
+   "n": 105,
+   "won": 16,
+   "win": 15.2,
+   "ae": 1.05,
+   "roi": -4.3
   },
   "hurdle|v3": {
-   "n": 97,
-   "won": 16,
-   "win": 16.5,
-   "ae": 1.17,
-   "roi": 0.6
+   "n": 105,
+   "won": 17,
+   "win": 16.2,
+   "ae": 1.16,
+   "roi": -3.4
   },
   "hurdle|v4": {
-   "n": 97,
-   "won": 16,
-   "win": 16.5,
-   "ae": 1.14,
-   "roi": -6.7
+   "n": 105,
+   "won": 18,
+   "win": 17.1,
+   "ae": 1.18,
+   "roi": -7.7
   }
  }
 }
