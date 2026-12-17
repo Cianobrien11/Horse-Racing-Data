@@ -60,6 +60,11 @@ def new_tags(h, race):
     if code == "flat" and isinstance(d, int) and n >= 6:
         third = d / n
         out.append("n: low draw" if third <= 1 / 3 else "n: high draw" if third > 2 / 3 else "n: middle draw")
+    # last-furlong speed last time vs that field (from the locked card's sectionals; same race as last_run only)
+    sec = (h.get("sectionals") or [None])[0] or {}
+    if sec and sec.get("date") == (h.get("last_run") or {}).get("date") and sec.get("last1_rank") and (sec.get("n") or 0) >= 5:
+        if sec["last1_rank"] <= max(1, round(sec["n"] * 0.25)): out.append("n: top-quarter last furlong last time")
+        elif sec["last1_rank"] > sec["n"] / 2: out.append("n: bottom-half last furlong last time")
     try:
         import horse_notes as _HN
         D = _HN.debut_mark(h, race)
@@ -295,6 +300,7 @@ TESTS = [
     dict(id="T23", code="all", tag="box: Short-priced horses we fancy", desc="Box: short-priced horses we fancy", was="66 picks, 27 won, A/E 1.47, +30%"),
     dict(id="T24", code="all", tag="box: Form franked: beat horses that have won since", desc="Box: form franked - beat horses that have won since (rivals' marks not down 1+ lb, rivals under 10 runs since)", was="last-race call Stronger/Well confirmed: 158 runners, A/E about 1.45; winner-from-behind 176 runners A/E 1.33"),
     dict(id="T25", code="flat", tag="m: 2nd favourite", desc="Flat: the SP 2nd favourite (market angle - known at the off)", was="deep breakdown 141 flat races: A/E 1.41 both halves; flat favourite A/E 0.83"),
+    dict(id="T26", code="hurdle", tag="n: top-quarter last furlong last time", desc="Hurdles: top-quarter last-furlong speed last time (vs that field)", was="1-15 Dec: 143 hurdlers, A/E 1.39 both weeks; bottom half 0.62"),
 ]
 TARGET = 300   # runners per test before it is judged
 
@@ -303,9 +309,10 @@ def forward_tests(rows):
     new = [x for x in rows if x["date"] >= LOCK_DATE]
     new12 = [x for x in rows if x["date"] >= "2026-12-12"]
     new13 = [x for x in rows if x["date"] >= "2026-12-13"]
+    new18 = [x for x in rows if x["date"] >= "2026-12-18"]
     out = []
     for t in TESTS:
-        src_ = new13 if t["id"] == "T25" else new12 if t["id"] in ("T21", "T22", "T23", "T24") else new
+        src_ = new18 if t["id"] == "T26" else new13 if t["id"] == "T25" else new12 if t["id"] in ("T21", "T22", "T23", "T24") else new
         sub = [x for x in src_ if t["code"] == "all" or x["code"] == t["code"]
                or (t["code"] == "jumps" and x["code"] in ("hurdle", "chase"))]
         if t["tag"] == "sel": rs = [x for x in sub if x["sel"]]
@@ -316,7 +323,7 @@ def forward_tests(rows):
         ae = round(w / e, 2) if e else None
         neg = t.get("expect") == "neg"
         need = 100 if isinstance(t["tag"], (tuple, list)) else 30
-        tgt = 100 if t["id"] in ("T21", "T22", "T23", "T24", "T25") else TARGET
+        tgt = 100 if t["id"] in ("T21", "T22", "T23", "T24", "T25", "T26") else TARGET
         if n < need and t["id"] not in ("T21", "T22", "T23"): verdict = "Collecting"
         elif n < 30: verdict = "Collecting"
         elif n >= tgt and w >= (10 if tgt == 100 else 20):
@@ -324,7 +331,7 @@ def forward_tests(rows):
         else:
             verdict = "On track" if (ae is not None and (ae < 1.0 if neg else ae > 1.0)) else "Behind"
         out.append(dict(t, runners=n, winners=w, ae=ae, roi=round(100 * pl / n, 1) if n else None,
-                        win=round(100 * w / n, 1) if n else None, verdict=verdict, target=(100 if t["id"] in ("T21", "T22", "T23", "T24", "T25") else TARGET)))
+                        win=round(100 * w / n, 1) if n else None, verdict=verdict, target=(100 if t["id"] in ("T21", "T22", "T23", "T24", "T25", "T26") else TARGET)))
     return dict(locked=LOCK_DATE, tests=out, races=len({x["race_id"] for x in new}))
 
 
