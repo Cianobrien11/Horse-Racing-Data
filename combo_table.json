@@ -1,24 +1,24 @@
 {
  "all": {
-  "pairs": 2768,
-  "strong_n": 203,
-  "weak_n": 91,
+  "pairs": 3019,
+  "strong_n": 213,
+  "weak_n": 96,
   "chance_strong": [
-   155,
-   171,
-   177,
+   170,
    186,
-   221
+   190,
+   204,
+   244
   ],
   "chance_weak": [
-   72,
-   74,
-   87,
-   92,
-   102
+   73,
+   77,
+   88,
+   96,
+   111
   ],
-  "chance_strong_avg": 182,
-  "chance_weak_avg": 85,
+  "chance_strong_avg": 199,
+  "chance_weak_avg": 89,
   "strong": [
    {
     "a": "Course multi winner",
@@ -318,6 +318,17 @@
     "roi": 59.9
    },
    {
+    "a": "Top-quarter last furlong last time",
+    "b": "Well above highest winning mark",
+    "runners": 67,
+    "winners": 20,
+    "ae": 1.76,
+    "ae1": 1.63,
+    "ae2": 1.86,
+    "best_single": 1.24,
+    "roi": 34.6
+   },
+   {
     "a": "Big switch to softer ground",
     "b": "Forfranked2",
     "runners": 61,
@@ -448,17 +459,6 @@
     "ae2": 1.96,
     "best_single": 1.22,
     "roi": -27.6
-   },
-   {
-    "a": "Wt scenario d",
-    "b": "Raised 5plus",
-    "runners": 55,
-    "winners": 16,
-    "ae": 1.66,
-    "ae1": 1.47,
-    "ae2": 1.73,
-    "best_single": 1.3,
-    "roi": 5.8
    }
   ],
   "weak": [
@@ -661,6 +661,17 @@
     "roi": -40.3
    },
    {
+    "a": "Flat all-weather",
+    "b": "Poor record on the going",
+    "runners": 443,
+    "winners": 11,
+    "ae": 0.41,
+    "ae1": 0.35,
+    "ae2": 0.54,
+    "best_single": 1.0,
+    "roi": -72.9
+   },
+   {
     "a": "Excuse in last-run comment",
     "b": "Mark dropping - out of form",
     "runners": 185,
@@ -725,41 +736,30 @@
     "ae2": 0.28,
     "best_single": 1.1,
     "roi": -51.3
-   },
-   {
-    "a": "Proven at the track",
-    "b": "Suited to conditions",
-    "runners": 75,
-    "winners": 4,
-    "ae": 0.45,
-    "ae1": 0.8,
-    "ae2": 0.0,
-    "best_single": 1.16,
-    "roi": -68.8
    }
   ],
   "mid": "2026-12-06"
  },
  "flat": {
-  "pairs": 1748,
-  "strong_n": 129,
-  "weak_n": 105,
+  "pairs": 1959,
+  "strong_n": 134,
+  "weak_n": 110,
   "chance_strong": [
-   98,
-   101,
-   101,
-   104,
-   111
+   107,
+   109,
+   110,
+   117,
+   119
   ],
   "chance_weak": [
-   40,
    42,
-   49,
-   68,
-   83
+   43,
+   52,
+   74,
+   86
   ],
-  "chance_strong_avg": 103,
-  "chance_weak_avg": 56,
+  "chance_strong_avg": 112,
+  "chance_weak_avg": 59,
   "strong": [
    {
     "a": "Long absence",
@@ -1482,25 +1482,25 @@
   "mid": "2026-12-06"
  },
  "hurdle": {
-  "pairs": 1052,
-  "strong_n": 88,
-  "weak_n": 27,
+  "pairs": 1119,
+  "strong_n": 96,
+  "weak_n": 36,
   "chance_strong": [
-   65,
-   83,
-   89,
-   94,
-   103
+   75,
+   91,
+   102,
+   105,
+   128
   ],
   "chance_weak": [
    24,
-   29,
-   34,
+   31,
+   35,
    36,
-   47
+   50
   ],
-  "chance_strong_avg": 87,
-  "chance_weak_avg": 34,
+  "chance_strong_avg": 100,
+  "chance_weak_avg": 35,
   "strong": [
    {
     "a": "2+ recent non-finishes",
@@ -1712,6 +1712,17 @@
     "roi": 16.5
    },
    {
+    "a": "Has won at this class",
+    "b": "Top-quarter last furlong last time",
+    "runners": 43,
+    "winners": 17,
+    "ae": 1.81,
+    "ae1": 1.79,
+    "ae2": 1.82,
+    "best_single": 1.39,
+    "roi": 65.4
+   },
+   {
     "a": "Consistent",
     "b": "Suited to conditions",
     "runners": 59,
@@ -1776,6 +1787,17 @@
     "ae2": 1.4,
     "best_single": 1.14,
     "roi": 47.0
+   },
+   {
+    "a": "Top-quarter last furlong last time",
+    "b": "Conditions questionable",
+    "runners": 40,
+    "winners": 7,
+    "ae": 1.73,
+    "ae1": 1.49,
+    "ae2": 1.96,
+    "best_single": 1.39,
+    "roi": 10.9
    },
    {
     "a": "Jockey change",
@@ -1919,28 +1941,6 @@
     "ae2": 1.64,
     "best_single": 1.18,
     "roi": -0.2
-   },
-   {
-    "a": "Lowest mark for some time",
-    "b": "Placed off higher 12m",
-    "runners": 68,
-    "winners": 12,
-    "ae": 1.63,
-    "ae1": 1.77,
-    "ae2": 1.41,
-    "best_single": 1.23,
-    "roi": 41.7
-   },
-   {
-    "a": "Handicap: needs to find improvement",
-    "b": "Long absence",
-    "runners": 73,
-    "winners": 9,
-    "ae": 1.63,
-    "ae1": 1.6,
-    "ae2": 1.66,
-    "best_single": 1.19,
-    "roi": 38.2
    }
   ],
   "weak": [
@@ -1967,6 +1967,17 @@
     "roi": -78.0
    },
    {
+    "a": "Bottom-half last furlong last time",
+    "b": "Untried track",
+    "runners": 142,
+    "winners": 4,
+    "ae": 0.4,
+    "ae1": 0.23,
+    "ae2": 0.51,
+    "best_single": 0.93,
+    "roi": -78.7
+   },
+   {
     "a": "Dropped 1to4",
     "b": "2nd or 3rd handicap run",
     "runners": 101,
@@ -1976,6 +1987,17 @@
     "ae2": 0.0,
     "best_single": 0.99,
     "roi": -48.6
+   },
+   {
+    "a": "Good recent form",
+    "b": "Bottom-half last furlong last time",
+    "runners": 91,
+    "winners": 4,
+    "ae": 0.41,
+    "ae1": 0.46,
+    "ae2": 0.37,
+    "best_single": 1.03,
+    "roi": -59.1
    },
    {
     "a": "Dropped 1to4",
@@ -1989,6 +2011,28 @@
     "roi": -55.3
    },
    {
+    "a": "Wears headgear",
+    "b": "Bottom-half last furlong last time",
+    "runners": 134,
+    "winners": 4,
+    "ae": 0.42,
+    "ae1": 0.27,
+    "ae2": 0.51,
+    "best_single": 0.88,
+    "roi": -62.3
+   },
+   {
+    "a": "Consistent",
+    "b": "Bottom-half last furlong last time",
+    "runners": 65,
+    "winners": 3,
+    "ae": 0.44,
+    "ae1": 0.69,
+    "ae2": 0.25,
+    "best_single": 0.91,
+    "roi": -71.9
+   },
+   {
     "a": "Handicap: unproven off its mark",
     "b": "Won in last 6 runs",
     "runners": 66,
@@ -2000,6 +2044,28 @@
     "roi": -62.6
    },
    {
+    "a": "Bottom-half last furlong last time",
+    "b": "Won in last 6 runs",
+    "runners": 102,
+    "winners": 4,
+    "ae": 0.45,
+    "ae1": 0.49,
+    "ae2": 0.41,
+    "best_single": 1.03,
+    "roi": -76.0
+   },
+   {
+    "a": "Dropped 1to4",
+    "b": "Bottom-half last furlong last time",
+    "runners": 164,
+    "winners": 6,
+    "ae": 0.48,
+    "ae1": 0.4,
+    "ae2": 0.54,
+    "best_single": 0.96,
+    "roi": -58.1
+   },
+   {
     "a": "Suitability: neutral / unknown",
     "b": "Untried track",
     "runners": 130,
@@ -2009,6 +2075,17 @@
     "ae2": 0.43,
     "best_single": 0.93,
     "roi": -81.8
+   },
+   {
+    "a": "Forfranked2",
+    "b": "Bottom-half last furlong last time",
+    "runners": 180,
+    "winners": 7,
+    "ae": 0.5,
+    "ae1": 0.69,
+    "ae2": 0.36,
+    "best_single": 0.94,
+    "roi": -51.0
    },
    {
     "a": "Well suited to conditions",
@@ -2132,116 +2209,39 @@
     "roi": -71.0
    },
    {
-    "a": "Wt scenario a",
-    "b": "Never won a handicap",
-    "runners": 109,
-    "winners": 4,
+    "a": "Jockey claim",
+    "b": "Bottom-half last furlong last time",
+    "runners": 90,
+    "winners": 3,
     "ae": 0.55,
-    "ae1": 0.36,
-    "ae2": 0.67,
-    "best_single": 0.85,
-    "roi": -22.9
-   },
-   {
-    "a": "Handicap: mark may understate ability",
-    "b": "Placed off higher 12m",
-    "runners": 48,
-    "winners": 3,
-    "ae": 0.56,
-    "ae1": 0.76,
-    "ae2": 0.36,
-    "best_single": 1.2,
-    "roi": -64.9
-   },
-   {
-    "a": "Dropping in class",
-    "b": "Handicap: unproven off its mark",
-    "runners": 66,
-    "winners": 4,
-    "ae": 0.57,
-    "ae1": 0.49,
-    "ae2": 0.69,
-    "best_single": 1.19,
-    "roi": -48.5
-   },
-   {
-    "a": "Handicap debut",
-    "b": "Won in last 6 runs",
-    "runners": 74,
-    "winners": 5,
-    "ae": 0.58,
-    "ae1": 0.55,
-    "ae2": 0.71,
-    "best_single": 1.03,
-    "roi": -68.1
-   },
-   {
-    "a": "Age 6-8",
-    "b": "Won off higher",
-    "runners": 60,
-    "winners": 4,
-    "ae": 0.58,
-    "ae1": 0.56,
+    "ae1": 0.42,
     "ae2": 0.66,
-    "best_single": 0.93,
-    "roi": -66.5
-   },
-   {
-    "a": "Lightly raced",
-    "b": "Handicap: unproven off its mark",
-    "runners": 52,
-    "winners": 5,
-    "ae": 0.59,
-    "ae1": 0.44,
-    "ae2": 0.76,
-    "best_single": 0.85,
-    "roi": -43.0
-   },
-   {
-    "a": "Consistent",
-    "b": "Handicap debut",
-    "runners": 49,
-    "winners": 3,
-    "ae": 0.59,
-    "ae1": 0.71,
-    "ae2": 0.0,
-    "best_single": 0.91,
-    "roi": -60.7
-   },
-   {
-    "a": "Negative last-run comment",
-    "b": "Trainer hot",
-    "runners": 41,
-    "winners": 3,
-    "ae": 0.59,
-    "ae1": 0.66,
-    "ae2": 0.49,
-    "best_single": 0.9,
-    "roi": -28.0
+    "best_single": 1.0,
+    "roi": -29.7
    }
   ],
   "mid": "2026-12-06"
  },
  "chase": {
-  "pairs": 848,
+  "pairs": 890,
   "strong_n": 75,
   "weak_n": 21,
   "chance_strong": [
-   34,
-   56,
-   68,
-   76,
-   112
+   43,
+   57,
+   69,
+   86,
+   123
   ],
   "chance_weak": [
    14,
    27,
-   27,
    30,
+   31,
    46
   ],
-  "chance_strong_avg": 69,
-  "chance_weak_avg": 29,
+  "chance_strong_avg": 76,
+  "chance_weak_avg": 30,
   "strong": [
    {
     "a": "Poor record at the track",
@@ -2919,5 +2919,5 @@
   ],
   "mid": "2026-12-06"
  },
- "_built": "2026-12-17 01:55"
+ "_built": "2026-12-17 14:36"
 }

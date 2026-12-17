@@ -371,6 +371,20 @@
    "win": 22.6,
    "verdict": "On track",
    "target": 100
+  },
+  {
+   "id": "T26",
+   "code": "hurdle",
+   "tag": "n: top-quarter last furlong last time",
+   "desc": "Hurdles: top-quarter last-furlong speed last time (vs that field)",
+   "was": "1-15 Dec: 143 hurdlers, A/E 1.39 both weeks; bottom half 0.62",
+   "runners": 0,
+   "winners": 0,
+   "ae": null,
+   "roi": null,
+   "win": null,
+   "verdict": "Collecting",
+   "target": 100
   }
  ],
  "races": 142

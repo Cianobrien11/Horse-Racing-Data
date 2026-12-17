@@ -370,6 +370,20 @@
     "status": "Established"
    },
    {
+    "tag": "n: top-quarter last furlong last time",
+    "label": "Top-quarter last furlong last time",
+    "group": "New",
+    "runners": 562,
+    "winners": 97,
+    "win": 17.3,
+    "implied": 15.3,
+    "ae": 1.13,
+    "roi": -19.7,
+    "ae1": 1.05,
+    "ae2": 1.19,
+    "status": "Established"
+   },
+   {
     "tag": "raised_5plus",
     "label": "Raised 5plus",
     "group": "Handicap",
@@ -930,6 +944,20 @@
     "status": "Exploratory"
    },
    {
+    "tag": "n: flat all-weather",
+    "label": "Flat all-weather",
+    "group": "New",
+    "runners": 1954,
+    "winners": 192,
+    "win": 9.8,
+    "implied": 9.8,
+    "ae": 1.0,
+    "roi": -25.6,
+    "ae1": 1.0,
+    "ae2": 1.0,
+    "status": "Exploratory"
+   },
+   {
     "tag": "poor_recent_form",
     "label": "Poor recent form",
     "group": "Conditions",
@@ -1235,6 +1263,20 @@
     "roi": -32.2,
     "ae1": 0.95,
     "ae2": 0.91,
+    "status": "Exploratory"
+   },
+   {
+    "tag": "n: bottom-half last furlong last time",
+    "label": "Bottom-half last furlong last time",
+    "group": "New",
+    "runners": 1080,
+    "winners": 76,
+    "win": 7.0,
+    "implied": 7.6,
+    "ae": 0.92,
+    "roi": -36.9,
+    "ae1": 1.01,
+    "ae2": 0.86,
     "status": "Exploratory"
    },
    {
@@ -1742,7 +1784,7 @@
     "status": "Too few"
    }
   ],
-  "n_tests": 124,
+  "n_tests": 127,
   "mid": "2026-12-06"
  },
  "flat": {
@@ -2522,6 +2564,20 @@
     "status": "Exploratory"
    },
    {
+    "tag": "n: bottom-half last furlong last time",
+    "label": "Bottom-half last furlong last time",
+    "group": "New",
+    "runners": 616,
+    "winners": 45,
+    "win": 7.3,
+    "implied": 7.1,
+    "ae": 1.03,
+    "roi": -31.9,
+    "ae1": 1.03,
+    "ae2": 1.03,
+    "status": "Exploratory"
+   },
+   {
     "tag": "n: low draw",
     "label": "Low draw",
     "group": "New",
@@ -2592,6 +2648,20 @@
     "status": "Exploratory"
    },
    {
+    "tag": "n: top-quarter last furlong last time",
+    "label": "Top-quarter last furlong last time",
+    "group": "New",
+    "runners": 343,
+    "winners": 53,
+    "win": 15.5,
+    "implied": 15.1,
+    "ae": 1.02,
+    "roi": -27.5,
+    "ae1": 0.98,
+    "ae2": 1.06,
+    "status": "Exploratory"
+   },
+   {
     "tag": "form_franked2",
     "label": "Forfranked2",
     "group": "Form",
@@ -2631,6 +2701,20 @@
     "roi": -20.3,
     "ae1": 0.89,
     "ae2": 1.12,
+    "status": "Exploratory"
+   },
+   {
+    "tag": "n: flat all-weather",
+    "label": "Flat all-weather",
+    "group": "New",
+    "runners": 1954,
+    "winners": 192,
+    "win": 9.8,
+    "implied": 9.8,
+    "ae": 1.0,
+    "roi": -25.6,
+    "ae1": 1.0,
+    "ae2": 1.0,
     "status": "Exploratory"
    },
    {
@@ -3306,7 +3390,7 @@
     "status": "Too few"
    }
   ],
-  "n_tests": 111,
+  "n_tests": 114,
   "mid": "2026-12-06"
  },
  "hurdle": {
@@ -3510,6 +3594,20 @@
     "ae1": 0.81,
     "ae2": 1.88,
     "status": "Too few"
+   },
+   {
+    "tag": "n: top-quarter last furlong last time",
+    "label": "Top-quarter last furlong last time",
+    "group": "New",
+    "runners": 143,
+    "winners": 31,
+    "win": 21.7,
+    "implied": 15.5,
+    "ae": 1.39,
+    "roi": -2.4,
+    "ae1": 1.33,
+    "ae2": 1.44,
+    "status": "Exploratory"
    },
    {
     "tag": "extra: m_big_softer_switch",
@@ -4730,6 +4828,20 @@
     "status": "Exploratory"
    },
    {
+    "tag": "n: bottom-half last furlong last time",
+    "label": "Bottom-half last furlong last time",
+    "group": "New",
+    "runners": 281,
+    "winners": 14,
+    "win": 5.0,
+    "implied": 7.6,
+    "ae": 0.66,
+    "roi": -45.1,
+    "ae1": 0.75,
+    "ae2": 0.58,
+    "status": "Exploratory"
+   },
+   {
     "tag": "extra: m_ran_well_higher_class",
     "label": "Ran well higher class",
     "group": "Class",
@@ -4814,7 +4926,7 @@
     "status": "Too few"
    }
   ],
-  "n_tests": 107,
+  "n_tests": 109,
   "mid": "2026-12-06"
  },
  "chase": {
@@ -5216,6 +5328,20 @@
     "status": "Exploratory"
    },
    {
+    "tag": "n: top-quarter last furlong last time",
+    "label": "Top-quarter last furlong last time",
+    "group": "New",
+    "runners": 76,
+    "winners": 13,
+    "win": 17.1,
+    "implied": 15.6,
+    "ae": 1.1,
+    "roi": -17.2,
+    "ae1": 0.87,
+    "ae2": 1.24,
+    "status": "Exploratory"
+   },
+   {
     "tag": "proven_trip",
     "label": "Proven at the trip",
     "group": "Conditions",
@@ -5577,6 +5703,20 @@
     "roi": -49.2,
     "ae1": 0.89,
     "ae2": 1.08,
+    "status": "Exploratory"
+   },
+   {
+    "tag": "n: bottom-half last furlong last time",
+    "label": "Bottom-half last furlong last time",
+    "group": "New",
+    "runners": 183,
+    "winners": 17,
+    "win": 9.3,
+    "implied": 9.5,
+    "ae": 0.98,
+    "roi": -40.7,
+    "ae1": 1.29,
+    "ae2": 0.77,
     "status": "Exploratory"
    },
    {
@@ -6294,7 +6434,7 @@
     "status": "Too few"
    }
   ],
-  "n_tests": 105,
+  "n_tests": 107,
   "mid": "2026-12-06"
  }
 }
