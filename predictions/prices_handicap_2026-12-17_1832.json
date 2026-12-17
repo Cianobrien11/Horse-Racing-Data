@@ -1,0 +1,61 @@
+{
+ "_meta": {
+  "date": "2026-12-17",
+  "checked": "2026-12-17 18:32",
+  "source": "Racing TV racecard (best odds shown)"
+ },
+ "2026-12-17|chelmsford-city|1900": {
+  "burdettestate": 41.0,
+  "stellarvision": 3.5,
+  "headforfreedom": 1.58,
+  "numerovingt": 13.0,
+  "carefreedream": 23.0,
+  "cosmicbond": 81.0
+ },
+ "_nr": {
+  "2026-12-17|chelmsford-city|1900": [
+   "Non-Runners 0/6 "
+  ],
+  "2026-12-17|chelmsford-city|1930": [
+   "Non-Runners 0/7 "
+  ],
+  "2026-12-17|chelmsford-city|2000": [
+   "Non-Runners 0/10 "
+  ],
+  "2026-12-17|chelmsford-city|2030": [
+   "Non-Runners 0/10 "
+  ]
+ },
+ "2026-12-17|chelmsford-city|1930": {
+  "alondra": 12.0,
+  "alpinegirl": 34.0,
+  "redhateagle": 3.0,
+  "merrimack": 6.0,
+  "royalaccord": 6.0,
+  "darksidethunder": 5.5,
+  "flagcarrier": 6.5
+ },
+ "2026-12-17|chelmsford-city|2000": {
+  "shalaaasker": 3.25,
+  "micksspirit": 11.0,
+  "rebelpath": 2.875,
+  "albertcee": 8.0,
+  "manonamission": 26.0,
+  "buraback": 26.0,
+  "keskon": 26.0,
+  "globaleffort": 81.0,
+  "poeticjack": 34.0
+ },
+ "2026-12-17|chelmsford-city|2030": {
+  "exoticbaby": 2.625,
+  "solanna": 10.0,
+  "marhabathechamp": 41.0,
+  "luckyluna": 7.0,
+  "romancespirit": 29.0,
+  "lookbacksmiling": 34.0,
+  "cityofkings": 29.0,
+  "traininvain": 3.0,
+  "meetmeinmeraki": 41.0,
+  "expound": 41.0
+ }
+}
