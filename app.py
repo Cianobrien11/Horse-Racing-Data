@@ -699,6 +699,73 @@ def combined_page():
                            best=None)
 
 
+
+_REVIEW_CACHE = {}
+
+
+def _review_stamp(date):
+    srcs = [os.path.join(_PRED_DIR, f) for f in (f"handicap_{date}.json", f"handicap_preview_{date}.json")]
+    srcs.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl"))
+    return tuple(os.path.getmtime(x) if os.path.exists(x) else 0 for x in srcs)
+
+
+def _prep_review_race(r, date, res):
+    """Full per-horse review analysis for one race, built once and kept until the card or results log changes."""
+    import copy
+    key = (date, r.get("race_id")); stamp = _review_stamp(date)
+    hit = _REVIEW_CACHE.get(key)
+    if hit and hit[0] == stamp:
+        return copy.deepcopy(hit[1])
+    r["result"] = res.get(r["race_id"])
+    for h in r["runners"]:
+        h["price"] = _frac(h.get("morning_price"))
+        try:
+            h["style_info"] = _HR.running_style(h)
+            h["review_paras"] = _HR.write_review(h, r, _AMAP)
+            h["stats"] = _HR.explain_stats(h, r, _AMAP)
+        except Exception:
+            h["review_paras"] = [h.get("review", "")]; h["stats"] = []
+    try:
+        r["overview"] = _HR.race_overview(r, _AMAP)
+    except Exception:
+        r["overview"] = None
+    try:
+        _HA.enrich_race(r, _AMAP)
+    except Exception as e:
+        print("assess failed", r.get("race_id"), e)
+    if len(_REVIEW_CACHE) > 300: _REVIEW_CACHE.clear()
+    _REVIEW_CACHE[key] = (stamp, copy.deepcopy(r))
+    return r
+
+
+def _review_log_index():
+    logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
+    log = [_json.loads(l) for l in open(logp, encoding="utf-8") if l.strip()] if os.path.exists(logp) else []
+    return {r["race_id"]: r for r in log}
+
+
+@app.route("/reviews/runner")
+def review_runner():
+    """Full analysis for one horse, loaded when the horse is opened on the Reviews page."""
+    date = request.args.get("date") or ""; rid = request.args.get("rid") or ""; horse = request.args.get("horse") or ""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date): return "bad date", 400
+    races = []
+    for f in (f"handicap_{date}.json", f"handicap_preview_{date}.json"):
+        fp = os.path.join(_PRED_DIR, f)
+        if os.path.exists(fp):
+            races = _json.load(open(fp, encoding="utf-8")); break
+    race = next((r for r in races if r.get("race_id") == rid), None)
+    if race is None: return "race not found", 404
+    hit = _REVIEW_CACHE.get((date, rid))
+    if hit and hit[0] == _review_stamp(date):
+        race = hit[1]
+    else:
+        race = _prep_review_race(race, date, _review_log_index())
+    h = next((x for x in race["runners"] if x.get("horse") == horse), None)
+    if h is None: return "horse not found", 404
+    return render_template("_review_runner.html", h=h, r=race, card_date=date)
+
+
 @app.route("/handicaps")
 def handicaps_page():
     dates = sorted({m_.group(1) for m_ in (re.search(r"handicap_(\d{4}-\d{2}-\d{2})\.json$", p)
@@ -721,24 +788,7 @@ def handicaps_page():
     logp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "handicap_forward_log.jsonl")
     log = [_json.loads(l) for l in open(logp, encoding="utf-8") if l.strip()] if os.path.exists(logp) else []
     res = {r["race_id"]: r for r in log}
-    for r in races:
-        r["result"] = res.get(r["race_id"])
-        for h in r["runners"]:
-            h["price"] = _frac(h.get("morning_price"))
-            try:
-                h["style_info"] = _HR.running_style(h)
-                h["review_paras"] = _HR.write_review(h, r, _AMAP)
-                h["stats"] = _HR.explain_stats(h, r, _AMAP)
-            except Exception as e:
-                h["review_paras"] = [h.get("review", "")]; h["stats"] = []
-        try:
-            r["overview"] = _HR.race_overview(r, _AMAP)
-        except Exception:
-            r["overview"] = None
-        try:
-            _HA.enrich_race(r, _AMAP)
-        except Exception as e:
-            print("assess failed", r.get("race_id"), e)
+    races = [_prep_review_race(r, want, res) for r in races]
     if code: races = [r for r in races if r.get("code") == code]
     races.sort(key=lambda r: r.get("time") or "")
     rec = []
