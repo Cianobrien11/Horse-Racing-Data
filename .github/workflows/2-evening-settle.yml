@@ -53,6 +53,7 @@ jobs:
           python predicted_odds.py --fit
           python factor_tracker.py
           python box_live.py 2026-11-24
+          python bsp_fetch.py $(date -u -d "3 days ago" +%F) $(date -u +%F) || true
           python shadow_review.py
       - name: Health check (settle) - pages must load before saving
         if: always()

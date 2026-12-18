@@ -505,6 +505,7 @@ def race_results_page():
                              morning=_frac(ch.get("morning_price")) if ch.get("morning_price") else "",
                              or_today=(ch.get("mark") or {}).get("today"), trainer=ch.get("trainer"),
                              odds=ch.get("odds") or {},
+                             bsp=_bsp_for(rid, h["horse"]),
                              sel=h["horse"] == (pred.get("selection") or r.get("top")),
                              danger=h["horse"] in (pred.get("dangers") or [])))
         rows.sort(key=lambda q: (q["fp"] is None, q["fp"] or 99))
@@ -522,7 +523,10 @@ def race_results_page():
     # day summary
     n = len(races); sw = sum(1 for x in races if x["sel"] and x["sel"]["fp"] == 1)
     pl = sum(((x["sel"]["sp"] or 0) - 1) * 10 if x["sel"]["fp"] == 1 else -10 for x in races if x["sel"] and x["sel"]["sp"])
-    summ = dict(races=n, sel_won=sw, top3=sum(1 for x in races if x["top3_hit"]), fav_won=sum(1 for x in races if x["fav_won"]), pl=pl)
+    _bs = [x["sel"] for x in races if x["sel"] and (x["sel"].get("bsp") or {}).get("bsp")]
+    pl_bsp = sum(((s_["bsp"]["bsp"] - 1) * 10 * (1 - BSP_COMMISSION)) if s_["fp"] == 1 else -10 for s_ in _bs)
+    summ = dict(races=n, sel_won=sw, top3=sum(1 for x in races if x["top3_hit"]), fav_won=sum(1 for x in races if x["fav_won"]), pl=pl,
+                pl_bsp=pl_bsp if _bs else None, n_bsp=len(_bs))
     return render_template("race_results.html", races=races, dates=dates[:30], want=want, code=code, summ=summ)
 
 
@@ -883,6 +887,7 @@ def app_results():
             h["price"] = _frac(h.get("sp")) if h.get("sp") else "-"
             h["ours"] = ((ch.get(h["horse"]) or {}).get("odds") or {}).get("fair")
             h["call"] = ((ch.get(h["horse"]) or {}).get("odds") or {}).get("label")
+            _b = _bsp_for(rid, h["horse"]); h["bsp"] = _b.get("bsp"); h["bsp_txt"] = (f"{_b['bsp']:.2f}" if _b.get("bsp") else "")
         try: pm = _PM.explain(r, c)
         except Exception: pm = None
         races.append(dict(race_id=rid, time=c.get("time") or rid.split("|")[2], course=c.get("course") or rid.split("|")[1].replace("-", " ").title(),
@@ -942,8 +947,33 @@ def app_performance():
         fw = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "forward_tests.json"), encoding="utf-8"))
     except Exception:
         fw = None
+    # Betfair SP: the same bets at BSP (5% commission on winnings) + closing-line value (morning price vs BSP)
+    _mp = {}
+    for _d in sorted({r["race_id"][:10] for r in R}):
+        _fp = os.path.join(_PRED_DIR, f"handicap_{_d}.json")
+        try:
+            for _c in _json.load(open(_fp, encoding="utf-8")):
+                for _h in _c.get("runners") or []: _mp[(_c["race_id"], _h["horse"])] = _h.get("morning_price")
+        except Exception: pass
+    def bsp_grp(pairs):
+        rows_ = []
+        for rid_, h_ in pairs:
+            if not h_: continue
+            b_ = _bsp_for(rid_, h_["horse"]).get("bsp")
+            if b_ and b_ > 1: rows_.append((h_, b_, _mp.get((rid_, h_["horse"]))))
+        n_ = len(rows_)
+        if not n_: return None
+        w_ = sum(1 for h_, b_, _ in rows_ if fpos(h_) == 1); e_ = sum(1 / b_ for _, b_, _ in rows_)
+        pl_ = sum(((b_ - 1) * (1 - BSP_COMMISSION)) if fpos(h_) == 1 else -1 for h_, b_, _ in rows_)
+        cl_ = [(m_ / b_) for _, b_, m_ in rows_ if m_ and m_ > 1]
+        return dict(n=n_, w=w_, win=round(100 * w_ / n_, 1), ae=round(w_ / e_, 2) if e_ else None, roi=round(100 * pl_ / n_, 1),
+                    clv_n=len(cl_), beat_bsp=round(100 * sum(1 for x in cl_ if x > 1) / len(cl_)) if cl_ else None,
+                    clv=round(100 * (sum(cl_) / len(cl_) - 1), 1) if cl_ else None)
+    bsp = dict(sel=bsp_grp([(r["race_id"], sel(r)) for r in R]), fav=bsp_grp([(r["race_id"], fav(r)) for r in R]),
+               lc=bsp_grp([(r["race_id"], h) for r in R for h in r.get("runners") or [] if h.get("verdict") == "Leading claims"]),
+               commission=int(BSP_COMMISSION * 100))
     d = dict(races=len(R), first=min((r["race_id"][:10] for r in R), default=""), last=max((r["race_id"][:10] for r in R), default=""),
-             verd=verd, top=top, rk=rk, by_code=by_code, by_fs=by_fs, by_px=by_px, by_conf=by_conf, pace_ok=pace_ok, pace_n=pace_n, fw=fw)
+             verd=verd, top=top, rk=rk, bsp=bsp, by_code=by_code, by_fs=by_fs, by_px=by_px, by_conf=by_conf, pace_ok=pace_ok, pace_n=pace_n, fw=fw)
     return render_template("app.html", screen="perf", P=d, races=[], card_date="", dates=[], today=_uk_today(), tomorrow="",
                            card_lock=None, is_preview=False, race=None)
 
@@ -981,6 +1011,28 @@ def app_api_runners():
 def _load_box_record():
     try: return _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "box_record.json"), encoding="utf-8"))
     except Exception: return None
+
+
+BSP_COMMISSION = 0.05   # Betfair commission on net winnings (standard UK/IRE rate; lower with discounts)
+_BSP_CACHE = {}
+
+
+def _bsp_day(date):
+    """predictions/bsp_<date>.json from bsp_fetch.py -> {hhmm: {horse_key: {bsp, place_bsp, morning_wap, ...}}}"""
+    fp_ = os.path.join(_PRED_DIR, f"bsp_{date}.json")
+    try: st_ = os.path.getmtime(fp_)
+    except Exception: return {}
+    hit = _BSP_CACHE.get(date)
+    if hit and hit[0] == st_: return hit[1]
+    try: d_ = _json.load(open(fp_, encoding="utf-8"))
+    except Exception: d_ = {}
+    _BSP_CACHE[date] = (st_, d_); return d_
+
+
+def _bsp_for(rid, horse):
+    d_, slug_, t_ = rid.split("|")
+    day = _bsp_day(d_).get(str(int(t_)) if t_.isdigit() else t_) or {}
+    return day.get(re.sub(r"[^a-z0-9]", "", re.sub(r"\((?:ire|gb|fr|ger|usa|us|uk|aus|nz|saf|ity|jpn)\)", "", str(horse).lower()))) or {}
 
 _ENRICH_CACHE = {}
 

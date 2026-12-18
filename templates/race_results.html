@@ -64,6 +64,7 @@ tr.r1 td{background:rgba(63,185,80,.08)} tr.issel td:first-child{box-shadow:inse
  <div class="kpi"><b>{{ summ.top3 }} / {{ summ.races }}</b><span>winner in our review top 3</span></div>
  <div class="kpi"><b>{{ summ.fav_won }}</b><span>SP favourites won</span></div>
  <div class="kpi"><b style="color:{{ '#8ddb9b' if summ.pl >= 0 else '#ff9a8f' }}">EUR{{ '%+.0f'|format(summ.pl) }}</b><span>selections, EUR10 at SP</span></div>
+ {% if summ.pl_bsp is not none %}<div class="kpi"><b style="color:{{ '#8ddb9b' if summ.pl_bsp >= 0 else '#ff9a8f' }}">EUR{{ '%+.0f'|format(summ.pl_bsp) }}</b><span>same bets at Betfair SP (5% commission)</span></div>{% endif %}
 </div>
 {% for r in races %}
 <details class="race" open id="{{ r.anchor }}" data-horses="{{ r.rows|map(attribute='horse')|join('|')|lower }}">
@@ -81,12 +82,13 @@ tr.r1 td{background:rgba(63,185,80,.08)} tr.issel td:first-child{box-shadow:inse
  {% if r.post_race %}<div class="fl" style="margin-top:4px">{{ r.post_race }}</div>{% endif %}
 </div>
 <table class="res">
-<tr><th>Pos</th><th>Horse</th><th class="num">SP</th><th class="hide num">Morning</th><th class="hide num">OR</th><th class="num hide">Our odds</th><th>Price call</th><th>Our verdict</th><th class="num">Our rank</th><th></th></tr>
+<tr><th>Pos</th><th>Horse</th><th class="num">SP</th><th class="num">BSP</th><th class="hide num">Morning</th><th class="hide num">OR</th><th class="num hide">Our odds</th><th>Price call</th><th>Our verdict</th><th class="num">Our rank</th><th></th></tr>
 {% for h in r.rows %}
 <tr class="{{ 'r1' if h.fp == 1 }} {{ 'issel' if h.sel }}">
  <td class="pos">{{ h.fp if h.fp else 'DNF' }}</td>
  <td><span class="hn">{{ h.horse }}</span>{% if h.sel %} <span class="pill sel">our selection</span>{% elif h.danger %} <span class="pill">danger</span>{% endif %}{% if h.trainer %}<div class="fl hide">{{ h.trainer }}</div>{% endif %}</td>
  <td class="num">{{ h.price }}</td>
+ <td class="num fl" title="Betfair SP{% if h.bsp.place_bsp %} / place BSP {{ h.bsp.place_bsp }}{% endif %}">{{ '%.2f'|format(h.bsp.bsp) if h.bsp and h.bsp.bsp else '-' }}</td>
  <td class="num hide fl">{{ h.morning or '-' }}</td>
  <td class="num hide fl">{{ h.or_today or '-' }}</td>
  <td class="num hide fl">{{ h.odds.fair or '-' }}{% if h.odds.chance %} <span class="fl">({{ h.odds.chance }}%)</span>{% endif %}</td>
@@ -96,7 +98,7 @@ tr.r1 td{background:rgba(63,185,80,.08)} tr.issel td:first-child{box-shadow:inse
  <td>{% if h.review or h.positives or h.negatives %}<span class="tog" onclick="tg(this)">review &#9662;</span>{% endif %}</td>
 </tr>
 {% if h.review or h.positives or h.negatives %}
-<tr class="rv"><td></td><td colspan="9">
+<tr class="rv"><td></td><td colspan="10">
  {% if h.review %}<div>{{ h.review }}</div>{% endif %}
  {% if h.positives %}<div style="margin-top:4px"><span class="pp">For:</span> {{ h.positives|join(' &middot; ')|safe }}</div>{% endif %}
  {% if h.negatives %}<div><span class="nn">Against:</span> {{ h.negatives|join(' &middot; ')|safe }}</div>{% endif %}
