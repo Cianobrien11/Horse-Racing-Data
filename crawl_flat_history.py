@@ -33,6 +33,10 @@ FOREIGN = ("happy-valley", "sha-tin", "meydan", "jebel-ali", "abu-dhabi", "sarat
            "lyon", "marseille", "vichy", "compiegne", "fontainebleau", "dortmund", "cologne", "baden-baden", "hoppegarten", "milan",
            "rome", "san-siro", "sha-tin", "tokyo", "nakayama", "kyoto", "hanshin", "randwick", "rosehill", "caulfield", "moonee-valley")
 MAX_TRIES = 3
+# UK & IRE courses only (allow-list from course_similarity.json = Cian's track sheet, 85 courses) -
+# a block-list let in South Africa, Bahrain etc. (found in the 17 Dec test run)
+UKIRE = set(json.load(open(os.path.join(HERE, "course_similarity.json"), encoding="utf-8")))
+UKIRE |= {"kempton-park-aw", "lingfield-park-aw", "newcastle-aw", "southwell-aw", "chelmsford", "the-curragh", "cork-mallow", "galway-ballybrit"}
 
 
 def day_path(d): return os.path.join(OUT, f"{d}.json")
@@ -98,7 +102,7 @@ def main():
             except Exception as e:
                 print(f"  !! {d} index: {str(e)[:100]} (will retry)", flush=True); continue
             links = sorted(set(re.findall(r"/results/" + re.escape(d) + r"/[a-z0-9-]+/\d{3,4}", hrefs)))
-            links = [l for l in links if l.split("/")[3] not in FOREIGN]
+            links = [l for l in links if l.split("/")[3] in UKIRE]
             tries = data.setdefault("_tries", {}); fails = 0
             for cp in links:
                 rid = f"{d}|{cp.split('/')[-2]}|{cp.split('/')[-1]}"

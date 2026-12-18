@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: site-data          # all three workflows share one queue, so they never push at the same time
+  group: lock          # own queue: a pending run is never cancelled by another workflow (GitHub keeps only 1 pending per group)
   cancel-in-progress: false
 
 jobs:

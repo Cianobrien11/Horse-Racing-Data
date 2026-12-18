@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: site-data
+  group: price-check          # own queue: a pending run is never cancelled by another workflow (GitHub keeps only 1 pending per group)
   cancel-in-progress: false
 
 jobs:
