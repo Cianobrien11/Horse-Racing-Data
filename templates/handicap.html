@@ -384,9 +384,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <p><b>Verdict</b> - Leading claims (top 2 reviews in the race, no big negative), Each-way claims, Needs to improve, Opposable. The prediction is the best-reviewed horse, with up to two dangers.</p>
 <p><b>Evidence %</b> - how much real data the review rests on. Price % - the chance the morning odds imply (100 / decimal odds), still including the bookmaker's margin.</p>
 </div></details>
-{% if record %}<div class="rec"><b>Forward test so far</b> <span class="fl">(top-rated horse, EUR10 at SP)</span><br>
-{% for g in record %}<span class="fl">{{ g.label }}:</span> {{ g.races }} races, selection won {{ g.win }}% (random {{ g.rand }}%), placed {{ g.placed }}%, ROI {{ g.roi }}% &middot; favourite won {{ g.fav }}%<br>{% endfor %}
-{% for g in conf %}<span class="fl">Confidence "{{ g.label }}":</span> {{ g.races }} races, won {{ g.win }}%, placed {{ g.placed }}%, ROI {{ g.roi }}%<br>{% endfor %}</div>{% endif %}
+
 
 {% if show_lessons %}
 <div class="rec"><b>What's working</b> <span class="fl">- every settled runner, grouped by the evidence in its review. "Edge" = actual win % minus the win % its SP implied (positive = the market under-rated that evidence). Small samples mean nothing yet; this table is what the prediction rules will be revised from.</span>
@@ -402,7 +400,18 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <div class="opps" style="margin-top:8px">{% for title, items in opps.items() %}<div class="box"><h5>{{ title }}</h5>
 {% if items %}<ol>{% for o in items %}<li><a href="#" data-goto="{{ o.rid }}"><b>{{ o.horse }}</b></a> <span class="fl">{{ o.race }}{% if o.price %} &middot; {{ o.price }}{% endif %}</span><br><span class="fl">{{ o.why }}</span></li>{% endfor %}</ol>
 {% else %}<span class="fl">none today</span>{% endif %}</div>{% endfor %}</div>
-<p class="fl">No value ranking yet: a model probability needs settled races to calibrate it, and the scorecard backtest showed every uncalibrated "value" signal lost. These lists say where the evidence points, not that the price is wrong.</p>
+{% if box_rec and box_rec.boxes %}
+<div class="rec" style="margin-top:10px"><b>Box track record</b> <span class="fl">(every box rebuilt from that morning's locked card, {{ box_rec.first }} to {{ box_rec.last }}; EUR10 to win at SP; updated {{ box_rec.built }})</span>
+<table class="ls" style="margin-top:6px"><tr><th>Box</th><th>Picks</th><th>Won</th><th>Placed</th><th>A/E</th><th>ROI</th><th>Profit</th><th>Since 12 Dec (live)</th><th class="hide">Flat / Hurdle / Chase A/E</th></tr>
+{% for title, R in box_rec.boxes.items() %}{% set A_ = R.all or {} %}{% set L_ = R.live or {} %}
+<tr><td>{{ title }}</td><td>{{ A_.n }}</td><td>{{ A_.won }}{% if R.oppose %} <span class="fl">({{ A_.lost }} lost)</span>{% endif %}</td><td>{{ A_.placed }}%</td>
+<td class="{{ ('tr' if A_.ae and A_.ae < 1 else 'tg') if R.oppose else ('tg' if A_.ae and A_.ae >= 1.05 else 'tr' if A_.ae and A_.ae < 0.95 else '') }}">{{ A_.ae }}</td>
+{% if R.oppose %}<td class="{{ 'tg' if (A_.lay_roi or 0) >= 0 else 'tr' }}">lay {{ '%+.0f'|format(A_.lay_roi) }}%</td><td class="{{ 'tg' if (A_.lay_pl or 0) >= 0 else 'tr' }}">EUR{{ '%+d'|format(A_.lay_pl) }}</td>
+{% else %}<td class="{{ 'tg' if (A_.roi or 0) >= 0 else 'tr' }}">{{ '%+.0f'|format(A_.roi) }}%</td><td class="{{ 'tg' if (A_.pl or 0) >= 0 else 'tr' }}">EUR{{ '%+d'|format(A_.pl) }}</td>{% endif %}
+<td class="fl">{% if L_.n %}{{ L_.won }}/{{ L_.n }} &middot; A/E {{ L_.ae }} &middot; {{ ('lay ' ~ ('%+.0f'|format(L_.lay_roi))) if R.oppose else ('%+.0f'|format(L_.roi)) }}%{% else %}-{% endif %}</td>
+<td class="fl hide">{% for c in ('flat','hurdle','chase') %}{% set C_ = (R.by_code or {}).get(c) %}{{ C_.ae if C_ else '-' }}{{ ' / ' if not loop.last }}{% endfor %}</td></tr>{% endfor %}</table>
+<p class="fl">A/E = winners vs what the SPs implied (bookmaker margin removed); above 1 = the box beat the market. For the "oppose" box, below 1 is good and the ROI is for laying each pick at SP (no commission). Races before 12 Dec were used to design the current boxes, so only the "Since 12 Dec" column is a fair test; each box needs about 100 picks before it means much. Value calls come from "our odds" on each runner card.</p></div>
+{% else %}<p class="fl">Box track record appears after the next evening settle. Value calls come from "our odds" on each runner card; these lists say where the evidence points, not that the price is wrong.</p>{% endif %}
 </details>
 {% endif %}
 
@@ -654,6 +663,9 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <p class="fl">BSP and closing-line value are not available (no Betfair data). Samples under ~200 bets are noise; the 95% range shows how wide the uncertainty is.</p>
 {% else %}<p class="fl" style="margin-top:8px">No settled races yet. After each evening settle this shows win rate with its 95% range, ROI, actual vs expected winners, drawdown, and breakdowns by code, country, confidence, price band and field size, plus calibration.</p>{% endif %}
 </details>
+{% if record %}<div class="rec"><b>Forward test so far</b> <span class="fl">(top-rated horse, EUR10 at SP)</span><br>
+{% for g in record %}<span class="fl">{{ g.label }}:</span> {{ g.races }} races, selection won {{ g.win }}% (random {{ g.rand }}%), placed {{ g.placed }}%, ROI {{ g.roi }}% &middot; favourite won {{ g.fav }}%<br>{% endfor %}
+{% for g in conf %}<span class="fl">Confidence "{{ g.label }}":</span> {{ g.races }} races, won {{ g.win }}%, placed {{ g.placed }}%, ROI {{ g.roi }}%<br>{% endfor %}</div>{% endif %}
 {% if fwd %}<div class="rec"><b>Forward test: selection vs the market</b> <span class="fl">(EUR10 at SP; each-way = EUR5 win + EUR5 place at standard terms)</span>
 <table class="ls" style="margin-top:6px"><tr><th></th><th>Races</th><th>Win %</th><th>Place %</th><th>Win ROI</th><th>Each-way ROI</th></tr>
 <tr><td>Our selection</td><td>{{ fwd.sel.n }}</td><td>{{ fwd.sel.win }}</td><td>{{ fwd.sel.place }}</td><td class="{{ 'tg' if fwd.sel.roi_win >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.sel.roi_win) }}%</td><td class="{{ 'tg' if fwd.sel.roi_ew >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.sel.roi_ew) }}%</td></tr>

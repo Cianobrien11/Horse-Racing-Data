@@ -759,7 +759,7 @@ def handicaps_page():
                              placed=round(100 * sum(r["top_placed"] for r in rs) / len(rs), 1), roi=round(100 * sum(p) / len(p), 1) if p else None))
     return render_template("handicap.html", card_date=want, dates=dates[:14], races=races, code=code, record=rec, frozen_ts=frozen,
                            lessons=lessons, conf=conf, show_lessons=request.args.get("view") == "lessons",
-                           opps=_HA.opportunities(races), dash=_HA.dashboard(log), wt=_HA.winner_tracker(log),
+                           opps=_HA.opportunities(races), box_rec=_load_box_record(), dash=_HA.dashboard(log), wt=_HA.winner_tracker(log),
                            is_preview=is_preview, today=today, tomorrow=tomorrow,
                            fresh=_HA.data_freshness(want, today, frozen, is_preview), card_lock=frozen,
                            fwd=_fwd_compare(log))
@@ -977,6 +977,11 @@ def app_api_runners():
 
 
 # ---------------------------------------------------------------- speed: build each race's analysis once (10 Dec 2026)
+
+def _load_box_record():
+    try: return _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "box_record.json"), encoding="utf-8"))
+    except Exception: return None
+
 _ENRICH_CACHE = {}
 
 

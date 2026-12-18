@@ -41,4 +41,29 @@ for box, rows in picks.items():
           + (f", lay ROI {100*lay/n:+.0f}%" if "oppose" in box.lower() else ""))
     print("   winners:", ", ".join(f"{r['horse']} {r['sp']:g}" for r in rows if r["fp"] == 1) or "none")
 json.dump({k: v for k, v in picks.items()}, open("box_live_result.json", "w", encoding="utf-8"), indent=1)
+
+
+# ---------------------------------------------------------------- small summary for the Reviews page (box_record.json)
+def _sum(rows, oppose=False):
+    n = len(rows)
+    if not n: return None
+    w = sum(1 for r in rows if r["fp"] == 1); e = sum(r["p"] for r in rows)
+    pl = sum((r["sp"] - 1) if r["fp"] == 1 else -1 for r in rows)
+    out = dict(n=n, won=w, win=round(100 * w / n, 1), placed=round(100 * sum(1 for r in rows if r["fp"] <= 3) / n, 1),
+               ae=round(w / e, 2) if e else None, roi=round(100 * pl / n, 1), pl=round(10 * pl))
+    if oppose:
+        lay = sum(1 if r["fp"] != 1 else -(r["sp"] - 1) for r in rows)
+        out.update(lost=n - w, lay_roi=round(100 * lay / n, 1), lay_pl=round(10 * lay))
+    return out
+
+
+import datetime as _dt
+rec = dict(built=_dt.datetime.now().strftime("%Y-%m-%d %H:%M"), first=days[0] if days else None, last=days[-1] if days else None,
+           live_from="2026-12-12", boxes={})
+for box, rows in picks.items():
+    opp = "oppose" in box.lower()
+    rec["boxes"][box] = dict(all=_sum(rows, opp), live=_sum([r for r in rows if r["date"] >= "2026-12-12"], opp),
+                             by_code={c: _sum([r for r in rows if r["code"] == c], opp) for c in ("flat", "hurdle", "chase")},
+                             oppose=opp)
+json.dump(rec, open("box_record.json", "w", encoding="utf-8"), indent=1)
 print("\nDone - tell Quick")

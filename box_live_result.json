@@ -1,183 +1,501 @@
 {
- "Best handicap position": [
+ "Short-priced horses we fancy": [
   {
-   "date": "2026-12-12",
-   "horse": "Take No Chances",
-   "sp": 15.0,
-   "fp": 6,
-   "p": 0.05672422764754986,
-   "code": "hurdle"
-  },
-  {
-   "date": "2026-12-12",
-   "horse": "Bomb Squad",
-   "sp": 15.0,
+   "date": "2026-11-24",
+   "horse": "Far Far Out",
+   "sp": 3.25,
    "fp": 1,
-   "p": 0.05752338626321272,
+   "p": 0.2398321681456803,
    "code": "flat"
   },
   {
-   "date": "2026-12-12",
-   "horse": "Bajan Bandit",
-   "sp": 4.33,
-   "fp": 5,
-   "p": 0.20199719655882606,
-   "code": "flat"
-  },
-  {
-   "date": "2026-12-12",
-   "horse": "Lion S House",
-   "sp": 4.33,
-   "fp": 4,
-   "p": 0.19728604222209914,
-   "code": "flat"
-  },
-  {
-   "date": "2026-12-12",
-   "horse": "Blue Hill",
-   "sp": 8.5,
-   "fp": 5,
-   "p": 0.10329822791196318,
-   "code": "flat"
-  },
-  {
-   "date": "2026-12-13",
-   "horse": "Colonial Empire",
-   "sp": 17.0,
-   "fp": 2,
-   "p": 0.05252020007695267,
-   "code": "hurdle"
-  },
-  {
-   "date": "2026-12-13",
-   "horse": "No Regrets Ire",
-   "sp": 13.0,
-   "fp": 7,
-   "p": 0.06438061284901812,
-   "code": "chase"
-  },
-  {
-   "date": "2026-12-13",
-   "horse": "Hijo De La Luna",
-   "sp": 4.33,
-   "fp": 6,
-   "p": 0.18519180726938492,
-   "code": "hurdle"
-  },
-  {
-   "date": "2026-12-13",
-   "horse": "Three In A Row",
-   "sp": 15.0,
-   "fp": 3,
-   "p": 0.04779600031771755,
-   "code": "chase"
-  },
-  {
-   "date": "2026-12-13",
-   "horse": "Prince Palace",
-   "sp": 5.5,
-   "fp": 2,
-   "p": 0.13035272813922968,
-   "code": "chase"
-  },
-  {
-   "date": "2026-12-14",
-   "horse": "Percy Jones",
-   "sp": 8.0,
-   "fp": 4,
-   "p": 0.10577346144835356,
-   "code": "flat"
-  },
-  {
-   "date": "2026-12-14",
-   "horse": "Naval Command",
-   "sp": 9.5,
-   "fp": 9,
-   "p": 0.0890723885880872,
-   "code": "flat"
-  },
-  {
-   "date": "2026-12-14",
-   "horse": "Blue Hill",
-   "sp": 6.5,
+   "date": "2026-11-24",
+   "horse": "Wild Goose",
+   "sp": 2.75,
    "fp": 1,
-   "p": 0.1250528917716983,
+   "p": 0.30920219952483924,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Young Churchill",
+   "sp": 3.0,
+   "fp": 4,
+   "p": 0.2720065148289866,
    "code": "flat"
   },
   {
-   "date": "2026-12-14",
-   "horse": "Upsomdowns",
-   "sp": 5.5,
-   "fp": 2,
-   "p": 0.148660102896165,
-   "code": "flat"
-  },
-  {
-   "date": "2026-12-14",
-   "horse": "Roccobear",
-   "sp": 9.0,
-   "fp": 2,
-   "p": 0.09031597739067099,
-   "code": "flat"
-  },
-  {
-   "date": "2026-12-14",
-   "horse": "Way To Dubai",
-   "sp": 5.5,
-   "fp": 5,
-   "p": 0.148660102896165,
-   "code": "flat"
-  },
-  {
-   "date": "2026-12-15",
-   "horse": "Book Of Life",
+   "date": "2026-11-25",
+   "horse": "Ghost Story",
    "sp": 4.0,
+   "fp": 1,
+   "p": 0.20692343660133994,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Split Elevens",
+   "sp": 2.75,
+   "fp": 1,
+   "p": 0.287411767101697,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Phoenix Of Dreams",
+   "sp": 5.0,
+   "fp": 5,
+   "p": 0.15807647190593338,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Shadow Boxer",
+   "sp": 4.0,
+   "fp": 1,
+   "p": 0.21427306261911405,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Yimmna",
+   "sp": 4.5,
    "fp": 2,
-   "p": 0.1968495646947177,
+   "p": 0.1904649445503236,
    "code": "flat"
   },
   {
-   "date": "2026-12-15",
-   "horse": "Spirited Dancer",
-   "sp": 23.0,
+   "date": "2026-11-26",
+   "horse": "Calvino",
+   "sp": 2.1,
+   "fp": 2,
+   "p": 0.4259850905218317,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Cooler Than Me",
+   "sp": 3.0,
+   "fp": 1,
+   "p": 0.28895341912529837,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Dashing Donkey",
+   "sp": 4.5,
+   "fp": 1,
+   "p": 0.16992238588099037,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Fantasy Obsessor",
+   "sp": 4.0,
    "fp": 6,
-   "p": 0.036430652448775185,
+   "p": 0.20978327302653035,
    "code": "flat"
   },
   {
-   "date": "2026-12-15",
-   "horse": "Popeye Doyle",
+   "date": "2026-11-27",
+   "horse": "Invincible Irish",
+   "sp": 1.4,
+   "fp": 2,
+   "p": 0.5835107556603132,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Sledgehammer",
+   "sp": 1.73,
+   "fp": 2,
+   "p": 0.5231810926902503,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Not Just Any Eagle",
+   "sp": 3.75,
+   "fp": 9,
+   "p": 0.2241662744307534,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Elyam",
+   "sp": 1.91,
+   "fp": 1,
+   "p": 0.47451731964605354,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Trinity Street",
+   "sp": 1.67,
+   "fp": 1,
+   "p": 0.5196063588190765,
+   "code": "chase"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Nazare",
+   "sp": 2.75,
+   "fp": 2,
+   "p": 0.330654420206659,
+   "code": "chase"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Leading Times",
+   "sp": 4.0,
+   "fp": 7,
+   "p": 0.21913904736417403,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Red Delta",
+   "sp": 3.25,
+   "fp": 6,
+   "p": 0.2780649045287777,
+   "code": "chase"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Fairlawn Skipper",
+   "sp": 4.5,
+   "fp": 1,
+   "p": 0.2020665901262916,
+   "code": "chase"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Generous Rascal",
+   "sp": 3.0,
+   "fp": 1,
+   "p": 0.28148758382817485,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Gustav Graves",
+   "sp": 4.0,
+   "fp": 5,
+   "p": 0.2121392157469639,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Without Compromise",
+   "sp": 4.0,
+   "fp": 4,
+   "p": 0.22408766709694355,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Superstylin",
+   "sp": 5.0,
+   "fp": 4,
+   "p": 0.23853211009174313,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Um Wadi",
+   "sp": 2.0,
+   "fp": 1,
+   "p": 0.43422209200117196,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Diligent Henry",
+   "sp": 1.91,
+   "fp": 1,
+   "p": 0.43809208285812595,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Split Elevens",
+   "sp": 2.2,
+   "fp": 1,
+   "p": 0.42852504367681044,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Kimbara",
+   "sp": 3.5,
+   "fp": 2,
+   "p": 0.2693585988825666,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Maria Da Silva",
+   "sp": 3.0,
+   "fp": 4,
+   "p": 0.28948139466744793,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Lessay",
+   "sp": 4.33,
+   "fp": 2,
+   "p": 0.19324616126074376,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Drummond Hill",
+   "sp": 2.5,
+   "fp": 9,
+   "p": 0.3396410821430249,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Tomorrow Day",
+   "sp": 2.25,
+   "fp": 5,
+   "p": 0.3359957430403597,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Victory Sound",
+   "sp": 2.62,
+   "fp": 6,
+   "p": 0.38758939444383234,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Toastmaster",
+   "sp": 2.0,
+   "fp": 1,
+   "p": 0.422197205936,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Mehmar",
+   "sp": 2.25,
+   "fp": 1,
+   "p": 0.3470126618059861,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Frankies Dream",
+   "sp": 3.75,
+   "fp": 1,
+   "p": 0.23295667024587247,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Woodstock City",
+   "sp": 2.1,
+   "fp": 4,
+   "p": 0.44346125090894195,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Lone Star",
+   "sp": 3.5,
+   "fp": 1,
+   "p": 0.24133777451218208,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Ballygeary",
+   "sp": 4.0,
+   "fp": 5,
+   "p": 0.22141823444283648,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Parlando",
+   "sp": 3.5,
+   "fp": 2,
+   "p": 0.2547884187082405,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Saint Invictus",
+   "sp": 4.5,
+   "fp": 3,
+   "p": 0.26660804220960904,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Willolarupi",
+   "sp": 5.5,
+   "fp": 1,
+   "p": 0.15824613969815193,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Safe Destination",
+   "sp": 3.25,
+   "fp": 2,
+   "p": 0.28037099596435694,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Oriental Prince",
+   "sp": 3.75,
+   "fp": 6,
+   "p": 0.2219082430793192,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Son Of Beauty",
+   "sp": 4.33,
+   "fp": 4,
+   "p": 0.2062328139321723,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Time To Bite",
+   "sp": 5.0,
+   "fp": 2,
+   "p": 0.18522267206477733,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Macktoad",
+   "sp": 3.75,
+   "fp": 1,
+   "p": 0.21717007073983582,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Ancient State",
+   "sp": 3.5,
+   "fp": 1,
+   "p": 0.2441036804138303,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Slaney Opera",
+   "sp": 5.0,
+   "fp": 4,
+   "p": 0.1807511737089202,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Welonlyhavedone",
+   "sp": 4.0,
+   "fp": 99,
+   "p": 0.23333333333333334,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Midnight Call",
    "sp": 5.0,
    "fp": 8,
-   "p": 0.1574796517557742,
+   "p": 0.16735206765414926,
    "code": "flat"
   },
   {
-   "date": "2026-12-15",
-   "horse": "Virtual Hug",
-   "sp": 41.0,
-   "fp": 3,
-   "p": 0.020619669576131403,
-   "code": "flat"
+   "date": "2026-12-10",
+   "horse": "Crest Of Arms",
+   "sp": 1.83,
+   "fp": 1,
+   "p": 0.4632546582988891,
+   "code": "hurdle"
   },
   {
-   "date": "2026-12-15",
-   "horse": "Luna Beaux",
-   "sp": 5.5,
+   "date": "2026-12-10",
+   "horse": "Red Hat Eagle",
+   "sp": 2.88,
    "fp": 2,
-   "p": 0.15354051322430115,
+   "p": 0.27207168031278545,
    "code": "flat"
   },
   {
-   "date": "2026-12-15",
-   "horse": "Jackson Street",
-   "sp": 8.5,
-   "fp": 3,
-   "p": 0.09703095517408959,
+   "date": "2026-12-10",
+   "horse": "Evaluation",
+   "sp": 2.0,
+   "fp": 1,
+   "p": 0.42814985458992416,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Tap Tap Shamie",
+   "sp": 5.0,
+   "fp": 99,
+   "p": 0.1728529969257023,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Super Hit",
+   "sp": 4.5,
+   "fp": 4,
+   "p": 0.18043333001970993,
    "code": "flat"
-  }
- ],
- "Short-priced horses we fancy": [
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Nolton Cross",
+   "sp": 2.62,
+   "fp": 3,
+   "p": 0.34010909195646966,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Admiral Stewart",
+   "sp": 3.75,
+   "fp": 1,
+   "p": 0.23926797385620913,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Gone Country",
+   "sp": 4.5,
+   "fp": 7,
+   "p": 0.19583471289697507,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Larzac",
+   "sp": 5.5,
+   "fp": 3,
+   "p": 0.16153717919203625,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Fay Ce Que Voudras",
+   "sp": 9.5,
+   "fp": 2,
+   "p": 0.08896638193397569,
+   "code": "chase"
+  },
   {
    "date": "2026-12-12",
    "horse": "Kildinan Prince",
@@ -353,9 +671,353 @@
    "fp": 2,
    "p": 0.15354051322430115,
    "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Asian Journey",
+   "sp": 2.0,
+   "fp": 1,
+   "p": 0.44397015089335456,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Javert Allen",
+   "sp": 2.62,
+   "fp": 2,
+   "p": 0.34330630378724325,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Teardrops",
+   "sp": 2.38,
+   "fp": 1,
+   "p": 0.3688367590631344,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Platin Moon",
+   "sp": 2.75,
+   "fp": 5,
+   "p": 0.31524137937357716,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Collective Power",
+   "sp": 2.88,
+   "fp": 2,
+   "p": 0.28142191436264125,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Dust Cover",
+   "sp": 3.0,
+   "fp": 2,
+   "p": 0.2850283412651983,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Dark Mandate",
+   "sp": 2.38,
+   "fp": 2,
+   "p": 0.37959643964718676,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Shalaa Asker",
+   "sp": 2.75,
+   "fp": 2,
+   "p": 0.3096701586796524,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "El Presidente",
+   "sp": 4.0,
+   "fp": 2,
+   "p": 0.21167681239623684,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Rangatira Jack",
+   "sp": 3.5,
+   "fp": 3,
+   "p": 0.24929049187809296,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Bredon Hill Dart",
+   "sp": 4.5,
+   "fp": 3,
+   "p": 0.18771896036956673,
+   "code": "hurdle"
   }
  ],
  "Short-priced horses to oppose (flat)": [
+  {
+   "date": "2026-11-24",
+   "horse": "Mehmar",
+   "sp": 1.73,
+   "fp": 2,
+   "p": 0.4568790330768139,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-24",
+   "horse": "Teggy Lasso",
+   "sp": 3.75,
+   "fp": 5,
+   "p": 0.24574448373215513,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Firewalker",
+   "sp": 3.25,
+   "fp": 4,
+   "p": 0.23972507855649045,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Masego",
+   "sp": 3.12,
+   "fp": 5,
+   "p": 0.25242356876211447,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Freddies Star",
+   "sp": 2.62,
+   "fp": 5,
+   "p": 0.32027980614737456,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Saxophonic",
+   "sp": 2.2,
+   "fp": 1,
+   "p": 0.3473214860360448,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Movin And Groovin",
+   "sp": 3.0,
+   "fp": 2,
+   "p": 0.2578702291352488,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Lord Dor",
+   "sp": 2.2,
+   "fp": 2,
+   "p": 0.4031414883189709,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Izzy Fast",
+   "sp": 2.0,
+   "fp": 2,
+   "p": 0.40433104916505885,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Crossbar",
+   "sp": 2.88,
+   "fp": 3,
+   "p": 0.28495047697946346,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Kiniro",
+   "sp": 3.0,
+   "fp": 3,
+   "p": 0.2833984336600234,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Pedros Dream",
+   "sp": 2.88,
+   "fp": 3,
+   "p": 0.2932162331543488,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Arlecchinos Rex",
+   "sp": 3.25,
+   "fp": 6,
+   "p": 0.24226242639169857,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Chilli King",
+   "sp": 3.25,
+   "fp": 2,
+   "p": 0.2453321562988903,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Our Planet",
+   "sp": 1.91,
+   "fp": 7,
+   "p": 0.44316426627336475,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Master Of Entropy",
+   "sp": 2.62,
+   "fp": 6,
+   "p": 0.32625528976132484,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Prosperitas",
+   "sp": 3.0,
+   "fp": 2,
+   "p": 0.28026056924186105,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Brave Leader",
+   "sp": 2.1,
+   "fp": 2,
+   "p": 0.3922873687260862,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Bear Right",
+   "sp": 2.1,
+   "fp": 1,
+   "p": 0.4296859177407464,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Under The Sun",
+   "sp": 2.5,
+   "fp": 2,
+   "p": 0.34296839943261725,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Aeronautic",
+   "sp": 2.25,
+   "fp": 4,
+   "p": 0.3884128926968584,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Spent All Me Money",
+   "sp": 2.25,
+   "fp": 2,
+   "p": 0.3436853736123958,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Bragbor",
+   "sp": 2.62,
+   "fp": 4,
+   "p": 0.3161158813258111,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Asian Journey",
+   "sp": 2.88,
+   "fp": 1,
+   "p": 0.307090877519823,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Starmade",
+   "sp": 3.0,
+   "fp": 3,
+   "p": 0.28478762714946865,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Tomorrow Day",
+   "sp": 3.5,
+   "fp": 3,
+   "p": 0.2495444492356484,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Ridger",
+   "sp": 2.75,
+   "fp": 2,
+   "p": 0.296937588757679,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "My Boy Harry",
+   "sp": 3.25,
+   "fp": 5,
+   "p": 0.24603131488471225,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Raider",
+   "sp": 5.0,
+   "fp": 2,
+   "p": 0.1781086654328381,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Golden Garden",
+   "sp": 4.33,
+   "fp": 6,
+   "p": 0.2056682048878038,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Head For Freedom",
+   "sp": 2.0,
+   "fp": 1,
+   "p": 0.45138888888888884,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Firewalker",
+   "sp": 3.25,
+   "fp": 3,
+   "p": 0.2358120933947429,
+   "code": "flat"
+  },
   {
    "date": "2026-12-12",
    "horse": "Under The Sun",
@@ -459,9 +1121,561 @@
    "fp": 5,
    "p": 0.24832741930314714,
    "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Dashing Donkey",
+   "sp": 2.75,
+   "fp": 1,
+   "p": 0.2938050356314598,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Annaf",
+   "sp": 2.0,
+   "fp": 1,
+   "p": 0.4433130510368807,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Ridger",
+   "sp": 2.75,
+   "fp": 1,
+   "p": 0.2924695790660262,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Sea Founder",
+   "sp": 4.33,
+   "fp": 3,
+   "p": 0.20240911899101718,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Movin And Groovin",
+   "sp": 3.5,
+   "fp": 2,
+   "p": 0.22452713521717807,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Exotic Baby",
+   "sp": 2.75,
+   "fp": 4,
+   "p": 0.3091644176940525,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Musical Soldier",
+   "sp": 3.25,
+   "fp": 1,
+   "p": 0.27798139272624756,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Red Hat Eagle",
+   "sp": 3.0,
+   "fp": 4,
+   "p": 0.2881059983566146,
+   "code": "flat"
   }
  ],
  "Each-way candidates (flat, 6/1+)": [
+  {
+   "date": "2026-11-24",
+   "horse": "Senor Cortez",
+   "sp": 13.0,
+   "fp": 3,
+   "p": 0.07048777799858794,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-24",
+   "horse": "Ghisa",
+   "sp": 5.5,
+   "fp": 1,
+   "p": 0.15000623173025404,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-24",
+   "horse": "Enola Grey",
+   "sp": 13.0,
+   "fp": 4,
+   "p": 0.0634641749627998,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Yorkshire Glory",
+   "sp": 34.0,
+   "fp": 9,
+   "p": 0.024074412933030878,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Saytarr",
+   "sp": 11.0,
+   "fp": 12,
+   "p": 0.07065048858207203,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Collective Power",
+   "sp": 10.0,
+   "fp": 3,
+   "p": 0.0779106505308594,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Angel Love",
+   "sp": 6.0,
+   "fp": 5,
+   "p": 0.13642167328717497,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Super Hit",
+   "sp": 19.0,
+   "fp": 3,
+   "p": 0.04410061837253935,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Cavalry Call",
+   "sp": 13.0,
+   "fp": 2,
+   "p": 0.06058165650290748,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Insuspense",
+   "sp": 13.0,
+   "fp": 4,
+   "p": 0.06454869939277857,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Rovinia",
+   "sp": 13.0,
+   "fp": 6,
+   "p": 0.060497612430868083,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Mint Man",
+   "sp": 12.0,
+   "fp": 11,
+   "p": 0.06471995656393176,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Dandyville",
+   "sp": 26.0,
+   "fp": 4,
+   "p": 0.02987074918335312,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Satono Chevalier",
+   "sp": 51.0,
+   "fp": 7,
+   "p": 0.015168837007955814,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Love Orchid",
+   "sp": 9.0,
+   "fp": 1,
+   "p": 0.08595674304508294,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Rhythm N Hooves",
+   "sp": 7.5,
+   "fp": 4,
+   "p": 0.12084374406986163,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Overbudget",
+   "sp": 8.5,
+   "fp": 7,
+   "p": 0.09513671745060208,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Star Chorus",
+   "sp": 8.5,
+   "fp": 9,
+   "p": 0.10002297658589061,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Serenity Dream",
+   "sp": 7.5,
+   "fp": 5,
+   "p": 0.11335937346400936,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Bear Rock",
+   "sp": 13.0,
+   "fp": 6,
+   "p": 0.062204776794624446,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Uniting",
+   "sp": 81.0,
+   "fp": 10,
+   "p": 0.010131572514825368,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Havana Touch",
+   "sp": 7.5,
+   "fp": 8,
+   "p": 0.10942098316011398,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "The Anthony Gover",
+   "sp": 5.5,
+   "fp": 4,
+   "p": 0.15912929653969302,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Tonal",
+   "sp": 6.0,
+   "fp": 7,
+   "p": 0.13542035084177978,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Upepo",
+   "sp": 67.0,
+   "fp": 11,
+   "p": 0.012178015334121247,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Teardrops",
+   "sp": 6.0,
+   "fp": 1,
+   "p": 0.12708934866862326,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "This Guy",
+   "sp": 15.0,
+   "fp": 2,
+   "p": 0.0617386700858583,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Studious",
+   "sp": 19.0,
+   "fp": 4,
+   "p": 0.044441811151157896,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Tortured Soul",
+   "sp": 6.5,
+   "fp": 3,
+   "p": 0.12673899604996633,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Jax Edge",
+   "sp": 7.0,
+   "fp": 4,
+   "p": 0.1126125555654057,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Collective Power",
+   "sp": 8.0,
+   "fp": 3,
+   "p": 0.10192169542384928,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Star Harbour",
+   "sp": 4.5,
+   "fp": 2,
+   "p": 0.1942064463484292,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Delta",
+   "sp": 34.0,
+   "fp": 3,
+   "p": 0.025703794369645042,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Woolridge",
+   "sp": 12.0,
+   "fp": 1,
+   "p": 0.06648701428173118,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Storm Esme",
+   "sp": 10.0,
+   "fp": 7,
+   "p": 0.08512449510323622,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Humble Spark",
+   "sp": 15.0,
+   "fp": 3,
+   "p": 0.055214907271575006,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Karakula Dancer",
+   "sp": 7.0,
+   "fp": 1,
+   "p": 0.11424128557924892,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Spartan Army",
+   "sp": 23.0,
+   "fp": 5,
+   "p": 0.036927439244370655,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Knebworth",
+   "sp": 8.5,
+   "fp": 7,
+   "p": 0.10093648544984236,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Forever Perfect",
+   "sp": 9.5,
+   "fp": 9,
+   "p": 0.08886324209902033,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Francesi",
+   "sp": 13.0,
+   "fp": 5,
+   "p": 0.06284164591811514,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Bold Suitor",
+   "sp": 12.0,
+   "fp": 11,
+   "p": 0.06807844974462474,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Simbas Pride",
+   "sp": 8.0,
+   "fp": 10,
+   "p": 0.10052840817814822,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Rosenpur",
+   "sp": 26.0,
+   "fp": 9,
+   "p": 0.032628628042789445,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Comprador",
+   "sp": 11.0,
+   "fp": 5,
+   "p": 0.07423439718941975,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Rye",
+   "sp": 6.0,
+   "fp": 7,
+   "p": 0.13403787757086427,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Moe S Legacy",
+   "sp": 19.0,
+   "fp": 8,
+   "p": 0.044649701532238184,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Phone Tag",
+   "sp": 11.0,
+   "fp": 9,
+   "p": 0.07183748394124566,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Thecoffeepoddotco",
+   "sp": 13.0,
+   "fp": 1,
+   "p": 0.06228563546901088,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Hint Of The Jungle",
+   "sp": 7.5,
+   "fp": 1,
+   "p": 0.1066135697833753,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Hello Humphrey",
+   "sp": 17.0,
+   "fp": 10,
+   "p": 0.047035398433842045,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Midnight S Dream",
+   "sp": 8.0,
+   "fp": 3,
+   "p": 0.09995022167191435,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Silky Robin",
+   "sp": 9.5,
+   "fp": 7,
+   "p": 0.08523297485233067,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Brazen Idol",
+   "sp": 8.5,
+   "fp": 2,
+   "p": 0.09526038365848721,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "R P Mcmurphy",
+   "sp": 11.0,
+   "fp": 5,
+   "p": 0.07381363500806315,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Two Tempting",
+   "sp": 8.0,
+   "fp": 6,
+   "p": 0.1093399987167649,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "H Key Lails",
+   "sp": 21.0,
+   "fp": 11,
+   "p": 0.03731268758575343,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Thankuappreciate",
+   "sp": 21.0,
+   "fp": 10,
+   "p": 0.03731268758575343,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Royal County Glory",
+   "sp": 10.0,
+   "fp": 2,
+   "p": 0.08131552677809649,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Caffu Zafeen",
+   "sp": 8.0,
+   "fp": 2,
+   "p": 0.0957986629416143,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Cargin Bhui",
+   "sp": 9.0,
+   "fp": 9,
+   "p": 0.09035058530899609,
+   "code": "flat"
+  },
   {
    "date": "2026-12-12",
    "horse": "Jamaican Storm",
@@ -549,9 +1763,809 @@
    "fp": 2,
    "p": 0.20072655139977252,
    "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Dance Time",
+   "sp": 5.5,
+   "fp": 5,
+   "p": 0.1505216176004048,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "This Guy",
+   "sp": 6.5,
+   "fp": 2,
+   "p": 0.11593234366036237,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Send Harry",
+   "sp": 4.33,
+   "fp": 2,
+   "p": 0.19907073138976109,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Una Matata",
+   "sp": 10.0,
+   "fp": 1,
+   "p": 0.07535602337923554,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Rogue Empire",
+   "sp": 5.0,
+   "fp": 5,
+   "p": 0.1713399414013265,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Star Chorus",
+   "sp": 8.5,
+   "fp": 5,
+   "p": 0.10297327813323297,
+   "code": "flat"
   }
  ],
  "Worth watching (not a bet)": [
+  {
+   "date": "2026-11-24",
+   "horse": "Division Day",
+   "sp": 8.0,
+   "fp": 3,
+   "p": 0.1084524949575343,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-24",
+   "horse": "Percy Jones",
+   "sp": 23.0,
+   "fp": 7,
+   "p": 0.03772260694175106,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-24",
+   "horse": "Neswick",
+   "sp": 2.2,
+   "fp": 4,
+   "p": 0.39437270893648835,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-24",
+   "horse": "Kashooda",
+   "sp": 5.0,
+   "fp": 1,
+   "p": 0.1735239919320549,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-24",
+   "horse": "Fiefdom",
+   "sp": 5.0,
+   "fp": 2,
+   "p": 0.1735239919320549,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-24",
+   "horse": "Rey De La Batalla",
+   "sp": 8.0,
+   "fp": 2,
+   "p": 0.10117222999037942,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Collective Power",
+   "sp": 10.0,
+   "fp": 3,
+   "p": 0.0779106505308594,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "The Highway Rat",
+   "sp": 12.0,
+   "fp": 11,
+   "p": 0.0649255421090495,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Coincidental Glory",
+   "sp": 12.0,
+   "fp": 10,
+   "p": 0.0649255421090495,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Caffu Zafeen",
+   "sp": 4.5,
+   "fp": 6,
+   "p": 0.1731347789574653,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-25",
+   "horse": "Young Churchill",
+   "sp": 3.0,
+   "fp": 4,
+   "p": 0.2720065148289866,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Colonnade",
+   "sp": 4.5,
+   "fp": 1,
+   "p": 0.18620261090627724,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Nancefordshore",
+   "sp": 13.0,
+   "fp": 7,
+   "p": 0.06668155825968423,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Ballybay",
+   "sp": 10.0,
+   "fp": 99,
+   "p": 0.08797520543660611,
+   "code": "chase"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Poets Muse",
+   "sp": 4.0,
+   "fp": 5,
+   "p": 0.21977137336982774,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Dusky Night",
+   "sp": 6.5,
+   "fp": 99,
+   "p": 0.10810461883849432,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Biglesisback",
+   "sp": 5.0,
+   "fp": 1,
+   "p": 0.1810206580708266,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "My Cubby Bear",
+   "sp": 7.5,
+   "fp": 8,
+   "p": 0.1035519305022908,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Murat",
+   "sp": 4.0,
+   "fp": 6,
+   "p": 0.2101558822788313,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Spicy Margarita",
+   "sp": 29.0,
+   "fp": 8,
+   "p": 0.028987018245356044,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Gaineamh Min",
+   "sp": 34.0,
+   "fp": 10,
+   "p": 0.023685430975464324,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Kim Roque",
+   "sp": 7.0,
+   "fp": 3,
+   "p": 0.10380522726916937,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Liberty Coach",
+   "sp": 3.0,
+   "fp": 3,
+   "p": 0.30167392237414925,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Coral River",
+   "sp": 6.0,
+   "fp": 6,
+   "p": 0.13313476876293515,
+   "code": "chase"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Manoir De Mirande",
+   "sp": 7.0,
+   "fp": 2,
+   "p": 0.11411551608251583,
+   "code": "chase"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Zam Bobbler",
+   "sp": 15.0,
+   "fp": 1,
+   "p": 0.04844243939227904,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Thunderhoof",
+   "sp": 29.0,
+   "fp": 4,
+   "p": 0.028298530127615684,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Adamlyi",
+   "sp": 17.0,
+   "fp": 2,
+   "p": 0.04827396315887381,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Moon Over The Sea",
+   "sp": 12.0,
+   "fp": 1,
+   "p": 0.06561274048108502,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Hello Friend",
+   "sp": 1.91,
+   "fp": 2,
+   "p": 0.46929354365852055,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Teggy Lasso",
+   "sp": 5.0,
+   "fp": 5,
+   "p": 0.16561886266191017,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Pedros Dream",
+   "sp": 2.88,
+   "fp": 3,
+   "p": 0.2932162331543488,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Finnians Row",
+   "sp": 26.0,
+   "fp": 99,
+   "p": 0.02774950780836195,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Is Charlie Around",
+   "sp": 15.0,
+   "fp": 10,
+   "p": 0.05021318649032448,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Bluey Bay",
+   "sp": 5.0,
+   "fp": 99,
+   "p": 0.17110149404681002,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Ernie S Valentine",
+   "sp": 5.0,
+   "fp": 1,
+   "p": 0.1631854054772247,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Midnight S Dream",
+   "sp": 4.0,
+   "fp": 7,
+   "p": 0.24061167361984004,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Our Peggy",
+   "sp": 1.83,
+   "fp": 1,
+   "p": 0.49190976056074875,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Jambearee",
+   "sp": 7.0,
+   "fp": 5,
+   "p": 0.12338916797269,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Yellow Sky",
+   "sp": 2.0,
+   "fp": 1,
+   "p": 0.4183692755657029,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Maxims Of Equity",
+   "sp": 9.5,
+   "fp": 2,
+   "p": 0.0880777422243585,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Itsinthename",
+   "sp": 11.0,
+   "fp": 7,
+   "p": 0.07596247044905068,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Khaleejy",
+   "sp": 4.5,
+   "fp": 3,
+   "p": 0.19413055853822705,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Diamond Grace",
+   "sp": 7.0,
+   "fp": 3,
+   "p": 0.11410788135617166,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Fireball Frenzy",
+   "sp": 6.0,
+   "fp": 4,
+   "p": 0.13312586158220027,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Stung By Tariffs",
+   "sp": 3.25,
+   "fp": 99,
+   "p": 0.25990221870542685,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Navona Grey",
+   "sp": 81.0,
+   "fp": 13,
+   "p": 0.009761101044283231,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "March Of Time",
+   "sp": 34.0,
+   "fp": 4,
+   "p": 0.023254387781968876,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Whats Enough",
+   "sp": 21.0,
+   "fp": 11,
+   "p": 0.03882731254241877,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Aguellid",
+   "sp": 1.83,
+   "fp": 1,
+   "p": 0.506072874493927,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Morissette",
+   "sp": 7.0,
+   "fp": 6,
+   "p": 0.11805973160895818,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Military Cross",
+   "sp": 5.0,
+   "fp": 5,
+   "p": 0.16896178245396876,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Dancing Dame",
+   "sp": 11.0,
+   "fp": 99,
+   "p": 0.0717674788963361,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Willmount",
+   "sp": 9.5,
+   "fp": 99,
+   "p": 0.08863401133503283,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Jacob S Ladder",
+   "sp": 9.5,
+   "fp": 5,
+   "p": 0.0811637179548202,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Macktoad",
+   "sp": 3.75,
+   "fp": 1,
+   "p": 0.21717007073983582,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Nemean Lion",
+   "sp": 21.0,
+   "fp": 6,
+   "p": 0.03878036977497068,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Wise Crack",
+   "sp": 5.0,
+   "fp": 3,
+   "p": 0.17024899020647244,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Secret Guest",
+   "sp": 5.0,
+   "fp": 4,
+   "p": 0.17024899020647244,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Howyasox",
+   "sp": 26.0,
+   "fp": 11,
+   "p": 0.026566181729239437,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Ooksoo",
+   "sp": 126.0,
+   "fp": 99,
+   "p": 0.005481910515557343,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Mystic Malina",
+   "sp": 9.5,
+   "fp": 3,
+   "p": 0.07404759246503426,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Coup De Coeur",
+   "sp": 41.0,
+   "fp": 6,
+   "p": 0.02122867920084383,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Macshadow Des Crai",
+   "sp": 9.0,
+   "fp": 13,
+   "p": 0.0781613476019806,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Mooncoin",
+   "sp": 3.25,
+   "fp": 2,
+   "p": 0.2460581535553054,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Charging Thunder",
+   "sp": 26.0,
+   "fp": 6,
+   "p": 0.032666580870020195,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Solarize",
+   "sp": 4.0,
+   "fp": 1,
+   "p": 0.21233277565513126,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Cosmic Man",
+   "sp": 4.0,
+   "fp": 3,
+   "p": 0.21105019998517327,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "El Bufalo",
+   "sp": 29.0,
+   "fp": 9,
+   "p": 0.029584831942195175,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Forever Perfect",
+   "sp": 9.5,
+   "fp": 9,
+   "p": 0.08886324209902033,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Ernie S Valentine",
+   "sp": 3.75,
+   "fp": 5,
+   "p": 0.2107232862276539,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Rye",
+   "sp": 6.0,
+   "fp": 7,
+   "p": 0.13403787757086427,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Fiddlers Green Ire",
+   "sp": 23.0,
+   "fp": 4,
+   "p": 0.035973592854425356,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Alshimali",
+   "sp": 34.0,
+   "fp": 6,
+   "p": 0.023653743100740757,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Newfangled Ire",
+   "sp": 9.0,
+   "fp": 3,
+   "p": 0.08780136926152246,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Simbas Pride",
+   "sp": 8.0,
+   "fp": 10,
+   "p": 0.10052840817814822,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Midnight S Dream",
+   "sp": 8.0,
+   "fp": 3,
+   "p": 0.09995022167191435,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Twirler B",
+   "sp": 26.0,
+   "fp": 4,
+   "p": 0.03114281773450544,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Lieutenant Kije",
+   "sp": 2.75,
+   "fp": 3,
+   "p": 0.2944411858535059,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Ararat Ire",
+   "sp": 29.0,
+   "fp": 9,
+   "p": 0.027572474943976372,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Up The Anti",
+   "sp": 23.0,
+   "fp": 8,
+   "p": 0.0347652944945789,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Invincible Speed",
+   "sp": 11.0,
+   "fp": 8,
+   "p": 0.07361029646337648,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Crest Of Arms",
+   "sp": 1.83,
+   "fp": 1,
+   "p": 0.4632546582988891,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Because We Can",
+   "sp": 6.5,
+   "fp": 9,
+   "p": 0.12054868296935725,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Cixi",
+   "sp": 19.0,
+   "fp": 1,
+   "p": 0.04124033891056958,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Tofino",
+   "sp": 81.0,
+   "fp": 14,
+   "p": 0.009673659744454593,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Show Biz Kid",
+   "sp": 41.0,
+   "fp": 3,
+   "p": 0.019803658172894992,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "H Key Lails",
+   "sp": 21.0,
+   "fp": 11,
+   "p": 0.03731268758575343,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Tradecraft",
+   "sp": 81.0,
+   "fp": 6,
+   "p": 0.010142106868098202,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Kings Scholar",
+   "sp": 15.0,
+   "fp": 5,
+   "p": 0.060944201781642865,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Lexington Wood",
+   "sp": 3.25,
+   "fp": 1,
+   "p": 0.2812809312998902,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "L Homme Presse",
+   "sp": 3.25,
+   "fp": 3,
+   "p": 0.27335323657825256,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Drumlee Orders",
+   "sp": 4.5,
+   "fp": 6,
+   "p": 0.19583471289697507,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Phlox",
+   "sp": 29.0,
+   "fp": 3,
+   "p": 0.02642269570435717,
+   "code": "flat"
+  },
   {
    "date": "2026-12-12",
    "horse": "Whermyrosemarygoes",
@@ -727,9 +2741,1443 @@
    "fp": 2,
    "p": 0.15354051322430115,
    "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Saint Acclaim",
+   "sp": 13.0,
+   "fp": 7,
+   "p": 0.06234577795110822,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Proper Naughty",
+   "sp": 11.0,
+   "fp": 1,
+   "p": 0.06946405216557039,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Cudawudashuda",
+   "sp": 23.0,
+   "fp": 7,
+   "p": 0.03322193799222931,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Elzante",
+   "sp": 5.5,
+   "fp": 6,
+   "p": 0.13892810433114078,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Armarones Girl",
+   "sp": 13.0,
+   "fp": 10,
+   "p": 0.05877727490932879,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Silent Promise",
+   "sp": 23.0,
+   "fp": 5,
+   "p": 0.03322193799222931,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Fame And Fun",
+   "sp": 41.0,
+   "fp": 99,
+   "p": 0.01749082370543679,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Milady Du Breuil",
+   "sp": 2.75,
+   "fp": 1,
+   "p": 0.30757831993439844,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Poets Pearl",
+   "sp": 3.75,
+   "fp": 4,
+   "p": 0.22555743461855882,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Romance Spirit",
+   "sp": 29.0,
+   "fp": 7,
+   "p": 0.02931731547098774,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Train In Vain",
+   "sp": 2.25,
+   "fp": 2,
+   "p": 0.37786762162606413,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Yolandas Star",
+   "sp": 23.0,
+   "fp": 11,
+   "p": 0.029119916574620517,
+   "code": "hurdle"
+  }
+ ],
+ "Best handicap position": [
+  {
+   "date": "2026-11-26",
+   "horse": "Colonnade",
+   "sp": 4.5,
+   "fp": 1,
+   "p": 0.18620261090627724,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Stitching Wheel",
+   "sp": 3.0,
+   "fp": 4,
+   "p": 0.26252051151259903,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Sea Of Charm",
+   "sp": 13.0,
+   "fp": 1,
+   "p": 0.06058165650290748,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Porfin",
+   "sp": 34.0,
+   "fp": 7,
+   "p": 0.023983895778191253,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Charlie S Choice",
+   "sp": 9.0,
+   "fp": 7,
+   "p": 0.09310130545313862,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-26",
+   "horse": "Forbidden Colours",
+   "sp": 3.0,
+   "fp": 5,
+   "p": 0.34367266619624526,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Biglesisback",
+   "sp": 5.0,
+   "fp": 1,
+   "p": 0.1810206580708266,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Bodygroove",
+   "sp": 21.0,
+   "fp": 9,
+   "p": 0.036386060441871364,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Shamanka",
+   "sp": 26.0,
+   "fp": 11,
+   "p": 0.03097325589099181,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Bye Bye Now",
+   "sp": 5.5,
+   "fp": 6,
+   "p": 0.14641902784832492,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Under The Sun B",
+   "sp": 6.5,
+   "fp": 5,
+   "p": 0.12167661703727206,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-27",
+   "horse": "Bint Al Daar",
+   "sp": 11.0,
+   "fp": 4,
+   "p": 0.07242570903534219,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Kim Roque",
+   "sp": 7.0,
+   "fp": 3,
+   "p": 0.10380522726916937,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Apple Away",
+   "sp": 11.0,
+   "fp": 4,
+   "p": 0.07679217557408964,
+   "code": "chase"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Seoul Force",
+   "sp": 9.5,
+   "fp": 1,
+   "p": 0.0880206468183895,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Baldomero",
+   "sp": 5.5,
+   "fp": 2,
+   "p": 0.1647869237316295,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Abduction",
+   "sp": 26.0,
+   "fp": 8,
+   "p": 0.03068258619244681,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-28",
+   "horse": "Yaajooz",
+   "sp": 11.0,
+   "fp": 9,
+   "p": 0.07252247645487428,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Moon Over The Sea",
+   "sp": 12.0,
+   "fp": 1,
+   "p": 0.06561274048108502,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Teggy Lasso",
+   "sp": 5.0,
+   "fp": 5,
+   "p": 0.16561886266191017,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Without Compromise",
+   "sp": 4.0,
+   "fp": 4,
+   "p": 0.22408766709694355,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Mythical Isle",
+   "sp": 7.0,
+   "fp": 1,
+   "p": 0.1182991876156501,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Em Four",
+   "sp": 26.0,
+   "fp": 7,
+   "p": 0.03269981926846424,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Back To Me",
+   "sp": 23.0,
+   "fp": 1,
+   "p": 0.03696501308609001,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Ernie S Valentine",
+   "sp": 5.0,
+   "fp": 1,
+   "p": 0.1631854054772247,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Midnight S Dream",
+   "sp": 4.0,
+   "fp": 7,
+   "p": 0.24061167361984004,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Diligent Henry",
+   "sp": 1.91,
+   "fp": 1,
+   "p": 0.43809208285812595,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Lessay",
+   "sp": 4.33,
+   "fp": 2,
+   "p": 0.19324616126074376,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Bomb Squad",
+   "sp": 7.0,
+   "fp": 4,
+   "p": 0.13749238492562288,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Nolton Cross",
+   "sp": 2.38,
+   "fp": 1,
+   "p": 0.3742704343805344,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Market House",
+   "sp": 12.0,
+   "fp": 3,
+   "p": 0.071674125964844,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Spun To Gold",
+   "sp": 5.0,
+   "fp": 9,
+   "p": 0.15250721840234793,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Tickets",
+   "sp": 8.0,
+   "fp": 7,
+   "p": 0.09531701150146744,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Mister Sky Blue",
+   "sp": 7.5,
+   "fp": 9,
+   "p": 0.10410379854179584,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Kitaro Kich",
+   "sp": 19.0,
+   "fp": 8,
+   "p": 0.044441811151157896,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "King Kernow",
+   "sp": 15.0,
+   "fp": 2,
+   "p": 0.057339300771875205,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "March Of Time",
+   "sp": 34.0,
+   "fp": 4,
+   "p": 0.023254387781968876,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Orange Emperor",
+   "sp": 5.5,
+   "fp": 12,
+   "p": 0.14375439719762578,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Imola Ire",
+   "sp": 6.5,
+   "fp": 7,
+   "p": 0.13166461460371243,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Baldomero",
+   "sp": 2.25,
+   "fp": 3,
+   "p": 0.392258064516129,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Chesneys Charm",
+   "sp": 21.0,
+   "fp": 6,
+   "p": 0.039228736872608624,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Under The Sun",
+   "sp": 2.5,
+   "fp": 2,
+   "p": 0.34296839943261725,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Matched",
+   "sp": 12.0,
+   "fp": 10,
+   "p": 0.07198863689971764,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Naturalia",
+   "sp": 17.0,
+   "fp": 9,
+   "p": 0.044506121391365866,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Exquisite Acclaim",
+   "sp": 15.0,
+   "fp": 6,
+   "p": 0.059532538955087075,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Book Of Life",
+   "sp": 4.33,
+   "fp": 4,
+   "p": 0.1785893973736468,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Collective Power",
+   "sp": 8.0,
+   "fp": 3,
+   "p": 0.10192169542384928,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Mercurius Power",
+   "sp": 9.5,
+   "fp": 2,
+   "p": 0.08225561878586854,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Willmount",
+   "sp": 9.5,
+   "fp": 99,
+   "p": 0.08863401133503283,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Secret Guest",
+   "sp": 5.0,
+   "fp": 4,
+   "p": 0.17024899020647244,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Lessay",
+   "sp": 6.0,
+   "fp": 1,
+   "p": 0.14556759538746156,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Ancient State",
+   "sp": 3.5,
+   "fp": 1,
+   "p": 0.2441036804138303,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Lion S House",
+   "sp": 3.0,
+   "fp": 2,
+   "p": 0.2771836363457947,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Prince Of Pillo",
+   "sp": 11.0,
+   "fp": 8,
+   "p": 0.07738590463930564,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Poets Gale",
+   "sp": 17.0,
+   "fp": 21,
+   "p": 0.04063063088001325,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Low Style",
+   "sp": 19.0,
+   "fp": 5,
+   "p": 0.03702379623251713,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Charging Thunder",
+   "sp": 26.0,
+   "fp": 6,
+   "p": 0.032666580870020195,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Cosmic Man",
+   "sp": 4.0,
+   "fp": 3,
+   "p": 0.21105019998517327,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "El Bufalo",
+   "sp": 29.0,
+   "fp": 9,
+   "p": 0.029584831942195175,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Forever Perfect",
+   "sp": 9.5,
+   "fp": 9,
+   "p": 0.08886324209902033,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Karakula Dancer",
+   "sp": 7.0,
+   "fp": 1,
+   "p": 0.11424128557924892,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-07",
+   "horse": "Mythical Composer",
+   "sp": 4.33,
+   "fp": 2,
+   "p": 0.1886700685763272,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Ernie S Valentine",
+   "sp": 3.75,
+   "fp": 5,
+   "p": 0.2107232862276539,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Fiddlers Green Ire",
+   "sp": 23.0,
+   "fp": 4,
+   "p": 0.035973592854425356,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Alshimali",
+   "sp": 34.0,
+   "fp": 6,
+   "p": 0.023653743100740757,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Newfangled Ire",
+   "sp": 9.0,
+   "fp": 3,
+   "p": 0.08780136926152246,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Simbas Pride",
+   "sp": 8.0,
+   "fp": 10,
+   "p": 0.10052840817814822,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Rosenpur",
+   "sp": 26.0,
+   "fp": 9,
+   "p": 0.032628628042789445,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Midnight S Dream",
+   "sp": 8.0,
+   "fp": 3,
+   "p": 0.09995022167191435,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Lieutenant Kije",
+   "sp": 2.75,
+   "fp": 3,
+   "p": 0.2944411858535059,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Ararat Ire",
+   "sp": 29.0,
+   "fp": 9,
+   "p": 0.027572474943976372,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Invincible Speed",
+   "sp": 11.0,
+   "fp": 8,
+   "p": 0.07361029646337648,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Middleton View",
+   "sp": 3.75,
+   "fp": 2,
+   "p": 0.2132271395667506,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Thecoffeepoddotco",
+   "sp": 13.0,
+   "fp": 1,
+   "p": 0.06228563546901088,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Because We Can",
+   "sp": 6.5,
+   "fp": 9,
+   "p": 0.12054868296935725,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Tofino",
+   "sp": 81.0,
+   "fp": 14,
+   "p": 0.009673659744454593,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Cixi",
+   "sp": 19.0,
+   "fp": 1,
+   "p": 0.04124033891056958,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Show Biz Kid",
+   "sp": 41.0,
+   "fp": 3,
+   "p": 0.019803658172894992,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Super Hit",
+   "sp": 4.5,
+   "fp": 4,
+   "p": 0.18043333001970993,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Rey De La Batalla",
+   "sp": 6.0,
+   "fp": 8,
+   "p": 0.13059440655013702,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Chicago Call",
+   "sp": 9.0,
+   "fp": 5,
+   "p": 0.0851543670592127,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Jasmine Affanalis",
+   "sp": 7.0,
+   "fp": 12,
+   "p": 0.11147135313638758,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Charging Thunder",
+   "sp": 5.5,
+   "fp": 2,
+   "p": 0.1620156038047183,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Teggy Lasso",
+   "sp": 13.0,
+   "fp": 8,
+   "p": 0.060897509235614725,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-12",
+   "horse": "Take No Chances",
+   "sp": 15.0,
+   "fp": 6,
+   "p": 0.05672422764754986,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-12",
+   "horse": "Bomb Squad",
+   "sp": 15.0,
+   "fp": 1,
+   "p": 0.05752338626321272,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-12",
+   "horse": "Bajan Bandit",
+   "sp": 4.33,
+   "fp": 5,
+   "p": 0.20199719655882606,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-12",
+   "horse": "Lion S House",
+   "sp": 4.33,
+   "fp": 4,
+   "p": 0.19728604222209914,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-12",
+   "horse": "Blue Hill",
+   "sp": 8.5,
+   "fp": 5,
+   "p": 0.10329822791196318,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-13",
+   "horse": "Colonial Empire",
+   "sp": 17.0,
+   "fp": 2,
+   "p": 0.05252020007695267,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-13",
+   "horse": "No Regrets Ire",
+   "sp": 13.0,
+   "fp": 7,
+   "p": 0.06438061284901812,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-13",
+   "horse": "Hijo De La Luna",
+   "sp": 4.33,
+   "fp": 6,
+   "p": 0.18519180726938492,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-13",
+   "horse": "Three In A Row",
+   "sp": 15.0,
+   "fp": 3,
+   "p": 0.04779600031771755,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-13",
+   "horse": "Prince Palace",
+   "sp": 5.5,
+   "fp": 2,
+   "p": 0.13035272813922968,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-14",
+   "horse": "Percy Jones",
+   "sp": 8.0,
+   "fp": 4,
+   "p": 0.10577346144835356,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-14",
+   "horse": "Naval Command",
+   "sp": 9.5,
+   "fp": 9,
+   "p": 0.0890723885880872,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-14",
+   "horse": "Blue Hill",
+   "sp": 6.5,
+   "fp": 1,
+   "p": 0.1250528917716983,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-14",
+   "horse": "Upsomdowns",
+   "sp": 5.5,
+   "fp": 2,
+   "p": 0.148660102896165,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-14",
+   "horse": "Roccobear",
+   "sp": 9.0,
+   "fp": 2,
+   "p": 0.09031597739067099,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-14",
+   "horse": "Way To Dubai",
+   "sp": 5.5,
+   "fp": 5,
+   "p": 0.148660102896165,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-15",
+   "horse": "Book Of Life",
+   "sp": 4.0,
+   "fp": 2,
+   "p": 0.1968495646947177,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-15",
+   "horse": "Spirited Dancer",
+   "sp": 23.0,
+   "fp": 6,
+   "p": 0.036430652448775185,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-15",
+   "horse": "Popeye Doyle",
+   "sp": 5.0,
+   "fp": 8,
+   "p": 0.1574796517557742,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-15",
+   "horse": "Virtual Hug",
+   "sp": 41.0,
+   "fp": 3,
+   "p": 0.020619669576131403,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-15",
+   "horse": "Luna Beaux",
+   "sp": 5.5,
+   "fp": 2,
+   "p": 0.15354051322430115,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-15",
+   "horse": "Jackson Street",
+   "sp": 8.5,
+   "fp": 3,
+   "p": 0.09703095517408959,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Collective Power",
+   "sp": 2.88,
+   "fp": 2,
+   "p": 0.28142191436264125,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Fire Thunder",
+   "sp": 5.0,
+   "fp": 3,
+   "p": 0.15282091476425486,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Bint Al Daar",
+   "sp": 10.0,
+   "fp": 3,
+   "p": 0.08278688968022264,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Real Force",
+   "sp": 15.0,
+   "fp": 7,
+   "p": 0.052389664884008216,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Fame And Fun",
+   "sp": 41.0,
+   "fp": 99,
+   "p": 0.01749082370543679,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Market House",
+   "sp": 5.5,
+   "fp": 5,
+   "p": 0.15321096500894274,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Mr Freedom",
+   "sp": 5.5,
+   "fp": 1,
+   "p": 0.155763583092115,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Brave Move Ire",
+   "sp": 4.5,
+   "fp": 99,
+   "p": 0.18779037369669827,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Buraback",
+   "sp": 29.0,
+   "fp": 9,
+   "p": 0.029365273667898074,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Seven Questions",
+   "sp": 3.75,
+   "fp": 3,
+   "p": 0.23340609710199473,
+   "code": "flat"
   }
  ],
  "Form franked: beat horses that have won since": [
+  {
+   "date": "2026-11-30",
+   "horse": "Adamlyi",
+   "sp": 17.0,
+   "fp": 2,
+   "p": 0.04827396315887381,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Onewayortother",
+   "sp": 3.5,
+   "fp": 1,
+   "p": 0.2501642451753885,
+   "code": "chase"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Mooretown Lad",
+   "sp": 21.0,
+   "fp": 3,
+   "p": 0.039433062538550036,
+   "code": "flat"
+  },
+  {
+   "date": "2026-11-30",
+   "horse": "Mr Jukebox",
+   "sp": 6.0,
+   "fp": 3,
+   "p": 0.13999907857455482,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Typeface",
+   "sp": 5.0,
+   "fp": 12,
+   "p": 0.1631854054772247,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Hell Hound",
+   "sp": 3.75,
+   "fp": 99,
+   "p": 0.24354144175240947,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Darn Hot Dame",
+   "sp": 4.0,
+   "fp": 1,
+   "p": 0.195736399206197,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Kaviar Wood",
+   "sp": 9.0,
+   "fp": 4,
+   "p": 0.09864442365184053,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-01",
+   "horse": "Serious Look",
+   "sp": 21.0,
+   "fp": 4,
+   "p": 0.04241731589646056,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Lord Capulet",
+   "sp": 8.0,
+   "fp": 9,
+   "p": 0.10919843917775272,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Diligent Militia",
+   "sp": 41.0,
+   "fp": 5,
+   "p": 0.02080943062645581,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Toastmaster",
+   "sp": 2.0,
+   "fp": 1,
+   "p": 0.422197205936,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-02",
+   "horse": "Let S Go Hugo",
+   "sp": 21.0,
+   "fp": 8,
+   "p": 0.04030684517057746,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "King Jon Oliver",
+   "sp": 3.12,
+   "fp": 4,
+   "p": 0.28409090909090906,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Calm Flight Ahead",
+   "sp": 13.0,
+   "fp": 6,
+   "p": 0.058714163347200164,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "A Great Excuse",
+   "sp": 3.0,
+   "fp": 1,
+   "p": 0.281156054028698,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-03",
+   "horse": "Deeter",
+   "sp": 51.0,
+   "fp": 14,
+   "p": 0.014966355363011805,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "In The Minus",
+   "sp": 2.88,
+   "fp": 6,
+   "p": 0.2653131435847817,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Alibey",
+   "sp": 19.0,
+   "fp": 1,
+   "p": 0.04154959304524721,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Love You Back",
+   "sp": 21.0,
+   "fp": 1,
+   "p": 0.040228995822373506,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Westerninthepark",
+   "sp": 6.5,
+   "fp": 3,
+   "p": 0.13025055625423237,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Golddream",
+   "sp": 4.5,
+   "fp": 8,
+   "p": 0.1984417965169569,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-04",
+   "horse": "Kates Choice",
+   "sp": 21.0,
+   "fp": 8,
+   "p": 0.03935324386965273,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Bibe Mus",
+   "sp": 13.0,
+   "fp": 4,
+   "p": 0.0626452127134142,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Boombawn",
+   "sp": 8.5,
+   "fp": 8,
+   "p": 0.0952562020524851,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Hercule Du Seuil",
+   "sp": 21.0,
+   "fp": 7,
+   "p": 0.03855608178314873,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Noble Park",
+   "sp": 6.0,
+   "fp": 3,
+   "p": 0.13494628624102056,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Imperial Merlin",
+   "sp": 6.5,
+   "fp": 3,
+   "p": 0.13625930558760307,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-05",
+   "horse": "Kinetic Force",
+   "sp": 6.0,
+   "fp": 2,
+   "p": 0.14239381357473432,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Agent Tequila",
+   "sp": 26.0,
+   "fp": 3,
+   "p": 0.026566181729239437,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Trackman Tommy",
+   "sp": 11.0,
+   "fp": 10,
+   "p": 0.0627927931782023,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Galavanting George",
+   "sp": 9.5,
+   "fp": 99,
+   "p": 0.07404759246503426,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Buddy Holly",
+   "sp": 34.0,
+   "fp": 14,
+   "p": 0.020689768482877218,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Marty Mcfly Ire",
+   "sp": 26.0,
+   "fp": 99,
+   "p": 0.03347599412440758,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-06",
+   "horse": "Ellaat",
+   "sp": 67.0,
+   "fp": 4,
+   "p": 0.010499285498773514,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Rye",
+   "sp": 6.0,
+   "fp": 7,
+   "p": 0.13403787757086427,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-08",
+   "horse": "Moe S Legacy",
+   "sp": 19.0,
+   "fp": 8,
+   "p": 0.044649701532238184,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "My Boy Harry",
+   "sp": 3.25,
+   "fp": 5,
+   "p": 0.24603131488471225,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Middleton View",
+   "sp": 3.75,
+   "fp": 2,
+   "p": 0.2132271395667506,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "horse": "Hint Of The Jungle",
+   "sp": 7.5,
+   "fp": 1,
+   "p": 0.1066135697833753,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Exotic Baby",
+   "sp": 3.5,
+   "fp": 1,
+   "p": 0.23198571002534132,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "John W Creasy",
+   "sp": 67.0,
+   "fp": 99,
+   "p": 0.011441685919403612,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Madame De Sevigne",
+   "sp": 6.0,
+   "fp": 4,
+   "p": 0.13059440655013702,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Cixi",
+   "sp": 19.0,
+   "fp": 1,
+   "p": 0.04124033891056958,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-10",
+   "horse": "Tap Tap Shamie",
+   "sp": 5.0,
+   "fp": 99,
+   "p": 0.1728529969257023,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Fox In Flight",
+   "sp": 21.0,
+   "fp": 6,
+   "p": 0.036494728739662585,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Drumlee Orders",
+   "sp": 4.5,
+   "fp": 6,
+   "p": 0.19583471289697507,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Lexington Wood",
+   "sp": 3.25,
+   "fp": 1,
+   "p": 0.2812809312998902,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Mr Fustic",
+   "sp": 9.0,
+   "fp": 5,
+   "p": 0.08796306889588792,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Teardrops",
+   "sp": 7.5,
+   "fp": 1,
+   "p": 0.10644368618147605,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-11",
+   "horse": "Head For Freedom",
+   "sp": 2.0,
+   "fp": 1,
+   "p": 0.45138888888888884,
+   "code": "flat"
+  },
   {
    "date": "2026-12-12",
    "horse": "Sony Bill",
@@ -889,6 +4337,102 @@
    "fp": 3,
    "p": 0.21766187846013918,
    "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Cudawudashuda",
+   "sp": 23.0,
+   "fp": 7,
+   "p": 0.03322193799222931,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Dashing Donkey",
+   "sp": 2.75,
+   "fp": 1,
+   "p": 0.2938050356314598,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Javert Allen",
+   "sp": 2.62,
+   "fp": 2,
+   "p": 0.34330630378724325,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Queen Aethelflaed",
+   "sp": 4.0,
+   "fp": 1,
+   "p": 0.19646124331503081,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Dandana",
+   "sp": 5.0,
+   "fp": 5,
+   "p": 0.17732522041475227,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-16",
+   "horse": "Dc Cogent",
+   "sp": 3.25,
+   "fp": 4,
+   "p": 0.2701019958677723,
+   "code": "flat"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Clean Getaway Ire",
+   "sp": 3.75,
+   "fp": 5,
+   "p": 0.24060331099960944,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Ede Iffs Rock",
+   "sp": 5.5,
+   "fp": 99,
+   "p": 0.16625643888451877,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "No No Fizz",
+   "sp": 26.0,
+   "fp": 2,
+   "p": 0.03253232230075368,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Nowherenearmilan",
+   "sp": 29.0,
+   "fp": 99,
+   "p": 0.027553907258729242,
+   "code": "hurdle"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "Rangatira Jack",
+   "sp": 3.5,
+   "fp": 3,
+   "p": 0.24929049187809296,
+   "code": "chase"
+  },
+  {
+   "date": "2026-12-17",
+   "horse": "L Empire Vert",
+   "sp": 21.0,
+   "fp": 99,
+   "p": 0.041548415313015494,
+   "code": "chase"
   }
  ]
 }
