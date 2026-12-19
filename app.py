@@ -733,6 +733,8 @@ def _prep_review_race(r, date, res):
         _HA.enrich_race(r, _AMAP)
     except Exception as e:
         print("assess failed", r.get("race_id"), e)
+    try: _market_pos(r)
+    except Exception as e: print("market pos failed", r.get("race_id"), e)
     if len(_REVIEW_CACHE) > 300: _REVIEW_CACHE.clear()
     _REVIEW_CACHE[key] = (stamp, copy.deepcopy(r))
     return r
@@ -1084,6 +1086,34 @@ def _bsp_for(rid, horse):
     day = _bsp_day(d_).get(str(int(t_)) if t_.isdigit() else t_) or {}
     return day.get(re.sub(r"[^a-z0-9]", "", re.sub(r"\((?:ire|gb|fr|ger|usa|us|uk|aus|nz|saf|ity|jpn)\)", "", str(horse).lower()))) or {}
 
+
+def _market_pos(race):
+    """Morning-betting position of each runner next to our ranking (display only). 'buried' = market's top 3 but our bottom third."""
+    act = [h for h in race.get("runners") or [] if not (h.get("card") or {}).get("nr")]
+    priced = sorted([h for h in act if isinstance(h.get("morning_price"), (int, float)) and h["morning_price"] > 1], key=lambda h: h["morning_price"])
+    ours = sorted([h for h in act if h.get("rank")], key=lambda h: h["rank"])
+    n = len(act)
+    for h in race.get("runners") or []:
+        h["mkt_pos"] = None; h["our_pos"] = None; h["buried"] = False
+    for k, h in enumerate(priced, 1):
+        # joint prices share the better position
+        h["mkt_pos"] = 1 + sum(1 for q in priced if q["morning_price"] < h["morning_price"])
+    for k, h in enumerate(ours, 1): h["our_pos"] = k
+    for h in act:
+        if h["mkt_pos"] and h["our_pos"] and n >= 6 and h["mkt_pos"] <= 3 and h["our_pos"] > n * 2 / 3:
+            h["buried"] = True
+    race["n_active"] = n
+    return race
+
+
+def _ord(n):
+    try: n = int(n)
+    except Exception: return "-"
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+app.jinja_env.filters["ord"] = _ord
+
 _ENRICH_CACHE = {}
 
 
@@ -1097,6 +1127,8 @@ def _cached_enrich(race, date):
     if hit and hit[0] == stamp:
         race.clear(); race.update(copy.deepcopy(hit[1])); return race
     _HA.enrich_race(race, _AMAP)
+    try: _market_pos(race)
+    except Exception as e: print("market pos failed", key, e)
     if len(_ENRICH_CACHE) > 400: _ENRICH_CACHE.clear()
     _ENRICH_CACHE[key] = (stamp, copy.deepcopy(race))
     return race

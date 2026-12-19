@@ -79,11 +79,12 @@ def compare():
     for f in glob.glob(os.path.join(HERE, "predictions", "handicap_2*.json")):
         for r in json.load(open(f, encoding="utf-8")): cards[r["race_id"]] = r
     fp = lambda h: h["fp"] if isinstance(h.get("fp"), int) else 99
-    agg = {v: dict(n=0, w=0, e=0.0, pl=0.0, t3=0, lc_n=0, lc_w=0, lc_e=0.0) for v in ("v1", "v2", "v3", "v4")}
+    agg = {v: dict(n=0, w=0, e=0.0, pl=0.0, t3=0, lc_n=0, lc_w=0, lc_e=0.0) for v in ("v1", "v2", "v3", "v4", "v5")}
     by_code = {}
-    after = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4")}
-    after3 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4")}
-    after4 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4")}
+    after = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5")}
+    after3 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5")}
+    after4 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5")}
+    after5 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5")}
     for rid, L in log.items():
         c = cards.get(rid)
         if not c or rid.split("|")[1] in ("happy-valley", "sha-tin"): continue
@@ -94,11 +95,13 @@ def compare():
         v1top = L.get("top"); v2top = min(sh, key=lambda k: sh[k]["rank"]) if sh else None
         v3top = min(sh3, key=lambda k: sh3[k]["rank"]) if sh3 else None
         sh4 = shadow_rank_v4(c); v4top = min(sh4, key=lambda k: sh4[k]["rank"]) if sh4 else None
+        sh5 = shadow_rank_v5(c); v5top = min(sh5, key=lambda k: sh5[k]["rank"]) if sh5 else None
         win = next((k for k, h in res.items() if fp(h) == 1), None)
         for ver, top, rank_of, verd_of in (("v1", v1top, lambda k: (res.get(k) or {}).get("rank"), lambda k: (res.get(k) or {}).get("verdict")),
                                            ("v2", v2top, lambda k: (sh.get(k) or {}).get("rank"), lambda k: (sh.get(k) or {}).get("verdict")),
                                            ("v3", v3top, lambda k: (sh3.get(k) or {}).get("rank"), lambda k: (sh3.get(k) or {}).get("verdict")),
-                                           ("v4", v4top, lambda k: (sh4.get(k) or {}).get("rank"), lambda k: (sh4.get(k) or {}).get("verdict"))):
+                                           ("v4", v4top, lambda k: (sh4.get(k) or {}).get("rank"), lambda k: (sh4.get(k) or {}).get("verdict")),
+                                           ("v5", v5top, lambda k: (sh5.get(k) or {}).get("rank"), lambda k: (sh5.get(k) or {}).get("verdict"))):
             a = agg[ver]
             if top in res:
                 h = res[top]; a["n"] += 1; a["w"] += fp(h) == 1; a["e"] += (1 / h["sp"]) / bk; a["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
@@ -108,6 +111,8 @@ def compare():
                     b = after[ver]; b["n"] += 1; b["w"] += fp(h) == 1; b["e"] += (1 / h["sp"]) / bk; b["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
                 if rid[:10] >= "2026-12-17":
                     b = after4[ver]; b["n"] += 1; b["w"] += fp(h) == 1; b["e"] += (1 / h["sp"]) / bk; b["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
+                if rid[:10] >= "2026-12-20":
+                    b = after5[ver]; b["n"] += 1; b["w"] += fp(h) == 1; b["e"] += (1 / h["sp"]) / bk; b["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
                 if rid[:10] >= "2026-12-13":
                     b = after3[ver]; b["n"] += 1; b["w"] += fp(h) == 1; b["e"] += (1 / h["sp"]) / bk; b["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
             if win and (rank_of(win) or 99) <= 3: a["t3"] += 1
@@ -123,6 +128,8 @@ def compare():
                from_10_dec={v: f(b) for v, b in after.items()},
                from_13_dec={v: f(b) for v, b in after3.items()},
                from_17_dec={v: f(b) for v, b in after4.items()},
+               from_20_dec={v: f(b) for v, b in after5.items()},
+               note_v5="v5 (no penalty for being above its highest winning mark, off X days or unfranked form; +1 hidden-performer sectional) was designed on races up to 17 Dec, so only the 'from 20 Dec' rows test it fairly.",
                note_v4="v4 (4-6 lb drop negative, no trouble-in-running credit, flat trip change and hurdle jumping-error credit) was designed on races up to 12 Dec, so only the 'from 17 Dec' rows test it fairly.",
                note_v3="v3 (improving horses not marked down) was designed on races up to 11 Dec, so only the 'from 13 Dec' rows are a fair test of it.",
                by_code={f"{c}|{v}": f(d) for (c, v), d in by_code.items()})
@@ -224,9 +231,50 @@ def shadow_rank_v4(race):
     return out
 
 
+# ----------------------------------------------------------------------------------------------------------
+# v5 (locked 2026-12-19 11:30): v4 + four changes from the 'bottom-third winners' review (362 races, 24 Nov-17 Dec).
+# Penalties that hit bottom-third WINNERS as often as (or more than) losers are dropped; one ignored positive is credited.
+#   1. 'X lb above highest winning mark' is no longer a negative for ANY horse (19% of buried winners vs 8% of losers)
+#   2. 'off X days' is no longer a negative (20% vs 19% - no separation)
+#   3. 'last-run form not franked' is no longer a negative (24% vs 18%)
+#   4. +1 for a hidden-performer sectional last time (17% vs 9%, A/E 1.16 in the bottom third)
+# Designed on races up to 17 Dec, so only races from 20 Dec test it fairly.
+VERSION_V5 = "shadow-v5-2026-12-19"
+_ABOVE_WIN = _re.compile(r"above (its )?highest winning mark", _re.I)
+_OFF_DAYS = _re.compile(r"^off \d+ days", _re.I)
+_NOT_FRANKED = _re.compile(r"form not franked", _re.I)
+
+
+def score_v5(h, race):
+    pts, unexp = score_v4(h, race)
+    tags = set(h.get("tags") or [])
+    for n in (h.get("negatives") or []):
+        t = (n or "").strip()
+        if _ABOVE_WIN.search(t):
+            # v3 already gave this back for improving horses - don't give it back twice
+            if not (tags & set(IMPROVING)): pts += 1
+        elif _OFF_DAYS.search(t) or _NOT_FRANKED.search(t):
+            pts += 1
+    if "extra: sect_hidden_performer" in tags: pts += 1
+    return round(pts, 2), unexp
+
+
+def shadow_rank_v5(race):
+    rs = [h for h in race.get("runners") or [] if not (h.get("card") or {}).get("nr")]
+    sc = {h["horse"]: score_v5(h, race) for h in rs}
+    order = sorted(rs, key=lambda h: (-sc[h["horse"]][0], h.get("morning_price") or 99))
+    top = sc[order[0]["horse"]][0] if order else 0
+    out = {}
+    for k, h in enumerate(order, 1):
+        p, unexp = sc[h["horse"]]
+        v = ("Leading claims" if p >= 3 and top - p <= 1 else "Each-way claims" if p >= 1 else "Needs to improve" if p >= -1 else "Opposable")
+        out[h["horse"]] = dict(points=p, rank=k, verdict=v, unexposed=unexp)
+    return out
+
+
 if __name__ == "__main__":
     o = compare()
-    for v in ("v1", "v2", "v3", "v4"):
+    for v in ("v1", "v2", "v3", "v4", "v5"):
         a = o["all"][v]; b = o["from_10_dec"][v]
         print(f"{v}: selection {a['won']}/{a['n']} won, A/E {a['ae']}, ROI {a['roi']}% | winner in top 3 {a['top3']} | "
               f"Leading claims {a['lc_won']}/{a['lc_n']} A/E {a['lc_ae']} || from 10 Dec: {b['won']}/{b['n']} A/E {b['ae']}")

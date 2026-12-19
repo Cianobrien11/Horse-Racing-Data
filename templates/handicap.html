@@ -458,7 +458,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
       <summary>
         <span class="fl"><input type="checkbox" class="ck" onclick="event.stopPropagation()">{{ h.rank }}</span>
         <span class="n">{{ h.horse }}{% if A.severe %} <span class="pill v3" title="365+ days off">long absence</span>{% elif A.warn %} <span class="fl" title="{{ A.warn|map('last')|join(' | ') }}">&#9888;</span>{% endif %}{% if h.age %} <span class="fl">{{ h.age }}yo</span>{% endif %}</span>
-        <span><span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}[h.verdict] if h.verdict else 2 }}">{{ h.verdict or '-' }}</span></span>
+        <span><span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}[h.verdict] if h.verdict else 2 }}">{{ h.verdict or '-' }}</span>{% if h.buried %}<span class="pill v1" title="The market has it in its top 3 but our review ranks it in the bottom third">Market fancies it &middot; betting {{ h.mkt_pos|ord }}, ours {{ h.our_pos|ord }}</span>{% elif h.mkt_pos %}<span class="fl" title="Morning betting position vs our ranking">bet {{ h.mkt_pos|ord }}</span>{% endif %}</span>
         <span class="fl hide">{{ h.mark.get('today') if h.mark else '-' }}{% set ch = h.mark.get('change') if h.mark else none %}{% if ch is not none and ch != 0 %} <span style="color:{{ '#8ddb9b' if ch < 0 else '#ff9a8f' }}">({{ '%+d'|format(ch) }})</span>{% endif %}</span>
         <span class="hide">{{ h.price or '-' }}</span>
         <span class="fl hide">{% if h.style_info %}{{ h.style_info.label }} <b>({{ h.style_info.n }})</b>{% else %}-{% endif %}</span>
