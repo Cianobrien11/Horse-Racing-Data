@@ -67,6 +67,17 @@
    "lc_n": 856,
    "lc_won": 140,
    "lc_ae": 1.17
+  },
+  "v7": {
+   "n": 418,
+   "won": 86,
+   "win": 20.6,
+   "ae": 1.21,
+   "roi": 8.1,
+   "top3": 212,
+   "lc_n": 833,
+   "lc_won": 143,
+   "lc_ae": 1.16
   }
  },
  "from_10_dec": {
@@ -111,6 +122,13 @@
    "win": 14.9,
    "ae": 0.96,
    "roi": -23.0
+  },
+  "v7": {
+   "n": 182,
+   "won": 33,
+   "win": 18.1,
+   "ae": 1.08,
+   "roi": -7.7
   }
  },
  "from_13_dec": {
@@ -155,6 +173,13 @@
    "win": 16.9,
    "ae": 1.07,
    "roi": -1.4
+  },
+  "v7": {
+   "n": 118,
+   "won": 22,
+   "win": 18.6,
+   "ae": 1.11,
+   "roi": 4.1
   }
  },
  "from_17_dec": {
@@ -199,6 +224,13 @@
    "win": 13.7,
    "ae": 0.91,
    "roi": 4.8
+  },
+  "v7": {
+   "n": 51,
+   "won": 9,
+   "win": 17.6,
+   "ae": 1.06,
+   "roi": 17.5
   }
  },
  "from_20_dec": {
@@ -243,8 +275,67 @@
    "win": null,
    "ae": null,
    "roi": null
+  },
+  "v7": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
   }
  },
+ "from_21_dec": {
+  "v1": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v2": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v3": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v4": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v5": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v6": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v7": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  }
+ },
+ "note_v7": "v7 = v6 plus jumps favourite +1, 18/1+ -2 in chases and small-field hurdles, +1 for 17/1+ last time but top 3 in today's betting (all codes). Designed on 2024-25 jumps and flat history; fair test from 21 Dec.",
  "note_v6": "v6 = v4 plus two flat-only changes from two years of flat history (favourite +1 and never Opposable; 18/1+ morning price -2). Fair test: races from 20 Dec, flat rows matter most.",
  "note_v5": "v5 (no penalty for being above its highest winning mark, off X days or unfranked form; +1 hidden-performer sectional) was designed on races up to 17 Dec, so only the 'from 20 Dec' rows test it fairly.",
  "note_v4": "v4 (4-6 lb drop negative, no trouble-in-running credit, flat trip change and hurdle jumping-error credit) was designed on races up to 12 Dec, so only the 'from 17 Dec' rows test it fairly.",
@@ -292,6 +383,13 @@
    "ae": 1.07,
    "roi": 7.6
   },
+  "flat|v7": {
+   "n": 212,
+   "won": 40,
+   "win": 18.9,
+   "ae": 1.08,
+   "roi": 11.0
+  },
   "chase|v1": {
    "n": 97,
    "won": 14,
@@ -334,6 +432,13 @@
    "ae": 1.36,
    "roi": 7.6
   },
+  "chase|v7": {
+   "n": 95,
+   "won": 21,
+   "win": 22.1,
+   "ae": 1.38,
+   "roi": 19.3
+  },
   "hurdle|v1": {
    "n": 115,
    "won": 17,
@@ -375,6 +480,13 @@
    "win": 16.4,
    "ae": 1.16,
    "roi": -11.9
+  },
+  "hurdle|v7": {
+   "n": 111,
+   "won": 25,
+   "win": 22.5,
+   "ae": 1.31,
+   "roi": -7.1
   }
  }
 }

@@ -79,12 +79,13 @@ def compare():
     for f in glob.glob(os.path.join(HERE, "predictions", "handicap_2*.json")):
         for r in json.load(open(f, encoding="utf-8")): cards[r["race_id"]] = r
     fp = lambda h: h["fp"] if isinstance(h.get("fp"), int) else 99
-    agg = {v: dict(n=0, w=0, e=0.0, pl=0.0, t3=0, lc_n=0, lc_w=0, lc_e=0.0) for v in ("v1", "v2", "v3", "v4", "v5", "v6")}
+    agg = {v: dict(n=0, w=0, e=0.0, pl=0.0, t3=0, lc_n=0, lc_w=0, lc_e=0.0) for v in ("v1", "v2", "v3", "v4", "v5", "v6", "v7")}
     by_code = {}
-    after = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5", "v6")}
-    after3 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5", "v6")}
-    after4 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5", "v6")}
-    after5 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5", "v6")}
+    after = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5", "v6", "v7")}
+    after3 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5", "v6", "v7")}
+    after4 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5", "v6", "v7")}
+    after5 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5", "v6", "v7")}
+    after7 = {v: dict(n=0, w=0, e=0.0, pl=0.0) for v in ("v1", "v2", "v3", "v4", "v5", "v6", "v7")}
     for rid, L in log.items():
         c = cards.get(rid)
         if not c or rid.split("|")[1] in ("happy-valley", "sha-tin"): continue
@@ -97,13 +98,15 @@ def compare():
         sh4 = shadow_rank_v4(c); v4top = min(sh4, key=lambda k: sh4[k]["rank"]) if sh4 else None
         sh5 = shadow_rank_v5(c); v5top = min(sh5, key=lambda k: sh5[k]["rank"]) if sh5 else None
         sh6 = shadow_rank_v6(c); v6top = min(sh6, key=lambda k: sh6[k]["rank"]) if sh6 else None
+        sh7 = shadow_rank_v7(c); v7top = min(sh7, key=lambda k: sh7[k]["rank"]) if sh7 else None
         win = next((k for k, h in res.items() if fp(h) == 1), None)
         for ver, top, rank_of, verd_of in (("v1", v1top, lambda k: (res.get(k) or {}).get("rank"), lambda k: (res.get(k) or {}).get("verdict")),
                                            ("v2", v2top, lambda k: (sh.get(k) or {}).get("rank"), lambda k: (sh.get(k) or {}).get("verdict")),
                                            ("v3", v3top, lambda k: (sh3.get(k) or {}).get("rank"), lambda k: (sh3.get(k) or {}).get("verdict")),
                                            ("v4", v4top, lambda k: (sh4.get(k) or {}).get("rank"), lambda k: (sh4.get(k) or {}).get("verdict")),
                                            ("v5", v5top, lambda k: (sh5.get(k) or {}).get("rank"), lambda k: (sh5.get(k) or {}).get("verdict")),
-                                           ("v6", v6top, lambda k: (sh6.get(k) or {}).get("rank"), lambda k: (sh6.get(k) or {}).get("verdict"))):
+                                           ("v6", v6top, lambda k: (sh6.get(k) or {}).get("rank"), lambda k: (sh6.get(k) or {}).get("verdict")),
+                                           ("v7", v7top, lambda k: (sh7.get(k) or {}).get("rank"), lambda k: (sh7.get(k) or {}).get("verdict"))):
             a = agg[ver]
             if top in res:
                 h = res[top]; a["n"] += 1; a["w"] += fp(h) == 1; a["e"] += (1 / h["sp"]) / bk; a["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
@@ -113,6 +116,8 @@ def compare():
                     b = after[ver]; b["n"] += 1; b["w"] += fp(h) == 1; b["e"] += (1 / h["sp"]) / bk; b["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
                 if rid[:10] >= "2026-12-17":
                     b = after4[ver]; b["n"] += 1; b["w"] += fp(h) == 1; b["e"] += (1 / h["sp"]) / bk; b["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
+                if rid[:10] >= "2026-12-21":
+                    b = after7[ver]; b["n"] += 1; b["w"] += fp(h) == 1; b["e"] += (1 / h["sp"]) / bk; b["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
                 if rid[:10] >= "2026-12-20":
                     b = after5[ver]; b["n"] += 1; b["w"] += fp(h) == 1; b["e"] += (1 / h["sp"]) / bk; b["pl"] += (h["sp"] - 1) if fp(h) == 1 else -1
                 if rid[:10] >= "2026-12-13":
@@ -131,6 +136,8 @@ def compare():
                from_13_dec={v: f(b) for v, b in after3.items()},
                from_17_dec={v: f(b) for v, b in after4.items()},
                from_20_dec={v: f(b) for v, b in after5.items()},
+               from_21_dec={v: f(b) for v, b in after7.items()},
+               note_v7="v7 = v6 plus jumps favourite +1, 18/1+ -2 in chases and small-field hurdles, +1 for 17/1+ last time but top 3 in today's betting (all codes). Designed on 2024-25 jumps and flat history; fair test from 21 Dec.",
                note_v6="v6 = v4 plus two flat-only changes from two years of flat history (favourite +1 and never Opposable; 18/1+ morning price -2). Fair test: races from 20 Dec, flat rows matter most.",
                note_v5="v5 (no penalty for being above its highest winning mark, off X days or unfranked form; +1 hidden-performer sectional) was designed on races up to 17 Dec, so only the 'from 20 Dec' rows test it fairly.",
                note_v4="v4 (4-6 lb drop negative, no trouble-in-running credit, flat trip change and hurdle jumping-error credit) was designed on races up to 12 Dec, so only the 'from 17 Dec' rows test it fairly.",
@@ -312,9 +319,55 @@ def shadow_rank_v6(race):
     return out
 
 
+# ----------------------------------------------------------------------------------------------------------
+# v7 (locked 2026-12-19 14:10): v6 + changes from the 2024-25 jumps season (1,557 handicap hurdles, 1,267 handicap
+# chases, both halves checked) and two years of flat history. Designed on history only; fair test = races from 21 Dec.
+#   1. Jumps morning favourite +1 (history: hurdles A/E 1.15, chases 1.08; v6 already does this on the flat)
+#   2. 18/1+ morning price -2 in chases and in hurdles with 11 or fewer runners (A/E 0.59-0.81).
+#      Big-field hurdles (12+) are left alone (A/E 1.02). Flat keeps v6's -2.
+#   3. All codes: +1 when the horse was 17/1+ (SP) last time but is top 3 in today's morning betting
+#      (A/E 1.10 flat, 1.23 hurdles, 1.25 chases)
+VERSION_V7 = "shadow-v7-2026-12-19"
+
+
+def _last_sp(h):
+    fr = h.get("form_rows") or []
+    v = (fr[0] or {}).get("sp_dec") if fr else None
+    return v if isinstance(v, (int, float)) else None
+
+
+def shadow_rank_v7(race):
+    rs = [h for h in race.get("runners") or [] if not (h.get("card") or {}).get("nr")]
+    pr = sorted(h["morning_price"] for h in rs if isinstance(h.get("morning_price"), (int, float)) and h["morning_price"] > 1)
+    fav = pr[0] if pr else None
+    third = pr[2] if len(pr) >= 3 else (pr[-1] if pr else None)
+    code = race.get("code"); n = len(rs)
+    sc = {}
+    for h in rs:
+        pts, unexp = score_v6(h, race, fav)
+        mp = h.get("morning_price")
+        if isinstance(mp, (int, float)) and mp > 1:
+            if code in ("hurdle", "chase"):
+                if fav and mp <= fav: pts += 1
+                if mp >= 19 and (code == "chase" or n <= 11): pts -= 2
+            ls = _last_sp(h)
+            if ls and ls >= 18 and third and mp <= third: pts += 1
+        sc[h["horse"]] = (round(pts, 2), unexp)
+    order = sorted(rs, key=lambda h: (-sc[h["horse"]][0], h.get("morning_price") or 99))
+    top = sc[order[0]["horse"]][0] if order else 0
+    out = {}
+    for k, h in enumerate(order, 1):
+        p, unexp = sc[h["horse"]]
+        v = ("Leading claims" if p >= 3 and top - p <= 1 else "Each-way claims" if p >= 1 else "Needs to improve" if p >= -1 else "Opposable")
+        if v == "Opposable" and fav and h.get("morning_price") == fav:
+            v = "Needs to improve"
+        out[h["horse"]] = dict(points=p, rank=k, verdict=v, unexposed=unexp)
+    return out
+
+
 if __name__ == "__main__":
     o = compare()
-    for v in ("v1", "v2", "v3", "v4", "v5", "v6"):
+    for v in ("v1", "v2", "v3", "v4", "v5", "v6", "v7"):
         a = o["all"][v]; b = o["from_10_dec"][v]
         print(f"{v}: selection {a['won']}/{a['n']} won, A/E {a['ae']}, ROI {a['roi']}% | winner in top 3 {a['top3']} | "
               f"Leading claims {a['lc_won']}/{a['lc_n']} A/E {a['lc_ae']} || from 10 Dec: {b['won']}/{b['n']} A/E {b['ae']}")
