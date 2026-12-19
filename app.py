@@ -1149,6 +1149,39 @@ def app_health():
                            tomorrow="", card_lock=None, is_preview=False, race=None)
 
 
+
+# ---- speed: gzip every HTML/JSON page (Racecards ~2.7 MB -> a few hundred KB over the wire) ----
+import gzip as _gzip
+
+
+@app.after_request
+def _gzip_response(resp):
+    try:
+        if (resp.status_code != 200 or resp.direct_passthrough or "Content-Encoding" in resp.headers
+                or "gzip" not in (request.headers.get("Accept-Encoding") or "").lower()):
+            return resp
+        if not (resp.mimetype or "").startswith(("text/", "application/json", "application/javascript", "application/manifest")):
+            return resp
+        data = resp.get_data()
+        if len(data) < 1500: return resp
+        resp.set_data(_gzip.compress(data, compresslevel=5))
+        resp.headers["Content-Encoding"] = "gzip"; resp.headers["Content-Length"] = str(len(resp.get_data()))
+        resp.headers.add("Vary", "Accept-Encoding")
+    except Exception as e:
+        print("gzip failed", e)
+    return resp
+
+
+@app.route("/warm")
+def warm():
+    """Called by the keep-awake ping: builds today's racecard and review caches so the first real visit is quick."""
+    import time as _t
+    t0 = _t.time(); c = app.test_client(); out = []
+    for p in ("/racecards", "/reviews"):
+        try: out.append(f"{p} {c.get(p).status_code}")
+        except Exception as e: out.append(f"{p} error {e}")
+    return " | ".join(out) + f" | {_t.time() - t0:.1f}s"
+
 @app.route("/ping")
 def ping():
     return "ok"
