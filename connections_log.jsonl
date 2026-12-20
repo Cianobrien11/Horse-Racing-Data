@@ -4700,3 +4700,83 @@
 {"race_id": "2026-12-20|fakenham|1515", "date": "2026-12-20", "code": "hurdle", "horse": "Shengai Enki", "fp": 1, "sp": 5.0, "jockey": "Isabelle Ryder", "trainer": "F Brennan"}
 {"race_id": "2026-12-20|fakenham|1515", "date": "2026-12-20", "code": "hurdle", "horse": "Breezethroughlife", "fp": 2, "sp": 2.88, "jockey": "J M Quinlan", "trainer": "N B King"}
 {"race_id": "2026-12-20|fakenham|1515", "date": "2026-12-20", "code": "hurdle", "horse": "Apieceovfortune", "fp": 3, "sp": 3.5, "jockey": "Paul O'Brien", "trainer": "Mrs P Sly"}
+{"race_id": "2026-12-20|fakenham|1315", "date": "2026-12-20", "code": "chase", "horse": "Ever Ready", "fp": 1, "sp": 3.0, "jockey": "Paul O'Brien", "trainer": "Mrs P Sly"}
+{"race_id": "2026-12-20|fakenham|1315", "date": "2026-12-20", "code": "chase", "horse": "Gotthereintheend (IRE)", "fp": 2, "sp": 5.5, "jockey": "Charlie Price", "trainer": "R L Llewellyn"}
+{"race_id": "2026-12-20|fakenham|1315", "date": "2026-12-20", "code": "chase", "horse": "Best Women (IRE)", "fp": 3, "sp": 7.0, "jockey": "Bryan Carver", "trainer": "A M Hales"}
+{"race_id": "2026-12-20|fakenham|1315", "date": "2026-12-20", "code": "chase", "horse": "Lisnamurrican (IRE)", "fp": null, "sp": 2.25, "jockey": "James Bowen", "trainer": "N J Henderson"}
+{"race_id": "2026-12-20|fakenham|1415", "date": "2026-12-20", "code": "chase", "horse": "Enjoy D'allen (FR)", "fp": 1, "sp": 4.5, "jockey": "Miss Lily Jones", "trainer": "N B King"}
+{"race_id": "2026-12-20|fakenham|1415", "date": "2026-12-20", "code": "chase", "horse": "Brother Boris", "fp": 2, "sp": 3.25, "jockey": "Tom Cannon", "trainer": "L Wadham"}
+{"race_id": "2026-12-20|fakenham|1415", "date": "2026-12-20", "code": "chase", "horse": "Illogical Logic (FR)", "fp": 3, "sp": 4.33, "jockey": "James Best", "trainer": "D Thompson"}
+{"race_id": "2026-12-20|fakenham|1415", "date": "2026-12-20", "code": "chase", "horse": "Kayce Dutton (IRE)", "fp": null, "sp": 8.5, "jockey": "R T Dunne", "trainer": "C & A Pogson"}
+{"race_id": "2026-12-20|fakenham|1415", "date": "2026-12-20", "code": "chase", "horse": "Emailandy (IRE)", "fp": null, "sp": 4.0, "jockey": "Freddie Keighley", "trainer": "M Keighley"}
+{"race_id": "2026-12-20|fakenham|1445", "date": "2026-12-20", "code": "chase", "horse": "William Cody", "fp": 1, "sp": 8.0, "jockey": "Alice Stevens", "trainer": "Mrs P Sly"}
+{"race_id": "2026-12-20|fakenham|1445", "date": "2026-12-20", "code": "chase", "horse": "Onemorefortheroad", "fp": 2, "sp": 6.0, "jockey": "Miss Lily Jones", "trainer": "N B King"}
+{"race_id": "2026-12-20|fakenham|1445", "date": "2026-12-20", "code": "chase", "horse": "The Folkes Tiara (IRE)", "fp": 3, "sp": 2.5, "jockey": "Miss Heidi Palin", "trainer": "D Brace"}
+{"race_id": "2026-12-20|fakenham|1445", "date": "2026-12-20", "code": "chase", "horse": "No But I Will", "fp": null, "sp": 8.5, "jockey": "Miss Jessica Smith", "trainer": "J S Smith"}
+{"race_id": "2026-12-20|fakenham|1445", "date": "2026-12-20", "code": "chase", "horse": "One Last Glance", "fp": null, "sp": 3.75, "jockey": "Isabelle Ryder", "trainer": "T R Gretton"}
+{"race_id": "2026-12-20|lingfield-park|1133", "date": "2026-12-20", "code": "flat", "horse": "Shaws Phoenix (IRE)", "fp": 1, "sp": 2.0, "jockey": "Billy Loughnane", "trainer": "A W Carroll"}
+{"race_id": "2026-12-20|lingfield-park|1133", "date": "2026-12-20", "code": "flat", "horse": "Twilight Madness", "fp": 2, "sp": 4.0, "jockey": "William Carver", "trainer": "S Hodgson"}
+{"race_id": "2026-12-20|lingfield-park|1133", "date": "2026-12-20", "code": "flat", "horse": "Sir Rodneyredblood", "fp": 3, "sp": 6.5, "jockey": "Marco Ghiani", "trainer": "J R Jenkins"}
+{"race_id": "2026-12-20|lingfield-park|1133", "date": "2026-12-20", "code": "flat", "horse": "Nordic Glory (IRE)", "fp": 4, "sp": 12.0, "jockey": "William Carson", "trainer": "M J Attwater"}
+{"race_id": "2026-12-20|lingfield-park|1133", "date": "2026-12-20", "code": "flat", "horse": "Bishop's Glory (IRE)", "fp": 5, "sp": 41.0, "jockey": "Taryn Langley", "trainer": "Joey Ramsden"}
+{"race_id": "2026-12-20|lingfield-park|1133", "date": "2026-12-20", "code": "flat", "horse": "De Songbird (IRE)", "fp": 6, "sp": 13.0, "jockey": "Rhys Clutterbuck", "trainer": "Jamie & Josh Moore"}
+{"race_id": "2026-12-20|lingfield-park|1133", "date": "2026-12-20", "code": "flat", "horse": "Apple's Angel (IRE)", "fp": 7, "sp": 21.0, "jockey": "Donagh Murphy", "trainer": "J R Boyle"}
+{"race_id": "2026-12-20|lingfield-park|1133", "date": "2026-12-20", "code": "flat", "horse": "Porfin (IRE)", "fp": 8, "sp": 29.0, "jockey": "Grace McEntee", "trainer": "P S McEntee"}
+{"race_id": "2026-12-20|lingfield-park|1203", "date": "2026-12-20", "code": "flat", "horse": "Dr Ali (IRE)", "fp": 1, "sp": 2.25, "jockey": "Marco Ghiani", "trainer": "J R Jenkins"}
+{"race_id": "2026-12-20|lingfield-park|1203", "date": "2026-12-20", "code": "flat", "horse": "Telling Time", "fp": 2, "sp": 5.0, "jockey": "Billy Loughnane", "trainer": "A W Carroll"}
+{"race_id": "2026-12-20|lingfield-park|1203", "date": "2026-12-20", "code": "flat", "horse": "Em Jay Kay", "fp": 3, "sp": 8.5, "jockey": "Grace McEntee", "trainer": "P S McEntee"}
+{"race_id": "2026-12-20|lingfield-park|1203", "date": "2026-12-20", "code": "flat", "horse": "Coolagh Magic", "fp": 4, "sp": 6.0, "jockey": "William Carson", "trainer": "A Carson"}
+{"race_id": "2026-12-20|lingfield-park|1203", "date": "2026-12-20", "code": "flat", "horse": "Conquest Of Power", "fp": 5, "sp": 15.0, "jockey": "Matthew Slater", "trainer": "M D I Usher"}
+{"race_id": "2026-12-20|lingfield-park|1203", "date": "2026-12-20", "code": "flat", "horse": "Petes Diamond", "fp": 6, "sp": 34.0, "jockey": "George Wood", "trainer": "Joey Ramsden"}
+{"race_id": "2026-12-20|lingfield-park|1203", "date": "2026-12-20", "code": "flat", "horse": "Bluesy Moon", "fp": 7, "sp": 81.0, "jockey": "Kieren Fox", "trainer": "M J Attwater"}
+{"race_id": "2026-12-20|lingfield-park|1203", "date": "2026-12-20", "code": "flat", "horse": "Fancy Dancer", "fp": 8, "sp": 10.0, "jockey": "L Morris", "trainer": "Hayley Burton"}
+{"race_id": "2026-12-20|lingfield-park|1203", "date": "2026-12-20", "code": "flat", "horse": "Manhattan Chute (IRE)", "fp": 9, "sp": 19.0, "jockey": "Finley Marsh", "trainer": "J & S Best"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Fulford Cross", "fp": 1, "sp": 5.5, "jockey": "Callum Shepherd", "trainer": "D M Simcock"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Ararat (IRE)", "fp": 2, "sp": 23.0, "jockey": "Joe Leavy", "trainer": "R Cook & J Bridger"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Charlatan (IRE)", "fp": 3, "sp": 19.0, "jockey": "Taryn Langley", "trainer": "D M Simcock"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Mount Mogan", "fp": 4, "sp": 51.0, "jockey": "L Morris", "trainer": "Mrs L J Mongan"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Real Gold", "fp": 5, "sp": 34.0, "jockey": "K T O'Neill", "trainer": "R Cook & J Bridger"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Nubough (IRE)", "fp": 6, "sp": 51.0, "jockey": "D Egan", "trainer": "M Pattinson"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Rainbow Sign", "fp": 7, "sp": 67.0, "jockey": "Tyler Heard", "trainer": "M Pattinson"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Mighty Ruler (IRE)", "fp": 8, "sp": 29.0, "jockey": "Kieren Fox", "trainer": "M J Attwater"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Henriette Ronner", "fp": 9, "sp": 7.0, "jockey": "Cieren Fallon", "trainer": "Charlie Clover"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Dandy Khan (IRE)", "fp": 10, "sp": 3.75, "jockey": "Billy Loughnane", "trainer": "J R Boyle"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Homme De Fer", "fp": 11, "sp": 10.0, "jockey": "William Carson", "trainer": "A W Carroll"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Vitalline", "fp": 12, "sp": 19.0, "jockey": "Josephine Gordon", "trainer": "Kieran Burke"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Poke The Bear (IRE)", "fp": 13, "sp": 3.0, "jockey": "Marco Ghiani", "trainer": "Hayley Burton"}
+{"race_id": "2026-12-20|lingfield-park|1333", "date": "2026-12-20", "code": "flat", "horse": "Harry Don't Bite", "fp": 14, "sp": 101.0, "jockey": "Rose Dawes", "trainer": "C Poulton"}
+{"race_id": "2026-12-20|lingfield-park|1403", "date": "2026-12-20", "code": "flat", "horse": "On The Inlet (IRE)", "fp": 1, "sp": 2.1, "jockey": "Cieren Fallon", "trainer": "James Owen"}
+{"race_id": "2026-12-20|lingfield-park|1403", "date": "2026-12-20", "code": "flat", "horse": "Giorgio M (IRE)", "fp": 2, "sp": 5.0, "jockey": "Billy Loughnane", "trainer": "D M Loughnane"}
+{"race_id": "2026-12-20|lingfield-park|1403", "date": "2026-12-20", "code": "flat", "horse": "Port Road (USA)", "fp": 3, "sp": 5.5, "jockey": "Tyler Heard", "trainer": "S Dow"}
+{"race_id": "2026-12-20|lingfield-park|1403", "date": "2026-12-20", "code": "flat", "horse": "Arantes Nascimento", "fp": 4, "sp": 15.0, "jockey": "James Glennon", "trainer": "M J Attwater"}
+{"race_id": "2026-12-20|lingfield-park|1403", "date": "2026-12-20", "code": "flat", "horse": "This Farh", "fp": 5, "sp": 17.0, "jockey": "Jude Maher", "trainer": "D Loughnane"}
+{"race_id": "2026-12-20|lingfield-park|1403", "date": "2026-12-20", "code": "flat", "horse": "Uniting (IRE)", "fp": 6, "sp": 41.0, "jockey": "Jack Dace", "trainer": "L A Dace"}
+{"race_id": "2026-12-20|lingfield-park|1403", "date": "2026-12-20", "code": "flat", "horse": "Phoenix Moon (IRE)", "fp": 7, "sp": 23.0, "jockey": "George Bass", "trainer": "D J Coakley"}
+{"race_id": "2026-12-20|lingfield-park|1403", "date": "2026-12-20", "code": "flat", "horse": "Mister Mojito (IRE)", "fp": 8, "sp": 9.0, "jockey": "Jack Callan", "trainer": "T Kent"}
+{"race_id": "2026-12-20|lingfield-park|1433", "date": "2026-12-20", "code": "flat", "horse": "San Juanito", "fp": 1, "sp": 2.38, "jockey": "Callum Shepherd", "trainer": "M Murphy"}
+{"race_id": "2026-12-20|lingfield-park|1433", "date": "2026-12-20", "code": "flat", "horse": "Yehudi (IRE)", "fp": 2, "sp": 5.5, "jockey": "Billy Loughnane", "trainer": "D M Loughnane"}
+{"race_id": "2026-12-20|lingfield-park|1433", "date": "2026-12-20", "code": "flat", "horse": "Cixi (USA)", "fp": 3, "sp": 3.5, "jockey": "H Crouch", "trainer": "J R Boyle"}
+{"race_id": "2026-12-20|lingfield-park|1433", "date": "2026-12-20", "code": "flat", "horse": "Under The Sun", "fp": 4, "sp": 6.5, "jockey": "L Morris", "trainer": "James Owen"}
+{"race_id": "2026-12-20|lingfield-park|1433", "date": "2026-12-20", "code": "flat", "horse": "Dancing Terror", "fp": 5, "sp": 101.0, "jockey": "William Carson", "trainer": "Stephanie Cassidy"}
+{"race_id": "2026-12-20|lingfield-park|1433", "date": "2026-12-20", "code": "flat", "horse": "Zipwire (IRE)", "fp": 6, "sp": 17.0, "jockey": "S C Cronin", "trainer": "J S Moore"}
+{"race_id": "2026-12-20|lingfield-park|1503", "date": "2026-12-20", "code": "flat", "horse": "Fallacious Promise", "fp": 1, "sp": 7.0, "jockey": "L Morris", "trainer": "J Butler"}
+{"race_id": "2026-12-20|lingfield-park|1503", "date": "2026-12-20", "code": "flat", "horse": "Duke's Command", "fp": 2, "sp": 3.5, "jockey": "Billy Loughnane", "trainer": "D O'Meara"}
+{"race_id": "2026-12-20|lingfield-park|1503", "date": "2026-12-20", "code": "flat", "horse": "Caledonian", "fp": 3, "sp": 8.5, "jockey": "Callum Shepherd", "trainer": "D M Simcock"}
+{"race_id": "2026-12-20|lingfield-park|1503", "date": "2026-12-20", "code": "flat", "horse": "Crossbar (IRE)", "fp": 4, "sp": 3.25, "jockey": "H Crouch", "trainer": "C G Cox"}
+{"race_id": "2026-12-20|lingfield-park|1503", "date": "2026-12-20", "code": "flat", "horse": "Bintaziza (IRE)", "fp": 5, "sp": 15.0, "jockey": "S D Bowen", "trainer": "R Varian"}
+{"race_id": "2026-12-20|lingfield-park|1503", "date": "2026-12-20", "code": "flat", "horse": "King's Code", "fp": 6, "sp": 5.5, "jockey": "K Shoemark", "trainer": "P D Evans"}
+{"race_id": "2026-12-20|lingfield-park|1503", "date": "2026-12-20", "code": "flat", "horse": "Rogue Encore", "fp": 7, "sp": 29.0, "jockey": "Edward Greatrex", "trainer": "Ian Williams"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Crimson Rambler", "fp": 1, "sp": 9.5, "jockey": "Callum Shepherd", "trainer": "M Crawley"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Freda (IRE)", "fp": 2, "sp": 9.5, "jockey": "H Crouch", "trainer": "P Phelan"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Somkiyr (FR)", "fp": 3, "sp": 8.0, "jockey": "Rhys Clutterbuck", "trainer": "A Irvine"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Golden Circet (IRE)", "fp": 4, "sp": 13.0, "jockey": "Finley Marsh", "trainer": "J & S Best"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "John Harrison", "fp": 5, "sp": 13.0, "jockey": "S M Levey", "trainer": "A King"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Adores (IRE)", "fp": 6, "sp": 21.0, "jockey": "Cieren Fallon", "trainer": "R A Teal"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Don Pablo Colina", "fp": 7, "sp": 10.0, "jockey": "K Shoemark", "trainer": "George Baker"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Oppenheimer (IRE)", "fp": 8, "sp": 2.5, "jockey": "Marco Ghiani", "trainer": "James Owen"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Senor Campanaro (IRE)", "fp": 9, "sp": 13.0, "jockey": "L Morris", "trainer": "D Killahena & G McPherson"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Star Of Dubai (IRE)", "fp": 10, "sp": 15.0, "jockey": "Billy Loughnane", "trainer": "D J Coakley"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Phidias Ovation (IRE)", "fp": 11, "sp": 81.0, "jockey": "D Egan", "trainer": "D Flood"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Platinum Prince", "fp": 12, "sp": 19.0, "jockey": "Jason Watson", "trainer": "Jamie & Josh Moore"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Wind Summer (IRE)", "fp": 13, "sp": 34.0, "jockey": "Jack Dace", "trainer": "L A Dace"}
+{"race_id": "2026-12-20|lingfield-park|1533", "date": "2026-12-20", "code": "flat", "horse": "Bobacious", "fp": 14, "sp": 41.0, "jockey": "Ashley Lewis", "trainer": "M R Hoad"}
