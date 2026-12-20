@@ -4682,3 +4682,21 @@
 {"race_id": "2026-12-19|wolverhampton|1800", "date": "2026-12-19", "code": "flat", "horse": "Candy Warhol (USA)", "fp": 8, "sp": 13.0, "jockey": "Christian Howarth", "trainer": "S Dixon"}
 {"race_id": "2026-12-19|wolverhampton|1800", "date": "2026-12-19", "code": "flat", "horse": "Vaunted", "fp": 9, "sp": 81.0, "jockey": "Finley Marsh", "trainer": "A Wintle"}
 {"race_id": "2026-12-19|wolverhampton|1800", "date": "2026-12-19", "code": "flat", "horse": "Audere", "fp": 10, "sp": 126.0, "jockey": "William Carver", "trainer": "D K Ivory"}
+{"race_id": "2026-12-20|fakenham|1215", "date": "2026-12-20", "code": "hurdle", "horse": "Takeit Easy", "fp": 1, "sp": 6.5, "jockey": "Paul O'Brien", "trainer": "Mrs P Sly"}
+{"race_id": "2026-12-20|fakenham|1215", "date": "2026-12-20", "code": "hurdle", "horse": "Gordon Grey (IRE)", "fp": 2, "sp": 3.25, "jockey": "S Bowen", "trainer": "James Owen"}
+{"race_id": "2026-12-20|fakenham|1215", "date": "2026-12-20", "code": "hurdle", "horse": "Caelan (IRE)", "fp": 3, "sp": 7.5, "jockey": "James Bowen", "trainer": "Mrs S J Humphrey"}
+{"race_id": "2026-12-20|fakenham|1215", "date": "2026-12-20", "code": "hurdle", "horse": "Alibey", "fp": 4, "sp": 11.0, "jockey": "Tabitha Worsley", "trainer": "Dylan Cunha"}
+{"race_id": "2026-12-20|fakenham|1215", "date": "2026-12-20", "code": "hurdle", "horse": "Hello Sweety", "fp": 5, "sp": 6.5, "jockey": "Charlie Hammond", "trainer": "S Edmunds"}
+{"race_id": "2026-12-20|fakenham|1215", "date": "2026-12-20", "code": "hurdle", "horse": "Sense Of Reason", "fp": null, "sp": 3.5, "jockey": "Tom Cannon", "trainer": "C Fellowes"}
+{"race_id": "2026-12-20|fakenham|1245", "date": "2026-12-20", "code": "hurdle", "horse": "Amberelli", "fp": 1, "sp": 2.88, "jockey": "Freddie Keighley", "trainer": "M Keighley"}
+{"race_id": "2026-12-20|fakenham|1245", "date": "2026-12-20", "code": "hurdle", "horse": "Zaraquelle (FR)", "fp": 2, "sp": 2.75, "jockey": "S Bowen", "trainer": "James Owen"}
+{"race_id": "2026-12-20|fakenham|1245", "date": "2026-12-20", "code": "hurdle", "horse": "Mc'flo", "fp": 3, "sp": 3.75, "jockey": "Lewis Saunders", "trainer": "A Carson"}
+{"race_id": "2026-12-20|fakenham|1245", "date": "2026-12-20", "code": "hurdle", "horse": "Chloe's Courage", "fp": 4, "sp": 9.5, "jockey": "R P McLernon", "trainer": "J Ryan"}
+{"race_id": "2026-12-20|fakenham|1245", "date": "2026-12-20", "code": "hurdle", "horse": "Assured", "fp": null, "sp": 67.0, "jockey": "Lee Edwards", "trainer": "T R Gretton"}
+{"race_id": "2026-12-20|fakenham|1245", "date": "2026-12-20", "code": "hurdle", "horse": "Lilycala", "fp": null, "sp": 41.0, "jockey": "Benjamin Macey", "trainer": "T R Gretton"}
+{"race_id": "2026-12-20|fakenham|1345", "date": "2026-12-20", "code": "hurdle", "horse": "Galashiels", "fp": 1, "sp": 2.25, "jockey": "James Bowen", "trainer": "N J Henderson"}
+{"race_id": "2026-12-20|fakenham|1345", "date": "2026-12-20", "code": "hurdle", "horse": "Scotto", "fp": 2, "sp": 2.25, "jockey": "S Bowen", "trainer": "James Owen"}
+{"race_id": "2026-12-20|fakenham|1345", "date": "2026-12-20", "code": "hurdle", "horse": "Glenhead", "fp": 3, "sp": 3.0, "jockey": "Freddie Keighley", "trainer": "M Keighley"}
+{"race_id": "2026-12-20|fakenham|1515", "date": "2026-12-20", "code": "hurdle", "horse": "Shengai Enki", "fp": 1, "sp": 5.0, "jockey": "Isabelle Ryder", "trainer": "F Brennan"}
+{"race_id": "2026-12-20|fakenham|1515", "date": "2026-12-20", "code": "hurdle", "horse": "Breezethroughlife", "fp": 2, "sp": 2.88, "jockey": "J M Quinlan", "trainer": "N B King"}
+{"race_id": "2026-12-20|fakenham|1515", "date": "2026-12-20", "code": "hurdle", "horse": "Apieceovfortune", "fp": 3, "sp": 3.5, "jockey": "Paul O'Brien", "trainer": "Mrs P Sly"}
