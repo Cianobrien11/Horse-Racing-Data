@@ -1,0 +1,158 @@
+[
+ {
+  "race_id": "2026-12-20|fakenham|1215",
+  "horse": "Alibey",
+  "morning_price": null,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1215",
+  "horse": "Sense Of Reason",
+  "morning_price": null,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1215",
+  "horse": "Gordon Grey",
+  "morning_price": null,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1215",
+  "horse": "Blackwater Lilly",
+  "morning_price": null,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1215",
+  "horse": "Hello Sweety",
+  "morning_price": null,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1215",
+  "horse": "Caelan",
+  "morning_price": null,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1215",
+  "horse": "Takeit Easy",
+  "morning_price": null,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1245",
+  "horse": "Zaraquelle",
+  "morning_price": 4.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1245",
+  "horse": "Chloes Courage",
+  "morning_price": 12.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1245",
+  "horse": "Amberelli",
+  "morning_price": 4.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1245",
+  "horse": "Crystal Jet",
+  "morning_price": 8.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1245",
+  "horse": "Lets Go Mo",
+  "morning_price": 5.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1245",
+  "horse": "Mcflo",
+  "morning_price": 6.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1245",
+  "horse": "Assured",
+  "morning_price": 26.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1245",
+  "horse": "Lilycala",
+  "morning_price": 13.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1345",
+  "horse": "Scotto",
+  "morning_price": 2.25,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1345",
+  "horse": "Galashiels",
+  "morning_price": 1.909,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1345",
+  "horse": "Glenhead",
+  "morning_price": 10.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1345",
+  "horse": "Potters Angeltiers",
+  "morning_price": 26.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1345",
+  "horse": "Imperial Sea",
+  "morning_price": 151.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1515",
+  "horse": "Apieceovfortune",
+  "morning_price": null,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1515",
+  "horse": "Gone In Sixty",
+  "morning_price": null,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1515",
+  "horse": "Dartmouth Rose",
+  "morning_price": null,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1515",
+  "horse": "Shengai Enki",
+  "morning_price": null,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1515",
+  "horse": "Crac De Megaudais",
+  "morning_price": null,
+  "time": "15:15"
+ },
+ {
+  "race_id": "2026-12-20|fakenham|1515",
+  "horse": "Breezethroughlife",
+  "morning_price": null,
+  "time": "15:15"
+ }
+]
