@@ -1,0 +1,704 @@
+[
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Crystalate",
+  "morning_price": 11.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Pure Ocean",
+  "morning_price": 9.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Moyanna",
+  "morning_price": 9.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Bella Decree",
+  "morning_price": 7.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Crystal Glade",
+  "morning_price": 23.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Eliza Williams",
+  "morning_price": 126.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Glory Be To Sea",
+  "morning_price": 6.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Rock N Roll Pinkie",
+  "morning_price": 41.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Rue De Lota",
+  "morning_price": 12.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Silent Temptation",
+  "morning_price": 9.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Belladaball",
+  "morning_price": 3.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Sightforsoreeyes",
+  "morning_price": 151.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Atlantic Blue",
+  "morning_price": 81.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1250",
+  "horse": "Rose Of Knocknamoe",
+  "morning_price": 126.0,
+  "time": "12:50"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1320",
+  "horse": "Poppys Mist",
+  "morning_price": 34.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1320",
+  "horse": "Leslies Pride",
+  "morning_price": 4.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1320",
+  "horse": "Saq Of Gold",
+  "morning_price": 9.5,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1320",
+  "horse": "Annies Pass",
+  "morning_price": 1.727,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1320",
+  "horse": "Destinees Child",
+  "morning_price": 11.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1320",
+  "horse": "Miss Moffett",
+  "morning_price": 23.0,
+  "time": "13:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1420",
+  "horse": "Rose Warrior",
+  "morning_price": 19.0,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1420",
+  "horse": "Cayman Dancer",
+  "morning_price": 5.0,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1420",
+  "horse": "Cotton Socks",
+  "morning_price": 3.0,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1420",
+  "horse": "Provision",
+  "morning_price": 5.5,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1420",
+  "horse": "Sears Crossing",
+  "morning_price": 5.0,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1420",
+  "horse": "Dark Tide Rising",
+  "morning_price": 8.5,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1420",
+  "horse": "Premier Tenor",
+  "morning_price": 17.0,
+  "time": "14:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1520",
+  "horse": "Moi Mon Vieux",
+  "morning_price": 4.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1520",
+  "horse": "Frost Moon",
+  "morning_price": 3.5,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1520",
+  "horse": "Little Pi",
+  "morning_price": 4.5,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1520",
+  "horse": "Charlie My Boy",
+  "morning_price": 21.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1520",
+  "horse": "After Many Days",
+  "morning_price": 7.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1520",
+  "horse": "Casting Aspersions",
+  "morning_price": 17.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1520",
+  "horse": "Whispering Royal",
+  "morning_price": 19.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1520",
+  "horse": "Midnight Ginger",
+  "morning_price": 21.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1520",
+  "horse": "Whatmakes Honey",
+  "morning_price": null,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1520",
+  "horse": "Celine Man",
+  "morning_price": 15.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-12-21|huntingdon|1520",
+  "horse": "Georgies Lady",
+  "morning_price": 17.0,
+  "time": "15:20"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1210",
+  "horse": "Jeu De Maine",
+  "morning_price": 3.5,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1210",
+  "horse": "Oor Wish",
+  "morning_price": 6.5,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1210",
+  "horse": "Arms Of An Angel",
+  "morning_price": 9.0,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1210",
+  "horse": "Berkie",
+  "morning_price": 7.5,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1210",
+  "horse": "Highland Laddie",
+  "morning_price": 51.0,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1210",
+  "horse": "Idole Des Carnette",
+  "morning_price": 8.5,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1210",
+  "horse": "Neptunes Staircase",
+  "morning_price": 3.25,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1210",
+  "horse": "Queen Marcia",
+  "morning_price": 34.0,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1210",
+  "horse": "Absence Of Ego",
+  "morning_price": 51.0,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1210",
+  "horse": "Ellistrin Jarla",
+  "morning_price": 251.0,
+  "time": "12:10"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1240",
+  "horse": "Kinbara Firstdraft",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1240",
+  "horse": "Karma De Cotte",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1240",
+  "horse": "Fairly Fulling",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1240",
+  "horse": "Knighton",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1240",
+  "horse": "Walk On Son",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1240",
+  "horse": "Downtown Nashville",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1240",
+  "horse": "Linalene",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1240",
+  "horse": "Rauzan",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1240",
+  "horse": "Shanroe Nelson",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1240",
+  "horse": "Shooting",
+  "morning_price": null,
+  "time": "12:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1340",
+  "horse": "Evenwood Sonofagun",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1340",
+  "horse": "Billable Grant",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1340",
+  "horse": "Shanroe Nancy",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1340",
+  "horse": "Gonnino",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1340",
+  "horse": "Forged Well",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1340",
+  "horse": "Bouboule",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1340",
+  "horse": "Half Track",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1340",
+  "horse": "Lunar Contact",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1340",
+  "horse": "U S Marshall",
+  "morning_price": null,
+  "time": "13:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1440",
+  "horse": "Evaluation",
+  "morning_price": 1.8,
+  "time": "14:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1440",
+  "horse": "Foster S Fortune",
+  "morning_price": 5.0,
+  "time": "14:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1440",
+  "horse": "Making Headway",
+  "morning_price": 5.5,
+  "time": "14:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1440",
+  "horse": "Dreams Ka",
+  "morning_price": 21.0,
+  "time": "14:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1440",
+  "horse": "Highwind",
+  "morning_price": 81.0,
+  "time": "14:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1440",
+  "horse": "Wendrock",
+  "morning_price": 21.0,
+  "time": "14:40"
+ },
+ {
+  "race_id": "2026-12-21|musselburgh|1440",
+  "horse": "Ginger Mail",
+  "morning_price": 9.0,
+  "time": "14:40"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Criminal",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Sittin Ona Fortune",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Out Of Aces",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Indulto Rouge",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Daves Sister",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Massimass",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Mighty Zeus",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "West End Jeff",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Saint Canary Rock",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Georges Maze",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Savvy Stellar",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Artaban",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1230",
+  "horse": "Thunderous Sea",
+  "morning_price": null,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1300",
+  "horse": "Dirty Den",
+  "morning_price": 8.5,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1300",
+  "horse": "Nobody Told Me",
+  "morning_price": 3.25,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1300",
+  "horse": "Western Cross",
+  "morning_price": 8.0,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1300",
+  "horse": "Knock Off Soxs",
+  "morning_price": 6.5,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1300",
+  "horse": "Cornish Storm",
+  "morning_price": 6.5,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1300",
+  "horse": "Walkadina",
+  "morning_price": 9.5,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1300",
+  "horse": "Raffles Hermes",
+  "morning_price": 13.0,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1300",
+  "horse": "Innamorato",
+  "morning_price": 13.0,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1300",
+  "horse": "Sioux Falls",
+  "morning_price": 11.0,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1300",
+  "horse": "Jaramillo",
+  "morning_price": 29.0,
+  "time": "13:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Mr Zee",
+  "morning_price": 9.5,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Viva Vincente",
+  "morning_price": 8.5,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Mach Ten",
+  "morning_price": 4.5,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Dissident",
+  "morning_price": 29.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Saucats",
+  "morning_price": 17.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "River Glance",
+  "morning_price": 2.75,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Arbitration",
+  "morning_price": 6.5,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Giddyupadingdong",
+  "morning_price": 9.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Tipu Sultan",
+  "morning_price": 67.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Talap",
+  "morning_price": 29.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Savant Du Mesnil",
+  "morning_price": 26.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Knowstone",
+  "morning_price": 34.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1400",
+  "horse": "Freddie Fleetfoot",
+  "morning_price": 36.0,
+  "time": "14:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1500",
+  "horse": "Barafundle Bay",
+  "morning_price": 4.5,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1500",
+  "horse": "Elusiveness",
+  "morning_price": 11.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1500",
+  "horse": "Dublinofficecallin",
+  "morning_price": 3.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1500",
+  "horse": "Hawa Jumeirah",
+  "morning_price": 12.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1500",
+  "horse": "Dalcassian Girl",
+  "morning_price": 7.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1500",
+  "horse": "Colonial Empire",
+  "morning_price": 6.0,
+  "time": "15:00"
+ },
+ {
+  "race_id": "2026-12-21|taunton|1500",
+  "horse": "Annie Express",
+  "morning_price": 7.5,
+  "time": "15:00"
+ }
+]
