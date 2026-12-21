@@ -4,10 +4,10 @@
   "run": "310"
  },
  "lock-scorecards": {
-  "at": "2026-12-21 07:17",
-  "run": "138",
-  "file": null,
-  "races": null
+  "at": "2026-12-21 08:37",
+  "run": "139",
+  "file": "handicap_2026-12-21.json",
+  "races": 21
  },
  "lock-handicaps": {
   "at": "2026-12-21 08:36",
