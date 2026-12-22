@@ -1,0 +1,77 @@
+{
+ "_meta": {
+  "date": "2026-12-22",
+  "checked": "2026-12-22 18:11",
+  "source": "Racing TV racecard (best odds shown)"
+ },
+ "2026-12-22|wolverhampton|1830": {
+  "nzuri": 36.0,
+  "presenttimes": 7.0,
+  "evocativespark": 15.0,
+  "nightmission": 8.0,
+  "darkmandate": 1.727,
+  "hkfourteen": 9.0,
+  "surgeoncommander": 34.0,
+  "redwalls": 21.0
+ },
+ "_nr": {
+  "2026-12-22|wolverhampton|1830": [
+   "Non-Runners 0/8 "
+  ],
+  "2026-12-22|wolverhampton|1900": [
+   "Non-Runners 0/8 "
+  ],
+  "2026-12-22|wolverhampton|1930": [
+   "Non-Runners 0/9 "
+  ],
+  "2026-12-22|wolverhampton|2000": [
+   "Non-Runners 2/11 Ellie's De Vega,  Fancy Dancer "
+  ],
+  "2026-12-22|wolverhampton|2030": [
+   "Non-Runners 0/9 "
+  ]
+ },
+ "2026-12-22|wolverhampton|1900": {
+  "americanstyle": 2.1,
+  "archerroyal": 9.5,
+  "tarkhan": 23.0,
+  "yesimmali": 5.5,
+  "lipsink": 34.0,
+  "artagnan": 3.75,
+  "akirra": 67.0,
+  "mumayaz": 51.0
+ },
+ "2026-12-22|wolverhampton|1930": {
+  "stanage": 9.5,
+  "giorgiom": 8.0,
+  "marlboroughplace": 11.0,
+  "stratocracy": 5.5,
+  "citycyclone": 23.0,
+  "knowledge": 4.0,
+  "varietyact": 67.0,
+  "mightyvega": 6.0
+ },
+ "2026-12-22|wolverhampton|2000": {
+  "alottofkane": 3.25,
+  "dontwasteamoment": 29.0,
+  "littlejaybee": 7.5,
+  "showtimemahomes": 5.0,
+  "midnightcall": 13.0,
+  "mayflyer": 21.0,
+  "enjoythenight": 26.0,
+  "kippkelly": 13.0,
+  "harrymole": 4.5,
+  "elliesdevega": 15.0
+ },
+ "2026-12-22|wolverhampton|2030": {
+  "pappalouis": 7.5,
+  "threedons": 41.0,
+  "framcastle": 6.5,
+  "tassarolo": 3.0,
+  "spookywooky": 7.5,
+  "stitchingwheel": 3.75,
+  "sneakyblinder": 17.0,
+  "abila": 21.0,
+  "stopherandgo": 151.0
+ }
+}
