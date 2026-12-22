@@ -1,0 +1,284 @@
+[
+ {
+  "race_id": "2026-12-22|lingfield-park|1230",
+  "horse": "Backstabber",
+  "morning_price": 3.75,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1230",
+  "horse": "Golden Chalice",
+  "morning_price": 2.2,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1230",
+  "horse": "Paddy Og",
+  "morning_price": 3.25,
+  "time": "12:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1330",
+  "horse": "St Marys Wantage",
+  "morning_price": 6.5,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1330",
+  "horse": "Madam To You",
+  "morning_price": 2.75,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1330",
+  "horse": "Dairylane Daisy",
+  "morning_price": 67.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1330",
+  "horse": "Kayleigh",
+  "morning_price": 19.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1330",
+  "horse": "Miss Spec",
+  "morning_price": 7.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1330",
+  "horse": "Royale Navy",
+  "morning_price": 4.5,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1330",
+  "horse": "Western Charm",
+  "morning_price": 6.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1330",
+  "horse": "Queens Glance",
+  "morning_price": 151.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1330",
+  "horse": "Shallow Bowles",
+  "morning_price": 34.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1330",
+  "horse": "Emerald Ocean",
+  "morning_price": 126.0,
+  "time": "13:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1530",
+  "horse": "Emerald Tir",
+  "morning_price": 1.615,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1530",
+  "horse": "My Granny Lily",
+  "morning_price": 15.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1530",
+  "horse": "Lucky Rose",
+  "morning_price": 29.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1530",
+  "horse": "Dont Rein Me In",
+  "morning_price": 13.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1530",
+  "horse": "Affinitive",
+  "morning_price": 8.5,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1530",
+  "horse": "Laurier Des Obeaux",
+  "morning_price": 6.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-12-22|lingfield-park|1530",
+  "horse": "Lipstick",
+  "morning_price": 23.0,
+  "time": "15:30"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1215",
+  "horse": "Midday Rendezvous",
+  "morning_price": 2.75,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1215",
+  "horse": "Myluckymaker",
+  "morning_price": 3.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1215",
+  "horse": "Mysterland",
+  "morning_price": 3.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1215",
+  "horse": "Doagh",
+  "morning_price": 67.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1215",
+  "horse": "Mhordart",
+  "morning_price": 19.0,
+  "time": "12:15"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1245",
+  "horse": "Popton Point",
+  "morning_price": 2.5,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1245",
+  "horse": "Poets Express",
+  "morning_price": 3.75,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1245",
+  "horse": "Junior Minister",
+  "morning_price": 3.25,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1245",
+  "horse": "Close House",
+  "morning_price": 12.0,
+  "time": "12:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1345",
+  "horse": "Ez Tiger",
+  "morning_price": 19.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1345",
+  "horse": "Inca Prince Ire",
+  "morning_price": null,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1345",
+  "horse": "Character Testing",
+  "morning_price": 5.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1345",
+  "horse": "Silver Salver",
+  "morning_price": 7.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1345",
+  "horse": "Bruce Banner",
+  "morning_price": 17.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1345",
+  "horse": "Snapaudaciaheros",
+  "morning_price": 13.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1345",
+  "horse": "Langton Wold",
+  "morning_price": 6.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1345",
+  "horse": "Zenato Ire",
+  "morning_price": null,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1345",
+  "horse": "Fedneys Park",
+  "morning_price": 41.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1345",
+  "horse": "Shah",
+  "morning_price": 5.0,
+  "time": "13:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1445",
+  "horse": "Luckie Devil",
+  "morning_price": 2.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1445",
+  "horse": "Natural Ability",
+  "morning_price": 6.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1445",
+  "horse": "Charles Morin",
+  "morning_price": 15.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1445",
+  "horse": "T Or Coffey",
+  "morning_price": 11.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1445",
+  "horse": "Farmer Jimmy",
+  "morning_price": 12.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1445",
+  "horse": "Rupert The Prince",
+  "morning_price": 12.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1445",
+  "horse": "Dramatic License",
+  "morning_price": 23.0,
+  "time": "14:45"
+ },
+ {
+  "race_id": "2026-12-22|sedgefield|1445",
+  "horse": "The Foreman",
+  "morning_price": 9.5,
+  "time": "14:45"
+ }
+]
