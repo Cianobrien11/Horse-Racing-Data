@@ -1,46 +1,46 @@
 {
- "built": "2026-12-22 15:17",
+ "built": "2026-12-22 23:55",
  "first": "2026-11-24",
- "last": "2026-12-21",
+ "last": "2026-12-22",
  "live_from": "2026-12-12",
  "boxes": {
   "Short-priced horses we fancy": {
    "all": {
-    "n": 117,
-    "won": 36,
-    "win": 30.8,
-    "placed": 66.7,
-    "ae": 1.1,
-    "roi": -9.9,
+    "n": 121,
+    "won": 37,
+    "win": 30.6,
+    "placed": 67.8,
+    "ae": 1.09,
+    "roi": -9.6,
     "pl": -116
    },
    "live": {
-    "n": 55,
-    "won": 12,
-    "win": 21.8,
-    "placed": 70.9,
+    "n": 59,
+    "won": 13,
+    "win": 22.0,
+    "placed": 72.9,
     "ae": 0.78,
-    "roi": -41.6,
+    "roi": -38.8,
     "pl": -229
    },
    "by_code": {
     "flat": {
-     "n": 70,
-     "won": 22,
-     "win": 31.4,
-     "placed": 64.3,
-     "ae": 1.13,
-     "roi": -7.4,
-     "pl": -52
+     "n": 73,
+     "won": 23,
+     "win": 31.5,
+     "placed": 65.8,
+     "ae": 1.14,
+     "roi": -5.7,
+     "pl": -42
     },
     "hurdle": {
-     "n": 20,
+     "n": 21,
      "won": 8,
-     "win": 40.0,
-     "placed": 85.0,
-     "ae": 1.24,
-     "roi": 6.3,
-     "pl": 13
+     "win": 38.1,
+     "placed": 85.7,
+     "ae": 1.13,
+     "roi": 1.2,
+     "pl": 3
     },
     "chase": {
      "n": 27,
@@ -56,41 +56,41 @@
   },
   "Short-priced horses to oppose (flat)": {
    "all": {
-    "n": 62,
-    "won": 16,
-    "win": 25.8,
-    "placed": 62.9,
-    "ae": 0.84,
-    "roi": -29.2,
-    "pl": -181,
-    "lost": 46,
-    "lay_roi": 29.2,
-    "lay_pl": 181
+    "n": 64,
+    "won": 17,
+    "win": 26.6,
+    "placed": 62.5,
+    "ae": 0.86,
+    "roi": -26.9,
+    "pl": -172,
+    "lost": 47,
+    "lay_roi": 26.9,
+    "lay_pl": 172
    },
    "live": {
-    "n": 30,
-    "won": 12,
-    "win": 40.0,
-    "placed": 60.0,
+    "n": 32,
+    "won": 13,
+    "win": 40.6,
+    "placed": 59.4,
     "ae": 1.33,
-    "roi": 15.8,
-    "pl": 47,
-    "lost": 18,
-    "lay_roi": -15.8,
-    "lay_pl": -47
+    "roi": 17.5,
+    "pl": 56,
+    "lost": 19,
+    "lay_roi": -17.5,
+    "lay_pl": -56
    },
    "by_code": {
     "flat": {
-     "n": 62,
-     "won": 16,
-     "win": 25.8,
-     "placed": 62.9,
-     "ae": 0.84,
-     "roi": -29.2,
-     "pl": -181,
-     "lost": 46,
-     "lay_roi": 29.2,
-     "lay_pl": 181
+     "n": 64,
+     "won": 17,
+     "win": 26.6,
+     "placed": 62.5,
+     "ae": 0.86,
+     "roi": -26.9,
+     "pl": -172,
+     "lost": 47,
+     "lay_roi": 26.9,
+     "lay_pl": 172
     },
     "hurdle": null,
     "chase": null
@@ -99,32 +99,32 @@
   },
   "Each-way candidates (flat, 6/1+)": {
    "all": {
-    "n": 95,
+    "n": 98,
     "won": 12,
-    "win": 12.6,
-    "placed": 37.9,
-    "ae": 1.45,
-    "roi": 18.9,
-    "pl": 180
+    "win": 12.2,
+    "placed": 37.8,
+    "ae": 1.39,
+    "roi": 15.3,
+    "pl": 150
    },
    "live": {
-    "n": 34,
+    "n": 37,
     "won": 5,
-    "win": 14.7,
-    "placed": 44.1,
-    "ae": 1.47,
-    "roi": 55.9,
-    "pl": 190
+    "win": 13.5,
+    "placed": 43.2,
+    "ae": 1.34,
+    "roi": 43.2,
+    "pl": 160
    },
    "by_code": {
     "flat": {
-     "n": 95,
+     "n": 98,
      "won": 12,
-     "win": 12.6,
-     "placed": 37.9,
-     "ae": 1.45,
-     "roi": 18.9,
-     "pl": 180
+     "win": 12.2,
+     "placed": 37.8,
+     "ae": 1.39,
+     "roi": 15.3,
+     "pl": 150
     },
     "hurdle": null,
     "chase": null
@@ -133,32 +133,32 @@
   },
   "Worth watching (not a bet)": {
    "all": {
-    "n": 151,
-    "won": 22,
+    "n": 157,
+    "won": 23,
     "win": 14.6,
-    "placed": 38.4,
+    "placed": 38.2,
     "ae": 1.09,
-    "roi": 43.0,
-    "pl": 649
+    "roi": 39.9,
+    "pl": 626
    },
    "live": {
-    "n": 57,
-    "won": 8,
-    "win": 14.0,
-    "placed": 36.8,
+    "n": 63,
+    "won": 9,
+    "win": 14.3,
+    "placed": 36.5,
     "ae": 1.06,
-    "roi": 131.4,
-    "pl": 749
+    "roi": 115.3,
+    "pl": 726
    },
    "by_code": {
     "flat": {
-     "n": 87,
-     "won": 9,
-     "win": 10.3,
+     "n": 92,
+     "won": 10,
+     "win": 10.9,
      "placed": 39.1,
-     "ae": 0.83,
+     "ae": 0.86,
      "roi": -25.6,
-     "pl": -223
+     "pl": -236
     },
     "hurdle": {
      "n": 49,
@@ -170,45 +170,45 @@
      "pl": 977
     },
     "chase": {
-     "n": 15,
+     "n": 16,
      "won": 2,
-     "win": 13.3,
-     "placed": 46.7,
-     "ae": 0.91,
-     "roi": -70.3,
-     "pl": -106
+     "win": 12.5,
+     "placed": 43.8,
+     "ae": 0.84,
+     "roi": -72.2,
+     "pl": -116
     }
    },
    "oppose": false
   },
   "Best handicap position": {
    "all": {
-    "n": 138,
-    "won": 20,
-    "win": 14.5,
-    "placed": 42.0,
+    "n": 144,
+    "won": 21,
+    "win": 14.6,
+    "placed": 41.0,
     "ae": 1.17,
-    "roi": 20.6,
-    "pl": 285
+    "roi": 17.6,
+    "pl": 254
    },
    "live": {
-    "n": 54,
-    "won": 5,
-    "win": 9.3,
-    "placed": 46.3,
-    "ae": 0.74,
-    "roi": -35.7,
-    "pl": -193
+    "n": 60,
+    "won": 6,
+    "win": 10.0,
+    "placed": 43.3,
+    "ae": 0.79,
+    "roi": -37.4,
+    "pl": -224
    },
    "by_code": {
     "flat": {
-     "n": 122,
-     "won": 19,
+     "n": 128,
+     "won": 20,
      "win": 15.6,
-     "placed": 42.6,
+     "placed": 41.4,
      "ae": 1.21,
-     "roi": 32.4,
-     "pl": 395
+     "roi": 28.4,
+     "pl": 364
     },
     "hurdle": {
      "n": 8,
@@ -233,41 +233,41 @@
   },
   "Form franked: beat horses that have won since": {
    "all": {
-    "n": 106,
-    "won": 23,
-    "win": 21.7,
-    "placed": 46.2,
-    "ae": 1.51,
-    "roi": 31.2,
-    "pl": 331
+    "n": 108,
+    "won": 24,
+    "win": 22.2,
+    "placed": 46.3,
+    "ae": 1.53,
+    "roi": 30.8,
+    "pl": 333
    },
    "live": {
-    "n": 55,
-    "won": 11,
-    "win": 20.0,
+    "n": 57,
+    "won": 12,
+    "win": 21.1,
     "placed": 50.9,
-    "ae": 1.27,
-    "roi": -20.3,
-    "pl": -112
+    "ae": 1.31,
+    "roi": -19.3,
+    "pl": -110
    },
    "by_code": {
     "flat": {
-     "n": 51,
+     "n": 52,
      "won": 16,
-     "win": 31.4,
-     "placed": 52.9,
-     "ae": 1.9,
-     "roi": 58.7,
-     "pl": 299
+     "win": 30.8,
+     "placed": 51.9,
+     "ae": 1.87,
+     "roi": 55.6,
+     "pl": 289
     },
     "hurdle": {
-     "n": 27,
-     "won": 4,
-     "win": 14.8,
-     "placed": 40.7,
-     "ae": 1.39,
-     "roi": 69.0,
-     "pl": 186
+     "n": 28,
+     "won": 5,
+     "win": 17.9,
+     "placed": 42.9,
+     "ae": 1.53,
+     "roi": 70.8,
+     "pl": 198
     },
     "chase": {
      "n": 28,
@@ -283,6 +283,86 @@
   }
  },
  "winners": [
+  {
+   "date": "2026-12-22",
+   "box": "Short-priced horses to oppose (flat)",
+   "oppose": true,
+   "horse": "Tassarolo",
+   "race": "20:30 Wolverhampton",
+   "rid": "2026-12-22|wolverhampton|2030",
+   "sp": 2.88,
+   "sp_txt": "2/1",
+   "bsp": null,
+   "morning": 2.875,
+   "morning_txt": "2/1",
+   "pl_sp": 19,
+   "pl_bsp": null,
+   "bsp_vs_sp": null
+  },
+  {
+   "date": "2026-12-22",
+   "box": "Best handicap position",
+   "oppose": false,
+   "horse": "Tassarolo",
+   "race": "20:30 Wolverhampton",
+   "rid": "2026-12-22|wolverhampton|2030",
+   "sp": 2.88,
+   "sp_txt": "2/1",
+   "bsp": null,
+   "morning": 2.875,
+   "morning_txt": "2/1",
+   "pl_sp": 19,
+   "pl_bsp": null,
+   "bsp_vs_sp": null
+  },
+  {
+   "date": "2026-12-22",
+   "box": "Short-priced horses we fancy",
+   "oppose": false,
+   "horse": "Knowledge",
+   "race": "19:30 Wolverhampton",
+   "rid": "2026-12-22|wolverhampton|1930",
+   "sp": 4.0,
+   "sp_txt": "3/1",
+   "bsp": null,
+   "morning": 3.5,
+   "morning_txt": "5/2",
+   "pl_sp": 30,
+   "pl_bsp": null,
+   "bsp_vs_sp": null
+  },
+  {
+   "date": "2026-12-22",
+   "box": "Worth watching (not a bet)",
+   "oppose": false,
+   "horse": "Macanudo",
+   "race": "18:00 Wolverhampton",
+   "rid": "2026-12-22|wolverhampton|1800",
+   "sp": 3.75,
+   "sp_txt": "11/4",
+   "bsp": null,
+   "morning": 4.5,
+   "morning_txt": "7/2",
+   "pl_sp": 28,
+   "pl_bsp": null,
+   "bsp_vs_sp": null
+  },
+  {
+   "date": "2026-12-22",
+   "box": "Form franked: beat horses that have won since",
+   "oppose": false,
+   "horse": "Luckie Devil",
+   "race": "14:45 Sedgefield",
+   "rid": "2026-12-22|sedgefield|1445",
+   "sp": 2.2,
+   "sp_txt": "5/4",
+   "bsp": null,
+   "morning": 2.0,
+   "morning_txt": "Evs",
+   "pl_sp": 12,
+   "pl_bsp": null,
+   "bsp_vs_sp": null
+  },
   {
    "date": "2026-12-21",
    "box": "Short-priced horses we fancy",
