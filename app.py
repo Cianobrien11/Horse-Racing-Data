@@ -645,6 +645,7 @@ def combined_page():
     for r in races:
         src = _hr.get(r["race_id"]) or {}
         r["shape"] = src.get("shape") or {}
+        r["v8_view"] = src.get("v8_view"); r["live_version"] = (src.get("prediction") or {}).get("version")
         r["summary"] = src.get("summary"); r["pace_story"] = src.get("pace_story") or {}; r["three"] = src.get("three") or {}
         r["unconfirmed"] = src.get("unconfirmed") or []
         r["sect_cov"] = src.get("sect_cov") or 0

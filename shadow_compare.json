@@ -78,6 +78,17 @@
    "lc_n": 964,
    "lc_won": 163,
    "lc_ae": 1.13
+  },
+  "v8": {
+   "n": 493,
+   "won": 93,
+   "win": 18.9,
+   "ae": 1.02,
+   "roi": -15.8,
+   "top3": 272,
+   "lc_n": 913,
+   "lc_won": 169,
+   "lc_ae": 1.1
   }
  },
  "from_10_dec": {
@@ -129,6 +140,13 @@
    "win": 17.7,
    "ae": 1.04,
    "roi": -14.1
+  },
+  "v8": {
+   "n": 258,
+   "won": 47,
+   "win": 18.2,
+   "ae": 0.98,
+   "roi": -19.5
   }
  },
  "from_13_dec": {
@@ -180,6 +198,13 @@
    "win": 17.9,
    "ae": 1.05,
    "roi": -9.1
+  },
+  "v8": {
+   "n": 193,
+   "won": 35,
+   "win": 18.1,
+   "ae": 0.97,
+   "roi": -22.4
   }
  },
  "from_17_dec": {
@@ -231,6 +256,13 @@
    "win": 17.1,
    "ae": 0.99,
    "roi": -10.7
+  },
+  "v8": {
+   "n": 128,
+   "won": 23,
+   "win": 18.0,
+   "ae": 0.92,
+   "roi": -27.9
   }
  },
  "from_20_dec": {
@@ -282,6 +314,13 @@
    "win": 20.8,
    "ae": 1.2,
    "roi": -9.4
+  },
+  "v8": {
+   "n": 47,
+   "won": 10,
+   "win": 21.3,
+   "ae": 1.0,
+   "roi": -24.3
   }
  },
  "from_21_dec": {
@@ -333,8 +372,74 @@
    "win": 22.9,
    "ae": 1.24,
    "roi": 9.7
+  },
+  "v8": {
+   "n": 35,
+   "won": 9,
+   "win": 25.7,
+   "ae": 1.14,
+   "roi": -4.4
   }
  },
+ "from_24_dec": {
+  "v1": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v2": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v3": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v4": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v5": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v6": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v7": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  },
+  "v8": {
+   "n": 0,
+   "won": 0,
+   "win": null,
+   "ae": null,
+   "roi": null
+  }
+ },
+ "note_v8": "v8 = v7 minus credit for weight drops / winning-mark positives, +1 each (max 2) good jumper / beaten fav / fast finisher, +0.5 young or lightly raced (going/track rule dropped before its test). Fair test from 24 Dec.",
  "note_v7": "v7 = v6 plus jumps favourite +1, 18/1+ -2 in chases and small-field hurdles, +1 for 17/1+ last time but top 3 in today's betting (all codes). Designed on 2024-25 jumps and flat history; fair test from 21 Dec.",
  "note_v6": "v6 = v4 plus two flat-only changes from two years of flat history (favourite +1 and never Opposable; 18/1+ morning price -2). Fair test: races from 20 Dec, flat rows matter most.",
  "note_v5": "v5 (no penalty for being above its highest winning mark, off X days or unfranked form; +1 hidden-performer sectional) was designed on races up to 17 Dec, so only the 'from 20 Dec' rows test it fairly.",
@@ -390,6 +495,13 @@
    "ae": 1.14,
    "roi": 11.7
   },
+  "flat|v8": {
+   "n": 246,
+   "won": 50,
+   "win": 20.3,
+   "ae": 1.05,
+   "roi": -10.3
+  },
   "chase|v1": {
    "n": 119,
    "won": 17,
@@ -439,6 +551,13 @@
    "ae": 1.24,
    "roi": 6.7
   },
+  "chase|v8": {
+   "n": 113,
+   "won": 20,
+   "win": 17.7,
+   "ae": 1.01,
+   "roi": -8.2
+  },
   "hurdle|v1": {
    "n": 138,
    "won": 19,
@@ -487,6 +606,13 @@
    "win": 20.1,
    "ae": 1.16,
    "roi": -19.2
+  },
+  "hurdle|v8": {
+   "n": 134,
+   "won": 23,
+   "win": 17.2,
+   "ae": 0.95,
+   "roi": -32.4
   }
  }
 }

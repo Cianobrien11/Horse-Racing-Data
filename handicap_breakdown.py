@@ -570,6 +570,13 @@ def freeze(date, preview=False):
             print(f"[odds] {len(_lab)} runners priced: {_lab.count('Looks overpriced')} look overpriced, {_lab.count('Shorter than it should be')} shorter than they should be")
     except Exception as e:
         print("  (predicted odds failed:", e, ")")
+    try:   # live rules v7 from 24 Dec 2026 (v1 kept hidden on the card); v8 view for the banner
+        import live_rules as LR
+        if date >= LR.LIVE_FROM:
+            for _r in races: LR.apply(_r)
+            print(f"[rules] {LR.LIVE_VERSION} applied to {len(races)} races (v1 kept as prediction_v1)")
+    except Exception as e:
+        print("  (live rules failed - card keeps v1:", e, ")")
     json.dump(races, open(out_p, "w", encoding="utf-8"), indent=1)
     print(f"[freeze] {date}: {len(races)} handicaps -> {out_p}")
 

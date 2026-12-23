@@ -161,6 +161,7 @@ table.ct th:nth-child(2){background:#2c3a4f}
   {% if r.title %}<div class="ttl">{{ r.title }}</div>{% endif %}
   <div class="facts4"><div class="f4"><b>{{ 'Class ' ~ r.cls if r.cls else '-' }}</b><span>Class</span></div><div class="f4"><b>{{ r.distance or '-' }}</b><span>Distance</span></div>
    <div class="f4"><b>{{ act|length }}</b><span>Active runners{% if nrs %} ({{ nrs|length }} NR){% endif %}</span></div><div class="f4"><b>{{ r.going or '-' }}</b><span>Going</span></div></div>
+  {% set V8 = r.v8_view %}{% if V8 and V8.top %}<div style="margin:6px 0;padding:6px 10px;border-radius:8px;border:1px dashed #7c6ad8;background:rgba(124,106,216,.10);font-size:12.5px" title="Trial rules (v8) - shown for comparison, not part of the locked review or its record">&#9881; <b>Trial view (v8):</b> {% if V8.same_top %}agrees - top pick {{ V8.top }}{% else %}would put <b>{{ V8.top }}</b> top{% endif %}{% if V8.rates_higher %}; rates {{ V8.rates_higher|join(', ') }} higher than our review{% endif %}. <span style="opacity:.7">Not locked, not counted.</span></div>{% endif %}
   {% if r.summary %}<div class="oneread">{{ r.summary }}</div>{% endif %}
   {% set T3 = r.three or {} %}{% if T3.strongest %}<div class="three">
    <div><h4>Strongest contender</h4><b>{{ T3.strongest.horse }}</b><small>best overall evidence on the review</small></div>
