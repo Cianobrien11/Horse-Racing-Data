@@ -146,7 +146,10 @@ def runner_rows(races, cards):
             if x:
                 tags |= set(new_tags(x, c))
                 tags |= set(market_tags(dict(morning_price=x.get("morning_price"), sp=h["sp"])))
-            if h.get("verdict"): tags.add("verdict: " + h["verdict"])
+            if h.get("v1_verdict"):      # card locked under v7 (from 24 Dec): locked verdict tests keep using v1
+                tags.add("verdict: " + h["v1_verdict"])
+                if h.get("verdict"): tags.add("verdict v7: " + h["verdict"])
+            elif h.get("verdict"): tags.add("verdict: " + h["verdict"])
             _od = (x.get("odds") or {}) if x else {}
             if _od.get("label"): tags.add("o: " + _od["label"])
             if r["race_id"][:10] >= "2026-12-12":

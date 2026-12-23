@@ -792,6 +792,10 @@ def handicaps_page():
     log = [_json.loads(l) for l in open(logp, encoding="utf-8") if l.strip()] if os.path.exists(logp) else []
     res = {r["race_id"]: r for r in log}
     races = [_prep_review_race(r, want, res) for r in races]
+    _has_v7 = any(r.get("rules") == "v7" for r in log)
+    rules = request.args.get("rules") or ("v7" if _has_v7 else "v1")
+    if rules == "v7": log = [r for r in log if r.get("rules") == "v7"]
+    elif rules == "v1": log = [r for r in log if r.get("rules") != "v7"]
     if code: races = [r for r in races if r.get("code") == code]
     races.sort(key=lambda r: r.get("time") or "")
     rec = []
@@ -819,7 +823,7 @@ def handicaps_page():
                            opps=_HA.opportunities(races), box_rec=_load_box_record(), dash=_HA.dashboard(log), wt=_HA.winner_tracker(log),
                            is_preview=is_preview, today=today, tomorrow=tomorrow,
                            fresh=_HA.data_freshness(want, today, frozen, is_preview), card_lock=frozen,
-                           fwd=_fwd_compare(log))
+                           fwd=_fwd_compare(log), rules=rules, has_v7=_has_v7)
 
 
 @app.route("/api/scorecards")

@@ -402,7 +402,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 {% else %}<span class="fl">none today</span>{% endif %}</div>{% endfor %}</div>
 {% if box_rec and box_rec.boxes %}
 <div class="rec" style="margin-top:10px"><b>Box track record</b> <span class="fl">(every box rebuilt from that morning's locked card, {{ box_rec.first }} to {{ box_rec.last }}; EUR10 to win at SP; updated {{ box_rec.built }})</span>
-<table class="ls" style="margin-top:6px"><tr><th>Box</th><th>Picks</th><th>Won</th><th>Placed</th><th>A/E</th><th>ROI</th><th>Profit</th><th>At Betfair SP</th><th>Since 12 Dec (live)</th><th class="hide">Flat / Hurdle / Chase A/E</th></tr>
+<table class="ls" style="margin-top:6px"><tr><th>Box</th><th>Picks</th><th>Won</th><th>Placed</th><th>A/E</th><th>ROI</th><th>Profit</th><th>At Betfair SP</th><th>Since 12 Dec (live)</th><th>v1 (to 23 Dec)</th><th>v7 (from 24 Dec)</th><th class="hide">Flat / Hurdle / Chase A/E</th></tr>
 {% for title, R in box_rec.boxes.items() %}{% set A_ = R.all or {} %}{% set L_ = R.live or {} %}
 <tr><td>{{ title }}</td><td>{{ A_.n }}</td><td>{{ A_.won }}{% if R.oppose %} <span class="fl">({{ A_.lost }} lost)</span>{% endif %}</td><td>{{ A_.placed }}%</td>
 <td class="{{ ('tr' if A_.ae and A_.ae < 1 else 'tg') if R.oppose else ('tg' if A_.ae and A_.ae >= 1.05 else 'tr' if A_.ae and A_.ae < 0.95 else '') }}">{{ A_.ae }}</td>
@@ -410,7 +410,7 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 {% else %}<td class="{{ 'tg' if (A_.roi or 0) >= 0 else 'tr' }}">{{ '%+.0f'|format(A_.roi) }}%</td><td class="{{ 'tg' if (A_.pl or 0) >= 0 else 'tr' }}">EUR{{ '%+d'|format(A_.pl) }}</td>{% endif %}
 <td class="fl">{% if A_.bsp_n %}{% if R.oppose %}lay {{ '%+.0f'|format(A_.lay_roi_bsp) }}% <span class="fl">(EUR{{ '%+d'|format(A_.lay_pl_bsp) }})</span>{% else %}<span class="{{ 'tg' if A_.roi_bsp >= 0 else 'tr' }}">{{ '%+.0f'|format(A_.roi_bsp) }}%</span> <span class="fl">(EUR{{ '%+d'|format(A_.pl_bsp) }} vs EUR{{ '%+d'|format(A_.pl_sp_same) }} at SP, {{ A_.bsp_n }} bets)</span>{% endif %}{% else %}-{% endif %}</td>
 <td class="fl">{% if L_.n %}{{ L_.won }}/{{ L_.n }} &middot; A/E {{ L_.ae }} &middot; {{ ('lay ' ~ ('%+.0f'|format(L_.lay_roi))) if R.oppose else ('%+.0f'|format(L_.roi)) }}%{% else %}-{% endif %}</td>
-<td class="fl hide">{% for c in ('flat','hurdle','chase') %}{% set C_ = (R.by_code or {}).get(c) %}{{ C_.ae if C_ else '-' }}{{ ' / ' if not loop.last }}{% endfor %}</td></tr>{% endfor %}</table>
+<td class="fl hide">{% for c in ('flat','hurdle','chase') %}{% set C_ = (R.by_code or {}).get(c) %}{{ C_.ae if C_ else '-' }}{{ ' / ' if not loop.last }}{% endfor %}</td><td class="fl">{% for k_ in ("v1","v7") %}{% set V_ = R[k_] or {} %}{% if V_.n %}{{ V_.won }}/{{ V_.n }} &middot; A/E {{ V_.ae }}{% if R.oppose %} &middot; lay {{ "%+.0f"|format(V_.lay_roi) }}%{% else %} &middot; {{ "%+.0f"|format(V_.roi) }}%{% endif %}{% else %}-{% endif %}{% if not loop.last %}</td><td class="fl">{% endif %}{% endfor %}</td></tr>{% endfor %}</table>
 <p class="fl">A/E = winners vs what the SPs implied (bookmaker margin removed); above 1 = the box beat the market. For the "oppose" box, below 1 is good and the ROI is for laying each pick at SP (no commission). Races before 12 Dec were used to design the current boxes, so only the "Since 12 Dec" column is a fair test; each box needs about 100 picks before it means much. Value calls come from "our odds" on each runner card.</p></div>
 {% set W_ = (box_rec.winners or []) %}{% if W_ %}
 <details class="rec panel" style="margin-top:10px"><summary><b>Box winners</b> <span class="fl">({{ W_|rejectattr('oppose')|list|length }} winners from the boxes since {{ box_rec.first }}; industry SP vs Betfair SP; EUR10 win stake; click to open)</span></summary>
@@ -501,6 +501,11 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <p class="fl">{{ wt.n_tests }} factors and patterns are being tested at once, so several will look strong by luck. "Holding up" = above average in BOTH the earlier and the later half of settled races, with 15+ runners in each half. Only those are worth a closer look.</p>{% endif %}
 <p class="fl">Lift = how much more often runners with that factor win than an average runner. Above 1.2 shows up in winners more than chance; the 95% range shows how unsure that is - with few races almost every range is wide, so wait for ~100 races before trusting a row. This measures winning, not profit; the "What's working" table checks the same evidence against the SP.</p>
 {% endif %}</details>
+<div class="rec" style="margin-top:10px"><b>Record shown for:</b>
+ <a class="chip {{ 'on' if rules == 'v1' else '' }}" href="?{% if card_date %}date={{ card_date }}&{% endif %}rules=v1">v1 rules (to 23 Dec)</a>
+ <a class="chip {{ 'on' if rules == 'v7' else '' }}" href="?{% if card_date %}date={{ card_date }}&{% endif %}rules=v7">v7 rules (from 24 Dec){% if not has_v7 %} - none settled yet{% endif %}</a>
+ <a class="chip {{ 'on' if rules == 'all' else '' }}" href="?{% if card_date %}date={{ card_date }}&{% endif %}rules=all">Both together</a>
+ <span class="fl">The review rules changed on 24 Dec. Selection record, verdict tables, winner tracker and forward-test boxes below use only the races settled under the rules you pick.</span></div>
 <details class="rec panel"><summary><b>Handicap model performance</b> <span class="fl">{% if dash %}({{ dash.tot.n }} settled selections over {{ dash.days }} days){% else %}(awaiting settled races){% endif %}</span></summary>
 {% if dash %}{% set t = dash.tot %}
 <div class="kpis" style="margin-top:8px">

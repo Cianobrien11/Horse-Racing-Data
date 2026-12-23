@@ -644,6 +644,7 @@ def settle(date):
                 x = (Rp.get(_pid) if _pid else None) or R.get(nk(h["horse"]))
                 if x is None: continue
                 rows.append(dict(horse=h["horse"], rank=h["rank"], verdict=h.get("verdict"), tags=h.get("tags", []) + _xt(h),
+                                 v1_rank=(h.get("v1") or {}).get("rank"), v1_verdict=(h.get("v1") or {}).get("verdict"),
                                  review_points=h.get("review_points"), index=h.get("score"), sp=x.get("sp_dec"), fp=x.get("finish_pos"), race_id=r["race_id"]))
             if not rows: continue
             try:
@@ -669,6 +670,7 @@ def settle(date):
                                       selection_verdict=(r.get("prediction") or {}).get("selection_verdict"),
                                       confidence=(r.get("prediction") or {}).get("confidence"),
                                       prediction_version=(r.get("prediction") or {}).get("version"),
+                                      top_v1=(r.get("prediction_v1") or {}).get("selection"), rules="v7" if r.get("prediction_v1") else "v1",
                                       post_race=HR.post_race_text(r, rows), review=review,
                                       score_version=r.get("score_version"))) + "\n")
             n += 1

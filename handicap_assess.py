@@ -1950,4 +1950,24 @@ def opportunities(races):
         fr.append((key, item(r, h, why)))
     fr.sort(key=lambda x: x[0], reverse=True)
     out["Form franked: beat horses that have won since"] = [x for _, x in fr[:6]]
-    return out
+    return _exclusive_boxes(out, races)
+
+
+EXCLUSIVE_FROM = "2026-12-24"   # cards locked from this date: a horse appears in one box only
+_OPPOSE_BOX = "Short-priced horses to oppose (flat)"; _WATCH_BOX = "Worth watching (not a bet)"
+
+
+def _exclusive_boxes(out, races):
+    """From 24 Dec: no contradictions between boxes. Priority: oppose (or an Opposable verdict) > worth watching > betting boxes.
+    Cards locked before 24 Dec keep their original boxes so the box records are not rewritten."""
+    if not races or min((r.get("race_id") or "")[:10] for r in races) < EXCLUSIVE_FROM: return out
+    verdict = {((r.get("race_id") or "").replace("|", "-"), x["horse"]): x.get("verdict") for r in races for x in r.get("runners") or []}
+    key = lambda it: (it.get("rid"), it.get("horse"))
+    opp = {key(it) for it in out.get(_OPPOSE_BOX) or []} | {k for k, v in verdict.items() if v == "Opposable"}
+    watch = {key(it) for it in out.get(_WATCH_BOX) or [] if key(it) not in opp}
+    res = {}
+    for box, items in out.items():
+        if box == _OPPOSE_BOX: res[box] = list(items or [])
+        elif box == _WATCH_BOX: res[box] = [it for it in items or [] if key(it) not in opp]
+        else: res[box] = [it for it in items or [] if key(it) not in opp and key(it) not in watch]
+    return res

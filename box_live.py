@@ -88,6 +88,7 @@ rec = dict(built=_dt.datetime.now().strftime("%Y-%m-%d %H:%M"), first=days[0] if
 for box, rows in picks.items():
     opp = "oppose" in box.lower()
     rec["boxes"][box] = dict(all=_sum(rows, opp), live=_sum([r for r in rows if r["date"] >= "2026-12-12"], opp),
+                             v1=_sum([r for r in rows if r["date"] < "2026-12-24"], opp), v7=_sum([r for r in rows if r["date"] >= "2026-12-24"], opp),
                              by_code={c: _sum([r for r in rows if r["code"] == c], opp) for c in ("flat", "hurdle", "chase")},
                              oppose=opp)
 _frac_tbl = [(1.5, "1/2"), (1.67, "4/6"), (1.8, "4/5"), (1.91, "10/11"), (2.0, "Evs"), (2.1, "11/10"), (2.25, "5/4"), (2.38, "11/8"),
