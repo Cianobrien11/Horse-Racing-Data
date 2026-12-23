@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-23 09:38",
- "overall": "WARN",
+ "checked": "2026-12-23 15:06",
+ "overall": "FAIL",
  "checks": [
   {
    "area": "Lock",
-   "status": "WARN",
-   "msg": "No locked card for 2026-12-23 yet (locks from about 5am)"
+   "status": "FAIL",
+   "msg": "No locked card for 2026-12-23 yet"
   },
   {
    "area": "Settle 12-22",
