@@ -716,7 +716,7 @@ def _prep_review_race(r, date, res):
     key = (date, r.get("race_id")); stamp = _review_stamp(date)
     hit = _REVIEW_CACHE.get(key)
     if hit and hit[0] == stamp:
-        return copy.deepcopy(hit[1])
+        return hit[1]          # read-only after this point (Reviews page and horse detail never change it): no copy needed
     r["result"] = res.get(r["race_id"])
     for h in r["runners"]:
         h["price"] = _frac(h.get("morning_price"))
@@ -737,7 +737,7 @@ def _prep_review_race(r, date, res):
     try: _market_pos(r)
     except Exception as e: print("market pos failed", r.get("race_id"), e)
     if len(_REVIEW_CACHE) > 300: _REVIEW_CACHE.clear()
-    _REVIEW_CACHE[key] = (stamp, copy.deepcopy(r))
+    _REVIEW_CACHE[key] = (stamp, r)
     return r
 
 
@@ -1135,7 +1135,7 @@ def _cached_enrich(race, date):
     try: _market_pos(race)
     except Exception as e: print("market pos failed", key, e)
     if len(_ENRICH_CACHE) > 400: _ENRICH_CACHE.clear()
-    _ENRICH_CACHE[key] = (stamp, copy.deepcopy(race))
+    _ENRICH_CACHE[key] = (stamp, copy.deepcopy(race))   # Racecards changes the race after this, so the cache keeps its own copy
     return race
 
 
