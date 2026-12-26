@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-25 23:30",
- "overall": "FAIL",
+ "checked": "2026-12-26 01:47",
+ "overall": "WARN",
  "checks": [
   {
    "area": "Lock",
-   "status": "FAIL",
-   "msg": "No locked card for 2026-12-25 yet"
+   "status": "WARN",
+   "msg": "No locked card for 2026-12-26 yet (locks from about 5am)"
   },
   {
    "area": "Settle 12-22",
@@ -16,11 +16,6 @@
    "area": "Settle 12-21",
    "status": "OK",
    "msg": "21/21 races settled"
-  },
-  {
-   "area": "Settle 12-20",
-   "status": "OK",
-   "msg": "13/13 races settled"
   },
   {
    "area": "Odds model",
