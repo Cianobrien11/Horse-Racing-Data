@@ -694,9 +694,9 @@ def combined_page():
     rec = None
     card_lock = min((r_.get("frozen_ts") for r_ in hraces if r_.get("frozen_ts")), default=None)
     if request.environ.get("ftg.data_only"):    # used by the /app mobile view (same data, different template)
-        return dict(card_lock=card_lock, races=races, card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=(sprev or hprev))
+        return dict(card_lock=card_lock, races=races, card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=hprev)
     return render_template("combined.html", card_lock=card_lock, glossary=_HA.GLOSSARY, races=races, short=_BL.shortlist(races), rec=rec, version=_BL.VERSION,
-                           card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=(sprev or hprev),
+                           card_date=want, today=today, tomorrow=tomorrow, dates=dates, is_preview=hprev,
                            best=None)
 
 
@@ -917,6 +917,26 @@ def app_home():
         except Exception:
             trend = None
     return render_template("app.html", screen="race" if race else "cards", race=race, trend=trend, **d)
+
+
+@app.route("/app/reviews")
+def app_reviews():
+    """Phone 'Reviews' tab: every race on the card with our selection, dangers and one-line summary; tap opens the full race review."""
+    d = _app_data(combined_page)
+    if not isinstance(d, dict): return d
+    for r in d.get("races") or []:
+        act = [x for x in r.get("runners") or [] if x.get("h") and not ((x["h"].get("card") or {}).get("nr"))]
+        r["_ranked"] = sorted(act, key=lambda x: x["h"].get("rank") if isinstance(x["h"].get("rank"), int) else 99)
+    boxes = {}
+    try:   # same selection boxes as the web Reviews page, built from the same enriched horses
+        src = [dict(race_id=r.get("race_id"), time=r.get("time"), course=r.get("course"), code=r.get("code"),
+                    runners=[x["h"] for x in r.get("runners") or [] if x.get("h")]) for r in d.get("races") or []]
+        rid_of = {(r.get("race_id") or "").replace("|", "-"): r.get("race_id") for r in src}
+        for title, items in (_HA.opportunities(src) or {}).items():
+            boxes[title] = [dict(it, race_id=rid_of.get(it.get("rid"), it.get("rid"))) for it in items or []]
+    except Exception as e:
+        print("app boxes failed", e)
+    return render_template("app.html", screen="reviews", race=None, trend=None, boxes=boxes, box_rec=_load_box_record(), **d)
 
 
 @app.route("/app/results")

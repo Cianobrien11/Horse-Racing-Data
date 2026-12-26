@@ -132,6 +132,19 @@ table.ct th:nth-child(2){background:#2c3a4f}
 .deb{margin:4px 0 6px;padding:6px 10px;border-radius:8px;font-size:13px;border-left:3px solid #6b7c8f;background:rgba(255,255,255,.03)}
 .deb span{color:var(--mut)}.deb-g{border-color:#3fb950}.deb-g b{color:#8ddb9b}.deb-r{border-color:#f85149}.deb-r b{color:#ff9a8f}.deb-a b{color:#f0c060}
 @media(max-width:600px){.ql{grid-template-columns:1fr;gap:0}}
+
+/* ---- phone fix (26 Dec): horse detail was wider than the screen and clipped on the right ---- */
+@media(max-width:820px){
+ .rc,.race,.runner,.body,.body>*,.grid3,.grid3>*,.box,.sec,.rs,.rsg>*{min-width:0;max-width:100%}
+ .body{padding:4px 8px 12px 8px;gap:6px}
+ .box{padding:8px;overflow-wrap:anywhere}
+ .box .fl,.box .big,.body p,.body li{white-space:normal;overflow-wrap:anywhere}
+ table.ls td,table.ls th{white-space:normal!important;padding:4px 5px}
+ table.ls.st td:first-child{white-space:normal!important}
+ table.ls{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ .scr{overflow-x:auto;max-width:100%}
+ img,svg{max-width:100%;height:auto}
+}
 </style>
 </head>
 <body>

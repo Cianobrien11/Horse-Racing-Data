@@ -117,6 +117,9 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
   <div class="row"><h1>Model performance</h1></div><div class="sub">{{ P.races }} settled handicaps &middot; {{ P.first }} to {{ P.last }}</div>
  {% elif screen == 'health' %}
   <div class="row"><a class="back" href="/app/performance">&lsaquo; Performance</a><h1>System health</h1></div><div class="sub">{{ H.checked or 'not checked yet' }}</div>
+ {% elif screen == 'reviews' %}
+  <div class="row"><h1>Reviews</h1></div><div class="sub">{{ card_date }}{% if card_lock %} &middot; locked {{ card_lock[11:16] }}{% endif %}{% if is_preview %} &middot; preview{% endif %} &middot; tap a race for the full review</div>
+  <nav class="seg"><a href="/app/reviews" class="{{ 'on' if card_date == today }}">Today</a><a href="/app/reviews?date={{ tomorrow }}" class="{{ 'on' if card_date == tomorrow }}">Tomorrow</a></nav>
  {% elif screen == 'shortlist' %}
   <div class="row"><h1>Shortlist</h1></div><div class="sub">Horses you've starred, and horse search</div>
  {% else %}
@@ -372,6 +375,33 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
   {% if SC.from_20_dec %}<tr><td><b>From 20 Dec (fair test of v5)</b></td>{% for v in ('v1','v2','v3','v4','v5','v6','v7','v8') %}<td>{{ (SC.from_20_dec[v] or {}).won }}/{{ (SC.from_20_dec[v] or {}).n }} &middot; A/E {{ (SC.from_20_dec[v] or {}).ae or '-' }}</td>{% endfor %}</tr>{% endif %}</table>
   <div class="mutd" style="margin-top:6px">{{ SC.note }} {{ SC.note_v3 or '' }} {{ SC.note_v4 or '' }} {{ SC.note_v5 or '' }} {{ SC.note_v6 or '' }} {{ SC.note_v7 or '' }} {{ SC.note_v8 or '' }}</div></div>{% endif %}
 
+{# ======================================================== REVIEWS #}
+{% elif screen == 'reviews' %}
+ {% if boxes %}<div class="lab" style="margin-top:10px">Selection boxes</div>
+ {% for title, items in boxes.items() %}{% set BR = ((box_rec or {}).boxes or {}).get(title) or {} %}{% set BA = BR.all or {} %}
+  <details class="card" style="padding:8px 12px;margin:6px 0"{% if loop.index <= 2 %} open{% endif %}>
+   <summary style="display:flex;justify-content:space-between;gap:8px;cursor:pointer"><b>{{ title }}</b><span class="mutd">{{ items|length }}{% if BA.n %} &middot; record A/E {{ BA.ae }}{% endif %}</span></summary>
+   {% if not items %}<div class="mutd" style="padding:6px 0">None today.</div>{% endif %}
+   {% for it in items %}<a href="/app?date={{ card_date }}&race={{ it.race_id|urlencode }}" style="display:block;text-decoration:none;color:inherit;padding:6px 0;border-top:1px solid rgba(255,255,255,.06)">
+    <div style="display:flex;justify-content:space-between;gap:8px"><b>{{ it.horse }}</b><span class="mutd">{{ it.price or '' }} &rsaquo;</span></div>
+    <div class="mutd" style="font-size:12px">{{ it.race }}{% if it.why %} &middot; {{ it.why }}{% endif %}</div></a>{% endfor %}
+  </details>
+ {% endfor %}
+ <div class="lab" style="margin-top:12px">All races</div>{% endif %}
+ {% if not races %}<div class="empty" style="padding:24px">No handicap reviews for {{ card_date }} yet.</div>{% endif %}
+ {% for r in races|sort(attribute='time') %}
+  {% set ranked = r._ranked or [] %}
+  {% set sel = ranked|first %}
+  <a href="/app?date={{ card_date }}&race={{ r.race_id|urlencode }}" style="display:block;text-decoration:none;color:inherit;margin:8px 0">
+   <div class="card" style="padding:10px 12px">
+    <div style="display:flex;justify-content:space-between;gap:8px"><b>{{ r.time }} {{ r.course }}</b><span class="mutd">{{ (r.code or '')|capitalize }}{% if r.cls %} C{{ r.cls }}{% endif %} &middot; {{ r.distance or '' }} &rsaquo;</span></div>
+    {% if sel %}<div style="margin-top:4px"><span class="mutd">Selection</span> <b>{{ sel.horse }}</b>{% if sel.price_txt %} <span class="mutd">{{ sel.price_txt }}</span>{% endif %}{% if sel.verdict %} <span class="pill v{{ vmap.get(sel.verdict,2) }}">{{ sel.verdict }}</span>{% endif %}</div>{% endif %}
+    {% set dg = ranked[1:3] %}{% if dg %}<div class="mutd" style="margin-top:2px">Dangers: {% for x in dg %}{{ x.horse }}{% if x.price_txt %} ({{ x.price_txt }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+    {% if r.v8_view and r.v8_view.top and not r.v8_view.same_top %}<div class="mutd" style="margin-top:2px">&#9881; Trial view (v8) would put {{ r.v8_view.top }} top</div>{% endif %}
+    {% if r.summary %}<div style="margin-top:4px;font-size:13px">{{ r.summary if r.summary is string else (r.summary|join(' ')) }}</div>{% endif %}
+   </div></a>
+ {% endfor %}
+
 {# ======================================================== SHORTLIST #}
 {% elif screen == 'shortlist' %}
  <div class="sx"><input id="q" type="search" placeholder="Search today's and tomorrow's runners" autocomplete="off"></div>
@@ -384,6 +414,7 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
 
 <nav class="bn">
  <a href="/app" class="{{ 'on' if screen in ('cards','race') }}"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Racing</a>
+ <a href="/app/reviews" class="{{ 'on' if screen == 'reviews' }}"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>Reviews</a>
  <a href="/app/results" class="{{ 'on' if screen == 'results' }}"><svg viewBox="0 0 24 24"><path d="M6 4h12v4a6 6 0 0 1-12 0z"/><path d="M9 20h6M12 14v6"/></svg>Results</a>
  <a href="/app/shortlist" class="{{ 'on' if screen == 'shortlist' }}"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Shortlist<span class="ct" id="ct"></span></a>
  <a href="/app/performance" class="{{ 'on' if screen == 'perf' }}"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Performance</a>

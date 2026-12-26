@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>try{var _sa=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(_sa&&location.pathname.indexOf('/app')!==0&&!/[?&]desktop=1/.test(location.search)){location.replace('/app'+(location.search.indexOf('date=')>=0?location.search:''));}}catch(e){}</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Handicap Reviews{% if card_date %} - {{ card_date }}{% endif %}</title>
 <style>
@@ -275,6 +276,44 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
  .cmpbar{bottom:calc(76px + env(safe-area-inset-bottom))}#cmpPanel{inset:4% 2%}
  .note{font-size:12px}
 }
+.rs .rsb{border-top:1px solid #243446;padding:8px 0}.rs .rsb:first-of-type{border-top:0}
+.rsk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0;max-width:720px}.rsk div,.rsw div{background:rgba(255,255,255,.03);border:1px solid #243446;border-radius:8px;padding:6px 8px}
+.rsk b,.rsw b{display:block;font-size:18px}.rsk small{font-size:12px;color:#8aa0b4}.rsk span,.rsw span{font-size:11px;color:#8aa0b4}
+.rsw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rsw .hl{border-color:#2f7d46;background:rgba(63,185,80,.08)}
+.rsg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}.rsc{background:rgba(255,255,255,.02);border:1px solid #243446;border-radius:8px;padding:8px}.rsc table td:first-child{white-space:normal}.rsc table td.v{white-space:nowrap}.rs .rsb{padding:10px 0}.rsc h6{margin:4px 0;font-size:12px;color:#c7d1db}
+.rss{margin:8px 0 4px;color:#c7d1db;font-size:13px;line-height:1.5}
+.rvt{font-size:12px;margin-top:4px}.rvt tr.sub td{border-bottom:1px solid #1c2a39;padding-top:0}.rvt tr.ah td:first-child{color:#d4a72c}
+.chipx{display:inline-block;margin:1px 3px 1px 0;padding:0 6px;border-radius:7px;background:#1b2836;font-size:11px;color:#8aa0b4}.chipx.w{background:#1f5f33;color:#c9f5d3}.chipx.p{background:#2b3a1f;color:#d8efc0}
+.tw{color:#8ddb9b}.tl{color:#ff9a8f}
+@media(max-width:1100px){.rsg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.rsk,.rsw{grid-template-columns:repeat(2,1fr)}.rsg{grid-template-columns:1fr}}
+.grid3.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.grid3.g2b{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.grid3{gap:10px;align-items:stretch}.grid3>.box{padding:10px 12px}.box .ls.st td{padding:4px 6px;vertical-align:top}.box .ls.st td:first-child{width:58%}
+.box .ls.st td.v{white-space:nowrap}
+.bet h6{margin:10px 0 4px;font-size:12px;color:#c7d1db}
+.betk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+.betk div{background:rgba(255,255,255,.03);border:1px solid #243446;border-radius:8px;padding:6px 8px}
+.betk span{display:block;font-size:11px;color:#8aa0b4}.betk b{display:block;font-size:18px}.betk small{font-size:11px;color:#8aa0b4}
+.betk .ov{border-color:#2f7d46;background:rgba(63,185,80,.08)}.betk .sh{border-color:#7d2f2f;background:rgba(248,81,73,.07)}
+.betcall{border-left:3px solid #3a4a5c;padding:4px 8px;margin:0 0 6px;font-size:12.5px;color:#c7d1db}.betcall b{display:block;font-size:13px}
+.betcall.ov{border-color:#3fb950}.betcall.ov b{color:#8ddb9b}.betcall.sh{border-color:#f85149}.betcall.sh b{color:#ff9a8f}
+.evb div{display:grid;grid-template-columns:80px 1fr 44px;align-items:center;gap:8px;font-size:12px;margin:3px 0}
+.evb span{color:#8aa0b4}.evb i{height:6px;background:#1b2836;border-radius:4px;overflow:hidden}.evb em{display:block;height:100%;background:#3d7bd6;border-radius:4px}.evb b{text-align:right}
+@media(max-width:900px){.grid3.g2,.grid3.g2b{grid-template-columns:1fr}.betk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* previous race strength: tidy layout (9 Dec) */
+.rs .rsg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.rs .rsc{padding:10px 12px}
+.rs .rsc h6{margin:0 0 6px;font-size:12.5px}
+.rs .rsc .ls.st td{padding:5px 6px;border-bottom:1px solid #1c2a39}
+.rs .rsc .ls.st td:first-child{width:auto;white-space:nowrap;color:#c7d1db}
+.rs .rsc .ls.st td.v{width:1%;white-space:nowrap;text-align:right}
+.rs .rsk{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr))}
+.rs .rsw{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rs .rsw div{display:flex;align-items:baseline;gap:8px;padding:8px 10px}
+.rs .rsw div>b{font-size:20px;min-width:22px}
+.rs .rsw span{font-size:12px;line-height:1.3}
+.rs .rsw span b{display:inline;font-size:inherit;font-weight:700;color:#e6edf3}
+.rs .rsc>.fl{margin-top:6px;line-height:1.4}
+@media(max-width:700px){.rs .rsg{grid-template-columns:1fr}.rs .rsc .ls.st td:first-child{white-space:normal}}
 </style>
 <link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#16213a">
 <link rel="apple-touch-icon" href="/static/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -345,16 +384,8 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 <p><b>Verdict</b> - Leading claims (top 2 reviews in the race, no big negative), Each-way claims, Needs to improve, Opposable. The prediction is the best-reviewed horse, with up to two dangers.</p>
 <p><b>Evidence %</b> - how much real data the review rests on. Price % - the chance the morning odds imply (100 / decimal odds), still including the bookmaker's margin.</p>
 </div></details>
-{% if record %}<div class="rec"><b>Forward test so far</b> <span class="fl">(top-rated horse, EUR10 at SP)</span><br>
-{% for g in record %}<span class="fl">{{ g.label }}:</span> {{ g.races }} races, selection won {{ g.win }}% (random {{ g.rand }}%), placed {{ g.placed }}%, ROI {{ g.roi }}% &middot; favourite won {{ g.fav }}%<br>{% endfor %}
-{% for g in conf %}<span class="fl">Confidence "{{ g.label }}":</span> {{ g.races }} races, won {{ g.win }}%, placed {{ g.placed }}%, ROI {{ g.roi }}%<br>{% endfor %}</div>{% endif %}
-{% if fwd %}<div class="rec"><b>Forward test: selection vs the market</b> <span class="fl">(EUR10 at SP; each-way = EUR5 win + EUR5 place at standard terms)</span>
-<table class="ls" style="margin-top:6px"><tr><th></th><th>Races</th><th>Win %</th><th>Place %</th><th>Win ROI</th><th>Each-way ROI</th></tr>
-<tr><td>Our selection</td><td>{{ fwd.sel.n }}</td><td>{{ fwd.sel.win }}</td><td>{{ fwd.sel.place }}</td><td class="{{ 'tg' if fwd.sel.roi_win >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.sel.roi_win) }}%</td><td class="{{ 'tg' if fwd.sel.roi_ew >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.sel.roi_ew) }}%</td></tr>
-<tr><td>SP favourite</td><td>{{ fwd.fav.n }}</td><td>{{ fwd.fav.win }}</td><td>{{ fwd.fav.place }}</td><td class="{{ 'tg' if fwd.fav.roi_win >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.fav.roi_win) }}%</td><td class="{{ 'tg' if fwd.fav.roi_ew >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.fav.roi_ew) }}%</td></tr></table>
-<div class="fl">Market top 3 contained the winner {{ fwd.top3_win }}% of the time &middot; selection finished ahead of the favourite {{ fwd.beat_fav }}% &middot; selection was the favourite {{ fwd.same_as_fav }}%
-{% if fwd.clv_n %} &middot; price move morning &rarr; SP: shortened in {{ fwd.shortened }}% of {{ fwd.clv_n }} bets, average {{ '%+.1f'|format(fwd.avg_move) }} pts of implied chance{% endif %}.
-Betfair SP is not collected, so the price move uses SP; a true closing-line value needs BSP.</div></div>{% endif %}
+
+
 {% if show_lessons %}
 <div class="rec"><b>What's working</b> <span class="fl">- every settled runner, grouped by the evidence in its review. "Edge" = actual win % minus the win % its SP implied (positive = the market under-rated that evidence). Small samples mean nothing yet; this table is what the prediction rules will be revised from.</span>
 {% if lessons and lessons.table %}<p class="fl">{{ lessons.races }} races, {{ lessons.settled_runners }} runners, rules {{ lessons.version }}</p>
@@ -369,7 +400,28 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
 <div class="opps" style="margin-top:8px">{% for title, items in opps.items() %}<div class="box"><h5>{{ title }}</h5>
 {% if items %}<ol>{% for o in items %}<li><a href="#" data-goto="{{ o.rid }}"><b>{{ o.horse }}</b></a> <span class="fl">{{ o.race }}{% if o.price %} &middot; {{ o.price }}{% endif %}</span><br><span class="fl">{{ o.why }}</span></li>{% endfor %}</ol>
 {% else %}<span class="fl">none today</span>{% endif %}</div>{% endfor %}</div>
-<p class="fl">No value ranking yet: a model probability needs settled races to calibrate it, and the scorecard backtest showed every uncalibrated "value" signal lost. These lists say where the evidence points, not that the price is wrong.</p>
+{% if box_rec and box_rec.boxes %}
+<div class="rec" style="margin-top:10px"><b>Box track record</b> <span class="fl">(every box rebuilt from that morning's locked card, {{ box_rec.first }} to {{ box_rec.last }}; EUR10 to win at SP; updated {{ box_rec.built }})</span>
+<table class="ls" style="margin-top:6px"><tr><th>Box</th><th>Picks</th><th>Won</th><th>Placed</th><th>A/E</th><th>ROI</th><th>Profit</th><th>At Betfair SP</th><th>Since 12 Dec (live)</th><th>v1 (to 23 Dec)</th><th>v7 (from 24 Dec)</th><th class="hide">Flat / Hurdle / Chase A/E</th></tr>
+{% for title, R in box_rec.boxes.items() %}{% set A_ = R.all or {} %}{% set L_ = R.live or {} %}
+<tr><td>{{ title }}</td><td>{{ A_.n }}</td><td>{{ A_.won }}{% if R.oppose %} <span class="fl">({{ A_.lost }} lost)</span>{% endif %}</td><td>{{ A_.placed }}%</td>
+<td class="{{ ('tr' if A_.ae and A_.ae < 1 else 'tg') if R.oppose else ('tg' if A_.ae and A_.ae >= 1.05 else 'tr' if A_.ae and A_.ae < 0.95 else '') }}">{{ A_.ae }}</td>
+{% if R.oppose %}<td class="{{ 'tg' if (A_.lay_roi or 0) >= 0 else 'tr' }}">lay {{ '%+.0f'|format(A_.lay_roi) }}%</td><td class="{{ 'tg' if (A_.lay_pl or 0) >= 0 else 'tr' }}">EUR{{ '%+d'|format(A_.lay_pl) }}</td>
+{% else %}<td class="{{ 'tg' if (A_.roi or 0) >= 0 else 'tr' }}">{{ '%+.0f'|format(A_.roi) }}%</td><td class="{{ 'tg' if (A_.pl or 0) >= 0 else 'tr' }}">EUR{{ '%+d'|format(A_.pl) }}</td>{% endif %}
+<td class="fl">{% if A_.bsp_n %}{% if R.oppose %}lay {{ '%+.0f'|format(A_.lay_roi_bsp) }}% <span class="fl">(EUR{{ '%+d'|format(A_.lay_pl_bsp) }})</span>{% else %}<span class="{{ 'tg' if A_.roi_bsp >= 0 else 'tr' }}">{{ '%+.0f'|format(A_.roi_bsp) }}%</span> <span class="fl">(EUR{{ '%+d'|format(A_.pl_bsp) }} vs EUR{{ '%+d'|format(A_.pl_sp_same) }} at SP, {{ A_.bsp_n }} bets)</span>{% endif %}{% else %}-{% endif %}</td>
+<td class="fl">{% if L_.n %}{{ L_.won }}/{{ L_.n }} &middot; A/E {{ L_.ae }} &middot; {{ ('lay ' ~ ('%+.0f'|format(L_.lay_roi))) if R.oppose else ('%+.0f'|format(L_.roi)) }}%{% else %}-{% endif %}</td>
+<td class="fl hide">{% for c in ('flat','hurdle','chase') %}{% set C_ = (R.by_code or {}).get(c) %}{{ C_.ae if C_ else '-' }}{{ ' / ' if not loop.last }}{% endfor %}</td><td class="fl">{% for k_ in ("v1","v7") %}{% set V_ = R[k_] or {} %}{% if V_.n %}{{ V_.won }}/{{ V_.n }} &middot; A/E {{ V_.ae }}{% if R.oppose %} &middot; lay {{ "%+.0f"|format(V_.lay_roi) }}%{% else %} &middot; {{ "%+.0f"|format(V_.roi) }}%{% endif %}{% else %}-{% endif %}{% if not loop.last %}</td><td class="fl">{% endif %}{% endfor %}</td></tr>{% endfor %}</table>
+<p class="fl">A/E = winners vs what the SPs implied (bookmaker margin removed); above 1 = the box beat the market. For the "oppose" box, below 1 is good and the ROI is for laying each pick at SP (no commission). Races before 12 Dec were used to design the current boxes, so only the "Since 12 Dec" column is a fair test; each box needs about 100 picks before it means much. Value calls come from "our odds" on each runner card.</p></div>
+{% set W_ = (box_rec.winners or []) %}{% if W_ %}
+<details class="rec panel" style="margin-top:10px"><summary><b>Box winners</b> <span class="fl">({{ W_|rejectattr('oppose')|list|length }} winners from the boxes since {{ box_rec.first }}; industry SP vs Betfair SP; EUR10 win stake; click to open)</span></summary>
+<div style="overflow-x:auto"><table class="ls" style="margin-top:6px"><tr><th>Date</th><th>Horse</th><th>Race</th><th>Box</th><th>Morning</th><th>SP</th><th>Betfair SP</th><th>BSP vs SP</th><th>Return at SP</th><th>Return at BSP</th></tr>
+{% for w in W_ %}{% if not w.oppose %}<tr><td class="fl">{{ w.date[5:] }}</td><td><b>{{ w.horse }}</b></td><td class="fl">{{ w.race or '' }}</td><td class="fl">{{ w.box }}</td>
+<td class="fl">{{ w.morning_txt or '-' }}</td><td>{{ w.sp_txt }} <span class="fl">({{ '%.2f'|format(w.sp) }})</span></td>
+<td>{{ '%.2f'|format(w.bsp) if w.bsp else '-' }}</td><td class="{{ 'tg' if (w.bsp_vs_sp or 0) > 0 else 'tr' if (w.bsp_vs_sp or 0) < 0 else 'fl' }}">{{ ('%+d'|format(w.bsp_vs_sp) ~ '%') if w.bsp_vs_sp is not none else '-' }}</td>
+<td class="tg">EUR{{ '%+d'|format(w.pl_sp) }}</td><td class="tg">{{ ('EUR' ~ ('%+d'|format(w.pl_bsp))) if w.pl_bsp is not none else '-' }}</td></tr>{% endif %}{% endfor %}</table></div>
+{% set OW_ = W_|selectattr('oppose')|list %}{% if OW_ %}<p class="fl" style="margin-top:6px"><b>Opposed horses that won:</b> {% for w in OW_ %}{{ w.horse }} ({{ w.date[5:] }}, {{ w.sp_txt }}{% if w.bsp %}, BSP {{ '%.2f'|format(w.bsp) }}{% endif %}){{ '; ' if not loop.last }}{% endfor %}</p>{% endif %}
+<p class="fl">Returns are profit on a EUR10 win bet. Betfair returns are after {{ box_rec.commission or 5 }}% commission. Blank Betfair SP = that day's Betfair file not downloaded yet. A horse in two boxes appears once per box.</p></details>{% endif %}
+{% else %}<p class="fl">Box track record appears after the next evening settle. Value calls come from "our odds" on each runner card; these lists say where the evidence points, not that the price is wrong.</p>{% endif %}
 </details>
 {% endif %}
 
@@ -385,7 +437,7 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
   <details class="race" id="{{ r.race_id|replace('|','-') }}" data-code="{{ r.code }}" data-conf="{{ p.confidence or '' }}" data-horses="{{ r.runners|map(attribute='horse')|join('|')|lower }}">
     <summary><span class="caret">&#9656;</span><span class="tm">{{ r.time }}</span>
       <div><span class="pill">{{ r.code|capitalize }}{% if r.cls %} C{{ r.cls }}{% endif %}</span><span class="fl">{{ r.distance or '' }} &middot; {{ r.going or 'going n/a' }} &middot; {{ r.n }} runners{% if r.overview and r.overview.pace != 'unknown' %} &middot; pace: {{ r.overview.pace }}{% endif %}</span>
-        <div class="ttl">{{ r.title }}</div></div>
+        <div class="ttl">{{ r.title }}</div>{% set V8 = r.v8_view %}{% if V8 and V8.top %}<div style="margin:6px 0;padding:6px 10px;border-radius:8px;border:1px dashed #7c6ad8;background:rgba(124,106,216,.10);font-size:12.5px" title="Trial rules (v8) - shown for comparison, not part of the locked review or its record">&#9881; <b>Trial view (v8):</b> {% if V8.same_top %}agrees - top pick {{ V8.top }}{% else %}would put <b>{{ V8.top }}</b> top{% endif %}{% if V8.rates_higher %}; rates {{ V8.rates_higher|join(', ') }} higher than our review{% endif %}. <span style="opacity:.7">Not locked, not counted.</span></div>{% endif %}</div>
       <div class="pk">{% if p.selection %}<b>{{ p.selection }}</b> {% set s0 = r.runners|selectattr('horse','equalto',p.selection)|first %}{% if s0 and s0.price %}<span class="fl">{{ s0.price }}</span>{% endif %}{% endif %}
         <span class="pill {{ {'strong':'cs','open race':'co'}.get(p.confidence,'cn') }}">{{ p.confidence or '-' }}</span>
         {% if r.result %}<span class="pill {{ 'won' if r.result.top_won else 'res' }}">{{ 'WON' if r.result.top_won else 'finished ' ~ (r.result.top_fp or 'n/a') }}</span>{% endif %}</div>
@@ -406,105 +458,14 @@ Betfair SP is not collected, so the price move uses SP; a true closing-line valu
       <summary>
         <span class="fl"><input type="checkbox" class="ck" onclick="event.stopPropagation()">{{ h.rank }}</span>
         <span class="n">{{ h.horse }}{% if A.severe %} <span class="pill v3" title="365+ days off">long absence</span>{% elif A.warn %} <span class="fl" title="{{ A.warn|map('last')|join(' | ') }}">&#9888;</span>{% endif %}{% if h.age %} <span class="fl">{{ h.age }}yo</span>{% endif %}</span>
-        <span><span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}[h.verdict] if h.verdict else 2 }}">{{ h.verdict or '-' }}</span></span>
+        <span><span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}[h.verdict] if h.verdict else 2 }}">{{ h.verdict or '-' }}</span>{% if h.buried %}<span class="pill v1" title="The market has it in its top 3 but our review ranks it in the bottom third">Market fancies it &middot; betting {{ h.mkt_pos|ord }}, ours {{ h.our_pos|ord }}</span>{% elif h.mkt_pos %}<span class="fl" title="Morning betting position vs our ranking">bet {{ h.mkt_pos|ord }}</span>{% endif %}</span>
         <span class="fl hide">{{ h.mark.get('today') if h.mark else '-' }}{% set ch = h.mark.get('change') if h.mark else none %}{% if ch is not none and ch != 0 %} <span style="color:{{ '#8ddb9b' if ch < 0 else '#ff9a8f' }}">({{ '%+d'|format(ch) }})</span>{% endif %}</span>
         <span class="hide">{{ h.price or '-' }}</span>
         <span class="fl hide">{% if h.style_info %}{{ h.style_info.label }} <b>({{ h.style_info.n }})</b>{% else %}-{% endif %}</span>
         <span class="fig hide">{% for t in (h.form_string or '').split('-') %}{% if t == '1' %}<i>1</i>{% else %}{{ t }}{% endif %}{% if not loop.last %}-{% endif %}{% endfor %}</span>
         <span class="fl hide">{% if h.positives %}<span style="color:#8ddb9b">+{{ h.positives|length }}</span>{% endif %} {% if h.negatives %}<span style="color:#ff9a8f">&minus;{{ h.negatives|length }}</span>{% endif %} &middot; {{ h.conditions_right }}/3 &middot; {{ h.evidence }}%</span>
       </summary>
-    <div class="body">
-      {% if A %}<div style="grid-column:1/-1">
-       {% for t,s in A.warn %}<div class="warn {{ 'sev' if t == 'severe' else '' }}">{{ s }}</div>{% endfor %}
-       <div class="grid3">
-        <div class="box"><h5>1. Handicap assessment</h5><div class="big t{{ A.hcap.cat_cls }}">{{ A.hcap.cat }}</div><div class="fl">{{ A.hcap.why }}</div>
-          <table class="ls st"><tr><td>OR today</td><td class="v">{{ A.hcap.today or '-' }}{% if A.hcap.change %} <span class="{{ 'tg' if A.hcap.change < 0 else 'tr' }}">{{ '&#9660;'|safe if A.hcap.change < 0 else '&#9650;'|safe }}{{ A.hcap.change|abs }}</span>{% endif %}</td></tr>
-          <tr><td>Last / highest winning mark</td><td class="v">{{ A.hcap.last_win or '-' }} / {{ A.hcap.highest_win or '-' }}</td></tr>
-          <tr><td>Best placed mark (12m)</td><td class="v">{{ A.hcap.best_placed or '-' }}</td></tr>
-          <tr><td>OR change: 3 runs / 6 runs</td><td class="v">{{ '%+d'|format(A.hcap.trend3) if A.hcap.trend3 is not none else '-' }} / {{ '%+d'|format(A.hcap.trend6) if A.hcap.trend6 is not none else '-' }}</td></tr>
-          <tr><td>Runs / days since last win</td><td class="v">{{ A.hcap.runs_since_win if A.hcap.runs_since_win is not none else '-' }} / {{ A.hcap.days_since_win or '-' }}</td></tr>
-          {% if A.hcap.rpr or A.hcap.ts %}<tr><td>RPR / Topspeed (today)</td><td class="v">{{ A.hcap.rpr or '-' }} / {{ A.hcap.ts or '-' }}</td></tr>{% endif %}
-          <tr><td>Performance ratings <span class="fl">({{ A.hcap.perf_source or 'estimate' }})</span></td><td class="v">{% if A.hcap.perf %}{{ A.hcap.perf|map(attribute='perf')|map('round')|map('int')|join(', ') }}{% else %}-{% endif %}</td></tr>
-          <tr><td>Performance vs OR</td><td class="v {{ 'tg' if (A.hcap.perf_adv or 0) > 0 else 'tr' if (A.hcap.perf_adv or 0) < 0 else '' }}">{{ '%+.0f'|format(A.hcap.perf_adv) if A.hcap.perf_adv is not none else '-' }}</td></tr></table></div>
-        <div class="box"><h5>2. Race suitability</h5><div class="big t{{ A.suit.cls }}">{{ A.suit.label }}</div>
-          <table class="ls st"><tr><th></th><th>Runs</th><th>Raw top-3</th><th>Adjusted</th><th>Expected</th><th>vs expected</th></tr>
-          {% for pp in A.records or [] %}<tr><td>{{ pp.lab }}</td>{% if pp.runs %}<td class="v">{{ pp.runs }} <span class="fl">({{ pp.rel }})</span></td><td>{{ pp.raw }}%</td><td>{{ pp.smooth }}%</td><td class="fl">{{ pp.expected }}%</td><td class="{{ 'tg' if pp.adv >= 8 else 'tr' if pp.adv <= -8 else '' }}"><b>{{ '%+d'|format(pp.adv) }}</b></td>{% else %}<td colspan="5" class="fl">untried</td>{% endif %}</tr>{% endfor %}
-          <tr><td colspan="6" class="fl">{{ A.prior_note }}; adjusted = (top-3s + 5 x expected) / (runs + 5)</td></tr>
-          <tr><td>Running style</td><td class="v">{{ h.style_info.label if h.style_info else 'unknown' }}</td><td class="fl">{{ (A.style_rel or {}).note or (A.evid.style_runs ~ ' runs') }} &middot; {{ (A.style_rel or {}).level or '-' }}</td></tr></table>
-          {% if A.suit.pace_fit %}<div class="fl">Pace: {{ A.suit.pace_fit }}</div>{% endif %}</div>
-        <div class="box"><h5>3. Betting assessment</h5>{% if A.bet.price %}<div class="big">{{ A.bet.price }}</div>
-          <table class="ls st"><tr><td>Market chance (margin removed)</td><td class="v">{{ A.bet.mkt }}%</td></tr><tr><td>Raw implied</td><td class="v">{{ A.bet.raw }}%</td></tr>
-          <tr><td>Model chance</td><td class="v fl">not yet calibrated</td></tr></table>{% else %}<div class="fl">No morning price.</div>{% endif %}
-          <h5 style="margin-top:8px">Evidence</h5><table class="ls st"><tr><td>Form / handicap / conditions / pace</td><td class="v">{{ A.evid.form }} / {{ A.evid.hcap }} / {{ A.evid.cond }} / {{ A.evid.style }}%</td></tr>
-          <tr><td>Data completeness</td><td class="v">{{ A.evid.completeness }}%</td></tr>
-          <tr><td>Evidence reliability</td><td class="v">{{ A.evid.label }} ({{ A.evid.reliability or A.evid.overall }}%)</td></tr></table></div>
-       </div>
-       {% set TA = A.ability or {} %}
-       <div class="grid3" style="grid-template-columns:1.3fr 1fr">
-        <div class="box"><h5>True ability vs official rating <span class="fl">({{ TA.source or 'estimate' }})</span></h5>
-         {% if TA.wavg3 is defined %}<div class="big t{{ TA.cls }}">{{ TA.cat }}</div>
-         <table class="ls st">
-          <tr><td>Current OR</td><td class="v">{{ TA.today }}</td></tr>
-          <tr><td>Last 3 performance figures</td><td class="v">{{ TA.figs[:3]|map(attribute='perf')|map('round')|map('int')|join(', ') }}</td></tr>
-          <tr><td>Weighted average (50/30/20)</td><td class="v">{{ TA.wavg3|round|int }}</td></tr>
-          <tr><td>Performance advantage{% if TA.raw_adv is defined %} <span class="fl">vs field</span>{% endif %}</td><td class="v {{ 'tg' if TA.adv >= 1.5 else 'tr' if TA.adv <= -3 else '' }}">{{ '%+.0f'|format(TA.adv) }} lb{% if TA.raw_adv is defined %} <span class="fl">(raw {{ '%+.0f'|format(TA.raw_adv) }}, field median {{ '%+.0f'|format(TA.field_med) }})</span>{% endif %}</td></tr>
-          <tr><td>Best of last 6 (reliable runs)</td><td class="v">{{ TA.best6|round|int if TA.best6 is not none else '-' }}{% if TA.best_adv is not none %} <span class="fl">({{ '%+.0f'|format(TA.best_adv) }})</span>{% endif %}</td></tr>
-          <tr><td>Best in similar conditions</td><td class="v">{{ TA.best_similar|round|int if TA.best_similar is not none else '-' }}</td></tr>
-          <tr><td>Recent vs previous runs</td><td class="v">{{ TA.direction }}{% if TA.trend is not none %} <span class="fl">({{ '%+.0f'|format(TA.trend) }})</span>{% endif %}</td></tr>
-          <tr><td>Last winning mark</td><td class="v">{{ (h.mark or {}).get('last_win') or '-' }}</td></tr>
-          {% for an, lab in [(A.anchored1,'Last race'),(A.anchored2,'Second-last race')] %}{% if an %}<tr><td><b>Race-anchored figure</b>, {{ lab|lower }}</td><td class="v">{{ an.fig|round|int }} <span class="fl">(ran {{ '%+.0f'|format(an.vs_own_mark) if an.vs_own_mark is not none else '?' }} vs its mark {{ an.my_or or '?' }}; anchored on {{ an.rivals }} rivals)</span></td></tr>{% endif %}{% endfor %}
-         </table>
-         <div class="fl">Same code only. Beaten more than 10 lengths = not used for "best". {% if 'estimate' in (TA.source or '') %}The first figures are an <b>OR-adjusted finishing-margin index</b> (its own mark &plusmn; lengths x lb-per-length) - not a performance rating, and measured against today's field. The <b>race-anchored figure</b> instead sets the winner's level from the marks and margins of the rivals around it, so a horse beaten 2 l in a race the winner won easily can rate above its mark. Neither is an RPR.{% endif %}</div>
-         {% else %}<div class="fl">{{ TA.cat or 'Not enough rated runs in this code.' }}</div>{% endif %}</div>
-        <div class="box"><h5>Form strength</h5>
-         {% for key, lab in [('fs1','Last race'),('fs2','Second-last race')] %}{% set F = A[key] %}
-          {% if F %}<div style="margin-bottom:6px"><b>{{ lab }}:</b> <span class="pill {{ {'Strong':'v0','Useful':'v1','Weak':'v3'}.get(F.label,'v2') }}">{{ F.label }}</span>
-           <span class="fl">finished {{ F.my_pos or '?' }}{% if F.my_beaten and F.my_pos != 1 %}, btn {{ F.my_beaten }}{% endif %} &middot; credit x{{ F.closeness }}</span>
-           <table class="ls st"><tr><td>Winners / placed since</td><td class="v">{{ F.winners }} / {{ F.placed }} from {{ F.runs }} runs</td></tr>
-           {% if F.has_details %}<tr><td>Winners that finished ahead / behind it</td><td class="v">{{ F.ahead_w }} / {{ F.behind_w }}</td></tr>
-           <tr><td>Rivals' marks since (avg change)</td><td class="v">{{ '%+.1f'|format(F.avg_or_rise) if F.avg_or_rise is not none else '-' }} <span class="fl">({{ F.n_rise }} horses)</span></td></tr>
-           <tr><td>Average rival mark that day</td><td class="v">{{ F.avg_or or '-' }}</td></tr>{% endif %}
-           <tr><td>Days since that race</td><td class="v">{{ F.days if F.days is not none else '-' }}</td></tr>
-           {% if F.date %}<tr><td>That race</td><td class="v">{{ F.date }}{% if F.dist %} &middot; {{ F.dist }}{% endif %}{% if F.field %} &middot; {{ F.field }} ran{% endif %}{% if F.my_or %} &middot; ran off {{ F.my_or }}{% endif %}</td></tr>{% endif %}</table>
-           {% if F.summary %}<p class="fl" style="margin:4px 0 2px;color:#c7d1db">{{ F.summary }}</p>{% endif %}
-           {% if F.rivals %}<details style="margin-top:2px"><summary class="fl" style="cursor:pointer">Rival by rival ({{ F.rivals|length }}) &#9662;</summary>
-           <table class="ls" style="font-size:12px;margin-top:4px"><tr><th>Pos</th><th>Rival</th><th>Btn</th><th>Since</th><th>Mark then &rarr; now</th></tr>
-           {% for v in F.rivals %}<tr><td>{{ v.pos or '-' }}{% if v.ahead %} <span class="fl">&uarr;</span>{% endif %}</td>
-            <td>{{ v.horse }}</td><td class="fl">{{ v.beaten if v.beaten and v.pos != 1 else ('won' if v.pos == 1 else '-') }}</td>
-            <td>{% if v.runs %}{% if v.wins %}<b style="color:#8ddb9b">{{ v.wins }}W</b> {% endif %}{{ v.places }}P / {{ v.runs }} runs{% else %}<span class="fl">not run</span>{% endif %}</td>
-            <td>{% if v.or_then %}{{ v.or_then }} &rarr; {{ v.or_now or '?' }}{% if v.or_change %} <span style="color:{{ '#8ddb9b' if v.or_change > 0 else '#ff9a8f' }}">({{ '%+d'|format(v.or_change) }})</span>{% endif %}{% else %}-{% endif %}</td></tr>{% endfor %}
-           </table><div class="fl">&uarr; = finished ahead of our horse. W = wins, P = top-three finishes since. A rival raised in the weights has run well enough since to earn a higher mark.</div></details>{% endif %}
-           </div>{% endif %}
-         {% endfor %}
-         {% if not A.fs1 and not A.fs2 %}<div class="fl">No previous race to check.</div>{% endif %}
-         <div class="fl"><b>Labels:</b> Strong = the race has produced winners/placed horses and it finished close; Useful = some sign the form is good; Weak = rivals have run 3+ times since without doing much; Unproven = too few runs since to tell.
-Credit is scaled by how close it finished: 1.0 if within a length, 0.8 within 3 l, 0.5 within 6 l, 0.2 further back.</div></div>
-       </div>
-       {% set HA_ = A.hidden or {} %}{% if HA_.found %}<div class="box" style="margin:6px 0;border-top:3px solid #c084fc"><h5>Hidden ability {% if not HA_.call %}<span class="fl">(only {{ HA_.found|length }} indicator - not enough to call it)</span>{% endif %}</h5>
-        {% if HA_.text %}<p style="margin:2px 0 6px">{{ HA_.text }}</p>{% endif %}
-        <ul style="margin:0">{% for k_, v_ in HA_.found %}<li><b>{{ k_ }}</b> <span class="fl">- {{ v_ }}</span></li>{% endfor %}</ul></div>{% endif %}
-       {% if A.ew %}<div class="fl">Each-way: {{ A.ew.terms }} (standard terms for {{ r.n }} runners - check your bookmaker) &middot; place odds {{ '%.2f'|format(A.ew.place_odds) }} &middot; needs a {{ A.ew.breakeven }}% place chance to break even on the place half.</div>{% endif %}
-       {% if A.cx %}<div class="shape fl"><span>Draw <b>{{ A.cx.draw or '-' }}</b></span><span>Weight <b>{{ A.cx.weight_txt or '-' }}</b>{% if A.cx.vs_top is not none %} ({{ A.cx.vs_top }} lb vs top weight){% endif %}</span>
-        <span>Jockey <b>{{ A.cx.jockey or '-' }}</b>{% if A.cx.claim %} (claims {{ A.cx.claim }} lb){% endif %}{% if A.cx.jockey_14 %} &middot; 14d {{ A.cx.jockey_14.wins }}/{{ A.cx.jockey_14.runs }}{% endif %}</span>
-        <span>Trainer <b>{{ A.cx.trainer or '-' }}</b>{% if A.cx.trainer_14 %} &middot; 14d {{ A.cx.trainer_14.wins }}/{{ A.cx.trainer_14.runs }}{% endif %}</span>
-        {% if A.cx.headgear %}<span>Headgear <b>{{ A.cx.headgear }}</b></span>{% endif %}{% if A.cx.wind %}<span>Wind op <b>yes</b></span>{% endif %}</div>
-       {% if A.draw %}<div class="fl">Draw: {{ A.draw }}</div>{% endif %}{% endif %}
-       {% if h.patterns %}<div class="shape"><span class="fl">Patterns:</span>{% for p_ in h.patterns %}<span>{{ p_ }}</span>{% endfor %}</div>{% endif %}
-       <div class="grid3" style="grid-template-columns:1fr 1fr">
-        <div><h4>Main positives</h4><ul class="pos">{% for p_ in A.pos %}<li>{{ p_ }}</li>{% else %}<li class="fl">none</li>{% endfor %}</ul></div>
-        <div><h4>Main concerns</h4><ul class="neg">{% for p_ in A.neg %}<li>{{ p_ }}</li>{% else %}<li class="fl">none</li>{% endfor %}</ul></div>
-       </div>
-       <details class="panel"><summary class="fl" style="cursor:pointer"><b>&#9656; Full written review and every stat explained</b></summary>
-      {% endif %}
-      <div class="review">{% for para in (h.review_paras or [h.review]) %}<p>{{ para }}</p>{% endfor %}</div>
-      {% if h.stats %}<div style="grid-column:1/-1"><h4>The stats explained</h4>
-      <table class="ls st"><tr><th>Stat</th><th>Value</th><th>What it means</th></tr>
-      {% for s in h.stats %}<tr><td>{{ s[0] }}</td><td class="v">{{ s[1] }}</td><td class="fl">{{ s[2] }}</td></tr>{% endfor %}</table></div>{% endif %}
-      {% if h.positives %}<div><h4>For</h4><ul class="pos">{% for p in h.positives %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
-      {% if h.negatives or h.notes %}<div>{% if h.negatives %}<h4>Against</h4><ul class="neg">{% for p in h.negatives %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
-      {% if h.notes %}<h4>Notes</h4><ul class="nts">{% for p in h.notes %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}</div>{% endif %}
-      {% if A %}</details></div>{% endif %}
-    </div>
+    <div class="body" data-lazy="1" data-rid="{{ r.race_id }}" data-horse="{{ h.horse }}" data-date="{{ card_date }}"><div class="fl" style="grid-column:1/-1">Loading full analysis&hellip;</div></div>
     </details>
     {% endfor %}
     {% if r.result and r.result.review %}{% set v = r.result.review %}
@@ -540,6 +501,11 @@ Credit is scaled by how close it finished: 1.0 if within a length, 0.8 within 3 
 <p class="fl">{{ wt.n_tests }} factors and patterns are being tested at once, so several will look strong by luck. "Holding up" = above average in BOTH the earlier and the later half of settled races, with 15+ runners in each half. Only those are worth a closer look.</p>{% endif %}
 <p class="fl">Lift = how much more often runners with that factor win than an average runner. Above 1.2 shows up in winners more than chance; the 95% range shows how unsure that is - with few races almost every range is wide, so wait for ~100 races before trusting a row. This measures winning, not profit; the "What's working" table checks the same evidence against the SP.</p>
 {% endif %}</details>
+<div class="rec" style="margin-top:10px"><b>Record shown for:</b>
+ <a class="chip {{ 'on' if rules == 'v1' else '' }}" href="?{% if card_date %}date={{ card_date }}&{% endif %}rules=v1">v1 rules (to 23 Dec)</a>
+ <a class="chip {{ 'on' if rules == 'v7' else '' }}" href="?{% if card_date %}date={{ card_date }}&{% endif %}rules=v7">v7 rules (from 24 Dec){% if not has_v7 %} - none settled yet{% endif %}</a>
+ <a class="chip {{ 'on' if rules == 'all' else '' }}" href="?{% if card_date %}date={{ card_date }}&{% endif %}rules=all">Both together</a>
+ <span class="fl">The review rules changed on 24 Dec. Selection record, verdict tables, winner tracker and forward-test boxes below use only the races settled under the rules you pick.</span></div>
 <details class="rec panel"><summary><b>Handicap model performance</b> <span class="fl">{% if dash %}({{ dash.tot.n }} settled selections over {{ dash.days }} days){% else %}(awaiting settled races){% endif %}</span></summary>
 {% if dash %}{% set t = dash.tot %}
 <div class="kpis" style="margin-top:8px">
@@ -557,6 +523,16 @@ Credit is scaled by how close it finished: 1.0 if within a length, 0.8 within 3 
 <p class="fl">BSP and closing-line value are not available (no Betfair data). Samples under ~200 bets are noise; the 95% range shows how wide the uncertainty is.</p>
 {% else %}<p class="fl" style="margin-top:8px">No settled races yet. After each evening settle this shows win rate with its 95% range, ROI, actual vs expected winners, drawdown, and breakdowns by code, country, confidence, price band and field size, plus calibration.</p>{% endif %}
 </details>
+{% if record %}<div class="rec"><b>Forward test so far</b> <span class="fl">(top-rated horse, EUR10 at SP)</span><br>
+{% for g in record %}<span class="fl">{{ g.label }}:</span> {{ g.races }} races, selection won {{ g.win }}% (random {{ g.rand }}%), placed {{ g.placed }}%, ROI {{ g.roi }}% &middot; favourite won {{ g.fav }}%<br>{% endfor %}
+{% for g in conf %}<span class="fl">Confidence "{{ g.label }}":</span> {{ g.races }} races, won {{ g.win }}%, placed {{ g.placed }}%, ROI {{ g.roi }}%<br>{% endfor %}</div>{% endif %}
+{% if fwd %}<div class="rec"><b>Forward test: selection vs the market</b> <span class="fl">(EUR10 at SP; each-way = EUR5 win + EUR5 place at standard terms)</span>
+<table class="ls" style="margin-top:6px"><tr><th></th><th>Races</th><th>Win %</th><th>Place %</th><th>Win ROI</th><th>Each-way ROI</th></tr>
+<tr><td>Our selection</td><td>{{ fwd.sel.n }}</td><td>{{ fwd.sel.win }}</td><td>{{ fwd.sel.place }}</td><td class="{{ 'tg' if fwd.sel.roi_win >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.sel.roi_win) }}%</td><td class="{{ 'tg' if fwd.sel.roi_ew >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.sel.roi_ew) }}%</td></tr>
+<tr><td>SP favourite</td><td>{{ fwd.fav.n }}</td><td>{{ fwd.fav.win }}</td><td>{{ fwd.fav.place }}</td><td class="{{ 'tg' if fwd.fav.roi_win >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.fav.roi_win) }}%</td><td class="{{ 'tg' if fwd.fav.roi_ew >= 0 else 'tr' }}">{{ '%+.1f'|format(fwd.fav.roi_ew) }}%</td></tr></table>
+<div class="fl">Market top 3 contained the winner {{ fwd.top3_win }}% of the time &middot; selection finished ahead of the favourite {{ fwd.beat_fav }}% &middot; selection was the favourite {{ fwd.same_as_fav }}%
+{% if fwd.clv_n %} &middot; price move morning &rarr; SP: shortened in {{ fwd.shortened }}% of {{ fwd.clv_n }} bets, average {{ '%+.1f'|format(fwd.avg_move) }} pts of implied chance{% endif %}.
+Betfair SP is not collected, so the price move uses SP; a true closing-line value needs BSP.</div></div>{% endif %}
 <div class="note"><b>How this works:</b> every horse gets a written review from its evidence - form in this code, record on today's going,
 at this track and trip, handicap mark against its winning and placed marks, the last-run comment and whether that form has been franked since.
 The review sorts it into Leading claims, Each-way claims, Needs to improve or Opposable, and the prediction comes from those verdicts.
@@ -623,5 +599,16 @@ document.getElementById('cmpGo').onclick=function(){var hs=sel().map(function(c)
 </script>
 <nav class="bnav"><a href="/racecards" class="{{ 'on' if request.path in ('/racecards','/combined') else '' }}"><b>&#9775;</b>Racecards</a><a href="/reviews" class="{{ 'on' if request.path in ('/reviews','/handicaps') else '' }}"><b>&#9878;</b>Reviews</a><a href="/results" class="{{ 'on' if request.path in ('/results','/winners') else '' }}"><b>&#9733;</b>Results</a><a href="#" onclick="scrollTo(0,0);return false"><b>&#8593;</b>Top</a></nav>
 <script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});}catch(e){}</script>
+<script>
+(function(){
+  function load(d){var b=d.querySelector(':scope > .body[data-lazy]'); if(!b||b.dataset.state) return;
+    b.dataset.state='loading';
+    var u='/reviews/runner?date='+encodeURIComponent(b.dataset.date)+'&rid='+encodeURIComponent(b.dataset.rid)+'&horse='+encodeURIComponent(b.dataset.horse);
+    fetch(u).then(function(r){if(!r.ok) throw r.status; return r.text()}).then(function(h){b.innerHTML=h; b.dataset.state='done'})
+      .catch(function(e){b.dataset.state=''; b.innerHTML='<div class="fl" style="grid-column:1/-1">Could not load ('+e+'). Close and reopen to retry.</div>'});}
+  document.addEventListener('toggle',function(e){var d=e.target; if(d.classList&&d.classList.contains('runner')&&d.open) load(d)},true);
+  document.querySelectorAll('details.runner[open]').forEach(load);
+})();
+</script>
 </body>
 </html>

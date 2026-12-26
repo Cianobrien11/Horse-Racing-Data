@@ -314,6 +314,19 @@ header{background:linear-gradient(90deg,#16213a,#1e3a6e 60%,#2b2f6b)}
 .rs .rsw span b{display:inline;font-size:inherit;font-weight:700;color:#e6edf3}
 .rs .rsc>.fl{margin-top:6px;line-height:1.4}
 @media(max-width:700px){.rs .rsg{grid-template-columns:1fr}.rs .rsc .ls.st td:first-child{white-space:normal}}
+
+/* ---- phone fix (26 Dec): horse detail was wider than the screen and clipped on the right ---- */
+@media(max-width:820px){
+ .race,.runner,.body,.body>*,.grid3,.grid3>*,.box,.sec,.rs,.rsg>*{min-width:0;max-width:100%}
+ .body{padding:4px 8px 12px 8px;gap:6px}
+ .box{padding:8px;overflow-wrap:anywhere}
+ .box .fl,.box .big,.body p,.body li{white-space:normal;overflow-wrap:anywhere}
+ table.ls td,table.ls th{white-space:normal!important;padding:4px 5px}
+ table.ls.st td:first-child{white-space:normal!important}
+ table.ls{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ .scr{overflow-x:auto;max-width:100%}
+ img,svg{max-width:100%;height:auto}
+}
 </style>
 <link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#16213a">
 <link rel="apple-touch-icon" href="/static/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
