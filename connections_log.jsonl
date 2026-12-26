@@ -5116,3 +5116,335 @@
 {"race_id": "2026-12-22|wolverhampton|2030", "date": "2026-12-22", "code": "flat", "horse": "Three Dons (IRE)", "fp": 7, "sp": 51.0, "jockey": "Molly Gunn", "trainer": "A W Carroll"}
 {"race_id": "2026-12-22|wolverhampton|2030", "date": "2026-12-22", "code": "flat", "horse": "Stopherandgo (IRE)", "fp": 8, "sp": 126.0, "jockey": "Ethan Tindall", "trainer": "D Flood"}
 {"race_id": "2026-12-22|wolverhampton|2030", "date": "2026-12-22", "code": "flat", "horse": "Spooky Wooky (IRE)", "fp": 9, "sp": 7.0, "jockey": "Aiden Brookes", "trainer": "S G West"}
+{"race_id": "2026-12-26|aintree|1200", "date": "2026-12-26", "code": "hurdle", "horse": "Iamyouare (IRE)", "fp": 1, "sp": 4.0, "jockey": "Harry Brown", "trainer": "D McCain Jnr"}
+{"race_id": "2026-12-26|aintree|1200", "date": "2026-12-26", "code": "hurdle", "horse": "Silvereen", "fp": 2, "sp": 29.0, "jockey": "Sam Twiston-Davies", "trainer": "H D Daly"}
+{"race_id": "2026-12-26|aintree|1200", "date": "2026-12-26", "code": "hurdle", "horse": "Queen Maeve (IRE)", "fp": 3, "sp": 5.0, "jockey": "Tristan Durrell", "trainer": "D Skelton"}
+{"race_id": "2026-12-26|aintree|1200", "date": "2026-12-26", "code": "hurdle", "horse": "Fresh As A Daisy", "fp": 4, "sp": 4.33, "jockey": "James Bowen", "trainer": "N J Henderson"}
+{"race_id": "2026-12-26|aintree|1200", "date": "2026-12-26", "code": "hurdle", "horse": "A Chara", "fp": 5, "sp": 9.0, "jockey": "Jack Tudor", "trainer": "O Greenall & J Guerriero"}
+{"race_id": "2026-12-26|aintree|1200", "date": "2026-12-26", "code": "hurdle", "horse": "Looking As You Are", "fp": 6, "sp": 9.0, "jockey": "Harry Atkins", "trainer": "A M Hales"}
+{"race_id": "2026-12-26|aintree|1200", "date": "2026-12-26", "code": "hurdle", "horse": "Jenny France (IRE)", "fp": null, "sp": 5.5, "jockey": "Dylan Johnston", "trainer": "J Tizzard"}
+{"race_id": "2026-12-26|aintree|1200", "date": "2026-12-26", "code": "hurdle", "horse": "Audacious Annie", "fp": null, "sp": 151.0, "jockey": "Bruce Lynn", "trainer": "Eloise Quayle"}
+{"race_id": "2026-12-26|aintree|1305", "date": "2026-12-26", "code": "hurdle", "horse": "Jet Of Stars (IRE)", "fp": 1, "sp": 9.0, "jockey": "B S Hughes", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2026-12-26|aintree|1305", "date": "2026-12-26", "code": "hurdle", "horse": "Get Out Of My Way (IRE)", "fp": 2, "sp": 5.5, "jockey": "Kielan Woods", "trainer": "F O'Brien"}
+{"race_id": "2026-12-26|aintree|1305", "date": "2026-12-26", "code": "hurdle", "horse": "Spanish Stroll", "fp": 3, "sp": 8.5, "jockey": "Dylan Johnston", "trainer": "J Tizzard"}
+{"race_id": "2026-12-26|aintree|1305", "date": "2026-12-26", "code": "hurdle", "horse": "Kingofthefrontier", "fp": 4, "sp": 2.2, "jockey": "C O'Farrell", "trainer": "John Dawson"}
+{"race_id": "2026-12-26|aintree|1305", "date": "2026-12-26", "code": "hurdle", "horse": "Presley (IRE)", "fp": 5, "sp": 4.5, "jockey": "Tristan Durrell", "trainer": "D Skelton"}
+{"race_id": "2026-12-26|aintree|1340", "date": "2026-12-26", "code": "hurdle", "horse": "Castle Ivers (IRE)", "fp": 1, "sp": 3.75, "jockey": "James Bowen", "trainer": "O Murphy"}
+{"race_id": "2026-12-26|aintree|1340", "date": "2026-12-26", "code": "hurdle", "horse": "Miss Maverick", "fp": 2, "sp": 12.0, "jockey": "Benjamin Macey", "trainer": "G Hanmer"}
+{"race_id": "2026-12-26|aintree|1340", "date": "2026-12-26", "code": "hurdle", "horse": "Race To Base (IRE)", "fp": 3, "sp": 6.0, "jockey": "B S Hughes", "trainer": "Nick Scholfield"}
+{"race_id": "2026-12-26|aintree|1340", "date": "2026-12-26", "code": "hurdle", "horse": "Leaumec De Mee (FR)", "fp": 4, "sp": 4.5, "jockey": "Kielan Woods", "trainer": "D Skelton"}
+{"race_id": "2026-12-26|aintree|1340", "date": "2026-12-26", "code": "hurdle", "horse": "Perseus Way (IRE)", "fp": 5, "sp": 8.0, "jockey": "Harry Reed", "trainer": "T Davidson"}
+{"race_id": "2026-12-26|aintree|1340", "date": "2026-12-26", "code": "hurdle", "horse": "Lady Vega Allen (FR)", "fp": 6, "sp": 81.0, "jockey": "Tristan Durrell", "trainer": "D Skelton"}
+{"race_id": "2026-12-26|aintree|1340", "date": "2026-12-26", "code": "hurdle", "horse": "Ike Sport (FR)", "fp": 7, "sp": 8.0, "jockey": "Harry Atkins", "trainer": "N P Mulholland"}
+{"race_id": "2026-12-26|aintree|1340", "date": "2026-12-26", "code": "hurdle", "horse": "Road To Wembley", "fp": 8, "sp": 6.5, "jockey": "Jack Tudor", "trainer": "O Murphy"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Hard Ball (IRE)", "fp": 1, "sp": 3.5, "jockey": "Danny Gilligan", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Caman Hill (IRE)", "fp": 2, "sp": 4.0, "jockey": "Phillip Enright", "trainer": "O McKiernan"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Brickfield Belle (IRE)", "fp": 3, "sp": 2.1, "jockey": "Patrick M O'Brien", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Giomibe (FR)", "fp": 4, "sp": 67.0, "jockey": "Anna McGuinness", "trainer": "Paul Traynor"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Imboundtosay (IRE)", "fp": 5, "sp": 201.0, "jockey": "Peter Smithers", "trainer": "W M Roper"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Robber Barron (IRE)", "fp": 6, "sp": 8.0, "jockey": "Kieren Buckley", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Hadahi (IRE)", "fp": 7, "sp": 34.0, "jockey": "Conor Brassil", "trainer": "N C Kelly"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Zarina Sunset (IRE)", "fp": 8, "sp": 67.0, "jockey": "Dylan Kidd", "trainer": "J C McConnell"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Miss Bo Peep (IRE)", "fp": 9, "sp": 251.0, "jockey": "Rian Lane", "trainer": "C A McBratney"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Churchroad Harry (IRE)", "fp": 10, "sp": 51.0, "jockey": "Carl Millar", "trainer": "C Collins"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Sanctaire (IRE)", "fp": 11, "sp": 19.0, "jockey": "Niall Moore", "trainer": "Mark E McCrory"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Salty Racer (IRE)", "fp": 12, "sp": 101.0, "jockey": "Erin Dunseath", "trainer": "N C Kelly"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Hello Wee Love (IRE)", "fp": 13, "sp": 251.0, "jockey": "Michael Kenneally", "trainer": "R K Watson"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Vinted Vinnie (IRE)", "fp": 14, "sp": 151.0, "jockey": "Paddy Hanlon", "trainer": "N C Kelly"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Toye Stud (IRE)", "fp": 15, "sp": 301.0, "jockey": "Ross Sugrue", "trainer": "C A McBratney"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Morale Boost", "fp": 16, "sp": 201.0, "jockey": "Eoin Walsh", "trainer": "Gary McGill"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Banlaoch (IRE)", "fp": 17, "sp": 151.0, "jockey": "James Smith", "trainer": "S R B Crawford"}
+{"race_id": "2026-12-26|down-royal|1145", "date": "2026-12-26", "code": "hurdle", "horse": "Malpaso (IRE)", "fp": null, "sp": 151.0, "jockey": "P J O'Hanlon", "trainer": "D A McLoughlin"}
+{"race_id": "2026-12-26|down-royal|1215", "date": "2026-12-26", "code": "hurdle", "horse": "The Ocean Queen (IRE)", "fp": 1, "sp": 2.1, "jockey": "Eoin Staples", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-26|down-royal|1215", "date": "2026-12-26", "code": "hurdle", "horse": "Personal Space (IRE)", "fp": 2, "sp": 4.0, "jockey": "Patrick M O'Brien", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-26|down-royal|1215", "date": "2026-12-26", "code": "hurdle", "horse": "Noble Trix (IRE)", "fp": 3, "sp": 34.0, "jockey": "Phillip Enright", "trainer": "S R B Crawford"}
+{"race_id": "2026-12-26|down-royal|1215", "date": "2026-12-26", "code": "hurdle", "horse": "Back In Favour (IRE)", "fp": 4, "sp": 67.0, "jockey": "James Smith", "trainer": "A McCann"}
+{"race_id": "2026-12-26|down-royal|1215", "date": "2026-12-26", "code": "hurdle", "horse": "Rathnaleen Aj (IRE)", "fp": 5, "sp": 4.5, "jockey": "Michael Kenneally", "trainer": "Edward F Power"}
+{"race_id": "2026-12-26|down-royal|1215", "date": "2026-12-26", "code": "hurdle", "horse": "Western Shores (IRE)", "fp": 6, "sp": 13.0, "jockey": "Danny Gilligan", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|down-royal|1215", "date": "2026-12-26", "code": "hurdle", "horse": "Tonightsagoodnight (IRE)", "fp": 7, "sp": 12.0, "jockey": "Carl Millar", "trainer": "N C Kelly"}
+{"race_id": "2026-12-26|down-royal|1215", "date": "2026-12-26", "code": "hurdle", "horse": "Chekhov's Gun (IRE)", "fp": 8, "sp": 81.0, "jockey": "Eoin Walsh", "trainer": "P Magee"}
+{"race_id": "2026-12-26|down-royal|1215", "date": "2026-12-26", "code": "hurdle", "horse": "Bootscootinboogie (IRE)", "fp": 9, "sp": 101.0, "jockey": "Liam McKenna", "trainer": "M G Quinn"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Secret Order (IRE)", "fp": 1, "sp": 2.25, "jockey": "Eoin Staples", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Leitzel", "fp": 2, "sp": 9.0, "jockey": "James Smith", "trainer": "S McParlan"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Dark Berkshire (IRE)", "fp": 3, "sp": 21.0, "jockey": "Ethan O'Sullivan", "trainer": "P J Rothwell"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Diamond Secret (FR)", "fp": 4, "sp": 6.0, "jockey": "Niall Moore", "trainer": "P Fenton"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "That's It Girl (IRE)", "fp": 5, "sp": 51.0, "jockey": "Alix Balfe", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Beat The Devil (IRE)", "fp": 6, "sp": 21.0, "jockey": "Carl Millar", "trainer": "P Magee"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Chesterbaylad (IRE)", "fp": 7, "sp": 21.0, "jockey": "Rian Lane", "trainer": "Ms H P Markham"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Blues Street (IRE)", "fp": 8, "sp": 51.0, "jockey": "Dylan Kidd", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Railwayview Lady (IRE)", "fp": 9, "sp": 17.0, "jockey": "Patrick M O'Brien", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Open Approach (IRE)", "fp": null, "sp": 67.0, "jockey": "Paddy Cleary", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Jaynemax (IRE)", "fp": null, "sp": 12.0, "jockey": "Peter Smithers", "trainer": "Thomas Dowling"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Ahellofaman (IRE)", "fp": null, "sp": 17.0, "jockey": "Paddy Hanlon", "trainer": "J J Hanlon"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Bruno From Mars (IRE)", "fp": null, "sp": 11.0, "jockey": "Michael Kenneally", "trainer": "Conor Maxwell"}
+{"race_id": "2026-12-26|down-royal|1248", "date": "2026-12-26", "code": "hurdle", "horse": "Zaryagle (IRE)", "fp": null, "sp": 12.0, "jockey": "Ross Sugrue", "trainer": "P J Rothwell"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Speculateur (FR)", "fp": 1, "sp": 13.0, "jockey": "Mr J Dunne", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Avalo (IRE)", "fp": 2, "sp": 7.5, "jockey": "Ethan O'Sullivan", "trainer": "Peter Fahey"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Dubhain (IRE)", "fp": 3, "sp": 5.0, "jockey": "Mr E Mahon", "trainer": "S R B Crawford"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Talk In The Park (IRE)", "fp": 4, "sp": 15.0, "jockey": "Michael Kenneally", "trainer": "R O'Sullivan"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Kaiser De Chanay (FR)", "fp": 5, "sp": 4.33, "jockey": "Mr R James", "trainer": "M Brassil"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Long Branch (IRE)", "fp": 6, "sp": 7.5, "jockey": "Sean Cleary-Farrell", "trainer": "S Neville"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Combs (IRE)", "fp": 7, "sp": 17.0, "jockey": "Kieren Buckley", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Malbay Madness (IRE)", "fp": 8, "sp": 29.0, "jockey": "P J O'Hanlon", "trainer": "D A McLoughlin"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Sutherland (IRE)", "fp": 9, "sp": 101.0, "jockey": "Mr O McGill", "trainer": "Gary McGill"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Ring Of Kerry (IRE)", "fp": 10, "sp": 101.0, "jockey": "Carl Millar", "trainer": "C Collins"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Hidden Fortune (IRE)", "fp": null, "sp": 21.0, "jockey": "Eoin Staples", "trainer": "Ian Donoghue"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Torpille Dagrostis (FR)", "fp": null, "sp": 4.0, "jockey": "Danny Gilligan", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Annaghbeg (IRE)", "fp": null, "sp": 51.0, "jockey": "James Smith", "trainer": "W R Crawford"}
+{"race_id": "2026-12-26|down-royal|1323", "date": "2026-12-26", "code": "hurdle", "horse": "Timmy Tuesday (IRE)", "fp": null, "sp": 29.0, "jockey": "Paddy Hanlon", "trainer": "J J Hanlon"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Brother Hollie (IRE)", "fp": 1, "sp": 9.5, "jockey": "Danny Gilligan", "trainer": "M M McNiff"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Revolut Ned (IRE)", "fp": 2, "sp": 5.0, "jockey": "Mr B M Coonan", "trainer": "William P Murphy"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Everystep Oftheway (IRE)", "fp": 3, "sp": 13.0, "jockey": "Phillip Enright", "trainer": "O McKiernan"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Rockstown Girl (IRE)", "fp": 4, "sp": 9.5, "jockey": "James Smith", "trainer": "A McCann"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "My Cullen (IRE)", "fp": 5, "sp": 11.0, "jockey": "Paddy Hanlon", "trainer": "J J Hanlon"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Gortmore Lady (IRE)", "fp": 6, "sp": 11.0, "jockey": "Patrick M O'Brien", "trainer": "Ciaran Murphy"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Oh Janey (IRE)", "fp": 7, "sp": 15.0, "jockey": "Mr E Mahon", "trainer": "S R B Crawford"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "That's About Right (IRE)", "fp": 8, "sp": 9.5, "jockey": "Ross Sugrue", "trainer": "P J Rothwell"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Hickeys Hill (IRE)", "fp": null, "sp": 23.0, "jockey": "Niall Moore", "trainer": "G Mangan"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Accustomed (IRE)", "fp": null, "sp": 6.0, "jockey": "Carl Millar", "trainer": "E D Delany"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Palace Boy (GER)", "fp": null, "sp": 34.0, "jockey": "Liam McKenna", "trainer": "P J McKenna"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Laska Du Breuil (FR)", "fp": null, "sp": 21.0, "jockey": "Kieren Buckley", "trainer": "Conor Maxwell"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Shantou Show (IRE)", "fp": null, "sp": 21.0, "jockey": "Erin Dunseath", "trainer": "N C Kelly"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Kalsman (IRE)", "fp": null, "sp": 26.0, "jockey": "Mr E P Powell", "trainer": "L Lennon"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Bloomhill (IRE)", "fp": null, "sp": 21.0, "jockey": "Sean Cleary-Farrell", "trainer": "T Cleary"}
+{"race_id": "2026-12-26|down-royal|1358", "date": "2026-12-26", "code": "hurdle", "horse": "Trackman Tommy (IRE)", "fp": null, "sp": 11.0, "jockey": "P J O'Hanlon", "trainer": "J P Broderick"}
+{"race_id": "2026-12-26|down-royal|1433", "date": "2026-12-26", "code": "hurdle", "horse": "Its On The Line", "fp": 1, "sp": 2.88, "jockey": "Mr B O'Neill", "trainer": "E Mullins"}
+{"race_id": "2026-12-26|down-royal|1433", "date": "2026-12-26", "code": "hurdle", "horse": "Hearts And Spades", "fp": 2, "sp": 3.0, "jockey": "Mr E Mahon", "trainer": "Ian McCarthy"}
+{"race_id": "2026-12-26|down-royal|1433", "date": "2026-12-26", "code": "hurdle", "horse": "Dreal Deal", "fp": 3, "sp": 4.2, "jockey": "Miss P Elvin", "trainer": "P J Rothwell"}
+{"race_id": "2026-12-26|down-royal|1510", "date": "2026-12-26", "code": "hurdle", "horse": "Cracken Smile", "fp": 1, "sp": 5.0, "jockey": "Mr D McGill", "trainer": "Ian Donoghue"}
+{"race_id": "2026-12-26|down-royal|1510", "date": "2026-12-26", "code": "hurdle", "horse": "Night Chaperone", "fp": 2, "sp": 5.0, "jockey": "Mr B Doyle Murphy", "trainer": "Liz Doyle"}
+{"race_id": "2026-12-26|down-royal|1510", "date": "2026-12-26", "code": "hurdle", "horse": "Bellahill", "fp": 3, "sp": 2.5, "jockey": "Mr D G Lavery", "trainer": "S R B Crawford"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "Persian Art (IRE)", "fp": 1, "sp": 11.0, "jockey": "Adam Wedge", "trainer": "Miss H C Knight"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "In The Post", "fp": 2, "sp": 101.0, "jockey": "Lee Edwards", "trainer": "Dylan Cunha"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "Half Hoping (FR)", "fp": 3, "sp": 4.5, "jockey": "Tom Cannon", "trainer": "N J Gifford"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "The Perfect Poet", "fp": 4, "sp": 8.0, "jockey": "Liam Harrison", "trainer": "B Pauling"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "Weafers Cross (IRE)", "fp": 5, "sp": 151.0, "jockey": "Calum Hogan", "trainer": "L Horsfall"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "Mount Rivers (IRE)", "fp": 6, "sp": 51.0, "jockey": "Lorcan Williams", "trainer": "C Gordon"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "Irishcoffee Has (FR)", "fp": 7, "sp": 126.0, "jockey": "Freddie Mitchell", "trainer": "N J Gifford"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "Prometeo", "fp": 8, "sp": 126.0, "jockey": "Conor Ring", "trainer": "Mrs S Leech"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "Doingtherightthing (IRE)", "fp": 9, "sp": 41.0, "jockey": "Tabitha Worsley", "trainer": "N J Gifford"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "L'aurige (FR)", "fp": null, "sp": 5.0, "jockey": "Freddie Gordon", "trainer": "C Gordon"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "Ti'mamzel (FR)", "fp": null, "sp": 1.91, "jockey": "Caoilin Quinn", "trainer": "Jamie & Josh Moore"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "Just Adair", "fp": null, "sp": 151.0, "jockey": "David Bass", "trainer": "J & A O'Neill"}
+{"race_id": "2026-12-26|fontwell-park|1157", "date": "2026-12-26", "code": "hurdle", "horse": "Mont D'or (FR)", "fp": null, "sp": 201.0, "jockey": "Harry Kimber", "trainer": "H Brown"}
+{"race_id": "2026-12-26|fontwell-park|1307", "date": "2026-12-26", "code": "hurdle", "horse": "Paso Doble (IRE)", "fp": 1, "sp": 13.0, "jockey": "Lorcan Williams", "trainer": "P F Nicholls"}
+{"race_id": "2026-12-26|fontwell-park|1307", "date": "2026-12-26", "code": "hurdle", "horse": "Thank You Ma'am", "fp": 2, "sp": 4.0, "jockey": "Miss O Nicholls", "trainer": "G Nicholls"}
+{"race_id": "2026-12-26|fontwell-park|1307", "date": "2026-12-26", "code": "hurdle", "horse": "Double Click (IRE)", "fp": 3, "sp": 7.5, "jockey": "Isabelle Ryder", "trainer": "Jamie Snowden"}
+{"race_id": "2026-12-26|fontwell-park|1307", "date": "2026-12-26", "code": "hurdle", "horse": "Herbygoesbananas", "fp": 4, "sp": 3.75, "jockey": "Adam Wedge", "trainer": "Miss H C Knight"}
+{"race_id": "2026-12-26|fontwell-park|1307", "date": "2026-12-26", "code": "hurdle", "horse": "Mild Magic (IRE)", "fp": 5, "sp": 3.5, "jockey": "Harriet Tucker", "trainer": "N P Mulholland"}
+{"race_id": "2026-12-26|fontwell-park|1307", "date": "2026-12-26", "code": "hurdle", "horse": "No Cure (IRE)", "fp": 6, "sp": 17.0, "jockey": "Tom Cannon", "trainer": "N J Gifford"}
+{"race_id": "2026-12-26|fontwell-park|1307", "date": "2026-12-26", "code": "hurdle", "horse": "Ivaldi (FR)", "fp": null, "sp": 23.0, "jockey": "Freddie Gordon", "trainer": "C Gordon"}
+{"race_id": "2026-12-26|fontwell-park|1307", "date": "2026-12-26", "code": "hurdle", "horse": "Motazzen (IRE)", "fp": null, "sp": 12.0, "jockey": "Hugh Horgan", "trainer": "Miss H C Knight"}
+{"race_id": "2026-12-26|fontwell-park|1417", "date": "2026-12-26", "code": "hurdle", "horse": "West Along (IRE)", "fp": 1, "sp": 8.0, "jockey": "Freddie Mitchell", "trainer": "R Rowe"}
+{"race_id": "2026-12-26|fontwell-park|1417", "date": "2026-12-26", "code": "hurdle", "horse": "Moon Monarch (IRE)", "fp": 2, "sp": 11.0, "jockey": "Caoilin Quinn", "trainer": "C Gordon"}
+{"race_id": "2026-12-26|fontwell-park|1417", "date": "2026-12-26", "code": "hurdle", "horse": "Lyle View (IRE)", "fp": 3, "sp": 2.75, "jockey": "Harry Kimber", "trainer": "N P Mulholland"}
+{"race_id": "2026-12-26|fontwell-park|1417", "date": "2026-12-26", "code": "hurdle", "horse": "Elmsford (IRE)", "fp": 4, "sp": 8.0, "jockey": "Beau Morgan", "trainer": "B Pauling"}
+{"race_id": "2026-12-26|kempton-park|1245", "date": "2026-12-26", "code": "hurdle", "horse": "Wolf Rayet (IRE)", "fp": 1, "sp": 8.0, "jockey": "R T Dunne", "trainer": "S Drinkwater"}
+{"race_id": "2026-12-26|kempton-park|1245", "date": "2026-12-26", "code": "hurdle", "horse": "Doubly Blessed (IRE)", "fp": 2, "sp": 4.33, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-26|kempton-park|1245", "date": "2026-12-26", "code": "hurdle", "horse": "Prince Rupert", "fp": 3, "sp": 2.5, "jockey": "N de Boinville", "trainer": "N J Henderson"}
+{"race_id": "2026-12-26|kempton-park|1245", "date": "2026-12-26", "code": "hurdle", "horse": "Carnival Day (IRE)", "fp": 4, "sp": 251.0, "jockey": "Toby McCain-Mitchell", "trainer": "J R Boyle"}
+{"race_id": "2026-12-26|kempton-park|1245", "date": "2026-12-26", "code": "hurdle", "horse": "Catchem Black (IRE)", "fp": 5, "sp": 81.0, "jockey": "Callum Pritchard", "trainer": "B Pauling"}
+{"race_id": "2026-12-26|kempton-park|1245", "date": "2026-12-26", "code": "hurdle", "horse": "Without Cause (IRE)", "fp": 6, "sp": 251.0, "jockey": "Mr Freddie Robson", "trainer": "B Pauling"}
+{"race_id": "2026-12-26|kempton-park|1245", "date": "2026-12-26", "code": "hurdle", "horse": "Duhallow Storm (IRE)", "fp": 7, "sp": 101.0, "jockey": "S Bowen", "trainer": "A J Honeyball"}
+{"race_id": "2026-12-26|kempton-park|1245", "date": "2026-12-26", "code": "hurdle", "horse": "Ramblingamblinman", "fp": 8, "sp": 251.0, "jockey": "Bryan Carver", "trainer": "C Honour"}
+{"race_id": "2026-12-26|kempton-park|1245", "date": "2026-12-26", "code": "hurdle", "horse": "Macao (FR)", "fp": 9, "sp": 26.0, "jockey": "Brendan Powell", "trainer": "Miss V Williams"}
+{"race_id": "2026-12-26|kempton-park|1245", "date": "2026-12-26", "code": "hurdle", "horse": "Lover Desbois (FR)", "fp": null, "sp": 2.88, "jockey": "Paul O'Brien", "trainer": "Harry Derham"}
+{"race_id": "2026-12-26|kempton-park|1355", "date": "2026-12-26", "code": "hurdle", "horse": "Alexei (GER)", "fp": 1, "sp": 2.75, "jockey": "Brendan Powell", "trainer": "J Tizzard"}
+{"race_id": "2026-12-26|kempton-park|1355", "date": "2026-12-26", "code": "hurdle", "horse": "Mydaddypaddy (IRE)", "fp": 2, "sp": 1.83, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-26|kempton-park|1355", "date": "2026-12-26", "code": "hurdle", "horse": "Minella Study", "fp": 3, "sp": 8.5, "jockey": "Ryan Mania", "trainer": "A Nicol"}
+{"race_id": "2026-12-26|kempton-park|1355", "date": "2026-12-26", "code": "hurdle", "horse": "Storming George (IRE)", "fp": 4, "sp": 19.0, "jockey": "J M Quinlan", "trainer": "N B King"}
+{"race_id": "2026-12-26|kempton-park|1355", "date": "2026-12-26", "code": "hurdle", "horse": "Ebony King (IRE)", "fp": 5, "sp": 51.0, "jockey": "Cian Quirke", "trainer": "A Slattery"}
+{"race_id": "2026-12-26|kempton-park|1540", "date": "2026-12-26", "code": "hurdle", "horse": "Tankardstown Diva", "fp": 1, "sp": 11.0, "jockey": "Finn Lambert", "trainer": "T Ellis"}
+{"race_id": "2026-12-26|kempton-park|1540", "date": "2026-12-26", "code": "hurdle", "horse": "Miss Goldfire", "fp": 2, "sp": 10.0, "jockey": "C P O'Shea", "trainer": "H Fry"}
+{"race_id": "2026-12-26|kempton-park|1540", "date": "2026-12-26", "code": "hurdle", "horse": "Love Of Neymore", "fp": 3, "sp": 4.5, "jockey": "Charlie Price", "trainer": "R L Llewellyn"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Malte De Solzen (FR)", "fp": 1, "sp": 2.75, "jockey": "J J Slevin", "trainer": "J P O'Brien"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Quiryn (FR)", "fp": 2, "sp": 4.0, "jockey": "Mr P W Mullins", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Drive On Mick (FR)", "fp": 3, "sp": 23.0, "jockey": "Keith Donoghue", "trainer": "J P O'Brien"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "New Ground", "fp": 4, "sp": 4.5, "jockey": "Harry Cobden", "trainer": "J P O'Brien"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Mister Adam", "fp": 5, "sp": 23.0, "jockey": "Thomas O'Connor", "trainer": "Gerard O'Leary"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Deralo Ir (FR)", "fp": 6, "sp": 201.0, "jockey": "Daniel King", "trainer": "A J Martin"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Striking Distance (IRE)", "fp": 7, "sp": 201.0, "jockey": "Jordan Gainford", "trainer": "R O'Sullivan"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Cotacachi (IRE)", "fp": 8, "sp": 201.0, "jockey": "Ben Harvey", "trainer": "C Collins"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Cassie Baby (IRE)", "fp": 9, "sp": 81.0, "jockey": "Josh Williamson", "trainer": "R P Cody"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Gain Line (IRE)", "fp": 10, "sp": 201.0, "jockey": "Aidan Kelly", "trainer": "P Roche"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Robot Rock (FR)", "fp": 11, "sp": 301.0, "jockey": "Mr J Costello", "trainer": "A J Martin"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Aclassact (FR)", "fp": 12, "sp": 34.0, "jockey": "Mark Walsh", "trainer": "M Brassil"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Galantacht (IRE)", "fp": 13, "sp": 251.0, "jockey": "Mike O'Connor", "trainer": "R O'Sullivan"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Daler (IRE)", "fp": 14, "sp": 201.0, "jockey": "Tiernan Power Roche", "trainer": "J C McConnell"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Rightly Snookered (IRE)", "fp": 15, "sp": 251.0, "jockey": "Eoghan Finegan", "trainer": "S Crawley"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Chilled Out Dude (IRE)", "fp": 16, "sp": 151.0, "jockey": "John Shinnick", "trainer": "E Cawley"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Noble Indulgence (IRE)", "fp": 17, "sp": 10.0, "jockey": "Donagh Meyler", "trainer": "N Meade"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Saint Herblaine (IRE)", "fp": 18, "sp": 251.0, "jockey": "Jordan Canavan", "trainer": "J P Flavin"}
+{"race_id": "2026-12-26|leopardstown|1205", "date": "2026-12-26", "code": "hurdle", "horse": "Nothingbutadream (IRE)", "fp": 19, "sp": 251.0, "jockey": "Harry Sexton", "trainer": "C Timmons"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "It's Only A Game (FR)", "fp": 1, "sp": 6.5, "jockey": "Mark Walsh", "trainer": "M Brassil"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Boycetown (IRE)", "fp": 2, "sp": 4.0, "jockey": "Keith Donoghue", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Premier Division (IRE)", "fp": 3, "sp": 2.1, "jockey": "Jack Kennedy", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Dromard (FR)", "fp": 4, "sp": 3.5, "jockey": "Mr P W Mullins", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Hamavi (IRE)", "fp": 5, "sp": 26.0, "jockey": "Donagh Meyler", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Strange Ways (IRE)", "fp": 6, "sp": 151.0, "jockey": "Ross Berry", "trainer": "Colm Murphy"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Coral Sunset (IRE)", "fp": 7, "sp": 101.0, "jockey": "Mike O'Connor", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Cetshwayo (IRE)", "fp": 8, "sp": 201.0, "jockey": "John Shinnick", "trainer": "L Fowler"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Moonquake (FR)", "fp": 9, "sp": 151.0, "jockey": "J J Slevin", "trainer": "W J Martin"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Watty Dobbin (IRE)", "fp": 10, "sp": 201.0, "jockey": "Sean O'Keeffe", "trainer": "J P Flavin"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Toffee (IRE)", "fp": 11, "sp": 101.0, "jockey": "Mr Finn Tegetmeier", "trainer": "P Magee"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Well Eliot (IRE)", "fp": 12, "sp": 201.0, "jockey": "Jordan Canavan", "trainer": "J P Flavin"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Oyster Cottage (IRE)", "fp": 13, "sp": 201.0, "jockey": "Daniel King", "trainer": "J C McConnell"}
+{"race_id": "2026-12-26|leopardstown|1235", "date": "2026-12-26", "code": "hurdle", "horse": "Cherry Pink (IRE)", "fp": null, "sp": 126.0, "jockey": "Jamie Orr", "trainer": "W Durkan"}
+{"race_id": "2026-12-26|leopardstown|1310", "date": "2026-12-26", "code": "hurdle", "horse": "Rare Et Precieux (FR)", "fp": 1, "sp": 2.1, "jockey": "Jack Kennedy", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|leopardstown|1310", "date": "2026-12-26", "code": "hurdle", "horse": "Interstellar (FR)", "fp": 2, "sp": 10.0, "jockey": "Daniel King", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|leopardstown|1310", "date": "2026-12-26", "code": "hurdle", "horse": "Atomic City (IRE)", "fp": 3, "sp": 3.75, "jockey": "Mark Walsh", "trainer": "J P O'Brien"}
+{"race_id": "2026-12-26|leopardstown|1310", "date": "2026-12-26", "code": "hurdle", "horse": "Fits Perfect (IRE)", "fp": 4, "sp": 13.0, "jockey": "Harry Cobden", "trainer": "J P O'Brien"}
+{"race_id": "2026-12-26|leopardstown|1310", "date": "2026-12-26", "code": "hurdle", "horse": "Sharkeyboy (FR)", "fp": 5, "sp": 6.0, "jockey": "J J Slevin", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|leopardstown|1310", "date": "2026-12-26", "code": "hurdle", "horse": "Le Citadin (FR)", "fp": 6, "sp": 34.0, "jockey": "Keith Donoghue", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-26|leopardstown|1310", "date": "2026-12-26", "code": "hurdle", "horse": "Aimez Vous Brahms (FR)", "fp": 7, "sp": 126.0, "jockey": "Donagh Meyler", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-26|leopardstown|1310", "date": "2026-12-26", "code": "hurdle", "horse": "Admiral Will Brown", "fp": 8, "sp": 51.0, "jockey": "Josh Williamson", "trainer": "P Magee"}
+{"race_id": "2026-12-26|leopardstown|1310", "date": "2026-12-26", "code": "hurdle", "horse": "Huff'n'puff", "fp": 9, "sp": 29.0, "jockey": "Jordan Gainford", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-26|leopardstown|1310", "date": "2026-12-26", "code": "hurdle", "horse": "Neria (FR)", "fp": 10, "sp": 34.0, "jockey": "Sean O'Keeffe", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|leopardstown|1310", "date": "2026-12-26", "code": "hurdle", "horse": "Ard Roisin (IRE)", "fp": null, "sp": 34.0, "jockey": "John Shinnick", "trainer": "L Fowler"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Build A Bridge (IRE)", "fp": 1, "sp": 4.0, "jockey": "Mark Walsh", "trainer": "Rory Devine"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Detroit Maverick (IRE)", "fp": 2, "sp": 5.5, "jockey": "Jack Kennedy", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Cosmic Front", "fp": 3, "sp": 19.0, "jockey": "Daniel King", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Suresuresure (IRE)", "fp": 4, "sp": 51.0, "jockey": "J J Slevin", "trainer": "John F O'Neill"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "World As One (GER)", "fp": 5, "sp": 10.0, "jockey": "Harry Cobden", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "The Besty Woman (IRE)", "fp": 6, "sp": 21.0, "jockey": "Jordan Gainford", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Eben Zaabeel", "fp": 7, "sp": 10.0, "jockey": "Donagh Meyler", "trainer": "A J Martin"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Northern Ruler", "fp": 8, "sp": 12.0, "jockey": "John Shinnick", "trainer": "M O'Callaghan"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Glorious Day (FR)", "fp": 9, "sp": 41.0, "jockey": "Keith Donoghue", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "El Bilo (IRE)", "fp": 10, "sp": 67.0, "jockey": "Sean O'Keeffe", "trainer": "P Nolan"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Nirisque (FR)", "fp": 11, "sp": 81.0, "jockey": "Mike O'Connor", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Jumbos Jet (IRE)", "fp": 12, "sp": 17.0, "jockey": "Josh Williamson", "trainer": "W J Martin"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Jerry From Kerry (IRE)", "fp": null, "sp": 34.0, "jockey": "Gavin Brouder", "trainer": "P J Gilligan"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Minella Post", "fp": null, "sp": 34.0, "jockey": "Harry Sexton", "trainer": "T Gibney"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Kilt (IRE)", "fp": null, "sp": 51.0, "jockey": "Tiernan Power Roche", "trainer": "P J Rothwell"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Saporetti (IRE)", "fp": null, "sp": 67.0, "jockey": "Evan Nugent", "trainer": "B McMahon"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Superficial (FR)", "fp": null, "sp": 67.0, "jockey": "Aidan Kelly", "trainer": "A McNamara"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "Telegram Sam (IRE)", "fp": null, "sp": 4.0, "jockey": "Eoghan Finegan", "trainer": "A Murray"}
+{"race_id": "2026-12-26|leopardstown|1345", "date": "2026-12-26", "code": "hurdle", "horse": "You Lift Me Up (IRE)", "fp": null, "sp": 11.0, "jockey": "Thomas O'Connor", "trainer": "P J Rothwell"}
+{"race_id": "2026-12-26|leopardstown|1455", "date": "2026-12-26", "code": "hurdle", "horse": "Golden Joy", "fp": 1, "sp": 17.0, "jockey": "Daniel King", "trainer": "C Collins"}
+{"race_id": "2026-12-26|leopardstown|1455", "date": "2026-12-26", "code": "hurdle", "horse": "Costacurta", "fp": 2, "sp": 11.0, "jockey": "J J Slevin", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-26|leopardstown|1455", "date": "2026-12-26", "code": "hurdle", "horse": "An Peann Dearg", "fp": 3, "sp": 12.0, "jockey": "Sean O'Keeffe", "trainer": "P Nolan"}
+{"race_id": "2026-12-26|leopardstown|1532", "date": "2026-12-26", "code": "hurdle", "horse": "Cleverfox", "fp": 1, "sp": 2.25, "jockey": "Mr P W Mullins", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|leopardstown|1532", "date": "2026-12-26", "code": "hurdle", "horse": "Menelas Colombe", "fp": 2, "sp": 5.0, "jockey": "Mr H C Swan", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|leopardstown|1532", "date": "2026-12-26", "code": "hurdle", "horse": "Doyouhearmenow", "fp": 3, "sp": 9.0, "jockey": "Mr J L Gleeson", "trainer": "M Brassil"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Loosen And Limber", "fp": 1, "sp": 3.0, "jockey": "Conor Stone-Walsh", "trainer": "G P Cromwell"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Nirvana Star (FR)", "fp": 2, "sp": 1.62, "jockey": "Danny Mullins", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Knightsail (IRE)", "fp": 3, "sp": 6.5, "jockey": "Sam Ewing", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Rodeo Blues (IRE)", "fp": 4, "sp": 81.0, "jockey": "Alan O'Sullivan", "trainer": "W J O'Doherty"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Extravagant (IRE)", "fp": 5, "sp": 34.0, "jockey": "Philip Donovan", "trainer": "D Hogan"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Asterial (IRE)", "fp": 6, "sp": 67.0, "jockey": "Conor Smithers", "trainer": "A McCann"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Gentle Soda (IRE)", "fp": 7, "sp": 34.0, "jockey": "Gearoid Brouder", "trainer": "E McNamara"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Blackisthenewblack", "fp": 8, "sp": 67.0, "jockey": "Gary Noonan", "trainer": "J J Hanlon"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Pilbara Kid (IRE)", "fp": 9, "sp": 101.0, "jockey": "Caragh Monaghan", "trainer": "Ian Donoghue"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Gaelic Drills (IRE)", "fp": 10, "sp": 34.0, "jockey": "Shane O'Callaghan", "trainer": "E Doyle"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Lord Mayor", "fp": 11, "sp": 51.0, "jockey": "Luke Carberry", "trainer": "A McCann"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Red Rowan (IRE)", "fp": 12, "sp": 101.0, "jockey": "Eoin Sheehan", "trainer": "W J Burke"}
+{"race_id": "2026-12-26|limerick|1225", "date": "2026-12-26", "code": "hurdle", "horse": "Doitforjill Ronnie (IRE)", "fp": 13, "sp": 126.0, "jockey": "Mr C J Shine", "trainer": "D Duggan"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "M'as Tu Vu Lord (FR)", "fp": 1, "sp": 1.57, "jockey": "Simon Torrens", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Carey's Road (IRE)", "fp": 2, "sp": 3.5, "jockey": "Brian Hayes", "trainer": "J J Mangan"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Provoque La Chaos (FR)", "fp": 3, "sp": 7.0, "jockey": "Conor Stone-Walsh", "trainer": "J Motherway"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Caspian (IRE)", "fp": 4, "sp": 67.0, "jockey": "Shane O'Callaghan", "trainer": "J Hurley"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Kheops Succes (FR)", "fp": 5, "sp": 101.0, "jockey": "Ricky Doyle", "trainer": "R Tyner"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Garranroe Lad (IRE)", "fp": 6, "sp": 101.0, "jockey": "Gearoid Brouder", "trainer": "E McNamara"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Earthsong (IRE)", "fp": 7, "sp": 101.0, "jockey": "Philip Donovan", "trainer": "D Hogan"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Danteslastword (IRE)", "fp": 8, "sp": 51.0, "jockey": "Shane Markey", "trainer": "R O'Sullivan"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Builtforglory (IRE)", "fp": 9, "sp": 101.0, "jockey": "Sean Flanagan", "trainer": "James Hannon"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Prince Des Monts (IRE)", "fp": 10, "sp": 101.0, "jockey": "Gary Noonan", "trainer": "P J Rothwell"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "What About Max (IRE)", "fp": 11, "sp": 151.0, "jockey": "Ian Power", "trainer": "Brian Hassett"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Eye Opener (IRE)", "fp": 12, "sp": 26.0, "jockey": "Charlie O'Dwyer", "trainer": "E Bolger"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Unfold (IRE)", "fp": 13, "sp": 81.0, "jockey": "Luke Carberry", "trainer": "A McCann"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Obscenity (IRE)", "fp": 14, "sp": 26.0, "jockey": "Alyse Clarke", "trainer": "J C McConnell"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Poledriver (IRE)", "fp": 15, "sp": 81.0, "jockey": "Philip Byrnes", "trainer": "C Byrnes"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Onlyonecece (IRE)", "fp": 16, "sp": 51.0, "jockey": "Alan O'Sullivan", "trainer": "D Duggan"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Alabama Girl", "fp": 17, "sp": 101.0, "jockey": "Liam Quinlan", "trainer": "S Aherne"}
+{"race_id": "2026-12-26|limerick|1258", "date": "2026-12-26", "code": "hurdle", "horse": "Years Of Guessing (IRE)", "fp": null, "sp": 101.0, "jockey": "Richard Condon", "trainer": "R Tyner"}
+{"race_id": "2026-12-26|limerick|1333", "date": "2026-12-26", "code": "hurdle", "horse": "Unflinching (FR)", "fp": 1, "sp": 9.0, "jockey": "Sam Ewing", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|limerick|1333", "date": "2026-12-26", "code": "hurdle", "horse": "Jury Time (IRE)", "fp": 2, "sp": 13.0, "jockey": "Sean Flanagan", "trainer": "S Curling"}
+{"race_id": "2026-12-26|limerick|1333", "date": "2026-12-26", "code": "hurdle", "horse": "Roc Dino (FR)", "fp": 3, "sp": 1.67, "jockey": "Danny Mullins", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|limerick|1333", "date": "2026-12-26", "code": "hurdle", "horse": "Saint Tropez (FR)", "fp": 4, "sp": 4.5, "jockey": "Brian Hayes", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|limerick|1333", "date": "2026-12-26", "code": "hurdle", "horse": "Minella Emperor (IRE)", "fp": 5, "sp": 8.0, "jockey": "Mr M J O'Neill", "trainer": "E Mullins"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "Crystal Gold (IRE)", "fp": 1, "sp": 9.0, "jockey": "Mr A M O'Keeffe", "trainer": "J W Kenny"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "Survivors Sister (IRE)", "fp": 2, "sp": 13.0, "jockey": "Danny Mullins", "trainer": "P J Gilligan"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "Likealightswitch (IRE)", "fp": 3, "sp": 29.0, "jockey": "Shane O'Callaghan", "trainer": "A Sexton"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "Walking Saint", "fp": 4, "sp": 11.0, "jockey": "Sean Flanagan", "trainer": "P Nolan"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "You Make Me Smile (IRE)", "fp": 5, "sp": 26.0, "jockey": "Mr D O'Sullivan", "trainer": "P A Fahy"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "Crohan Lady (IRE)", "fp": 6, "sp": 41.0, "jockey": "Mr C J Shine", "trainer": "Miss E Lalor"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "Tangara Bay (FR)", "fp": 7, "sp": 10.0, "jockey": "Brian Hayes", "trainer": "Peter Fahey"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "Courtmac Gesture (IRE)", "fp": 8, "sp": 19.0, "jockey": "Alan O'Sullivan", "trainer": "C Motherway"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "Fratas (IRE)", "fp": 9, "sp": 8.0, "jockey": "Conor Stone-Walsh", "trainer": "J P O'Brien"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "Shoda (IRE)", "fp": 10, "sp": 4.0, "jockey": "Sam Ewing", "trainer": "J P O'Brien"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "Hey Babbs (IRE)", "fp": null, "sp": 19.0, "jockey": "Dylan O'Connor", "trainer": "D A McLoughlin"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "She Was The One (IRE)", "fp": null, "sp": 6.0, "jockey": "Philip Donovan", "trainer": "D Hogan"}
+{"race_id": "2026-12-26|limerick|1408", "date": "2026-12-26", "code": "hurdle", "horse": "Fly Away Home (IRE)", "fp": null, "sp": 6.0, "jockey": "Philip Byrnes", "trainer": "C Byrnes"}
+{"race_id": "2026-12-26|limerick|1443", "date": "2026-12-26", "code": "hurdle", "horse": "Grey Jude", "fp": 1, "sp": 2.62, "jockey": "Simon Torrens", "trainer": "Connor King"}
+{"race_id": "2026-12-26|limerick|1443", "date": "2026-12-26", "code": "hurdle", "horse": "Trasna Na Pairce", "fp": 2, "sp": 6.0, "jockey": "Alan O'Sullivan", "trainer": "H De Bromhead"}
+{"race_id": "2026-12-26|limerick|1443", "date": "2026-12-26", "code": "hurdle", "horse": "Oaks Soldier", "fp": 3, "sp": 3.25, "jockey": "Ricky Doyle", "trainer": "Eamon Courtney"}
+{"race_id": "2026-12-26|limerick|1520", "date": "2026-12-26", "code": "hurdle", "horse": "Happy Dreams", "fp": 1, "sp": 7.0, "jockey": "Danny Mullins", "trainer": "M J McDonagh"}
+{"race_id": "2026-12-26|limerick|1520", "date": "2026-12-26", "code": "hurdle", "horse": "Cocovic", "fp": 2, "sp": 11.0, "jockey": "Sean Flanagan", "trainer": "E McNamara"}
+{"race_id": "2026-12-26|limerick|1520", "date": "2026-12-26", "code": "hurdle", "horse": "Prince Palace", "fp": 3, "sp": 2.8, "jockey": "Conor Smithers", "trainer": "P J Rothwell"}
+{"race_id": "2026-12-26|limerick|1552", "date": "2026-12-26", "code": "hurdle", "horse": "Miss Sacree", "fp": 1, "sp": 5.0, "jockey": "Mr F R Buckley", "trainer": "G Elliott"}
+{"race_id": "2026-12-26|limerick|1552", "date": "2026-12-26", "code": "hurdle", "horse": "Easygoingone", "fp": 2, "sp": 2.2, "jockey": "Miss J Townend", "trainer": "W P Mullins"}
+{"race_id": "2026-12-26|limerick|1552", "date": "2026-12-26", "code": "hurdle", "horse": "Eagle Eye Mary", "fp": 3, "sp": 34.0, "jockey": "Mr R W Barron", "trainer": "C Byrnes"}
+{"race_id": "2026-12-26|market-rasen|1240", "date": "2026-12-26", "code": "hurdle", "horse": "Sea Tempest (IRE)", "fp": 1, "sp": 1.4, "jockey": "Stan Sheppard", "trainer": "T Lacey"}
+{"race_id": "2026-12-26|market-rasen|1240", "date": "2026-12-26", "code": "hurdle", "horse": "Tandy's Bridge (IRE)", "fp": 2, "sp": 5.0, "jockey": "Jack Andrews", "trainer": "T Ellis"}
+{"race_id": "2026-12-26|market-rasen|1240", "date": "2026-12-26", "code": "hurdle", "horse": "Beau De Maine (FR)", "fp": 3, "sp": 4.0, "jockey": "Jamie Brace", "trainer": "N & W Twiston-Davies"}
+{"race_id": "2026-12-26|market-rasen|1240", "date": "2026-12-26", "code": "hurdle", "horse": "Gruline Bay (IRE)", "fp": 4, "sp": 29.0, "jockey": "David Noonan", "trainer": "L Morgan"}
+{"race_id": "2026-12-26|market-rasen|1240", "date": "2026-12-26", "code": "hurdle", "horse": "Jimmy Gatz (FR)", "fp": 5, "sp": 26.0, "jockey": "Troy Walsh", "trainer": "O Murphy"}
+{"race_id": "2026-12-26|market-rasen|1240", "date": "2026-12-26", "code": "hurdle", "horse": "Chilly Breeze", "fp": 6, "sp": 67.0, "jockey": "Mr J Stevenson", "trainer": "M C Chapman"}
+{"race_id": "2026-12-26|market-rasen|1240", "date": "2026-12-26", "code": "hurdle", "horse": "Ivraie (FR)", "fp": null, "sp": 126.0, "jockey": "Tom Broughton", "trainer": "Olly Williams"}
+{"race_id": "2026-12-26|market-rasen|1240", "date": "2026-12-26", "code": "hurdle", "horse": "Lancashire (FR)", "fp": null, "sp": 101.0, "jockey": "Lorcan Murtagh", "trainer": "G Nicholls"}
+{"race_id": "2026-12-26|market-rasen|1347", "date": "2026-12-26", "code": "hurdle", "horse": "Miss Jocund (IRE)", "fp": 1, "sp": 7.0, "jockey": "Jack Andrews", "trainer": "T Ellis"}
+{"race_id": "2026-12-26|market-rasen|1347", "date": "2026-12-26", "code": "hurdle", "horse": "Contemplation", "fp": 2, "sp": 11.0, "jockey": "Toby Wynne", "trainer": "M E Sowersby"}
+{"race_id": "2026-12-26|market-rasen|1347", "date": "2026-12-26", "code": "hurdle", "horse": "Ritaan (IRE)", "fp": 3, "sp": 17.0, "jockey": "Lorcan Murtagh", "trainer": "G Nicholls"}
+{"race_id": "2026-12-26|market-rasen|1347", "date": "2026-12-26", "code": "hurdle", "horse": "Britway Belle (IRE)", "fp": 4, "sp": 4.33, "jockey": "David Noonan", "trainer": "Henry Oliver"}
+{"race_id": "2026-12-26|market-rasen|1347", "date": "2026-12-26", "code": "hurdle", "horse": "Watcha Snoop (IRE)", "fp": 5, "sp": 6.0, "jockey": "Craig Nichol", "trainer": "A Nicol"}
+{"race_id": "2026-12-26|market-rasen|1347", "date": "2026-12-26", "code": "hurdle", "horse": "Exiguus", "fp": 6, "sp": 3.0, "jockey": "Tom Broughton", "trainer": "N Kent"}
+{"race_id": "2026-12-26|market-rasen|1347", "date": "2026-12-26", "code": "hurdle", "horse": "Tea Boy (IRE)", "fp": 7, "sp": 7.5, "jockey": "Callum Bewley", "trainer": "P Atkinson"}
+{"race_id": "2026-12-26|market-rasen|1527", "date": "2026-12-26", "code": "hurdle", "horse": "Teofimo", "fp": 1, "sp": 4.0, "jockey": "Craig Nichol", "trainer": "A Nicol"}
+{"race_id": "2026-12-26|market-rasen|1527", "date": "2026-12-26", "code": "hurdle", "horse": "Diamond Koda", "fp": 2, "sp": 3.75, "jockey": "Tom Broughton", "trainer": "N Kent"}
+{"race_id": "2026-12-26|market-rasen|1527", "date": "2026-12-26", "code": "hurdle", "horse": "Eddie My Eagle", "fp": 3, "sp": 3.2, "jockey": "Oakley Brown", "trainer": "Dan Horsford"}
+{"race_id": "2026-12-26|wetherby|1152", "date": "2026-12-26", "code": "hurdle", "horse": "Another Classic (IRE)", "fp": 1, "sp": 1.8, "jockey": "G Sheehan", "trainer": "Jamie Snowden"}
+{"race_id": "2026-12-26|wetherby|1152", "date": "2026-12-26", "code": "hurdle", "horse": "Marie D'altalinara (FR)", "fp": 2, "sp": 6.5, "jockey": "Ben Jones", "trainer": "B Pauling"}
+{"race_id": "2026-12-26|wetherby|1152", "date": "2026-12-26", "code": "hurdle", "horse": "Briery Bluebelle", "fp": 3, "sp": 13.0, "jockey": "Alice Stevens", "trainer": "J & A O'Neill"}
+{"race_id": "2026-12-26|wetherby|1152", "date": "2026-12-26", "code": "hurdle", "horse": "Teddington Lock (IRE)", "fp": 4, "sp": 11.0, "jockey": "Miss L Bradstock", "trainer": "S Bradstock"}
+{"race_id": "2026-12-26|wetherby|1152", "date": "2026-12-26", "code": "hurdle", "horse": "Cappanapeasta (IRE)", "fp": 5, "sp": 151.0, "jockey": "Nick Slatter", "trainer": "D Killahena & G McPherson"}
+{"race_id": "2026-12-26|wetherby|1152", "date": "2026-12-26", "code": "hurdle", "horse": "Crimson Ocean", "fp": 6, "sp": 4.5, "jockey": "Mr S Burton", "trainer": "Dan Horsford"}
+{"race_id": "2026-12-26|wetherby|1152", "date": "2026-12-26", "code": "hurdle", "horse": "Annie Mulligan (IRE)", "fp": 7, "sp": 41.0, "jockey": "Jonathan England", "trainer": "S England"}
+{"race_id": "2026-12-26|wetherby|1152", "date": "2026-12-26", "code": "hurdle", "horse": "Martha's Cottage (IRE)", "fp": 8, "sp": 51.0, "jockey": "Danny McMenamin", "trainer": "J Parkinson & S Smith"}
+{"race_id": "2026-12-26|wetherby|1152", "date": "2026-12-26", "code": "hurdle", "horse": "Harzandacassandra", "fp": 9, "sp": 29.0, "jockey": "P W Wadge", "trainer": "D Killahena & G McPherson"}
+{"race_id": "2026-12-26|wetherby|1152", "date": "2026-12-26", "code": "hurdle", "horse": "Lady Northumbria (FR)", "fp": null, "sp": 151.0, "jockey": "Joe Williamson", "trainer": "A Nicol"}
+{"race_id": "2026-12-26|wetherby|1152", "date": "2026-12-26", "code": "hurdle", "horse": "Samantha's Lady", "fp": null, "sp": 201.0, "jockey": "Nathan Moscrop", "trainer": "S Corbett"}
+{"race_id": "2026-12-26|wetherby|1300", "date": "2026-12-26", "code": "hurdle", "horse": "Wonder Flying (FR)", "fp": 1, "sp": 4.33, "jockey": "Miss Gina Andrews", "trainer": "T Ellis"}
+{"race_id": "2026-12-26|wetherby|1300", "date": "2026-12-26", "code": "hurdle", "horse": "Capricciose (IRE)", "fp": 2, "sp": 2.38, "jockey": "Ben Jones", "trainer": "B Pauling"}
+{"race_id": "2026-12-26|wetherby|1300", "date": "2026-12-26", "code": "hurdle", "horse": "Largy Meadow (IRE)", "fp": 3, "sp": 9.0, "jockey": "Ben Smith", "trainer": "R M Smith"}
+{"race_id": "2026-12-26|wetherby|1300", "date": "2026-12-26", "code": "hurdle", "horse": "Thatsnotmyname", "fp": 4, "sp": 12.0, "jockey": "G Sheehan", "trainer": "Dan Horsford"}
+{"race_id": "2026-12-26|wetherby|1300", "date": "2026-12-26", "code": "hurdle", "horse": "Norah's Legacy (IRE)", "fp": 5, "sp": 29.0, "jockey": "Joe Williamson", "trainer": "P A Kirby"}
+{"race_id": "2026-12-26|wetherby|1300", "date": "2026-12-26", "code": "hurdle", "horse": "Kaikoura (FR)", "fp": 6, "sp": 10.0, "jockey": "Nathan Moscrop", "trainer": "S Corbett"}
+{"race_id": "2026-12-26|wetherby|1300", "date": "2026-12-26", "code": "hurdle", "horse": "Striking Midnight (IRE)", "fp": 7, "sp": 5.5, "jockey": "Danny McMenamin", "trainer": "J Parkinson & S Smith"}
+{"race_id": "2026-12-26|wetherby|1300", "date": "2026-12-26", "code": "hurdle", "horse": "Starlet Du Brizais (FR)", "fp": 8, "sp": 101.0, "jockey": "Tom Midgley", "trainer": "P A Kirby"}
+{"race_id": "2026-12-26|wetherby|1410", "date": "2026-12-26", "code": "hurdle", "horse": "Ikarak (FR)", "fp": 1, "sp": 2.75, "jockey": "G Sheehan", "trainer": "O Murphy"}
+{"race_id": "2026-12-26|wetherby|1410", "date": "2026-12-26", "code": "hurdle", "horse": "Heather Honey", "fp": 2, "sp": 3.75, "jockey": "Ben Jones", "trainer": "J Parkinson & S Smith"}
+{"race_id": "2026-12-26|wetherby|1410", "date": "2026-12-26", "code": "hurdle", "horse": "Abbey Scope", "fp": 3, "sp": 3.25, "jockey": "Danny McMenamin", "trainer": "N G Richards"}
+{"race_id": "2026-12-26|wetherby|1410", "date": "2026-12-26", "code": "hurdle", "horse": "Shantwopointfive (IRE)", "fp": 4, "sp": 6.0, "jockey": "Jonathan England", "trainer": "S England"}
+{"race_id": "2026-12-26|wetherby|1517", "date": "2026-12-26", "code": "hurdle", "horse": "National Question", "fp": 1, "sp": 7.0, "jockey": "G Sheehan", "trainer": "A Nicol"}
+{"race_id": "2026-12-26|wetherby|1517", "date": "2026-12-26", "code": "hurdle", "horse": "Dilrisk", "fp": 2, "sp": 3.0, "jockey": "Danny McMenamin", "trainer": "N G Richards"}
+{"race_id": "2026-12-26|wetherby|1517", "date": "2026-12-26", "code": "hurdle", "horse": "Jolyjump", "fp": 3, "sp": 7.0, "jockey": "Ben Smith", "trainer": "R M Smith"}
+{"race_id": "2026-12-26|wincanton|1253", "date": "2026-12-26", "code": "hurdle", "horse": "Final Surprise (IRE)", "fp": 1, "sp": 6.5, "jockey": "James Turner", "trainer": "A Ralph"}
+{"race_id": "2026-12-26|wincanton|1253", "date": "2026-12-26", "code": "hurdle", "horse": "Mach Ten (IRE)", "fp": 2, "sp": 5.5, "jockey": "Chad Bament", "trainer": "S Hosie"}
+{"race_id": "2026-12-26|wincanton|1253", "date": "2026-12-26", "code": "hurdle", "horse": "Western Soldier (GER)", "fp": 3, "sp": 6.0, "jockey": "Elliott England", "trainer": "J W Mullins"}
+{"race_id": "2026-12-26|wincanton|1253", "date": "2026-12-26", "code": "hurdle", "horse": "Babyken (FR)", "fp": 4, "sp": 5.5, "jockey": "Jay Tidball", "trainer": "P F Nicholls"}
+{"race_id": "2026-12-26|wincanton|1253", "date": "2026-12-26", "code": "hurdle", "horse": "Oakley's Way (IRE)", "fp": 5, "sp": 13.0, "jockey": "Freddie Keighley", "trainer": "S Hosie"}
+{"race_id": "2026-12-26|wincanton|1253", "date": "2026-12-26", "code": "hurdle", "horse": "Analogical", "fp": 6, "sp": 5.5, "jockey": "Jack Stenhouse", "trainer": "P Hobbs & J White"}
+{"race_id": "2026-12-26|wincanton|1253", "date": "2026-12-26", "code": "hurdle", "horse": "Martin's Denuo (FR)", "fp": 7, "sp": 34.0, "jockey": "Ellis Collier", "trainer": "D Pipe"}
+{"race_id": "2026-12-26|wincanton|1253", "date": "2026-12-26", "code": "hurdle", "horse": "Network Rgb", "fp": null, "sp": 4.5, "jockey": "Lewis Saunders", "trainer": "O Murphy"}
+{"race_id": "2026-12-26|wincanton|1403", "date": "2026-12-26", "code": "hurdle", "horse": "The Flaggy Shore (IRE)", "fp": 1, "sp": 1.33, "jockey": "C Gethings", "trainer": "Ben Clarke"}
+{"race_id": "2026-12-26|wincanton|1403", "date": "2026-12-26", "code": "hurdle", "horse": "Storm Cracker", "fp": 2, "sp": 26.0, "jockey": "Jack Stenhouse", "trainer": "Ben Clarke"}
+{"race_id": "2026-12-26|wincanton|1403", "date": "2026-12-26", "code": "hurdle", "horse": "Maxi Mirage (IRE)", "fp": 3, "sp": 7.0, "jockey": "Sean Houlihan", "trainer": "J W Mullins"}
+{"race_id": "2026-12-26|wincanton|1403", "date": "2026-12-26", "code": "hurdle", "horse": "Crock's Bottom", "fp": 4, "sp": 41.0, "jockey": "Freddie Gingell", "trainer": "J Tizzard"}
+{"race_id": "2026-12-26|wincanton|1403", "date": "2026-12-26", "code": "hurdle", "horse": "Wait For This", "fp": 5, "sp": 29.0, "jockey": "C J Todd", "trainer": "Miss E C Lavelle"}
+{"race_id": "2026-12-26|wincanton|1403", "date": "2026-12-26", "code": "hurdle", "horse": "Donwell Abbey (IRE)", "fp": 6, "sp": 101.0, "jockey": "Freddie Keighley", "trainer": "H Morrison"}
+{"race_id": "2026-12-26|wincanton|1403", "date": "2026-12-26", "code": "hurdle", "horse": "Billey Shiftit", "fp": 7, "sp": 21.0, "jockey": "James Best", "trainer": "S Hosie"}
+{"race_id": "2026-12-26|wincanton|1403", "date": "2026-12-26", "code": "hurdle", "horse": "Gowitdflow (IRE)", "fp": null, "sp": 41.0, "jockey": "Chad Bament", "trainer": "A J Honeyball"}
+{"race_id": "2026-12-26|wincanton|1403", "date": "2026-12-26", "code": "hurdle", "horse": "Lilly Lux (FR)", "fp": null, "sp": 5.0, "jockey": "R P McLernon", "trainer": "George Baker"}
+{"race_id": "2026-12-26|wincanton|1513", "date": "2026-12-26", "code": "hurdle", "horse": "Daylatedollarshort", "fp": 1, "sp": 2.38, "jockey": "Lewis Saunders", "trainer": "O Murphy"}
+{"race_id": "2026-12-26|wincanton|1513", "date": "2026-12-26", "code": "hurdle", "horse": "Reallyntruthfully", "fp": 2, "sp": 4.5, "jockey": "C Gethings", "trainer": "K Bailey & M Nicholls"}
+{"race_id": "2026-12-26|wincanton|1513", "date": "2026-12-26", "code": "hurdle", "horse": "Lallygag", "fp": 3, "sp": 2.88, "jockey": "Freddie Gingell", "trainer": "P F Nicholls"}
