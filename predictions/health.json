@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27 15:27",
+ "checked": "2026-12-27 22:59",
  "overall": "WARN",
  "checks": [
   {
@@ -50,7 +50,7 @@
   {
    "area": "Odds check",
    "status": "OK",
-   "msg": "2860 runners with locked odds - our chances are closer to results than the market's"
+   "msg": "3141 runners with locked odds - our chances are closer to results than the market's"
   },
   {
    "area": "Pages",
