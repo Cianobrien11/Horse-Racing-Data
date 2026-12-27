@@ -1,11 +1,31 @@
 {
- "checked": "2026-12-27 01:04",
+ "checked": "2026-12-27 09:08",
  "overall": "WARN",
  "checks": [
   {
    "area": "Lock",
+   "status": "OK",
+   "msg": "25 handicaps, 298 runners locked at 07:27"
+  },
+  {
+   "area": "Prices",
+   "status": "OK",
+   "msg": "97% of runners have a morning price"
+  },
+  {
+   "area": "Our odds",
+   "status": "OK",
+   "msg": "100% of runners have our odds"
+  },
+  {
+   "area": "Comments",
+   "status": "OK",
+   "msg": "All last-run comments look like race comments"
+  },
+  {
+   "area": "Mark jumps",
    "status": "WARN",
-   "msg": "No locked card for 2026-12-27 yet (locks from about 5am)"
+   "msg": "5 runners with a 10 lb+ mark change (flagged, not used as evidence)"
   },
   {
    "area": "Settle 12-26",
@@ -20,12 +40,12 @@
   {
    "area": "Odds model",
    "status": "OK",
-   "msg": "rebuilt 0.0 hours ago"
+   "msg": "rebuilt 2.1 hours ago"
   },
   {
    "area": "What's working tables",
    "status": "OK",
-   "msg": "rebuilt 0.0 hours ago"
+   "msg": "rebuilt 2.1 hours ago"
   },
   {
    "area": "Odds check",
