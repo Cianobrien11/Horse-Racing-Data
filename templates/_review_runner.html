@@ -48,7 +48,7 @@
           <div class="betk">
            <div><span>Morning price</span><b>{{ A.bet.price }}</b></div>
            <div><span>Market chance</span><b>{{ A.bet.mkt }}%</b><small>margin removed (raw {{ A.bet.raw }}%)</small></div>
-           <div class="{{ 'ov' if O.label == 'We rate higher' else 'sh' if O.label == 'Price too short - avoid' else '' }}"><span>Our chance</span><b>{{ (O.chance ~ '%') if O.chance else '-' }}</b><small>{{ ('our odds ' ~ O.fair) if O.fair else 'not priced on this card' }}</small></div>
+           <div class="{{ 'ov' if O.label == 'We rate higher' else 'sh' if O.label == 'Price too short - avoid' else '' }}"><span>Our chance</span><b>{{ (O.chance ~ '%') if O.chance else '-' }}</b><small>{{ ('our odds ' ~ O.fair) if O.fair else 'not priced on this card' }}</small>{% if O.ratio %}<small>{{ O|ratio_line }}</small>{% endif %}</div>
           </div>
           {% if O.label %}<div class="betcall {{ 'ov' if O.label == 'We rate higher' else 'sh' if O.label == 'Price too short - avoid' else '' }}">
            <b>{{ O.label if O.label != 'Fair' else 'Fair price' }}</b>

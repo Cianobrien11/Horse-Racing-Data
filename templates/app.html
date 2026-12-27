@@ -192,7 +192,7 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
    </div>
    {% if A.fits %}<div class="fit">{% for f in A.fits %}<button class="{{ f.cls }}" data-t="fw"><span>{{ f.name }}</span><b>{{ f.level }}</b></button>{% endfor %}</div>
    <div class="fitwhy">{% for f in A.fits %}<div><b>{{ f.name }}:</b> {{ f.why }}</div>{% endfor %}</div>{% endif %}
-   {% if O.chance %}<div class="od">Our chance <b>{{ O.chance }}%</b> &middot; our odds <b>{{ O.fair }}</b> &middot; market {{ O.market }}%{% if O.label and O.label != 'Fair' %} <span class="pill {{ 'ov' if O.label == 'We rate higher' else 'sh' }}">{{ O.label }}</span>{% endif %}</div>{% endif %}
+   {% if O.chance %}<div class="od">Our chance <b>{{ O.chance }}%</b> &middot; our odds <b>{{ O.fair }}</b> &middot; market {{ O.market }}% &middot; {{ O|ratio_line }}{% if O.label and O.label != 'Fair' %} <span class="pill {{ 'ov' if O.label == 'We rate higher' else 'sh' }}">{{ O.label }}</span>{% endif %}</div>{% endif %}
    {% for t, s_ in (A.warn or []) %}{% if t == 'severe' and not C.nr %}<div class="alert">{{ s_ }}</div>{% endif %}{% endfor %}
    {% if A.quick %}<div class="qt">{% for lab_, txt_ in A.quick %}{% if lab_ not in ('Price','Form') %}<div class="ql q-{{ lab_|lower|replace(' ','-') }}"><b>{{ lab_ }}</b><span>{{ txt_ }}</span></div>{% endif %}{% endfor %}</div>{% endif %}
    {% set D = A.debut %}{% if D and D.best %}<div class="deb deb-{{ D.cls }}"><b>Handicap debut: {{ D.call }}</b> <span>ran to about {{ D.best.level }} vs {{ D.today }} ({{ ('%+d'|format(D.gap)) if D.gap is number else '' }} lb)</span></div>{% endif %}

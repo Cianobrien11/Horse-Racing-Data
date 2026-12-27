@@ -1157,6 +1157,23 @@ def _ord(n):
 
 app.jinja_env.filters["ord"] = _ord
 
+
+def _ratio_line(o):
+    """'1.25x the market' with colours that follow the evidence so far (9-22 Dec): green only 1.05-1.20 (+2% at SP),
+    amber above 1.20 (lost 40%), red below 0.80 (lost 56%), grey otherwise. Display only - tracked as tests T27-T30."""
+    from markupsafe import Markup
+    try: r = float((o or {}).get("ratio"))
+    except Exception: return ""
+    if 1.05 <= r < 1.20: col, note = "#3fb950", "mild lean"
+    elif r >= 1.20: col, note = "#f0a020", "keener than the market - this range has lost so far"
+    elif r < 0.80: col, note = "#f85149", "avoid"
+    else: col, note = "#8aa0b4", "about the market"
+    return Markup(f'<span class="ratio" style="color:{col};font-weight:600;white-space:nowrap" title="{note}">{r:.2f}&times; the market</span>'
+                  f' <span style="color:{col};opacity:.8;font-size:.9em">({note})</span>')
+
+
+app.jinja_env.filters["ratio_line"] = _ratio_line
+
 _ENRICH_CACHE = {}
 
 

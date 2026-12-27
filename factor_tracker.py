@@ -152,6 +152,9 @@ def runner_rows(races, cards):
             elif h.get("verdict"): tags.add("verdict: " + h["verdict"])
             _od = (x.get("odds") or {}) if x else {}
             if _od.get("label"): tags.add("o: " + _od["label"])
+            _ra = _od.get("ratio")
+            if isinstance(_ra, (int, float)):
+                tags.add("r: " + ("below 0.80" if _ra < 0.80 else "0.80-1.05" if _ra < 1.05 else "1.05-1.20" if _ra < 1.20 else "1.20+"))
             if r["race_id"][:10] >= "2026-12-12":
                 day = [c_ for k_, c_ in cards.items() if k_[:10] == r["race_id"][:10]]
                 for b_ in box_tags(day).get((r["race_id"], h["horse"]), []): tags.add("box: " + b_)
@@ -309,6 +312,10 @@ TESTS = [
     dict(id="T24", code="all", tag="box: Form franked: beat horses that have won since", desc="Box: form franked - beat horses that have won since (rivals' marks not down 1+ lb, rivals under 10 runs since)", was="last-race call Stronger/Well confirmed: 158 runners, A/E about 1.45; winner-from-behind 176 runners A/E 1.33"),
     dict(id="T25", code="flat", tag="m: 2nd favourite", desc="Flat: the SP 2nd favourite (market angle - known at the off)", was="deep breakdown 141 flat races: A/E 1.41 both halves; flat favourite A/E 0.83"),
     dict(id="T26", code="hurdle", tag="n: top-quarter last furlong last time", desc="Hurdles: top-quarter last-furlong speed last time (vs that field)", was="1-15 Dec: 143 hurdlers, A/E 1.39 both weeks; bottom half 0.62"),
+    dict(id="T27", code="all", tag="r: 1.05-1.20", desc="We rate it 1.05-1.20x the market (green 'mild lean')", was="9-22 Dec: 522 runners, A/E vs market 1.19, +2% at SP"),
+    dict(id="T28", code="all", tag="r: 1.20+", desc="We rate it 1.20x+ the market (amber)", was="9-22 Dec: 73 runners, 10 won, -40% at SP", expect="neg"),
+    dict(id="T29", code="all", tag="r: below 0.80", desc="We rate it below 0.80x the market (red 'avoid')", was="9-22 Dec: 225 runners, 8 won, -56% at SP", expect="neg"),
+    dict(id="T30", code="all", tag="r: 0.80-1.05", desc="About the market (control group)", was="9-22 Dec: about A/E 1.0-1.1"),
 ]
 TARGET = 300   # runners per test before it is judged
 
@@ -320,7 +327,7 @@ def forward_tests(rows):
     new18 = [x for x in rows if x["date"] >= "2026-12-18"]
     out = []
     for t in TESTS:
-        src_ = new18 if t["id"] == "T26" else new13 if t["id"] == "T25" else new12 if t["id"] in ("T21", "T22", "T23", "T24") else new
+        src_ = [x for x in rows if x["date"] >= "2026-12-28"] if t["id"] in ("T27", "T28", "T29", "T30") else new18 if t["id"] == "T26" else new13 if t["id"] == "T25" else new12 if t["id"] in ("T21", "T22", "T23", "T24") else new
         sub = [x for x in src_ if t["code"] == "all" or x["code"] == t["code"]
                or (t["code"] == "jumps" and x["code"] in ("hurdle", "chase"))]
         if t["tag"] == "sel": rs = [x for x in sub if x["sel"]]
@@ -331,7 +338,7 @@ def forward_tests(rows):
         ae = round(w / e, 2) if e else None
         neg = t.get("expect") == "neg"
         need = 100 if isinstance(t["tag"], (tuple, list)) else 30
-        tgt = 100 if t["id"] in ("T21", "T22", "T23", "T24", "T25", "T26") else TARGET
+        tgt = 100 if t["id"] in ("T21", "T22", "T23", "T24", "T25", "T26", "T28") else TARGET
         if n < need and t["id"] not in ("T21", "T22", "T23"): verdict = "Collecting"
         elif n < 30: verdict = "Collecting"
         elif n >= tgt and w >= (10 if tgt == 100 else 20):
