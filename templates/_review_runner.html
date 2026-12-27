@@ -48,12 +48,12 @@
           <div class="betk">
            <div><span>Morning price</span><b>{{ A.bet.price }}</b></div>
            <div><span>Market chance</span><b>{{ A.bet.mkt }}%</b><small>margin removed (raw {{ A.bet.raw }}%)</small></div>
-           <div class="{{ 'ov' if O.label == 'Looks overpriced' else 'sh' if O.label == 'Shorter than it should be' else '' }}"><span>Our chance</span><b>{{ (O.chance ~ '%') if O.chance else '-' }}</b><small>{{ ('our odds ' ~ O.fair) if O.fair else 'not priced on this card' }}</small></div>
+           <div class="{{ 'ov' if O.label == 'We rate higher' else 'sh' if O.label == 'Price too short - avoid' else '' }}"><span>Our chance</span><b>{{ (O.chance ~ '%') if O.chance else '-' }}</b><small>{{ ('our odds ' ~ O.fair) if O.fair else 'not priced on this card' }}</small></div>
           </div>
-          {% if O.label %}<div class="betcall {{ 'ov' if O.label == 'Looks overpriced' else 'sh' if O.label == 'Shorter than it should be' else '' }}">
+          {% if O.label %}<div class="betcall {{ 'ov' if O.label == 'We rate higher' else 'sh' if O.label == 'Price too short - avoid' else '' }}">
            <b>{{ O.label if O.label != 'Fair' else 'Fair price' }}</b>
-           <span>{% if O.label == 'Looks overpriced' %}We rate it {{ O.ratio }}x its market chance - an angle being tested (T19), not a tip.
-            {% elif O.label == 'Shorter than it should be' %}We rate it at {{ O.ratio }}x its market chance - the market may be over-rating it (test T20).
+           <span>{% if O.label == 'We rate higher' %}We rate it {{ O.ratio }}x its market chance - a mild lean, not a tip (this band beat the market 9-22 Dec on a small sample).
+            {% elif O.label == 'Price too short - avoid' %}We rate it at {{ O.ratio }}x its market chance - the market may be over-rating it (test T20).
             {% else %}Our chance is close to the market's{% if O.ratio and O.ratio > 1.4 %} (big disagreements are capped - they won 0 of 22 in testing){% endif %}.{% endif %}</span></div>{% endif %}
           {% else %}<div class="fl" style="margin-bottom:6px">No morning price, so no market or predicted chance.</div>{% endif %}
           <h6>Evidence behind the review</h6>

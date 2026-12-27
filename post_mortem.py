@@ -103,9 +103,9 @@ def explain(race_log, card):
     calls = []
     for nm, c in ch.items():
         lab = (c.get("odds") or {}).get("label")
-        if lab in ("Looks overpriced", "Shorter than it should be") and nm in res:
-            f_ = fp(res[nm]); good = (f_ == 1) if lab == "Looks overpriced" else (not f_ or f_ > 3)
-            calls.append(f"{nm} {('overpriced' if lab == 'Looks overpriced' else 'too short')}: {(_ord(f_) if f_ else 'DNF')} ({'right' if good else 'wrong'})")
+        if lab in ("We rate higher", "Price too short - avoid") and nm in res:
+            f_ = fp(res[nm]); good = (f_ == 1) if lab == "We rate higher" else (not f_ or f_ > 3)
+            calls.append(f"{nm} {('rated higher' if lab == 'We rate higher' else 'price too short')}: {(_ord(f_) if f_ else 'DNF')} ({'right' if good else 'wrong'})")
     if calls:
         out.append(dict(area="Price calls", predicted="; ".join(c.split(':')[0] for c in calls[:4]), actual="; ".join(c.split(': ')[1] for c in calls[:4]), ok=None, note=None))
     return dict(head=head, cls=cls, rows=out, winner=winner["horse"], winner_rank=rank)

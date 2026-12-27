@@ -489,6 +489,7 @@ def race_results_page():
     code = request.args.get("code", "")
     fp = os.path.join(_PRED_DIR, f"handicap_{want}.json")
     cards = {x["race_id"]: x for x in _json.load(open(fp, encoding="utf-8"))} if os.path.exists(fp) else {}
+    _relabel(cards.values())
     races = []
     for rid, r in log.items():
         if not rid.startswith(want + "|"): continue
@@ -601,7 +602,7 @@ def combined_page():
         return [], False
     srows, sprev = _ld(f"scorecard_{want}.json", f"preview_{want}.json")
     hraces, hprev = _ld(f"handicap_{want}.json", f"handicap_preview_{want}.json")
-    hraces = [r for r in hraces if not _HA.is_foreign(r)]
+    hraces = _relabel([r for r in hraces if not _HA.is_foreign(r)])
     for r_ in hraces:
         for h in r_.get("runners", []):
             h["price"] = _frac(h.get("morning_price"))
@@ -714,6 +715,7 @@ def _prep_review_race(r, date, res):
     """Full per-horse review analysis for one race, built once and kept until the card or results log changes."""
     import copy
     key = (date, r.get("race_id")); stamp = _review_stamp(date)
+    _relabel([r])
     hit = _REVIEW_CACHE.get(key)
     if hit and hit[0] == stamp:
         return hit[1]          # read-only after this point (Reviews page and horse detail never change it): no copy needed
@@ -954,6 +956,7 @@ def app_results():
     want = request.args.get("date") or (dates[0] if dates else _uk_today())
     fp = os.path.join(_PRED_DIR, f"handicap_{want}.json")
     cards = {x["race_id"]: x for x in _json.load(open(fp, encoding="utf-8"))} if os.path.exists(fp) else {}
+    _relabel(cards.values())
     races = []
     for rid, r in sorted(log.items()):
         if not rid.startswith(want + "|"): continue
@@ -1111,6 +1114,21 @@ def _bsp_for(rid, horse):
     day = _bsp_day(d_).get(str(int(t_)) if t_.isdigit() else t_) or {}
     return day.get(re.sub(r"[^a-z0-9]", "", re.sub(r"\((?:ire|gb|fr|ger|usa|us|uk|aus|nz|saf|ity|jpn)\)", "", str(horse).lower()))) or {}
 
+
+
+def _relabel(races):
+    """Display-only betting labels (27 Dec 2026). The label frozen on the card is kept as odds['label_locked'] and is what
+    forward tests T19/T20 use. Shown instead: ratio < 0.80 -> 'Price too short - avoid'; 1.05-1.20 -> 'We rate higher'
+    (the only band that beat the market, 9-22 Dec); everything else 'Fair'. 'Looks overpriced' is no longer shown."""
+    for r in races or []:
+        for h in r.get("runners") or []:
+            o = h.get("odds")
+            if not isinstance(o, dict) or o.get("label_locked") is not None: continue
+            o["label_locked"] = o.get("label")
+            ra = o.get("ratio")
+            if not isinstance(ra, (int, float)): continue
+            o["label"] = "Price too short - avoid" if ra < 0.80 else "We rate higher" if 1.05 <= ra < 1.20 else "Fair"
+    return races
 
 def _market_pos(race):
     """Morning-betting position of each runner next to our ranking (display only). 'buried' = market's top 3 but our bottom third."""

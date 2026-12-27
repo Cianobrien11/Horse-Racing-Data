@@ -145,7 +145,7 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
      <div class="ti"><div class="nm">{{ (r.code or '')|capitalize }}{% if r.cls %} C{{ r.cls }}{% endif %} &middot; {{ r.distance or '' }}</div><div class="mx">{{ r.active or r.n }} runners{% if (r.shape or {}).pace and r.shape.pace != 'unknown' %} &middot; {{ r.shape.pace }} pace{% endif %}</div></div>
      <div class="chev">&rsaquo;</div></div>
     {% set lc = r.runners|selectattr('verdict','equalto','Leading claims')|list %}
-    {% set ovp = [] %}{% for x in r.runners %}{% if ((x.h or {}).odds or {}).label == 'Looks overpriced' %}{% set _ = ovp.append(x) %}{% endif %}{% endfor %}
+    {% set ovp = [] %}{% for x in r.runners %}{% if ((x.h or {}).odds or {}).label == 'We rate higher' %}{% set _ = ovp.append(x) %}{% endif %}{% endfor %}
     {% if lc or ovp %}<div class="pk">
      {% for x in lc[:3] %}<span class="pill v0">{{ x.horse }}{% if x.price_txt %} {{ x.price_txt }}{% endif %}</span>{% endfor %}
      {% for x in ovp[:2] %}<span class="pill ov">&#9650; {{ x.horse }}</span>{% endfor %}
@@ -179,7 +179,7 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
   <div class="flt" id="flt"><button class="on" data-f="all">All</button><button data-f="0">Leading</button><button data-f="1">Each-way</button><button data-f="3">Oppose</button><button data-f="ov">Overpriced</button><button data-f="star">&#9733; Starred</button></div>
  {% for x in r.runners %}{% set h = x.h or {} %}{% set cd = h.card or {} %}{% set A = h.assess or {} %}{% set C = x.c or {} %}{% set O = h.odds or {} %}
   {% set hk = (x.horse|lower)|replace(' ','')|replace("'",'')|replace('-','')|replace('.','') %}
-  <article class="rn{{ ' nr' if C.nr }}" data-v="{{ C.vrank }}" data-ov="{{ 1 if O.label == 'Looks overpriced' else 0 }}" data-key="{{ hk }}">
+  <article class="rn{{ ' nr' if C.nr }}" data-v="{{ C.vrank }}" data-ov="{{ 1 if O.label == 'We rate higher' else 0 }}" data-key="{{ hk }}">
    <div class="h">
     <div class="no">{{ cd.saddle or '-' }}{% if cd.draw %}<small>({{ cd.draw }})</small>{% endif %}</div>
     <div><div class="n">{{ h.display_name or x.horse }}<button class="star" data-key="{{ hk }}" data-name="{{ x.horse }}" data-race="{{ r.time }} {{ r.course }}" data-rid="{{ r.race_id }}" data-date="{{ card_date }}" aria-label="Star">&#9733;</button></div>
@@ -192,7 +192,7 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
    </div>
    {% if A.fits %}<div class="fit">{% for f in A.fits %}<button class="{{ f.cls }}" data-t="fw"><span>{{ f.name }}</span><b>{{ f.level }}</b></button>{% endfor %}</div>
    <div class="fitwhy">{% for f in A.fits %}<div><b>{{ f.name }}:</b> {{ f.why }}</div>{% endfor %}</div>{% endif %}
-   {% if O.chance %}<div class="od">Our chance <b>{{ O.chance }}%</b> &middot; our odds <b>{{ O.fair }}</b> &middot; market {{ O.market }}%{% if O.label and O.label != 'Fair' %} <span class="pill {{ 'ov' if O.label == 'Looks overpriced' else 'sh' }}">{{ O.label }}</span>{% endif %}</div>{% endif %}
+   {% if O.chance %}<div class="od">Our chance <b>{{ O.chance }}%</b> &middot; our odds <b>{{ O.fair }}</b> &middot; market {{ O.market }}%{% if O.label and O.label != 'Fair' %} <span class="pill {{ 'ov' if O.label == 'We rate higher' else 'sh' }}">{{ O.label }}</span>{% endif %}</div>{% endif %}
    {% for t, s_ in (A.warn or []) %}{% if t == 'severe' and not C.nr %}<div class="alert">{{ s_ }}</div>{% endif %}{% endfor %}
    {% if A.quick %}<div class="qt">{% for lab_, txt_ in A.quick %}{% if lab_ not in ('Price','Form') %}<div class="ql q-{{ lab_|lower|replace(' ','-') }}"><b>{{ lab_ }}</b><span>{{ txt_ }}</span></div>{% endif %}{% endfor %}</div>{% endif %}
    {% set D = A.debut %}{% if D and D.best %}<div class="deb deb-{{ D.cls }}"><b>Handicap debut: {{ D.call }}</b> <span>ran to about {{ D.best.level }} vs {{ D.today }} ({{ ('%+d'|format(D.gap)) if D.gap is number else '' }} lb)</span></div>{% endif %}
@@ -293,7 +293,7 @@ table.t th{color:var(--mut);font-weight:600;font-size:11.5px}table.t td.v{text-a
   <div class="card scr"><table class="cmp"><tr><th>Horse</th><th>Morning</th><th>Now</th><th>Move</th><th>Market %</th><th>Ours %</th><th>Call</th></tr>
    {% for x in rl|sort(attribute='price_txt') %}{% set O = (x.h or {}).odds or {} %}
    <tr><td><b>{{ x.horse }}</b></td><td>{{ x.price_txt or '-' }}</td><td>{{ x.now_txt or '-' }}</td><td class="{{ 'pos' if x.move_lab == 'Shortened' else 'neg' if x.move_lab == 'Drifted' else '' }}">{{ x.move_lab or '-' }}</td>
-   <td>{{ O.market or '-' }}</td><td>{{ O.chance or '-' }}</td><td>{% if O.label and O.label != 'Fair' %}<span class="pill {{ 'ov' if O.label == 'Looks overpriced' else 'sh' }}">{{ 'Overpriced' if O.label == 'Looks overpriced' else 'Too short' }}</span>{% else %}<span class="mutd">fair</span>{% endif %}</td></tr>
+   <td>{{ O.market or '-' }}</td><td>{{ O.chance or '-' }}</td><td>{% if O.label and O.label != 'Fair' %}<span class="pill {{ 'ov' if O.label == 'We rate higher' else 'sh' }}">{{ 'Rate higher' if O.label == 'We rate higher' else 'Avoid' }}</span>{% else %}<span class="mutd">fair</span>{% endif %}</td></tr>
    {% endfor %}</table>
    <div class="mutd" style="margin-top:6px">Market % has the bookmaker margin removed. "Overpriced" and "Too short" are angles being tested (T19, T20), not tips.</div></div>
  </section>

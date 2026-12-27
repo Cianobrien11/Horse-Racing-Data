@@ -92,7 +92,7 @@ tr.r1 td{background:rgba(63,185,80,.08)} tr.issel td:first-child{box-shadow:inse
  <td class="num hide fl">{{ h.morning or '-' }}</td>
  <td class="num hide fl">{{ h.or_today or '-' }}</td>
  <td class="num hide fl">{{ h.odds.fair or '-' }}{% if h.odds.chance %} <span class="fl">({{ h.odds.chance }}%)</span>{% endif %}</td>
- <td>{% if h.odds.label == 'Looks overpriced' %}<span class="pill won">overpriced</span>{% elif h.odds.label == 'Shorter than it should be' %}<span class="pill lost">too short</span>{% elif h.odds.label %}<span class="fl">fair</span>{% else %}<span class="fl">-</span>{% endif %}</td>
+ <td>{% if h.odds.label == 'We rate higher' %}<span class="pill won">rated higher</span>{% elif h.odds.label == 'Price too short - avoid' %}<span class="pill lost">avoid</span>{% elif h.odds.label %}<span class="fl">fair</span>{% else %}<span class="fl">-</span>{% endif %}</td>
  <td>{% if h.verdict %}<span class="pill v{{ {'Leading claims':0,'Each-way claims':1,'Needs to improve':2,'Opposable':3}.get(h.verdict, 2) }}">{{ h.verdict }}</span>{% else %}-{% endif %}</td>
  <td class="num">{{ h.rank or '-' }}</td>
  <td>{% if h.review or h.positives or h.negatives %}<span class="tog" onclick="tg(this)">review &#9662;</span>{% endif %}</td>

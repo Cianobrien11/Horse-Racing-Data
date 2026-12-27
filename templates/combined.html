@@ -207,7 +207,7 @@ table.ct th:nth-child(2){background:#2c3a4f}
      {% if C.unconf %}<span class="v v1">Not on racecard - check</span>{% elif C.nr %}<span class="v v3">Non-runner</span>{% elif x.verdict %}<span class="v v{{ vmap.get(x.verdict,2) }}">{{ x.verdict }}</span>{% endif %}{% if not C.nr and h.mkt_pos %} <span class="v {{ 'v1' if h.buried else 'v2' }}" title="Morning betting position vs our ranking">{% if h.buried %}Market fancies it &middot; {% endif %}betting {{ h.mkt_pos|ord }} &middot; ours {{ h.our_pos|ord if h.our_pos else '-' }}</span>{% endif %}</div>
     <div class="px"><b>{{ x.price_txt or '-' }}</b><span>morning</span>{% if x.now_txt %}<span class="{{ 'dn' if x.move_lab == 'Shortened' else 'up' if x.move_lab == 'Drifted' else '' }}" style="font-weight:600">now {{ x.now_txt }}</span>{% endif %}</div>
    </div>
-   {% set O = h.odds or {} %}{% if O.chance %}<div class="odds {{ 'ov' if O.label == 'Looks overpriced' else 'sh' if O.label == 'Shorter than it should be' else '' }}">
+   {% set O = h.odds or {} %}{% if O.chance %}<div class="odds {{ 'ov' if O.label == 'We rate higher' else 'sh' if O.label == 'Price too short - avoid' else '' }}">
     <span>Our chance <b>{{ O.chance }}%</b></span><span>Our odds <b>{{ O.fair }}</b></span><span>Market {{ O.market }}%</span>
     {% if O.label and O.label != 'Fair' %}<span class="ol">{{ O.label }}</span>{% else %}<span class="fl0">Fair price</span>{% endif %}
    </div>{% endif %}
