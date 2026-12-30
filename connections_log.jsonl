@@ -6722,3 +6722,80 @@
 {"race_id": "2026-12-29|wolverhampton|2030", "date": "2026-12-29", "code": "flat", "horse": "Epictetus (IRE)", "fp": 5, "sp": 5.5, "jockey": "William Carver", "trainer": "J A Osborne"}
 {"race_id": "2026-12-29|wolverhampton|2030", "date": "2026-12-29", "code": "flat", "horse": "Cosmos Raj", "fp": 6, "sp": 15.0, "jockey": "Conor Whiteley", "trainer": "D O'Meara"}
 {"race_id": "2026-12-29|wolverhampton|2030", "date": "2026-12-29", "code": "flat", "horse": "Oratorical", "fp": 7, "sp": 6.0, "jockey": "Billy Loughnane", "trainer": "D Loughnane"}
+{"race_id": "2026-12-30|haydock-park|1215", "date": "2026-12-30", "code": "hurdle", "horse": "Supreme Force (IRE)", "fp": 1, "sp": 8.0, "jockey": "Daire James McConville", "trainer": "C E Longsdon"}
+{"race_id": "2026-12-30|haydock-park|1215", "date": "2026-12-30", "code": "hurdle", "horse": "Lost Frequencies (IRE)", "fp": 2, "sp": 6.0, "jockey": "Rebecca Hitchen", "trainer": "S England"}
+{"race_id": "2026-12-30|haydock-park|1215", "date": "2026-12-30", "code": "hurdle", "horse": "Doctor Midas (FR)", "fp": 3, "sp": 29.0, "jockey": "Ned Fox", "trainer": "Miss H C Knight"}
+{"race_id": "2026-12-30|haydock-park|1215", "date": "2026-12-30", "code": "hurdle", "horse": "Crack Ops", "fp": 4, "sp": 5.0, "jockey": "Ben Smith", "trainer": "O Greenall & J Guerriero"}
+{"race_id": "2026-12-30|haydock-park|1215", "date": "2026-12-30", "code": "hurdle", "horse": "Monaco Rules (IRE)", "fp": 5, "sp": 6.5, "jockey": "Joshua Thompson", "trainer": "Micky Hammond"}
+{"race_id": "2026-12-30|haydock-park|1215", "date": "2026-12-30", "code": "hurdle", "horse": "Biglesisback", "fp": 6, "sp": 9.0, "jockey": "Gregor Walkingshaw", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2026-12-30|haydock-park|1215", "date": "2026-12-30", "code": "hurdle", "horse": "La Zoubida (FR)", "fp": null, "sp": 9.0, "jockey": "Ella McGarry", "trainer": "N G Richards"}
+{"race_id": "2026-12-30|haydock-park|1215", "date": "2026-12-30", "code": "hurdle", "horse": "Aire Spray (IRE)", "fp": null, "sp": 7.5, "jockey": "Oscar Palmer", "trainer": "J Parkinson & S Smith"}
+{"race_id": "2026-12-30|haydock-park|1215", "date": "2026-12-30", "code": "hurdle", "horse": "Clondaw Royale (IRE)", "fp": null, "sp": 8.5, "jockey": "Benjamin Macey", "trainer": "J & A O'Neill"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "Twentysixsoldiers (IRE)", "fp": 1, "sp": 2.62, "jockey": "G Sheehan", "trainer": "Billy Aprahamian"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "Littlebobbydazzler", "fp": 2, "sp": 7.0, "jockey": "Toby Wynne", "trainer": "Mrs M Rowley"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "A Likeable Rogue (IRE)", "fp": 3, "sp": 3.25, "jockey": "B S Hughes", "trainer": "John Dawson"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "Musical Chairs (IRE)", "fp": 4, "sp": 10.0, "jockey": "Harry Cobden", "trainer": "N J Henderson"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "Brave Bard (IRE)", "fp": 5, "sp": 26.0, "jockey": "David Bass", "trainer": "B I Case"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "Foxy In The Park (IRE)", "fp": 6, "sp": 23.0, "jockey": "R P McLernon", "trainer": "J & A O'Neill"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "Moonrise Monarch", "fp": 7, "sp": 81.0, "jockey": "Freddie Gingell", "trainer": "P Hobbs & J White"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "Rockatansky (IRE)", "fp": 8, "sp": 5.5, "jockey": "Ben Jones", "trainer": "B Pauling"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "Abbey Farmer", "fp": 9, "sp": 501.0, "jockey": "Callum Bewley", "trainer": "N G Richards"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "Cool Ocean (IRE)", "fp": 10, "sp": 501.0, "jockey": "Jack Andrews", "trainer": "S Allwood"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "Lord Des Fresnes (FR)", "fp": 11, "sp": 151.0, "jockey": "Jack Tudor", "trainer": "O Greenall & J Guerriero"}
+{"race_id": "2026-12-30|haydock-park|1245", "date": "2026-12-30", "code": "hurdle", "horse": "Common People (IRE)", "fp": 12, "sp": 151.0, "jockey": "J J Burke", "trainer": "Christian Williams"}
+{"race_id": "2026-12-30|haydock-park|1315", "date": "2026-12-30", "code": "hurdle", "horse": "Bump And Run", "fp": 1, "sp": 1.8, "jockey": "Ned Fox", "trainer": "Miss V Williams"}
+{"race_id": "2026-12-30|haydock-park|1315", "date": "2026-12-30", "code": "hurdle", "horse": "Invino Honnetete (FR)", "fp": 2, "sp": 3.0, "jockey": "Tom Cannon", "trainer": "Kerry Lee"}
+{"race_id": "2026-12-30|haydock-park|1315", "date": "2026-12-30", "code": "hurdle", "horse": "Nichoir (FR)", "fp": 3, "sp": 34.0, "jockey": "J J Burke", "trainer": "Christian Williams"}
+{"race_id": "2026-12-30|haydock-park|1315", "date": "2026-12-30", "code": "hurdle", "horse": "Blackthorn (FR)", "fp": 4, "sp": 23.0, "jockey": "Jack Tudor", "trainer": "O Greenall & J Guerriero"}
+{"race_id": "2026-12-30|haydock-park|1315", "date": "2026-12-30", "code": "hurdle", "horse": "Fiery Logic", "fp": 5, "sp": 8.0, "jockey": "B S Hughes", "trainer": "D McCain Jnr"}
+{"race_id": "2026-12-30|haydock-park|1528", "date": "2026-12-30", "code": "hurdle", "horse": "Alsakib", "fp": 1, "sp": 9.0, "jockey": "B S Hughes", "trainer": "D McCain Jnr"}
+{"race_id": "2026-12-30|haydock-park|1528", "date": "2026-12-30", "code": "hurdle", "horse": "Static", "fp": 3, "sp": 2.62, "jockey": "Harry Brown", "trainer": "D McCain Jnr"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Pass The Buck (IRE)", "fp": 1, "sp": 4.0, "jockey": "Paul O'Brien", "trainer": "Harry Derham"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Valpovo", "fp": 2, "sp": 5.5, "jockey": "Kielan Woods", "trainer": "Ian Williams"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Nicomede (FR)", "fp": 3, "sp": 11.0, "jockey": "Dylan Johnston", "trainer": "D Pipe"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Pantile's Gift", "fp": 4, "sp": 10.0, "jockey": "Calum Hogan", "trainer": "Harry Derham"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Gypsy Beat (GER)", "fp": 5, "sp": 3.25, "jockey": "Jack Stenhouse", "trainer": "P Hobbs & J White"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Plan C (IRE)", "fp": 6, "sp": 34.0, "jockey": "Brendan Powell", "trainer": "A King"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Mississippi Shine (IRE)", "fp": 7, "sp": 13.0, "jockey": "C O'Farrell", "trainer": "N P Mulholland"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Hey Stella (IRE)", "fp": 8, "sp": 151.0, "jockey": "Harry Kimber", "trainer": "Faye Bramley"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Mick The Hat (IRE)", "fp": 9, "sp": 251.0, "jockey": "Ellis Collier", "trainer": "B J Llewellyn"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Accelereight (FR)", "fp": 10, "sp": 151.0, "jockey": "Harry Reed", "trainer": "Harry Derham"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Abdulhamid (IRE)", "fp": null, "sp": 29.0, "jockey": "S Bowen", "trainer": "O Murphy"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Poetry Of Time", "fp": null, "sp": 9.0, "jockey": "James Best", "trainer": "S Hosie"}
+{"race_id": "2026-12-30|taunton|1230", "date": "2026-12-30", "code": "hurdle", "horse": "Yo Soy (FR)", "fp": null, "sp": 17.0, "jockey": "Sam Twiston-Davies", "trainer": "P F Nicholls"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "Moore Brion (FR)", "fp": 1, "sp": 1.73, "jockey": "S Bowen", "trainer": "O Murphy"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "Skeeter Rock (IRE)", "fp": 2, "sp": 4.33, "jockey": "Isabelle Ryder", "trainer": "Jamie Snowden"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "Le Cold Grey (FR)", "fp": 3, "sp": 8.0, "jockey": "Sam Twiston-Davies", "trainer": "P F Nicholls"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "Tayant Blue (BEL)", "fp": 4, "sp": 67.0, "jockey": "C Gethings", "trainer": "Ben Clarke"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "Trooper Bisdee (IRE)", "fp": 5, "sp": 26.0, "jockey": "Brendan Powell", "trainer": "J Tizzard"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "Baddy Wood (IRE)", "fp": 6, "sp": 6.0, "jockey": "Jack Stenhouse", "trainer": "P Hobbs & J White"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "Savvy Stellar", "fp": 7, "sp": 151.0, "jockey": "James Best", "trainer": "N J Hawke"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "Queen Alice", "fp": 8, "sp": 21.0, "jockey": "Paul O'Brien", "trainer": "Harry Derham"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "Red Wine Supernova (IRE)", "fp": 9, "sp": 101.0, "jockey": "C O'Farrell", "trainer": "D Pipe"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "Soldier In Defence (IRE)", "fp": 10, "sp": 251.0, "jockey": "Rex Dingle", "trainer": "S Hosie"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "Honest John (IRE)", "fp": 11, "sp": 251.0, "jockey": "Kielan Woods", "trainer": "Christian Williams"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "West End Jeff (IRE)", "fp": 12, "sp": 201.0, "jockey": "Shane Quinlan", "trainer": "B Lund"}
+{"race_id": "2026-12-30|taunton|1300", "date": "2026-12-30", "code": "hurdle", "horse": "He's Happy (IRE)", "fp": null, "sp": 101.0, "jockey": "Dylan Johnston", "trainer": "S Hosie"}
+{"race_id": "2026-12-30|taunton|1400", "date": "2026-12-30", "code": "hurdle", "horse": "Mets Ta Ceinture (FR)", "fp": 1, "sp": 2.25, "jockey": "Harry Skelton", "trainer": "D Skelton"}
+{"race_id": "2026-12-30|taunton|1400", "date": "2026-12-30", "code": "hurdle", "horse": "Sorgean (FR)", "fp": 2, "sp": 34.0, "jockey": "Ben Godfrey", "trainer": "K Woollacott"}
+{"race_id": "2026-12-30|taunton|1400", "date": "2026-12-30", "code": "hurdle", "horse": "Babs", "fp": 3, "sp": 6.5, "jockey": "Kielan Woods", "trainer": "Henry Oliver"}
+{"race_id": "2026-12-30|taunton|1400", "date": "2026-12-30", "code": "hurdle", "horse": "Our Peggy (IRE)", "fp": 4, "sp": 3.75, "jockey": "Brendan Powell", "trainer": "J Tizzard"}
+{"race_id": "2026-12-30|taunton|1400", "date": "2026-12-30", "code": "hurdle", "horse": "Kamille Au Kanada (FR)", "fp": 5, "sp": 4.33, "jockey": "Sam Twiston-Davies", "trainer": "A J Honeyball"}
+{"race_id": "2026-12-30|taunton|1400", "date": "2026-12-30", "code": "hurdle", "horse": "Marvelous Dragones (FR)", "fp": null, "sp": 81.0, "jockey": "S Bowen", "trainer": "Jamie Snowden"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Ugo Bingo (FR)", "fp": 1, "sp": 8.5, "jockey": "Brendan Powell", "trainer": "J Tizzard"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Cooler Than Me", "fp": 2, "sp": 4.0, "jockey": "Fern O'Brien", "trainer": "F O'Brien"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Dalcassian Girl (IRE)", "fp": 3, "sp": 3.25, "jockey": "Jack Stenhouse", "trainer": "C Honour"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Tracking Treasure (IRE)", "fp": 4, "sp": 6.5, "jockey": "Stan Sheppard", "trainer": "M Sheppard"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Golden Wings (IRE)", "fp": 5, "sp": 81.0, "jockey": "C Gethings", "trainer": "G Harris"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Lady Kluck (IRE)", "fp": 6, "sp": 34.0, "jockey": "C O'Farrell", "trainer": "D Pipe"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "An Buachaill Rua (IRE)", "fp": 7, "sp": 15.0, "jockey": "Adam Wedge", "trainer": "Sheila Lewis"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Ashpriors", "fp": 8, "sp": 13.0, "jockey": "Sean Houlihan", "trainer": "P Hobbs & J White"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Super Saint (FR)", "fp": 9, "sp": 26.0, "jockey": "Sam Twiston-Davies", "trainer": "P F Nicholls"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Sky Blue Ribbon (IRE)", "fp": 10, "sp": 19.0, "jockey": "S Bowen", "trainer": "N P Mulholland"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Ocean Walz (FR)", "fp": 11, "sp": 19.0, "jockey": "Benjamin Poste", "trainer": "Mrs R Gasson"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Ashdown Forest (IRE)", "fp": null, "sp": 67.0, "jockey": "Tabitha Worsley", "trainer": "S-J Davies"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Charlies Jetaway (IRE)", "fp": null, "sp": 8.5, "jockey": "Bryan Carver", "trainer": "S Hosie"}
+{"race_id": "2026-12-30|taunton|1435", "date": "2026-12-30", "code": "hurdle", "horse": "Absolut Grey (FR)", "fp": null, "sp": 67.0, "jockey": "Harry Kimber", "trainer": "D Summersby"}
+{"race_id": "2026-12-30|taunton|1545", "date": "2026-12-30", "code": "hurdle", "horse": "Poet Laureate", "fp": 1, "sp": 3.0, "jockey": "Troy Walsh", "trainer": "C Gordon"}
+{"race_id": "2026-12-30|taunton|1545", "date": "2026-12-30", "code": "hurdle", "horse": "Walkadina", "fp": 2, "sp": 3.0, "jockey": "Amber Jackson-Fennell", "trainer": "D Pipe"}
+{"race_id": "2026-12-30|taunton|1545", "date": "2026-12-30", "code": "hurdle", "horse": "Colonel Nelson", "fp": 3, "sp": 7.0, "jockey": "Nathan Andrews", "trainer": "Nick Scholfield"}
