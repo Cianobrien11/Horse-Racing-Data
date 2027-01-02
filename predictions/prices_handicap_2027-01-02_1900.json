@@ -1,0 +1,49 @@
+{
+ "_meta": {
+  "date": "2027-01-02",
+  "checked": "2027-01-02 19:00",
+  "source": "Racing TV racecard (best odds shown)"
+ },
+ "2027-01-02|southwell|1930": {
+  "duchessofimmatin": 5.0,
+  "redcaberneigh": 1.833,
+  "ladyblanche": 9.5,
+  "celestialfire": 23.0,
+  "tinafromtransport": 12.0,
+  "cyberspace": 9.5
+ },
+ "_nr": {
+  "2027-01-02|southwell|1930": [
+   "Non-Runners 0/6 "
+  ],
+  "2027-01-02|southwell|2000": [
+   "Non-Runners 0/12 "
+  ],
+  "2027-01-02|southwell|2030": [
+   "Non-Runners 0/7 "
+  ]
+ },
+ "2027-01-02|southwell|2000": {
+  "carginbhui": 4.35,
+  "glamourshow": 21.0,
+  "projectwallace": 23.0,
+  "veydari": 9.0,
+  "secretguest": 8.0,
+  "dionbaker": 51.0,
+  "obsidianverse": 9.5,
+  "intervention": 6.0,
+  "decemstarr": 9.5,
+  "opalstorm": 34.0,
+  "fierce": 9.5,
+  "mayocounty": 13.0
+ },
+ "2027-01-02|southwell|2030": {
+  "gemmari": 8.5,
+  "charlieschoice": 6.0,
+  "ganodin": 3.75,
+  "narragansett": 7.0,
+  "currumbin": 4.5,
+  "salvezza": 12.0,
+  "amrum": 9.5
+ }
+}
