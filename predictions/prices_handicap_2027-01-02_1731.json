@@ -1,0 +1,75 @@
+{
+ "_meta": {
+  "date": "2027-01-02",
+  "checked": "2027-01-02 17:31",
+  "source": "Racing TV racecard (best odds shown)"
+ },
+ "2027-01-02|southwell|1830": {
+  "harrywho": 2.375,
+  "sovereigndawn": 5.5,
+  "ladyskipworth": 26.0,
+  "bailamorena": 11.0,
+  "justicetime": 19.0,
+  "windmill": 4.5,
+  "serenitybay": 26.0,
+  "dancingonthestars": 13.0
+ },
+ "_nr": {
+  "2027-01-02|southwell|1830": [
+   "Non-Runners 0/8 "
+  ],
+  "2027-01-02|southwell|1900": [
+   "Non-Runners 0/8 "
+  ],
+  "2027-01-02|southwell|1930": [
+   "Non-Runners 0/6 "
+  ],
+  "2027-01-02|southwell|2000": [
+   "Non-Runners 0/12 "
+  ],
+  "2027-01-02|southwell|2030": [
+   "Non-Runners 0/7 "
+  ]
+ },
+ "2027-01-02|southwell|1900": {
+  "coatimundi": 2.625,
+  "havanacohiba": 3.75,
+  "turboshandy": 19.0,
+  "auroravalkyrie": 21.0,
+  "champagnecharlee": 6.5,
+  "alphalegend": 8.0,
+  "pricetag": 13.0,
+  "leadingraya": 101.0
+ },
+ "2027-01-02|southwell|1930": {
+  "duchessofimmatin": 4.35,
+  "redcaberneigh": 1.909,
+  "ladyblanche": 10.0,
+  "celestialfire": 23.0,
+  "tinafromtransport": 12.0,
+  "cyberspace": 9.0
+ },
+ "2027-01-02|southwell|2000": {
+  "carginbhui": 4.35,
+  "glamourshow": 23.0,
+  "projectwallace": 26.0,
+  "veydari": 8.0,
+  "secretguest": 7.0,
+  "dionbaker": 41.0,
+  "obsidianverse": 10.0,
+  "intervention": 7.5,
+  "decemstarr": 9.5,
+  "opalstorm": 34.0,
+  "fierce": 9.5,
+  "mayocounty": 11.0
+ },
+ "2027-01-02|southwell|2030": {
+  "gemmari": 8.0,
+  "charlieschoice": 5.0,
+  "ganodin": 4.5,
+  "narragansett": 6.5,
+  "currumbin": 5.0,
+  "salvezza": 13.0,
+  "amrum": 8.5
+ }
+}
