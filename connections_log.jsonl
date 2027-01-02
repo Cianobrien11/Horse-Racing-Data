@@ -7328,3 +7328,184 @@
 {"race_id": "2027-01-01|windsor|1448", "date": "2027-01-01", "code": "hurdle", "horse": "Miss Carbo (FR)", "fp": 6, "sp": 8.0, "jockey": "Bradley Harris", "trainer": "N P Mulholland"}
 {"race_id": "2027-01-01|windsor|1448", "date": "2027-01-01", "code": "hurdle", "horse": "Jollie Dame", "fp": 7, "sp": 13.0, "jockey": "Tristan Durrell", "trainer": "D Skelton"}
 {"race_id": "2027-01-01|windsor|1448", "date": "2027-01-01", "code": "hurdle", "horse": "Lets Go To Vegas (IRE)", "fp": 8, "sp": 13.0, "jockey": "Toby McCain-Mitchell", "trainer": "A Ralph"}
+{"race_id": "2027-01-01|exeter|1145", "date": "2027-01-01", "code": "chase", "horse": "Purple Owl (IRE)", "fp": 1, "sp": 3.5, "jockey": "Troy Walsh", "trainer": "D Pipe"}
+{"race_id": "2027-01-01|exeter|1145", "date": "2027-01-01", "code": "chase", "horse": "Bonza Boy", "fp": 2, "sp": 6.5, "jockey": "Chad Bament", "trainer": "J Scott"}
+{"race_id": "2027-01-01|exeter|1145", "date": "2027-01-01", "code": "chase", "horse": "Exmoor Forest (IRE)", "fp": 3, "sp": 9.0, "jockey": "Isabelle Ryder", "trainer": "N J Hawke"}
+{"race_id": "2027-01-01|exeter|1145", "date": "2027-01-01", "code": "chase", "horse": "Korus (FR)", "fp": 4, "sp": 7.5, "jockey": "Richard Upton", "trainer": "W Greatrex"}
+{"race_id": "2027-01-01|exeter|1145", "date": "2027-01-01", "code": "chase", "horse": "John W Creasy (IRE)", "fp": 5, "sp": 8.5, "jockey": "Jack Stenhouse", "trainer": "C Honour"}
+{"race_id": "2027-01-01|exeter|1145", "date": "2027-01-01", "code": "chase", "horse": "Lacrima (FR)", "fp": null, "sp": 67.0, "jockey": "Nathan Andrews", "trainer": "Nick Scholfield"}
+{"race_id": "2027-01-01|exeter|1145", "date": "2027-01-01", "code": "chase", "horse": "Georges Street (IRE)", "fp": null, "sp": 4.5, "jockey": "Shane Fenelon", "trainer": "Harry Ryall"}
+{"race_id": "2027-01-01|exeter|1145", "date": "2027-01-01", "code": "chase", "horse": "Senor Diaz (IRE)", "fp": null, "sp": 8.5, "jockey": "Megan Bevan", "trainer": "J D Frost"}
+{"race_id": "2027-01-01|exeter|1330", "date": "2027-01-01", "code": "chase", "horse": "Lightonthewing (IRE)", "fp": 1, "sp": 10.0, "jockey": "Megan Bevan", "trainer": "Mrs S Gardner"}
+{"race_id": "2027-01-01|exeter|1330", "date": "2027-01-01", "code": "chase", "horse": "Gingerbred", "fp": 2, "sp": 2.5, "jockey": "Brendan Powell", "trainer": "J Tizzard"}
+{"race_id": "2027-01-01|exeter|1330", "date": "2027-01-01", "code": "chase", "horse": "Badbury Rings", "fp": 3, "sp": 5.5, "jockey": "Dylan Johnston", "trainer": "N P Mulholland"}
+{"race_id": "2027-01-01|exeter|1330", "date": "2027-01-01", "code": "chase", "horse": "Snapdance", "fp": 4, "sp": 3.0, "jockey": "Lorcan Williams", "trainer": "Chester Williams"}
+{"race_id": "2027-01-01|exeter|1330", "date": "2027-01-01", "code": "chase", "horse": "Bold Endeavour", "fp": null, "sp": 11.0, "jockey": "Jack Stenhouse", "trainer": "C Honour"}
+{"race_id": "2027-01-01|exeter|1440", "date": "2027-01-01", "code": "chase", "horse": "King Of The Lake", "fp": 1, "sp": 13.0, "jockey": "Chad Bament", "trainer": "J Scott"}
+{"race_id": "2027-01-01|exeter|1440", "date": "2027-01-01", "code": "chase", "horse": "Berkenshtaaap (IRE)", "fp": 2, "sp": 19.0, "jockey": "K Brogan", "trainer": "O Murphy"}
+{"race_id": "2027-01-01|exeter|1440", "date": "2027-01-01", "code": "chase", "horse": "Sinchi Roca (IRE)", "fp": 3, "sp": 6.0, "jockey": "Dylan Johnston", "trainer": "S Hosie"}
+{"race_id": "2027-01-01|exeter|1440", "date": "2027-01-01", "code": "chase", "horse": "Kloth Of Utopia (FR)", "fp": 4, "sp": 41.0, "jockey": "Liam Harrison", "trainer": "T R George"}
+{"race_id": "2027-01-01|exeter|1440", "date": "2027-01-01", "code": "chase", "horse": "In Limbo (IRE)", "fp": 5, "sp": 2.25, "jockey": "Jack Stenhouse", "trainer": "C Honour"}
+{"race_id": "2027-01-01|exeter|1440", "date": "2027-01-01", "code": "chase", "horse": "Lucky Bere (FR)", "fp": 6, "sp": 10.0, "jockey": "Rex Dingle", "trainer": "K Woollacott"}
+{"race_id": "2027-01-01|exeter|1440", "date": "2027-01-01", "code": "chase", "horse": "Legendary Luke (IRE)", "fp": 7, "sp": 5.5, "jockey": "Isabelle Ryder", "trainer": "Jamie Snowden"}
+{"race_id": "2027-01-01|exeter|1440", "date": "2027-01-01", "code": "chase", "horse": "Sea Warrior (IRE)", "fp": 8, "sp": 21.0, "jockey": "Brendan Powell", "trainer": "J Tizzard"}
+{"race_id": "2027-01-01|exeter|1440", "date": "2027-01-01", "code": "chase", "horse": "Royal Way (FR)", "fp": null, "sp": 12.0, "jockey": "Sean Houlihan", "trainer": "Jamie & Josh Moore"}
+{"race_id": "2027-01-01|musselburgh|1300", "date": "2027-01-01", "code": "chase", "horse": "Wearelongterm (IRE)", "fp": 1, "sp": 3.5, "jockey": "Ryan Mania", "trainer": "Mrs Dianne Sayer"}
+{"race_id": "2027-01-01|musselburgh|1300", "date": "2027-01-01", "code": "chase", "horse": "Soldier In Mayo (IRE)", "fp": 2, "sp": 2.75, "jockey": "B S Hughes", "trainer": "D McCain Jnr"}
+{"race_id": "2027-01-01|musselburgh|1300", "date": "2027-01-01", "code": "chase", "horse": "Jericoacoara (FR)", "fp": 3, "sp": 5.0, "jockey": "Craig Nichol", "trainer": "Micky Hammond"}
+{"race_id": "2027-01-01|musselburgh|1300", "date": "2027-01-01", "code": "chase", "horse": "The Hatchet (IRE)", "fp": 4, "sp": 5.5, "jockey": "D R Fox", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2027-01-01|musselburgh|1300", "date": "2027-01-01", "code": "chase", "horse": "Miss Arabella", "fp": 5, "sp": 15.0, "jockey": "P W Wadge", "trainer": "A M Thomson"}
+{"race_id": "2027-01-01|musselburgh|1300", "date": "2027-01-01", "code": "chase", "horse": "Chumlee (IRE)", "fp": null, "sp": 34.0, "jockey": "Bruce Lynn", "trainer": "Miss S E Forster"}
+{"race_id": "2027-01-01|musselburgh|1410", "date": "2027-01-01", "code": "chase", "horse": "Go West (IRE)", "fp": 1, "sp": 2.2, "jockey": "Freddie Gingell", "trainer": "P F Nicholls"}
+{"race_id": "2027-01-01|musselburgh|1410", "date": "2027-01-01", "code": "chase", "horse": "Jet To Vegas (IRE)", "fp": 2, "sp": 2.75, "jockey": "B S Hughes", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2027-01-01|musselburgh|1410", "date": "2027-01-01", "code": "chase", "horse": "Dubai Days (IRE)", "fp": 3, "sp": 11.0, "jockey": "Bruce Lynn", "trainer": "N W Alexander"}
+{"race_id": "2027-01-01|musselburgh|1410", "date": "2027-01-01", "code": "chase", "horse": "Dr T J Eckleburg (IRE)", "fp": 4, "sp": 15.0, "jockey": "Conor Ring", "trainer": "Mrs C Williams"}
+{"race_id": "2027-01-01|musselburgh|1410", "date": "2027-01-01", "code": "chase", "horse": "Intense Approach", "fp": null, "sp": 9.5, "jockey": "Dylan Kidd", "trainer": "J C McConnell"}
+{"race_id": "2027-01-01|newcastle|1344", "date": "2027-01-01", "code": "flat", "horse": "Rory's Gold (IRE)", "fp": 1, "sp": 5.0, "jockey": "Amie Waugh", "trainer": "S Waugh"}
+{"race_id": "2027-01-01|newcastle|1344", "date": "2027-01-01", "code": "flat", "horse": "Haveyoumissedme", "fp": 2, "sp": 6.0, "jockey": "A Mullen", "trainer": "I Jardine"}
+{"race_id": "2027-01-01|newcastle|1344", "date": "2027-01-01", "code": "flat", "horse": "Golspie (IRE)", "fp": 3, "sp": 6.5, "jockey": "Dylan Hogan", "trainer": "P Morris"}
+{"race_id": "2027-01-01|newcastle|1344", "date": "2027-01-01", "code": "flat", "horse": "Geo (IRE)", "fp": 4, "sp": 3.25, "jockey": "P Mulrennan", "trainer": "J S Goldie"}
+{"race_id": "2027-01-01|newcastle|1344", "date": "2027-01-01", "code": "flat", "horse": "Humble Spark (IRE)", "fp": 5, "sp": 6.0, "jockey": "Lauren Young", "trainer": "J S Goldie"}
+{"race_id": "2027-01-01|newcastle|1344", "date": "2027-01-01", "code": "flat", "horse": "Titian (IRE)", "fp": 6, "sp": 15.0, "jockey": "Ryan Sexton", "trainer": "Miss J A Camacho"}
+{"race_id": "2027-01-01|newcastle|1344", "date": "2027-01-01", "code": "flat", "horse": "Seventy", "fp": 7, "sp": 12.0, "jockey": "Shane Gray", "trainer": "S England"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Eagles Dream (IRE)", "fp": 1, "sp": 26.0, "jockey": "Lexie Clarkson", "trainer": "T Davidson"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Letmeseethecolts", "fp": 2, "sp": 7.5, "jockey": "Joanna Mason", "trainer": "B Ellison"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Bruce Banner (IRE)", "fp": 3, "sp": 11.0, "jockey": "Paddy Bradley", "trainer": "R Menzies"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Angelardo (IRE)", "fp": 4, "sp": 29.0, "jockey": "Mark Winn", "trainer": "L Bailey"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Habari (IRE)", "fp": 5, "sp": 3.75, "jockey": "Shane Gray", "trainer": "D Bourke"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Prince Achille", "fp": 6, "sp": 10.0, "jockey": "J Garritty", "trainer": "Jedd O'Keeffe"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Mazza", "fp": 7, "sp": 34.0, "jockey": "A Mullen", "trainer": "C Grant"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Annandale (IRE)", "fp": 8, "sp": 51.0, "jockey": "Rhys Elliott", "trainer": "J S Goldie"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Titainium", "fp": 9, "sp": 3.25, "jockey": "Oliver Stammers", "trainer": "Grant Tuer"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Jedhi Knight", "fp": 10, "sp": 26.0, "jockey": "K T O'Neill", "trainer": "P T Midgley"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Alpine Sierra (IRE)", "fp": 11, "sp": 17.0, "jockey": "P Mulrennan", "trainer": "J S Goldie"}
+{"race_id": "2027-01-01|newcastle|1419", "date": "2027-01-01", "code": "flat", "horse": "Spirit Of Nature (IRE)", "fp": 12, "sp": 7.5, "jockey": "Lauren Young", "trainer": "J S Goldie"}
+{"race_id": "2027-01-01|newcastle|1529", "date": "2027-01-01", "code": "flat", "horse": "Teardrops", "fp": 1, "sp": 6.0, "jockey": "Charlie Tucker", "trainer": "A W Carroll"}
+{"race_id": "2027-01-01|newcastle|1529", "date": "2027-01-01", "code": "flat", "horse": "Sugar Baby", "fp": 2, "sp": 11.0, "jockey": "Mark Winn", "trainer": "P D Niven"}
+{"race_id": "2027-01-01|newcastle|1529", "date": "2027-01-01", "code": "flat", "horse": "Hunky Dory", "fp": 3, "sp": 8.5, "jockey": "Tom Kiely-Marshall", "trainer": "Miss L A Perratt"}
+{"race_id": "2027-01-01|newcastle|1529", "date": "2027-01-01", "code": "flat", "horse": "Little Mi Mi (IRE)", "fp": 4, "sp": 17.0, "jockey": "A Mullen", "trainer": "I Jardine"}
+{"race_id": "2027-01-01|newcastle|1529", "date": "2027-01-01", "code": "flat", "horse": "Paddy's Day (IRE)", "fp": 5, "sp": 3.25, "jockey": "Alex Jary", "trainer": "N Tinkler"}
+{"race_id": "2027-01-01|newcastle|1529", "date": "2027-01-01", "code": "flat", "horse": "Wen Moon (IRE)", "fp": 6, "sp": 9.5, "jockey": "Greg Fairley", "trainer": "I Jardine"}
+{"race_id": "2027-01-01|newcastle|1529", "date": "2027-01-01", "code": "flat", "horse": "Ashen (IRE)", "fp": 7, "sp": 6.0, "jockey": "Lauren Young", "trainer": "J S Goldie"}
+{"race_id": "2027-01-01|newcastle|1529", "date": "2027-01-01", "code": "flat", "horse": "Herakles (IRE)", "fp": 8, "sp": 29.0, "jockey": "K T O'Neill", "trainer": "P T Midgley"}
+{"race_id": "2027-01-01|newcastle|1529", "date": "2027-01-01", "code": "flat", "horse": "Our Absent Friends (IRE)", "fp": 9, "sp": 9.0, "jockey": "Rowan Scott", "trainer": "T Davidson"}
+{"race_id": "2027-01-01|newcastle|1529", "date": "2027-01-01", "code": "flat", "horse": "Fenlander", "fp": 10, "sp": 34.0, "jockey": "Warren Fentiman", "trainer": "Olly Williams"}
+{"race_id": "2027-01-01|newcastle|1600", "date": "2027-01-01", "code": "flat", "horse": "Francesi (IRE)", "fp": 1, "sp": 8.5, "jockey": "Darragh O'Sullivan", "trainer": "A W Carroll"}
+{"race_id": "2027-01-01|newcastle|1600", "date": "2027-01-01", "code": "flat", "horse": "Barleybrown", "fp": 2, "sp": 10.0, "jockey": "Joanna Mason", "trainer": "Mrs R Carr"}
+{"race_id": "2027-01-01|newcastle|1600", "date": "2027-01-01", "code": "flat", "horse": "Sea Legend (FR)", "fp": 3, "sp": 9.5, "jockey": "Lauren Young", "trainer": "J S Goldie"}
+{"race_id": "2027-01-01|newcastle|1600", "date": "2027-01-01", "code": "flat", "horse": "Second Fiddle (IRE)", "fp": 4, "sp": 15.0, "jockey": "A Mullen", "trainer": "I Jardine"}
+{"race_id": "2027-01-01|newcastle|1600", "date": "2027-01-01", "code": "flat", "horse": "Poppeye", "fp": 5, "sp": 3.25, "jockey": "Oliver Stammers", "trainer": "Grant Tuer"}
+{"race_id": "2027-01-01|newcastle|1600", "date": "2027-01-01", "code": "flat", "horse": "Izzari (GER)", "fp": 6, "sp": 21.0, "jockey": "Cara Tuke", "trainer": "I Jardine"}
+{"race_id": "2027-01-01|newcastle|1600", "date": "2027-01-01", "code": "flat", "horse": "Starliner (IRE)", "fp": 7, "sp": 13.0, "jockey": "William Pyle", "trainer": "Miss L A Perratt"}
+{"race_id": "2027-01-01|newcastle|1600", "date": "2027-01-01", "code": "flat", "horse": "Bajan Bandit", "fp": 8, "sp": 8.5, "jockey": "Dylan Hogan", "trainer": "P Morris"}
+{"race_id": "2027-01-01|newcastle|1600", "date": "2027-01-01", "code": "flat", "horse": "Dragonflame (FR)", "fp": 9, "sp": 4.0, "jockey": "Paddy Bradley", "trainer": "R Menzies"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Ana Emaraaty (IRE)", "fp": 1, "sp": 8.5, "jockey": "P Mulrennan", "trainer": "J S Goldie"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Concert Boy (IRE)", "fp": 2, "sp": 3.12, "jockey": "Rowan Scott", "trainer": "K Scott"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Union Island (IRE)", "fp": 3, "sp": 9.5, "jockey": "Oliver Stammers", "trainer": "C Johnston"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Walk On Walk On (IRE)", "fp": 4, "sp": 11.0, "jockey": "Ryan Sexton", "trainer": "P A Kirby"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Nakatomi (IRE)", "fp": 5, "sp": 3.5, "jockey": "Rhys Elliott", "trainer": "A D Brown"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Bosom Pals", "fp": 6, "sp": 21.0, "jockey": "William Pyle", "trainer": "T D Barron"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Trais Fluors", "fp": 7, "sp": 19.0, "jockey": "Paddy Bradley", "trainer": "Miss L A Perratt"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Archangel Josepi (IRE)", "fp": 8, "sp": 8.5, "jockey": "Shane Gray", "trainer": "K Scott"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Abu Royal (IRE)", "fp": 9, "sp": 15.0, "jockey": "Joanna Mason", "trainer": "L Morgan"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Southern Warrior (IRE)", "fp": 10, "sp": 51.0, "jockey": "Warren Fentiman", "trainer": "Olly Williams"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Marlena's Prince (IRE)", "fp": 11, "sp": 81.0, "jockey": "Aiden Brookes", "trainer": "Micky Hammond"}
+{"race_id": "2027-01-01|newcastle|1630", "date": "2027-01-01", "code": "flat", "horse": "Ice Show", "fp": 12, "sp": 34.0, "jockey": "Mark Winn", "trainer": "D O'Meara"}
+{"race_id": "2027-01-01|newcastle|1700", "date": "2027-01-01", "code": "flat", "horse": "Ay Gee Ell (IRE)", "fp": 1, "sp": 5.5, "jockey": "Alex Jary", "trainer": "P T Midgley"}
+{"race_id": "2027-01-01|newcastle|1700", "date": "2027-01-01", "code": "flat", "horse": "Uncle Sam", "fp": 2, "sp": 2.0, "jockey": "Ryan Kavanagh", "trainer": "R Craggs"}
+{"race_id": "2027-01-01|newcastle|1700", "date": "2027-01-01", "code": "flat", "horse": "Water Of Leith (IRE)", "fp": 3, "sp": 9.5, "jockey": "Lauren Young", "trainer": "J S Goldie"}
+{"race_id": "2027-01-01|newcastle|1700", "date": "2027-01-01", "code": "flat", "horse": "Henery Hawk", "fp": 4, "sp": 17.0, "jockey": "Tom Kiely-Marshall", "trainer": "Miss L A Perratt"}
+{"race_id": "2027-01-01|newcastle|1700", "date": "2027-01-01", "code": "flat", "horse": "Golden Havana (IRE)", "fp": 5, "sp": 6.0, "jockey": "Rhys Elliott", "trainer": "M Dods"}
+{"race_id": "2027-01-01|newcastle|1700", "date": "2027-01-01", "code": "flat", "horse": "Knicks (IRE)", "fp": 6, "sp": 12.0, "jockey": "Finlay Bassett", "trainer": "M & D Easterby"}
+{"race_id": "2027-01-01|newcastle|1700", "date": "2027-01-01", "code": "flat", "horse": "Devil's Angel", "fp": 7, "sp": 41.0, "jockey": "Ethan Tindall", "trainer": "P Morris"}
+{"race_id": "2027-01-01|newcastle|1700", "date": "2027-01-01", "code": "flat", "horse": "Powernap", "fp": 8, "sp": 34.0, "jockey": "Jack Nicholls", "trainer": "J Bedi"}
+{"race_id": "2027-01-01|newcastle|1730", "date": "2027-01-01", "code": "flat", "horse": "Lord Abama (IRE)", "fp": 1, "sp": 4.5, "jockey": "Rhys Elliott", "trainer": "M Dods"}
+{"race_id": "2027-01-01|newcastle|1730", "date": "2027-01-01", "code": "flat", "horse": "Bibendum", "fp": 2, "sp": 5.5, "jockey": "Tom Kiely-Marshall", "trainer": "Miss J A Camacho"}
+{"race_id": "2027-01-01|newcastle|1730", "date": "2027-01-01", "code": "flat", "horse": "Havanagreattime (IRE)", "fp": 3, "sp": 4.5, "jockey": "Warren Fentiman", "trainer": "Mrs R Carr"}
+{"race_id": "2027-01-01|newcastle|1730", "date": "2027-01-01", "code": "flat", "horse": "Bonito Cavalo", "fp": 4, "sp": 26.0, "jockey": "Lauren Young", "trainer": "J S Goldie"}
+{"race_id": "2027-01-01|newcastle|1730", "date": "2027-01-01", "code": "flat", "horse": "Ellie's De Vega", "fp": 5, "sp": 7.0, "jockey": "Jake Dickson", "trainer": "P A Kirby"}
+{"race_id": "2027-01-01|newcastle|1730", "date": "2027-01-01", "code": "flat", "horse": "Auntie Jo", "fp": 6, "sp": 4.0, "jockey": "Ashley Lewis", "trainer": "K Scott"}
+{"race_id": "2027-01-01|southwell|1350", "date": "2027-01-01", "code": "flat", "horse": "Caramay", "fp": 1, "sp": 7.0, "jockey": "Lewis Edmunds", "trainer": "W Muir & C Grassick"}
+{"race_id": "2027-01-01|southwell|1350", "date": "2027-01-01", "code": "flat", "horse": "Maneater", "fp": 2, "sp": 10.0, "jockey": "George Wood", "trainer": "R Spencer"}
+{"race_id": "2027-01-01|southwell|1350", "date": "2027-01-01", "code": "flat", "horse": "Darn Hot Dame", "fp": 3, "sp": 4.33, "jockey": "Kaiya Fraser", "trainer": "T Ward"}
+{"race_id": "2027-01-01|southwell|1350", "date": "2027-01-01", "code": "flat", "horse": "Melody De Vega (IRE)", "fp": 4, "sp": 7.5, "jockey": "Isobelle Chalmers", "trainer": "J Insole"}
+{"race_id": "2027-01-01|southwell|1350", "date": "2027-01-01", "code": "flat", "horse": "Sibling Rivelry", "fp": 5, "sp": 6.5, "jockey": "Jack Dace", "trainer": "D M Simcock"}
+{"race_id": "2027-01-01|southwell|1350", "date": "2027-01-01", "code": "flat", "horse": "Aequitas (FR)", "fp": null, "sp": 4.0, "jockey": "Cieren Fallon", "trainer": "D O'Meara"}
+{"race_id": "2027-01-01|southwell|1350", "date": "2027-01-01", "code": "flat", "horse": "Helga", "fp": null, "sp": 8.0, "jockey": "George Bass", "trainer": "J Channon"}
+{"race_id": "2027-01-01|southwell|1500", "date": "2027-01-01", "code": "flat", "horse": "Lord Ragnar (IRE)", "fp": 1, "sp": 2.88, "jockey": "Rhys Clutterbuck", "trainer": "E A L Dunlop"}
+{"race_id": "2027-01-01|southwell|1500", "date": "2027-01-01", "code": "flat", "horse": "Zambezi Shark", "fp": 2, "sp": 4.33, "jockey": "Marco Ghiani", "trainer": "S C Williams"}
+{"race_id": "2027-01-01|southwell|1500", "date": "2027-01-01", "code": "flat", "horse": "Palms Oasis", "fp": 3, "sp": 2.88, "jockey": "Ross Coakley", "trainer": "R Varian"}
+{"race_id": "2027-01-01|southwell|1500", "date": "2027-01-01", "code": "flat", "horse": "Angel Sense", "fp": 4, "sp": 13.0, "jockey": "L Morris", "trainer": "M Botti"}
+{"race_id": "2027-01-01|southwell|1500", "date": "2027-01-01", "code": "flat", "horse": "My A'ali Baba", "fp": 5, "sp": 10.0, "jockey": "T Eaves", "trainer": "P D Evans"}
+{"race_id": "2027-01-01|southwell|1539", "date": "2027-01-01", "code": "flat", "horse": "Dapper Guest (IRE)", "fp": 1, "sp": 21.0, "jockey": "Connor Planas", "trainer": "G G Margarson"}
+{"race_id": "2027-01-01|southwell|1539", "date": "2027-01-01", "code": "flat", "horse": "Montassib", "fp": 2, "sp": 4.33, "jockey": "Cieren Fallon", "trainer": "W J Haggas"}
+{"race_id": "2027-01-01|southwell|1539", "date": "2027-01-01", "code": "flat", "horse": "Kodi Lion (IRE)", "fp": 3, "sp": 9.0, "jockey": "K Stott", "trainer": "M Appleby"}
+{"race_id": "2027-01-01|southwell|1539", "date": "2027-01-01", "code": "flat", "horse": "Cavallo Bay", "fp": 4, "sp": 67.0, "jockey": "D C Costello", "trainer": "Miss Gay Kelleway"}
+{"race_id": "2027-01-01|southwell|1539", "date": "2027-01-01", "code": "flat", "horse": "Aurora Majesty (IRE)", "fp": 5, "sp": 3.0, "jockey": "L Morris", "trainer": "A Watson"}
+{"race_id": "2027-01-01|southwell|1539", "date": "2027-01-01", "code": "flat", "horse": "Yorkshire (IRE)", "fp": 6, "sp": 8.5, "jockey": "Jack Callan", "trainer": "E Bethell"}
+{"race_id": "2027-01-01|southwell|1539", "date": "2027-01-01", "code": "flat", "horse": "Walsingham (IRE)", "fp": 7, "sp": 26.0, "jockey": "T Eaves", "trainer": "R Craggs"}
+{"race_id": "2027-01-01|southwell|1539", "date": "2027-01-01", "code": "flat", "horse": "Amada Mila (CHI)", "fp": 8, "sp": 101.0, "jockey": "Daniel Muscutt", "trainer": "J R Fanshawe"}
+{"race_id": "2027-01-01|southwell|1539", "date": "2027-01-01", "code": "flat", "horse": "The Watcher (IRE)", "fp": 9, "sp": 3.25, "jockey": "C Lee", "trainer": "K R Burke"}
+{"race_id": "2027-01-01|southwell|1539", "date": "2027-01-01", "code": "flat", "horse": "Legal Reform (IRE)", "fp": 10, "sp": 41.0, "jockey": "Jason Hart", "trainer": "M Herrington"}
+{"race_id": "2027-01-01|southwell|1539", "date": "2027-01-01", "code": "flat", "horse": "Sword", "fp": 11, "sp": 29.0, "jockey": "Jack Dace", "trainer": "S C Williams"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Caviar Cowboy", "fp": 1, "sp": 7.0, "jockey": "Daniel Muscutt", "trainer": "J R Fanshawe"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Tip Foster", "fp": 2, "sp": 6.5, "jockey": "C Lee", "trainer": "T D Barron"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Evening Blues (IRE)", "fp": 3, "sp": 5.0, "jockey": "Jason Hart", "trainer": "M Herrington"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Artagnan (IRE)", "fp": 4, "sp": 10.0, "jockey": "Edward Greatrex", "trainer": "Ian Williams"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Jel Pepper (IRE)", "fp": 5, "sp": 10.0, "jockey": "Marco Ghiani", "trainer": "S C Williams"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Weffaag", "fp": 6, "sp": 6.5, "jockey": "George Wood", "trainer": "Joey Ramsden"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Irish Nectar", "fp": 7, "sp": 15.0, "jockey": "Lewis Edmunds", "trainer": "M Herrington"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Pietro (IRE)", "fp": 8, "sp": 15.0, "jockey": "Jonny Peate", "trainer": "J R Fanshawe"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Kolkata Knight (IRE)", "fp": 9, "sp": 10.0, "jockey": "Pierre-Louis Jamin", "trainer": "Tom Dascombe"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Leading Times", "fp": 10, "sp": 8.5, "jockey": "Kaiya Fraser", "trainer": "R Menzies"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Supreme King (IRE)", "fp": 11, "sp": 34.0, "jockey": "T Eaves", "trainer": "P D Evans"}
+{"race_id": "2027-01-01|southwell|1610", "date": "2027-01-01", "code": "flat", "horse": "Sea Cookie (IRE)", "fp": 12, "sp": 29.0, "jockey": "J P Sullivan", "trainer": "Mrs R Carr"}
+{"race_id": "2027-01-01|southwell|1645", "date": "2027-01-01", "code": "flat", "horse": "Kylian (IRE)", "fp": 1, "sp": 3.75, "jockey": "Marco Ghiani", "trainer": "R M H Cowell"}
+{"race_id": "2027-01-01|southwell|1645", "date": "2027-01-01", "code": "flat", "horse": "Elara May", "fp": 2, "sp": 13.0, "jockey": "Edward Greatrex", "trainer": "P J McBride"}
+{"race_id": "2027-01-01|southwell|1645", "date": "2027-01-01", "code": "flat", "horse": "Rhythm N Hooves", "fp": 3, "sp": 21.0, "jockey": "Barry McHugh", "trainer": "R M H Cowell"}
+{"race_id": "2027-01-01|southwell|1645", "date": "2027-01-01", "code": "flat", "horse": "Fivethousandtoone (IRE)", "fp": 4, "sp": 23.0, "jockey": "Sean Kirrane", "trainer": "T D Easterby"}
+{"race_id": "2027-01-01|southwell|1645", "date": "2027-01-01", "code": "flat", "horse": "Germanic (IRE)", "fp": 5, "sp": 15.0, "jockey": "C Lee", "trainer": "Miss J A Camacho"}
+{"race_id": "2027-01-01|southwell|1645", "date": "2027-01-01", "code": "flat", "horse": "Veblen Good (IRE)", "fp": 6, "sp": 15.0, "jockey": "Jack Dace", "trainer": "S C Williams"}
+{"race_id": "2027-01-01|southwell|1645", "date": "2027-01-01", "code": "flat", "horse": "Ancient State (IRE)", "fp": 7, "sp": 7.5, "jockey": "Shay Farmer", "trainer": "Adam Kirby"}
+{"race_id": "2027-01-01|southwell|1645", "date": "2027-01-01", "code": "flat", "horse": "Tatterstall (IRE)", "fp": 8, "sp": 21.0, "jockey": "Daniel Muscutt", "trainer": "M Dods"}
+{"race_id": "2027-01-01|southwell|1645", "date": "2027-01-01", "code": "flat", "horse": "Law Of Average", "fp": 9, "sp": 41.0, "jockey": "Joey Haynes", "trainer": "C Banham"}
+{"race_id": "2027-01-01|southwell|1645", "date": "2027-01-01", "code": "flat", "horse": "Elyam", "fp": 10, "sp": 2.38, "jockey": "Jason Hart", "trainer": "M Herrington"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Notimelikedpresent (IRE)", "fp": 1, "sp": 3.5, "jockey": "Simon Torrens", "trainer": "R Tyner"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Another Ocana (IRE)", "fp": 2, "sp": 15.0, "jockey": "Alan O'Sullivan", "trainer": "L J Archdeacon"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Revolut Ned (IRE)", "fp": 3, "sp": 8.0, "jockey": "Mr B M Coonan", "trainer": "William P Murphy"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Urbs Intacta Manet (IRE)", "fp": 4, "sp": 19.0, "jockey": "Darragh O'Keeffe", "trainer": "J P Flavin"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Onefortheditch (IRE)", "fp": 5, "sp": 3.75, "jockey": "Peter Smithers", "trainer": "E F Gallagher"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Brown Boots (IRE)", "fp": 6, "sp": 8.5, "jockey": "Brian Hayes", "trainer": "L P Cusack"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Ballinaboola Gold (IRE)", "fp": 7, "sp": 9.0, "jockey": "Danny Mullins", "trainer": "R Donohoe"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Orlando Spirit (FR)", "fp": 8, "sp": 11.0, "jockey": "Sean O'Keeffe", "trainer": "Paul Power"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Island Mccoo (IRE)", "fp": null, "sp": 26.0, "jockey": "Daniel King", "trainer": "D Duggan"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Maciver (IRE)", "fp": null, "sp": 41.0, "jockey": "John Aherne", "trainer": "A O'Grady"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Kyle Valley (IRE)", "fp": null, "sp": 34.0, "jockey": "Ross Sugrue", "trainer": "P J Rothwell"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Drumadeise (IRE)", "fp": null, "sp": 15.0, "jockey": "Gearoid Brouder", "trainer": "P Corkery"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Annie Questions (IRE)", "fp": null, "sp": 81.0, "jockey": "Mr M J Walsh", "trainer": "Brendan Walsh"}
+{"race_id": "2027-01-01|tramore|1530", "date": "2027-01-01", "code": "chase", "horse": "Grange Soldier (IRE)", "fp": null, "sp": 41.0, "jockey": "Sean Flanagan", "trainer": "J J Mangan"}
+{"race_id": "2027-01-01|windsor|1230", "date": "2027-01-01", "code": "chase", "horse": "Soldier's Leap (IRE)", "fp": 1, "sp": 4.5, "jockey": "Jack Andrews", "trainer": "T Ellis"}
+{"race_id": "2027-01-01|windsor|1230", "date": "2027-01-01", "code": "chase", "horse": "Jhentong Enki (FR)", "fp": 2, "sp": 19.0, "jockey": "Charlie Hammond", "trainer": "B Pauling"}
+{"race_id": "2027-01-01|windsor|1230", "date": "2027-01-01", "code": "chase", "horse": "Across Earth (IRE)", "fp": 3, "sp": 4.33, "jockey": "Caoilin Quinn", "trainer": "Jamie & Josh Moore"}
+{"race_id": "2027-01-01|windsor|1230", "date": "2027-01-01", "code": "chase", "horse": "Minella Marathon", "fp": 4, "sp": 19.0, "jockey": "Tristan Durrell", "trainer": "D Skelton"}
+{"race_id": "2027-01-01|windsor|1230", "date": "2027-01-01", "code": "chase", "horse": "Air Apparent (IRE)", "fp": 5, "sp": 7.5, "jockey": "Sam Twiston-Davies", "trainer": "J W Mullins"}
+{"race_id": "2027-01-01|windsor|1230", "date": "2027-01-01", "code": "chase", "horse": "Kel Du Large (FR)", "fp": 6, "sp": 5.0, "jockey": "G Sheehan", "trainer": "Jamie Snowden"}
+{"race_id": "2027-01-01|windsor|1230", "date": "2027-01-01", "code": "chase", "horse": "Jamada (IRE)", "fp": 7, "sp": 4.5, "jockey": "S Bowen", "trainer": "O Murphy"}
+{"race_id": "2027-01-01|windsor|1413", "date": "2027-01-01", "code": "chase", "horse": "Kalif D'airy (FR)", "fp": 1, "sp": 17.0, "jockey": "Caoilin Quinn", "trainer": "Jamie & Josh Moore"}
+{"race_id": "2027-01-01|windsor|1413", "date": "2027-01-01", "code": "chase", "horse": "Le Tiep's Sacre (FR)", "fp": 2, "sp": 5.0, "jockey": "Freddie Mitchell", "trainer": "Jamie & Josh Moore"}
+{"race_id": "2027-01-01|windsor|1413", "date": "2027-01-01", "code": "chase", "horse": "Nardaran (FR)", "fp": 3, "sp": 5.0, "jockey": "Sam Twiston-Davies", "trainer": "P F Nicholls"}
+{"race_id": "2027-01-01|windsor|1413", "date": "2027-01-01", "code": "chase", "horse": "Joe Cotton (IRE)", "fp": 4, "sp": 13.0, "jockey": "Bryan Carver", "trainer": "J Scott"}
+{"race_id": "2027-01-01|windsor|1413", "date": "2027-01-01", "code": "chase", "horse": "Eyed", "fp": 5, "sp": 26.0, "jockey": "C O'Farrell", "trainer": "H Morrison"}
+{"race_id": "2027-01-01|windsor|1413", "date": "2027-01-01", "code": "chase", "horse": "The Four Sixes (IRE)", "fp": 6, "sp": 6.5, "jockey": "Jay Tidball", "trainer": "Chester Williams"}
+{"race_id": "2027-01-01|windsor|1413", "date": "2027-01-01", "code": "chase", "horse": "Kepler's Law", "fp": 7, "sp": 12.0, "jockey": "Jack Tudor", "trainer": "Christian Williams"}
+{"race_id": "2027-01-01|windsor|1413", "date": "2027-01-01", "code": "chase", "horse": "Woodland Park (IRE)", "fp": null, "sp": 4.5, "jockey": "S Bowen", "trainer": "O Murphy"}
+{"race_id": "2027-01-01|windsor|1413", "date": "2027-01-01", "code": "chase", "horse": "It's Hard To Know (IRE)", "fp": null, "sp": 15.0, "jockey": "Charlie Hammond", "trainer": "B Pauling"}
+{"race_id": "2027-01-01|windsor|1413", "date": "2027-01-01", "code": "chase", "horse": "Kado Sacree (FR)", "fp": null, "sp": 11.0, "jockey": "G Sheehan", "trainer": "O Murphy"}
+{"race_id": "2027-01-01|windsor|1413", "date": "2027-01-01", "code": "chase", "horse": "Classic Anthem (IRE)", "fp": null, "sp": 34.0, "jockey": "R T Dunne", "trainer": "J R Boyle"}
+{"race_id": "2027-01-01|windsor|1523", "date": "2027-01-01", "code": "chase", "horse": "Three Zambezi's (IRE)", "fp": 1, "sp": 2.0, "jockey": "Jack Tudor", "trainer": "Christian Williams"}
+{"race_id": "2027-01-01|windsor|1523", "date": "2027-01-01", "code": "chase", "horse": "Le Galli Bier (FR)", "fp": 2, "sp": 4.33, "jockey": "Cian Murphy", "trainer": "Jamie & Josh Moore"}
+{"race_id": "2027-01-01|windsor|1523", "date": "2027-01-01", "code": "chase", "horse": "Felton Bellevue (FR)", "fp": 3, "sp": 10.0, "jockey": "Harry Bannister", "trainer": "B I Case"}
+{"race_id": "2027-01-01|windsor|1523", "date": "2027-01-01", "code": "chase", "horse": "Rubys Legacy", "fp": 4, "sp": 13.0, "jockey": "Jay Tidball", "trainer": "D A Rees"}
+{"race_id": "2027-01-01|windsor|1523", "date": "2027-01-01", "code": "chase", "horse": "Lily Grace", "fp": null, "sp": 8.0, "jockey": "Murray Dodd", "trainer": "Miss V Williams"}
+{"race_id": "2027-01-01|windsor|1523", "date": "2027-01-01", "code": "chase", "horse": "Voleur De Terres (IRE)", "fp": null, "sp": 41.0, "jockey": "Lee Edwards", "trainer": "Miss C Dyson"}
+{"race_id": "2027-01-01|windsor|1523", "date": "2027-01-01", "code": "chase", "horse": "Call Your Bluff", "fp": null, "sp": 10.0, "jockey": "Cameron Johnstone-Baker", "trainer": "Miss E C Lavelle"}

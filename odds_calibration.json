@@ -1,20 +1,20 @@
 {
- "runners": 4005,
- "races": 420,
+ "runners": 4276,
+ "races": 450,
  "bands": [
   {
    "band": "under 5%",
-   "runners": 1432,
-   "winners": 37,
+   "runners": 1512,
+   "winners": 43,
    "said": 2.8,
-   "actual": 2.6,
+   "actual": 2.8,
    "market": 3.0,
-   "ratio": 0.93
+   "ratio": 1.02
   },
   {
    "band": "5-10%",
-   "runners": 1034,
-   "winners": 80,
+   "runners": 1112,
+   "winners": 86,
    "said": 7.3,
    "actual": 7.7,
    "market": 7.5,
@@ -22,42 +22,42 @@
   },
   {
    "band": "10-15%",
-   "runners": 625,
-   "winners": 77,
+   "runners": 677,
+   "winners": 79,
    "said": 12.3,
-   "actual": 12.3,
+   "actual": 11.7,
    "market": 12.3,
-   "ratio": 1.0
+   "ratio": 0.95
   },
   {
    "band": "15-20%",
-   "runners": 393,
-   "winners": 68,
+   "runners": 412,
+   "winners": 74,
    "said": 17.2,
-   "actual": 17.3,
+   "actual": 18.0,
    "market": 17.0,
-   "ratio": 1.01
-  },
-  {
-   "band": "20-30%",
-   "runners": 342,
-   "winners": 87,
-   "said": 24.2,
-   "actual": 25.4,
-   "market": 23.6,
    "ratio": 1.05
   },
   {
-   "band": "30%+",
-   "runners": 179,
-   "winners": 71,
-   "said": 37.0,
-   "actual": 39.7,
-   "market": 35.2,
+   "band": "20-30%",
+   "runners": 374,
+   "winners": 97,
+   "said": 24.2,
+   "actual": 25.9,
+   "market": 23.6,
    "ratio": 1.07
+  },
+  {
+   "band": "30%+",
+   "runners": 189,
+   "winners": 71,
+   "said": 37.2,
+   "actual": 37.6,
+   "market": 35.3,
+   "ratio": 1.01
   }
  ],
  "better_than_market": true,
- "ll_us": -1178.5,
- "ll_mk": -1180.8
+ "ll_us": -1271.2,
+ "ll_mk": -1273.6
 }
