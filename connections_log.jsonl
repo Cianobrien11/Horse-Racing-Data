@@ -7509,3 +7509,81 @@
 {"race_id": "2027-01-01|windsor|1523", "date": "2027-01-01", "code": "chase", "horse": "Lily Grace", "fp": null, "sp": 8.0, "jockey": "Murray Dodd", "trainer": "Miss V Williams"}
 {"race_id": "2027-01-01|windsor|1523", "date": "2027-01-01", "code": "chase", "horse": "Voleur De Terres (IRE)", "fp": null, "sp": 41.0, "jockey": "Lee Edwards", "trainer": "Miss C Dyson"}
 {"race_id": "2027-01-01|windsor|1523", "date": "2027-01-01", "code": "chase", "horse": "Call Your Bluff", "fp": null, "sp": 10.0, "jockey": "Cameron Johnstone-Baker", "trainer": "Miss E C Lavelle"}
+{"race_id": "2027-01-02|ayr|1220", "date": "2027-01-02", "code": "hurdle", "horse": "Blofeld (IRE)", "fp": 1, "sp": 3.25, "jockey": "Charlie Maggs", "trainer": "R Menzies"}
+{"race_id": "2027-01-02|ayr|1220", "date": "2027-01-02", "code": "hurdle", "horse": "They're Chancers (IRE)", "fp": 2, "sp": 2.5, "jockey": "Danny McMenamin", "trainer": "N G Richards"}
+{"race_id": "2027-01-02|ayr|1220", "date": "2027-01-02", "code": "hurdle", "horse": "Jardin De Tunis (FR)", "fp": 3, "sp": 2.88, "jockey": "D R Fox", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2027-01-02|ayr|1220", "date": "2027-01-02", "code": "hurdle", "horse": "Thelastmanfrompenr", "fp": 4, "sp": 13.0, "jockey": "B S Hughes", "trainer": "L Morgan"}
+{"race_id": "2027-01-02|ayr|1220", "date": "2027-01-02", "code": "hurdle", "horse": "Hackley Bay", "fp": 5, "sp": 151.0, "jockey": "Ryan Mania", "trainer": "R M Smith"}
+{"race_id": "2027-01-02|ayr|1220", "date": "2027-01-02", "code": "hurdle", "horse": "Prince Rasam", "fp": null, "sp": 201.0, "jockey": "Conor Rabbitt", "trainer": "W Young Jnr"}
+{"race_id": "2027-01-02|ayr|1220", "date": "2027-01-02", "code": "hurdle", "horse": "Angela's Rose", "fp": null, "sp": 101.0, "jockey": "Nathan Moscrop", "trainer": "S Corbett"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "My Trump Card (IRE)", "fp": 1, "sp": 15.0, "jockey": "Conor Smithers", "trainer": "J C McConnell"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "Libre De Choeur (FR)", "fp": 2, "sp": 6.5, "jockey": "R P McLernon", "trainer": "C Boultbee-Brooks"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "Jeriko De Baune (FR)", "fp": 3, "sp": 11.0, "jockey": "B S Hughes", "trainer": "Mrs J Stephen"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "Whathaveyou (IRE)", "fp": 4, "sp": 7.0, "jockey": "Sean Quinlan", "trainer": "N W Alexander"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "Ayiko", "fp": 5, "sp": 11.0, "jockey": "Sam Ewing", "trainer": "S R B Crawford"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "Tread Softly Now", "fp": 6, "sp": 21.0, "jockey": "Charlie Maggs", "trainer": "I A Duncan"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "Both Barrels", "fp": 7, "sp": 15.0, "jockey": "Craig Nichol", "trainer": "D W Whillans"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "Phantomofthepoints (IRE)", "fp": 8, "sp": 13.0, "jockey": "Ben Smith", "trainer": "D Pipe"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "Young Jack (IRE)", "fp": 9, "sp": 7.0, "jockey": "Danny McMenamin", "trainer": "C Grant"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "Jalisco Star (IRE)", "fp": null, "sp": 9.0, "jockey": "Benjamin Macey", "trainer": "L Horsfall"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "Lauvergnat (FR)", "fp": null, "sp": 6.0, "jockey": "P W Wadge", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2027-01-02|ayr|1328", "date": "2027-01-02", "code": "hurdle", "horse": "Cushendun", "fp": null, "sp": 19.0, "jockey": "Callum Bewley", "trainer": "I A Duncan"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Cool Companion", "fp": 1, "sp": 2.75, "jockey": "Sam Ewing", "trainer": "G Elliott"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Handball Maradona (IRE)", "fp": 2, "sp": 2.38, "jockey": "Ryan Mania", "trainer": "A M Thomson"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Jackson Court (IRE)", "fp": 3, "sp": 6.0, "jockey": "B S Hughes", "trainer": "N W Alexander"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Kershaw (IRE)", "fp": 4, "sp": 6.0, "jockey": "D R Fox", "trainer": "L Russell & M Scudamore"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Another Gangster", "fp": 5, "sp": 101.0, "jockey": "Craig Nichol", "trainer": "D W Whillans"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Robby", "fp": 6, "sp": 21.0, "jockey": "Danny McMenamin", "trainer": "N G Richards"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Malinas Party (IRE)", "fp": 7, "sp": 126.0, "jockey": "Sean Quinlan", "trainer": "W Coltherd"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Effortless (IRE)", "fp": 8, "sp": 126.0, "jockey": "Ben Smith", "trainer": "R M Smith"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Last Heartbeat (IRE)", "fp": 9, "sp": 151.0, "jockey": "Jamie Hamilton", "trainer": "K Scott"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Bondi Road (IRE)", "fp": 10, "sp": 251.0, "jockey": "Charlie Maggs", "trainer": "Mrs J C McGregor"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Cebu City (IRE)", "fp": 11, "sp": 126.0, "jockey": "Harry Reed", "trainer": "T Davidson"}
+{"race_id": "2027-01-02|ayr|1400", "date": "2027-01-02", "code": "hurdle", "horse": "Brand New Man (IRE)", "fp": null, "sp": 251.0, "jockey": "Jack Power", "trainer": "Mrs J C McGregor"}
+{"race_id": "2027-01-02|ayr|1540", "date": "2027-01-02", "code": "hurdle", "horse": "Bollin Skittle", "fp": 1, "sp": 8.5, "jockey": "Craig Nichol", "trainer": "D W Whillans"}
+{"race_id": "2027-01-02|ayr|1540", "date": "2027-01-02", "code": "hurdle", "horse": "Velvet Vulcan", "fp": 2, "sp": 11.0, "jockey": "Ben Smith", "trainer": "R M Smith"}
+{"race_id": "2027-01-02|ayr|1540", "date": "2027-01-02", "code": "hurdle", "horse": "Beat The Retreat", "fp": 3, "sp": 5.0, "jockey": "Dominic Hislop", "trainer": "N W Alexander"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Maestro Des Pins (FR)", "fp": 1, "sp": 1.57, "jockey": "Paul Townend", "trainer": "W P Mullins"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Flick Of The Wrist (IRE)", "fp": 2, "sp": 5.5, "jockey": "Harry Cobden", "trainer": "Connor King"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Tsunawatari (FR)", "fp": 3, "sp": 4.0, "jockey": "J J Slevin", "trainer": "J P O'Brien"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Bresil Star (IRE)", "fp": 4, "sp": 301.0, "jockey": "Phillip Enright", "trainer": "M Kennedy"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Clounanna (IRE)", "fp": 5, "sp": 21.0, "jockey": "Mark Walsh", "trainer": "Connor King"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Good Vibrations (IRE)", "fp": 6, "sp": 13.0, "jockey": "Donagh Meyler", "trainer": "W J Burke"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Thing For The Hot (FR)", "fp": 7, "sp": 67.0, "jockey": "P J O'Hanlon", "trainer": "A McNamara"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Cloud Charmer", "fp": 8, "sp": 34.0, "jockey": "Brian Hayes", "trainer": "P Fenton"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Easter Snow (IRE)", "fp": 9, "sp": 201.0, "jockey": "Alan Casey", "trainer": "D Hogan"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Galmoore (IRE)", "fp": 10, "sp": 126.0, "jockey": "Sean Flanagan", "trainer": "D Queally"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Akenathon (FR)", "fp": 11, "sp": 34.0, "jockey": "Mike O'Connor", "trainer": "H De Bromhead"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Shannonwatersflow (IRE)", "fp": 12, "sp": 201.0, "jockey": "Simon Torrens", "trainer": "J Queally"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Rickety Kate (IRE)", "fp": 13, "sp": 151.0, "jockey": "Paddy Cody", "trainer": "J P O'Brien"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Jetson Jane (IRE)", "fp": 14, "sp": 301.0, "jockey": "Ross Berry", "trainer": "P Nolan"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Getinthekew (IRE)", "fp": 15, "sp": 151.0, "jockey": "Harry Sexton", "trainer": "E Sheehy"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Ohmali (IRE)", "fp": 16, "sp": 151.0, "jockey": "Shane O'Callaghan", "trainer": "P J Rothwell"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Moonlight Quest (IRE)", "fp": 17, "sp": 151.0, "jockey": "John Shinnick", "trainer": "J P O'Brien"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Autumn Sedge (IRE)", "fp": 18, "sp": 201.0, "jockey": "Michael Kenneally", "trainer": "D Hogan"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Loadstone (IRE)", "fp": 19, "sp": 151.0, "jockey": "Daire Davis", "trainer": "J P O'Brien"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Brave Mike (IRE)", "fp": 20, "sp": 126.0, "jockey": "Kevin A Murphy", "trainer": "D Queally"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Ben Sawborne", "fp": null, "sp": 151.0, "jockey": "Mr H C Swan", "trainer": "Brendan Walsh"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Mistwalker (FR)", "fp": null, "sp": 13.0, "jockey": "Darragh O'Keeffe", "trainer": "H De Bromhead"}
+{"race_id": "2027-01-02|cork|1200", "date": "2027-01-02", "code": "hurdle", "horse": "Itsasham (IRE)", "fp": null, "sp": 301.0, "jockey": "Cian Quirke", "trainer": "M A Cahill"}
+{"race_id": "2027-01-02|cork|1230", "date": "2027-01-02", "code": "hurdle", "horse": "Thisain'tthat (IRE)", "fp": 1, "sp": 4.0, "jockey": "Daniel King", "trainer": "M A Molloy"}
+{"race_id": "2027-01-02|cork|1230", "date": "2027-01-02", "code": "hurdle", "horse": "Zambezi Moon (IRE)", "fp": 2, "sp": 8.0, "jockey": "J J Slevin", "trainer": "David Barry"}
+{"race_id": "2027-01-02|cork|1230", "date": "2027-01-02", "code": "hurdle", "horse": "Bombay Pat (IRE)", "fp": 3, "sp": 2.88, "jockey": "Danny Gilligan", "trainer": "R O'Sullivan"}
+{"race_id": "2027-01-02|cork|1230", "date": "2027-01-02", "code": "hurdle", "horse": "Kentucky Beach (FR)", "fp": 4, "sp": 8.0, "jockey": "Ross Sugrue", "trainer": "P J Rothwell"}
+{"race_id": "2027-01-02|cork|1230", "date": "2027-01-02", "code": "hurdle", "horse": "Le Roi Du Livet (FR)", "fp": 5, "sp": 4.0, "jockey": "Brian Hayes", "trainer": "P Fenton"}
+{"race_id": "2027-01-02|cork|1300", "date": "2027-01-02", "code": "hurdle", "horse": "Northern Silence (IRE)", "fp": 1, "sp": 3.0, "jockey": "Danny Gilligan", "trainer": "G Elliott"}
+{"race_id": "2027-01-02|cork|1300", "date": "2027-01-02", "code": "hurdle", "horse": "Druids At Dawn (IRE)", "fp": 2, "sp": 6.0, "jockey": "Simon Torrens", "trainer": "P T Foley"}
+{"race_id": "2027-01-02|cork|1300", "date": "2027-01-02", "code": "hurdle", "horse": "Is Charlie Around (IRE)", "fp": 3, "sp": 6.5, "jockey": "Ricky Doyle", "trainer": "Eamon Courtney"}
+{"race_id": "2027-01-02|cork|1300", "date": "2027-01-02", "code": "hurdle", "horse": "Lumino (FR)", "fp": 4, "sp": 2.75, "jockey": "Gary Noonan", "trainer": "Colm Ryan"}
+{"race_id": "2027-01-02|cork|1300", "date": "2027-01-02", "code": "hurdle", "horse": "Order Of The King (IRE)", "fp": 5, "sp": 29.0, "jockey": "Gavin Brouder", "trainer": "Aengus King"}
+{"race_id": "2027-01-02|cork|1300", "date": "2027-01-02", "code": "hurdle", "horse": "Line Speed (IRE)", "fp": null, "sp": 51.0, "jockey": "Phillip Enright", "trainer": "J & T Kiely"}
+{"race_id": "2027-01-02|cork|1300", "date": "2027-01-02", "code": "hurdle", "horse": "Howyasox (IRE)", "fp": null, "sp": 11.0, "jockey": "Mr S P Queally", "trainer": "J Queally"}
+{"race_id": "2027-01-02|cork|1300", "date": "2027-01-02", "code": "hurdle", "horse": "Midnight Zen (IRE)", "fp": null, "sp": 201.0, "jockey": "Harry Sexton", "trainer": "E Sheehy"}
+{"race_id": "2027-01-02|cork|1335", "date": "2027-01-02", "code": "hurdle", "horse": "Crecora Hills (IRE)", "fp": 1, "sp": 3.5, "jockey": "Harry Cobden", "trainer": "R Tyner"}
+{"race_id": "2027-01-02|cork|1335", "date": "2027-01-02", "code": "hurdle", "horse": "Alliteration (IRE)", "fp": 2, "sp": 11.0, "jockey": "Keith Donoghue", "trainer": "J P Dempsey"}
+{"race_id": "2027-01-02|cork|1335", "date": "2027-01-02", "code": "hurdle", "horse": "Sopelana", "fp": 3, "sp": 17.0, "jockey": "Daniel King", "trainer": "P Magee"}
+{"race_id": "2027-01-02|cork|1335", "date": "2027-01-02", "code": "hurdle", "horse": "Mystic Malina (IRE)", "fp": 3, "sp": 4.33, "jockey": "Phillip Enright", "trainer": "D G Murphy"}
+{"race_id": "2027-01-02|cork|1335", "date": "2027-01-02", "code": "hurdle", "horse": "She Was The One (IRE)", "fp": 5, "sp": 6.5, "jockey": "Michael Kenneally", "trainer": "D Hogan"}
+{"race_id": "2027-01-02|cork|1335", "date": "2027-01-02", "code": "hurdle", "horse": "Louve D'irlande (FR)", "fp": 6, "sp": 26.0, "jockey": "Sean O'Keeffe", "trainer": "P Nolan"}
+{"race_id": "2027-01-02|cork|1335", "date": "2027-01-02", "code": "hurdle", "horse": "Kelya (FR)", "fp": 7, "sp": 4.0, "jockey": "Donagh Meyler", "trainer": "E Mullins"}
+{"race_id": "2027-01-02|cork|1335", "date": "2027-01-02", "code": "hurdle", "horse": "Mystical Goddess (IRE)", "fp": 8, "sp": 15.0, "jockey": "Darragh O'Keeffe", "trainer": "H De Bromhead"}
